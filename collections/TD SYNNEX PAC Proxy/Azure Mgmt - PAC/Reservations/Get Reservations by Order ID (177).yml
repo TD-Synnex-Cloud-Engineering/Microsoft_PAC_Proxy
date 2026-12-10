@@ -1,0 +1,189 @@
+info:
+  name: Get Reservations by Order ID (177)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:partnerCenterBillAcctId/reservationOrders/:reservationOrderId/reservations/:reservationId?api-version=2024-04-01"
+  params:
+    - name: api-version
+      value: 2024-04-01
+      type: query
+      description: The version of the API to be used with the client request.
+    - name: expand
+      value: ""
+      type: query
+      description: May be used to expand the detail information of some properties.
+      disabled: true
+    - name: partnerCenterBillAcctId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+      description: The TD SYNNEX billing account ID for the PAC
+    - name: reservationOrderId
+      value: "{{reservationOrderId}}"
+      type: path
+      description: The ID of the reservation order
+    - name: reservationId
+      value: "{{reservationId}}"
+      type: path
+      description: The  ID of the reeservation
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Reservations by Order (177)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/{{partnerCenterBillAcctId}}/reservationOrders/{{reservationOrderId}}/reservations/{{reservationId}}?api-version=2024-04-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-04-01
+          type: query
+          description: The version of the API to be used with the client request.
+        - name: expand
+          value: ""
+          type: query
+          description: May be used to expand the detail information of some properties.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 08 Dec 2025 18:14:07 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_Billing_getReservationsByOrder
+        - name: x-request-id
+          value: 3249616ebd3586095783bce9f51311f5
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 63118e8a-52d9-45bc-983f-5d570668ebf5
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 4fe0ae29-9000-4f72-90a2-3b477f3eaf85
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251208T181407Z:63118e8a-52d9-45bc-983f-5d570668ebf5
+        - name: x-ms-version
+          value: 1.0.3260.1710
+        - name: x-msedge-ref
+          value: "Ref A: 8783FDAB23794ED7BB9B57941B855E20 Ref B: SJC211051203019 Ref C: 2025-12-08T18:14:07Z"
+        - name: x-gw-log-id
+          value: 01kbzjqeh9xhsx0eceyrfyfs8e
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 11-47345490-47345498 NNNN CT(76 155 0) RT(1765217646828 11) q(0 0 3 -1) r(12 12) U16
+      body:
+        type: json
+        data: |-
+          {
+              "id": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/reservationOrders/fc26c72c-a2d1-aaaa-a7df-8a737ca847d2/reservations/87dff414-7901-aaaa-bae0-72b7cfa39187",
+              "name": "87dff414-7901-aaaa-bae0-72b7cfa39187",
+              "type": "microsoft.billing/billingAccounts/reservationOrders/reservations",
+              "location": "eastus",
+              "etag": 12,
+              "sku": {
+                  "name": "Standard_B1ms"
+              },
+              "properties": {
+                  "productCode": "00000820-0000-0160-c007-9bedb5119c65",
+                  "reservedResourceType": "VirtualMachines",
+                  "userFriendlyRenewState": "NotApplicable",
+                  "skuDescription": "Reserved VM Instance, Standard_B1ms, US East, 1 Year",
+                  "renew": false,
+                  "archived": false,
+                  "quantity": 1,
+                  "appliedScopeType": "Shared",
+                  "displayName": "Testing_PS_July24",
+                  "provisioningState": "Cancelled",
+                  "term": "P1Y",
+                  "displayProvisioningState": "Cancelled",
+                  "userFriendlyAppliedScopeType": "Shared",
+                  "expiryDateTime": "2025-08-15T17:46:27.7069544Z",
+                  "purchaseDateTime": "2024-08-15T17:44:00.4266180Z",
+                  "benefitStartTime": "2024-08-15T17:46:27.7069544Z",
+                  "lastUpdatedDateTime": "2024-08-15T18:14:45.7352646Z",
+                  "expiryDate": "2025-08-15",
+                  "purchaseDate": "2024-08-15",
+                  "effectiveDateTime": "2024-08-15T18:14:45.7352646Z",
+                  "instanceFlexibility": "On",
+                  "utilization": {
+                      "aggregates": []
+                  },
+                  "billingPlan": "Monthly",
+                  "billingScopeId": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68"
+              }
+          }
+
+docs: |-
+  OID 177 - OAP_SOLV_002_AM_Billing_getReservationsByOrder
+
+  [Reservations - Get By Reservation Order - REST API (Azure Billing) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/billing/reservations/get-by-reservation-order?view=rest-billing-2024-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

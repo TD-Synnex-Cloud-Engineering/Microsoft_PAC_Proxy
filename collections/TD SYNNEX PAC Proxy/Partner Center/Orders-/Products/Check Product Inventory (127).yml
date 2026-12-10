@@ -1,0 +1,92 @@
+info:
+  name: Check Product Inventory (127)
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{partnerCenterBaseURI}}/:version/extensions/product/checkInventory?country=US"
+  params:
+    - name: country
+      value: US
+      type: query
+      description: Two letter country
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+  body:
+    type: json
+    data: "{\r
+
+      \    \"TargetItems\":[{\"ProductId\":\"{{productId}}\"}],\r
+
+      \    \"InventoryContext\":{\"customerId\":\"{{azureManagementCustomerId}}\",\r
+
+      \    \"azureSubscriptionId\":\"{{resourceSubscriptionId}}\",\r
+
+      \    \"armRegionName\":\"US East\"}\r
+
+      }"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.id).to.exist;\r
+
+        \    expect(responseData.companyName, \"Missing companyName\").to.exist;\r
+
+        \    expect(responseData.defaultAddress, \"Missing address\").to.be.an('object');\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Oid 127 - OAP_SOLV_002_PC_checkInventory
+
+  [Manage orders - Check Inventory - REST API (Partner Center Rest) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/partner-center/manage-orders/check-inventory)
+
+  [Check inventory - Partner app developer | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/developer/check-inventory)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---
+
+  **Note:** Microsoft documentation indidates that country is not required, however, an error will be returned if no country is included.

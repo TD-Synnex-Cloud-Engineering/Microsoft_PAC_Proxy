@@ -1,0 +1,46 @@
+info:
+  name: Get Subscription Provisioning Status (201)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/customers/:customerId/subscriptions/:subscriptionId/provisioningstatus"
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+    - name: subscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The subscription for which status is needed.
+  body:
+    type: json
+    data: "{\r\n  \"EmptyBody\":\"true\"\r\n}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Oid 201- OAP_SOLV_002_PC_getSubscriptionProvisioningStatus
+
+  [Manage orders - Get subscription provisioning status - REST API (Partner Center Rest) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/partner-center/manage-orders/get-subscription-provisioning-status)  
+    
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---
+
+  Gets the registration status for a customer subscription that has been enabled to purchase Azure Reserved VM instances.

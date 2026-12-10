@@ -1,0 +1,494 @@
+info:
+  name: Get Management Group (156)*
+  type: http
+  seq: 11
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Management/managementGroups/:managementGroupId/descendants?api-version=2020-05-01"
+  params:
+    - name: api-version
+      value: 2020-05-01
+      type: query
+      description: Version of the API to be used with the client request.
+    - name: $skiptoken
+      value: ""
+      type: query
+      description: "Page continuation token is only used if a previous operation returned a partial result. "
+      disabled: true
+    - name: $top
+      value: "5"
+      type: query
+      description: Number of elements to return when retrieving results.
+      disabled: true
+    - name: managementGroupId
+      value: e09fe7ba-2840-4126-b83e-6f8622172287
+      type: path
+      description: The ID of the management group
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Management Group (156)*
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Management/managementGroups/:managementGroupId/descendants?api-version=2020-05-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2020-05-01
+          type: query
+          description: Version of the API to be used with the client request.
+        - name: $skiptoken
+          value: ""
+          type: query
+          description: "Page continuation token is only used if a previous operation returned a partial result. "
+          disabled: true
+        - name: $top
+          value: "5"
+          type: query
+          description: Number of elements to return when retrieving results.
+          disabled: true
+        - name: managementGroupId
+          value: e09fe7ba-2840-4126-b83e-6f8622172287
+          type: path
+          description: The ID of the management group
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 04 Sep 2026 16:03:23 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_ManagementGroups_getDescendants
+        - name: x-request-id
+          value: 9f0c0fc765bdc185668f839f469beb21
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_ManagementGroups_getDescendants
+        - name: x-proxy-tenant-id
+          value: e09fe7ba-2840-4126-b83e-6f8622172287
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: Expires
+          value: "-1"
+        - name: mise-correlation-id
+          value: 65e56a56-0516-4e66-8dc4-0b8344a97bb7
+        - name: Pragma
+          value: no-cache
+        - name: request-id
+          value: af185e74-ac84-4c81-a7ba-d5ec6b1b1b29
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-ba-restapi
+          value: 3.2026.0811.1
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 19067d27-5baf-4976-895c-ce06a31b6722
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-managementgroups-requests
+          value: "299"
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: eastus2:af185e74-ac84-4c81-a7ba-d5ec6b1b1b29
+        - name: x-ms-routing-request-id
+          value: EASTUS2:20260904T160322Z:19067d27-5baf-4976-895c-ce06a31b6722
+        - name: x-msedge-ref
+          value: "Ref A: DF236C5CC5DF4EC995D2B90CEB79DE60 Ref B: BL2AA2030101021 Ref C: 2026-09-04T16:03:22Z"
+        - name: x-gw-log-id
+          value: 01m1pjj3fpahawgga32eenyd9a
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=94
+        - name: Connection
+          value: Keep-Alive
+        - name: Set-Cookie
+          value: NSC_ESNS=04a0dfcf-ebca-1a9a-9678-00505689683f_1759335529_3877323242_00000000000077166179; Path=/; Expires=Fri, 04-Sep-2026 16:03:38 GMT
+        - name: Set-Cookie
+          value: incap_ses_1021_3143981=b6PCMSVO+RyOXZBWHFIrDsrrmmoAAAAAe9ozeMDmO7A5BXzdhCJnow==; path=/; Domain=.msapi.tdsynnex.com; Secure; SameSite=None
+        - name: X-CDN
+          value: Imperva
+        - name: Content-Encoding
+          value: gzip
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Iinfo
+          value: 1007-9676088-9676092 NNYN CT(0 3 0) RT(1788537802161 55) q(0 0 0 0) r(9 9) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "name": "cec8dc40-aaaa-4128-a31a-6f1d39890ab5",
+                      "id": "/subscriptions/cec8dc40-aaaa-4128-a31a-6f1d39890ab5",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "Core Resources",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/TDSProvider"
+                          }
+                      }
+                  },
+                  {
+                      "name": "015c2a1c-aaaa-4179-bbf8-307e823fc5a3",
+                      "id": "/subscriptions/015c2a1c-aaaa-4179-bbf8-307e823fc5a3",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "Azure University",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/TDSProvider"
+                          }
+                      }
+                  },
+                  {
+                      "name": "171cb7cb-aaaa-4861-b7a7-d7cfad50be90",
+                      "id": "/subscriptions/171cb7cb-aaaa-4861-b7a7-d7cfad50be90",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "Red Hat Azure ONLY",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/mg-ReadHat"
+                          }
+                      }
+                  },
+                  {
+                      "name": "mg-ReadHat",
+                      "id": "/providers/Microsoft.Management/managementGroups/mg-ReadHat",
+                      "type": "Microsoft.Management/managementGroups",
+                      "properties": {
+                          "displayName": "Red Hat ",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/e09fe7ba-2840-4126-b83e-6f8622172287"
+                          }
+                      }
+                  },
+                  {
+                      "name": "mg-CloudTeam",
+                      "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam",
+                      "type": "Microsoft.Management/managementGroups",
+                      "properties": {
+                          "displayName": "STELLR Cloud",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/e09fe7ba-2840-4126-b83e-6f8622172287"
+                          }
+                      }
+                  },
+                  {
+                      "name": "mg-Training",
+                      "id": "/providers/Microsoft.Management/managementGroups/mg-Training",
+                      "type": "Microsoft.Management/managementGroups",
+                      "properties": {
+                          "displayName": "STELLR University",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam"
+                          }
+                      }
+                  },
+                  {
+                      "name": "a168db76-b67a-428a-979f-7ca2a7999f35",
+                      "id": "/subscriptions/a168db76-b67a-428a-979f-7ca2a7999f35",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "Greg White",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam"
+                          }
+                      }
+                  },
+                  {
+                      "name": "a19ec555-1836-470f-83bc-82f505d54f68",
+                      "id": "/subscriptions/a19ec555-1836-470f-83bc-82f505d54f68",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "David Bloom",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam"
+                          }
+                      }
+                  },
+                  {
+                      "name": "afd37ab3-b021-4b55-92c8-36a537a4e8f8",
+                      "id": "/subscriptions/afd37ab3-b021-4b55-92c8-36a537a4e8f8",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "TJ Turner",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam"
+                          }
+                      }
+                  },
+                  {
+                      "name": "98fcf920-1280-4e34-8920-92179ea0d7cf",
+                      "id": "/subscriptions/98fcf920-1280-4e34-8920-92179ea0d7cf",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "MikeMorrison",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam"
+                          }
+                      }
+                  },
+                  {
+                      "name": "MoveValidation",
+                      "id": "/providers/Microsoft.Management/managementGroups/MoveValidation",
+                      "type": "Microsoft.Management/managementGroups",
+                      "properties": {
+                          "displayName": "Move Validation",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/e09fe7ba-2840-4126-b83e-6f8622172287"
+                          }
+                      }
+                  },
+                  {
+                      "name": "a02b1077-24a8-4c9f-9a7a-669292a2b14b",
+                      "id": "/subscriptions/a02b1077-24a8-4c9f-9a7a-669292a2b14b",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "Matt Crumb",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam"
+                          }
+                      }
+                  },
+                  {
+                      "name": "3fd3dc9a-a32f-45a0-abac-a3af67ae7a84",
+                      "id": "/subscriptions/3fd3dc9a-a32f-45a0-abac-a3af67ae7a84",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "CyberRange",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam"
+                          }
+                      }
+                  },
+                  {
+                      "name": "6aaa0d1f-aae0-4c4b-a67c-a12d8e587cc0",
+                      "id": "/subscriptions/6aaa0d1f-aae0-4c4b-a67c-a12d8e587cc0",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "Greg Wilson",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam"
+                          }
+                      }
+                  },
+                  {
+                      "name": "58517943-a0b0-4e9a-9d66-d6893257b549",
+                      "id": "/subscriptions/58517943-a0b0-4e9a-9d66-d6893257b549",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "Tony Ferrara",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam"
+                          }
+                      }
+                  },
+                  {
+                      "name": "c2e0b802-7473-4d4a-8ad9-bbf32ab2765b",
+                      "id": "/subscriptions/c2e0b802-7473-4d4a-8ad9-bbf32ab2765b",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "Nigel Barnes",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam"
+                          }
+                      }
+                  },
+                  {
+                      "name": "590af65c-e6d7-4913-91fb-645f9160735a",
+                      "id": "/subscriptions/590af65c-e6d7-4913-91fb-645f9160735a",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "Brett Johnson",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam"
+                          }
+                      }
+                  },
+                  {
+                      "name": "0d114067-e014-4b12-afd0-85e5c0ddf7c4",
+                      "id": "/subscriptions/0d114067-e014-4b12-afd0-85e5c0ddf7c4",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "John Moegling",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam"
+                          }
+                      }
+                  },
+                  {
+                      "name": "39b262f1-3506-4ffa-a29b-1b22adb83072",
+                      "id": "/subscriptions/39b262f1-3506-4ffa-a29b-1b22adb83072",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "Mike Brown",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam"
+                          }
+                      }
+                  },
+                  {
+                      "name": "70f05050-4872-4e38-8d5a-a88bfc1e1d96",
+                      "id": "/subscriptions/70f05050-4872-4e38-8d5a-a88bfc1e1d96",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "Click2Run",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam"
+                          }
+                      }
+                  },
+                  {
+                      "name": "09ce43b5-8bd8-47ae-8f06-59d4876bbe2d",
+                      "id": "/subscriptions/09ce43b5-8bd8-47ae-8f06-59d4876bbe2d",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "Mark Layton",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam"
+                          }
+                      }
+                  },
+                  {
+                      "name": "dcfe1998-196f-4603-8ba6-10c95e7e62e2",
+                      "id": "/subscriptions/dcfe1998-196f-4603-8ba6-10c95e7e62e2",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "Michael Fox",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam"
+                          }
+                      }
+                  },
+                  {
+                      "name": "077a6e93-77dd-4a62-b5bc-e9a44e48ddf8",
+                      "id": "/subscriptions/077a6e93-77dd-4a62-b5bc-e9a44e48ddf8",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "Mike Spadolini",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam"
+                          }
+                      }
+                  },
+                  {
+                      "name": "f0a175ba-46ba-4ceb-a031-5509ade19647",
+                      "id": "/subscriptions/f0a175ba-46ba-4ceb-a031-5509ade19647",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "Nick Hair",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam"
+                          }
+                      }
+                  },
+                  {
+                      "name": "61013144-77fc-48e4-8ef6-b9eb99da04c9",
+                      "id": "/subscriptions/61013144-77fc-48e4-8ef6-b9eb99da04c9",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "Sam test",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam"
+                          }
+                      }
+                  },
+                  {
+                      "name": "ed0de104-e6c7-4695-bdf3-5ea32f68bb01",
+                      "id": "/subscriptions/ed0de104-e6c7-4695-bdf3-5ea32f68bb01",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "Sarak Chea",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam"
+                          }
+                      }
+                  },
+                  {
+                      "name": "05649787-74f0-4f3e-bcb2-189a23f349db",
+                      "id": "/subscriptions/05649787-74f0-4f3e-bcb2-189a23f349db",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "Harpreet Singh",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam"
+                          }
+                      }
+                  },
+                  {
+                      "name": "ee375e9b-2cf6-4480-9a62-e7067c2f4c08",
+                      "id": "/subscriptions/ee375e9b-2cf6-4480-9a62-e7067c2f4c08",
+                      "type": "Microsoft.Management/managementGroups/subscriptions",
+                      "properties": {
+                          "displayName": "William Zhong",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam"
+                          }
+                      }
+                  },
+                  {
+                      "name": "TDSProvider",
+                      "id": "/providers/Microsoft.Management/managementGroups/TDSProvider",
+                      "type": "Microsoft.Management/managementGroups",
+                      "properties": {
+                          "displayName": "TD SYNNEX CSP DIstributor (John Smith Reseller)",
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/e09fe7ba-2840-4126-b83e-6f8622172287"
+                          }
+                      }
+                  }
+              ]
+          }
+
+docs: |-
+  OID 156 - _OAP_SOLV_002_AM_ManagementGroups_getDescendants_
+
+  [Management Groups - Get Descendants - REST API (Azure Management Groups) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/managementgroups/management-groups/get-descendants?view=rest-managementgroups-2020-05-01&tabs=HTTP)
+
+  ---
+
+  **Note:** The foreign principal used by TD SYNNEX does not have access to management groups in the end user tenants. This endpoint will not work.

@@ -1,0 +1,187 @@
+info:
+  name: List Resv Trans by Profile (56)*
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:partnerCenterBillAcctId/billingProfiles/:partnerCenterBillProfileId/providers/Microsoft.Consumption/reservationTransactions?api-version=2024-08-01&filter=properties/eventDate ge 2024-05-01 AND properties/eventDate le 2024-05-31"
+  params:
+    - name: api-version
+      value: 2024-08-01
+      type: query
+      description: The API version to use for this operation.
+    - name: filter
+      value: properties/eventDate ge 2024-05-01 AND properties/eventDate le 2024-05-31
+      type: query
+      description: Filter reservation transactions by date range.
+    - name: partnerCenterBillAcctId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+      description: The TD SYNNEX billing account ID for the PAC
+    - name: partnerCenterBillProfileId
+      value: "{{partnerCenterBillProfileId}}"
+      type: path
+      description: The TD SYNNEX billing profile ID for the PAC
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Resv Trans by Profile (56)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/{{partnerCenterBillAcctId}}/billingProfiles/{{partnerCenterBillProfileId}}/providers/Microsoft.Consumption/reservationTransactions?api-version=2024-08-01&filter=properties/eventDate ge 2024-05-01 AND properties/eventDate le 2024-05-31"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-08-01
+          type: query
+          description: The API version to use for this operation.
+        - name: filter
+          value: properties/eventDate ge 2024-05-01 AND properties/eventDate le 2024-05-31
+          type: query
+          description: Filter reservation transactions by date range.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 08 Dec 2025 18:21:11 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_listReservationTransactionsByBillingProfile
+        - name: x-request-id
+          value: 55cf9303ab54ccec5d8069b8a7f6059b
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: session-id
+          value: 5a10edf9-be43-4636-be6a-181122605cc5
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-client-request-id
+          value: c28f5422-052e-41e5-8dce-0b0d1f4145e8
+        - name: x-ms-correlation-id
+          value: e180d217-8513-436b-a82e-99f3f1c953eb
+        - name: x-ms-correlation-request-id
+          value: d667e911-7d0f-4f8a-9792-7f05b34d456e
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-microsoft.consumption-retry-after
+          value: "30"
+        - name: x-ms-ratelimit-remaining-microsoft.consumption-requests
+          value: "2"
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 3cd32c6e-6dc9-4412-b619-471e66e3d3bf
+        - name: x-ms-routing-request-id
+          value: WESTUS3:20251208T182111Z:d667e911-7d0f-4f8a-9792-7f05b34d456e
+        - name: x-msedge-ref
+          value: "Ref A: 64361582ED94476FA860FBE6EA50AC06 Ref B: BY1AA1072319040 Ref C: 2025-12-08T18:21:09Z"
+        - name: x-gw-log-id
+          value: 01kbzk4aychg8t59xvdmms8hqx
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 14-128824607-128824608 NNNY CT(75 154 0) RT(1765218069328 10) q(0 0 0 -1) r(23 23) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "id": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-aaaa-afd7-3b8628313cf2/providers/Microsoft.Consumption/reservationTransactions",
+                      "name": "6f8f81c0-2d08-aaaa-af34-664bd68ec8b9",
+                      "type": "Microsoft.Consumption/reservationTransactions",
+                      "tags": [],
+                      "properties": {
+                          "armSkuName": "Standard_D13",
+                          "billingFrequency": "Recurring",
+                          "billingProfileId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-aaaa-afd7-3b8628313cf2",
+                          "billingProfileName": "TD SYNNEX (Stellr US)",
+                          "invoice": "G049359244",
+                          "invoiceId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-aaaa-afd7-3b8628313cf2/invoices/G049359244",
+                          "invoiceSectionId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/invoiceSections/e7515f28-2563-4d28-96cd-4c00340fecf2_2018-10-08",
+                          "invoiceSectionName": "VARCommerce",
+                          "purchasingSubscriptionGuid": "e728c534-3764-aaaa-b7b5-81967a53dd04",
+                          "purchasingSubscriptionName": "Microsoft Azure (Synnex)",
+                          "region": "eastus",
+                          "term": "36",
+                          "eventDate": "2024-05-31T15:40:03Z",
+                          "reservationOrderId": "6f8f81c0-2d08-aaaa-af34-664bd68ec8b9",
+                          "description": "Reserved VM Instance, Standard_D13, US East, 3 Years",
+                          "eventType": "Purchase",
+                          "quantity": 2,
+                          "amount": 435.38,
+                          "currency": "USD",
+                          "reservationOrderName": "VM_RI_01-31-2023_14-38"
+                      }
+                  },
+                  {
+                      .
+                      .
+                      .
+                  }
+              ],
+              "nextLink": "https://management.azure.com/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-aaaa-afd7-3b8628313cf2/providers/Microsoft.Consumption/reservationTransactions?api-version=2024-08-01&$filter=properties%2FeventDate+ge+2024-05-01+AND+properties%2FeventDate+le+2024-05-31&$skiptoken=AQAAAA%3D%3D"
+          }
+
+docs: |-
+  Oid 56 - OAP_SOLV_002_AM_listReservationTransactionsByBilling
+
+  [Reservation Transactions - List By Billing Profile - REST API (Azure Consumption) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/consumption/reservation-transactions/list-by-billing-profile?view=rest-consumption-2024-08-01&tabs=HTTP)
+
+  ---
+
+  **TD SYNNEX only - Not supported for resellers or end users**
+
+  ---

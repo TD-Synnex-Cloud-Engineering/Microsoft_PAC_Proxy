@@ -1,0 +1,68 @@
+info:
+  name: Get Billing Role Definition by Customer (171)
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:partnerCenterBillAcctId/billingProfiles/:partnerCenterBillProfileId/customers/:customerId/billingRoleDefinitions/:roleDefinitionId?api-version=2024-04-01"
+  params:
+    - name: api-version
+      value: 2024-04-01
+      type: query
+    - name: partnerCenterBillAcctId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+      description: The TD SYNNEX billing account ID for the Partner Center
+    - name: partnerCenterBillProfileId
+      value: "{{partnerCenterBillProfileId}}"
+      type: path
+      description: The TD SYNNEX billing profile ID for the Partner Center
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+    - name: roleDefinitionId
+      value: "{{roleDefinitionId}}"
+      type: path
+      description: The ID of the role definition to retrieve
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 171 - _OAP_SOLV_002_AM_Billing_getBillingRoleDefinitionByCustomer_
+
+  [Billing Role Definition - Get By Customer - REST API (Azure Billing) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/billing/billing-role-definition/get-by-customer?view=rest-billing-2024-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---
+
+  **12/5/2025** - The endpoint is returning a 404 from Microsoft

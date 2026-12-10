@@ -1,0 +1,42 @@
+info:
+  name: Update Referral (251)^
+  type: http
+  seq: 2
+
+http:
+  method: PATCH
+  url: "{{aspxBaseURL}}/abss/:version/api/partnerReferrals/:partnerReferralId"
+  params:
+    - name: version
+      value: v1.3
+      type: path
+      description: Current API version number
+    - name: partnerReferralId
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 251 - OAP_SOLV_002_M365_updatePartnerReferral  
+  [https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#partner-referral-id](https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#partner-referral-id)
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---
+
+  Accept/decline or update a referral
+
+  ---
+
+  As of 6/22/2026, TD SYNNEX was not onboarded to the program. From Partner Center:
+
+  <img src="https://content.pstmn.io/1779fba6-2a08-4b6a-95ac-20a3c073f2b1/aW1hZ2UucG5n" alt="" height="191" width="801">

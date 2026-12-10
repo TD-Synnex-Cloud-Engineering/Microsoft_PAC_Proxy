@@ -1,0 +1,150 @@
+info:
+  name: Get ASPX Token
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: "{{loginBaseURI}}/:partnerCenterTenantId/oauth2/token"
+  params:
+    - name: partnerCenterTenantId
+      value: "{{partnerCenterTenantId}}"
+      type: path
+      description: The tenant id of the TD SYNNEX Partner Center
+  body:
+    type: form-urlencoded
+    data:
+      - name: client_id
+        value: "{{pacProxyClientId}}"
+        description: The application (client) id provided by TD SYNNEX
+      - name: client_secret
+        value: "{{pacProxyClientSecret}}"
+        description: The client secret provided by TD SYNNEX
+      - name: grant_type
+        value: client_credentials
+        description: What type of grant is being requested
+      - name: resource
+        value: https://management.azure.com
+        description: The API to be accessed
+      - name: resource
+        value: "{{partnerCenterBaseURI}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Ok, access token written to environment variable\", function () {\r
+
+        \    var jsonData = res.getBody();\r
+
+        \    bru.deleteCollectionVar(\"aspx_access__token\");\r
+
+        \    bru.setCollectionVar(\"aspx_access_token\", jsonData.access_token);\r
+
+        });\r
+
+        test(\"Status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        test(\"Token type is Bearer\", function () {\r
+
+        \    var jsonData = res.getBody();\r
+
+        \    expect(jsonData.token_type).to.eql(\"Bearer\")\r
+
+        });\r
+
+        test(\"Access token property exists\", function () {\r
+
+        \    var jsonData = res.getBody();\r
+
+        \    expect(jsonData).to.have.property(\"access_token\")\r
+
+        });\r
+
+        test(\"Access token is not null\", function () {\r
+
+        \    var jsonData = res.getBody();\r
+
+        \    expect(jsonData.access_token).not.eq(undefined)\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get ASPX Token
+    request:
+      url: "{{loginBaseURI}}/:partnerCenterTenantId/oauth2/token"
+      method: POST
+      params:
+        - name: partnerCenterTenantId
+          value: "{{partnerCenterTenantId}}"
+          type: path
+          description: The tenant id of the TD SYNNEX Partner Center
+      body:
+        type: form-urlencoded
+        data:
+          - name: client_id
+            value: "{{pacProxyClientId}}"
+            description: The application (client) id provided by TD SYNNEX
+          - name: client_secret
+            value: "{{pacProxyClientSecret}}"
+            description: The client secret provided by TD SYNNEX
+          - name: grant_type
+            value: client_credentials
+            description: What type of grant is being requested
+          - name: resource
+            value: https://management.azure.com
+            description: The API to be accessed
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Tue, 16 Jun 2026 18:01:19 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json
+        - name: x-snx-aloha-id
+          value: dd560bdb04c882e4242cd00088cf5e24
+        - name: x-snx-aloha-type
+          value: ext-aloha
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-request-id
+          value: dd560bdb04c882e4242cd00088cf5e24
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 13-36793032-36793046 NNYN CT(11 8 0) RT(1781632879525 65) q(0 0 0 -1) r(1 1) U6
+      body:
+        type: json
+        data: |-
+          {
+              "access_token": "eyJ ... krPFVY069h7bQ",
+              "token_type": "Bearer",
+              "expires_in": 7139
+          }
+
+docs: When sending the request to TD SYNNEX ensure the body content type is z-www-form-urlencoded.

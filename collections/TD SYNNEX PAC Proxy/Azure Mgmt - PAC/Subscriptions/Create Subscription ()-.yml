@@ -1,0 +1,42 @@
+info:
+  name: Create Subscription ()*
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:billingAccountName/customers/:customerName/providers/Microsoft.Subscription/createSubscription?api-version=2019-10-01-preview"
+  params:
+    - name: api-version
+      value: 2019-10-01-preview
+      type: query
+      description: The version of the API to use
+    - name: billingAccountName
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+      description: The PAC billing account number
+    - name: customerName
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant id where the sub is to be added
+  body:
+    type: json
+    data: "{\r
+
+      \  \"displayName\": \"TDS Test subscription\",\r
+
+      \  \"resellerId\" : \"6851353\",\r
+
+      \  \"skuId\": \"0001\"\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: Creates a new subscription for CSP.

@@ -1,0 +1,11 @@
+info:
+  name: Purchase *
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit
+
+docs:
+  content: Supported for use internally and by ISVs to purchase reservations.
+  type: text/markdown

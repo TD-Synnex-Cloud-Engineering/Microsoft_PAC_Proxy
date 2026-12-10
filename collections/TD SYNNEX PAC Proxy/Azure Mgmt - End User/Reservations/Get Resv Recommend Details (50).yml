@@ -1,0 +1,83 @@
+info:
+  name: Get Resv Recommend Details (50)
+  type: http
+  seq: 15
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/Microsoft.Consumption/reservationRecommendationDetails?api-version=2024-08-01&lookbackPeriod=Last30Days&product=Standard_B2s&region=eastUS&scope=Shared&term=P1Y"
+  params:
+    - name: api-version
+      value: 2024-08-01
+      type: query
+      description: The API version to use for this operation.
+    - name: lookbackPeriod
+      value: Last30Days
+      type: query
+      description: |
+        Filter the time period on which reservation recommendation results are based.
+    - name: product
+      value: Standard_B2s
+      type: query
+      description: Filter the products for which reservation recommendation results are generated
+    - name: region
+      value: eastUS
+      type: query
+      description: Used to select the region the recommendation should be generated for.
+    - name: scope
+      value: Shared
+      type: query
+      description: Scope of the reservation.
+    - name: term
+      value: P1Y
+      type: query
+      description: Specify length of reservation recommendation term.
+    - name: filter
+      value: properties/subscriptionId eq {{resourceSubscriptionId}}
+      type: query
+      description: Used to filter reservation recommendation details
+      disabled: true
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The ID of the resoruce subscription
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Oid 50 - _OAP_SOLV_002_AM_getReservationRecommendationBySubId_
+
+  [Reservation Recommendation Details - Get - REST API (Azure Consumption) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/consumption/reservation-recommendation-details/get?view=rest-consumption-2024-08-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---
+
+  **12/4/2025** \- There appears to be an issue with the endpoint accepting the required lookbackPeriod parameter.

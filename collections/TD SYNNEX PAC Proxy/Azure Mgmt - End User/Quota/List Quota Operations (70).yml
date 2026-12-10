@@ -1,0 +1,291 @@
+info:
+  name: List Quota Operations (70)
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Quota/operations?api-version=2023-02-01"
+  params:
+    - name: api-version
+      value: 2023-02-01
+      type: query
+      description: The API version to use for this operation.
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Quota Operations (70)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Quota/operations?api-version=2023-02-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2023-02-01
+          type: query
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 17:50:14 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_Quota_listOperations
+        - name: x-request-id
+          value: 6fc4e3144d723998d9814e078bbb650e
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: ms-requestid
+          value: 0z9sjMZ20kqszq_SwSW9qw.0
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 1fa23f17-b12a-43e8-95d4-9e8015e88444
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 1fa23f17-b12a-43e8-95d4-9e8015e88444
+        - name: x-ms-routing-request-id
+          value: WESTCENTRALUS:20251204T175014Z:1fa23f17-b12a-43e8-95d4-9e8015e88444
+        - name: x-msedge-ref
+          value: "Ref A: 88F56645CC254F499AFA59F024F5E121 Ref B: SJC211051205053 Ref C: 2025-12-04T17:50:14Z"
+        - name: x-gw-log-id
+          value: 01kbn7rtvpmbpbgh06k3ps1j1c
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 10-33922875-33922877 NNNN CT(71 145 0) RT(1764870613426 14) q(0 0 2 -1) r(12 12) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "name": "Microsoft.Quota/quotas/read",
+                      "display": {
+                          "provider": "Microsoft.Quota",
+                          "resource": "Resource Quota limit",
+                          "operation": "Get resource Quota limit",
+                          "description": "Get the current Service limit or quota of the specified resource"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Quota/quotas/write",
+                      "display": {
+                          "provider": "Microsoft.Quota",
+                          "resource": "Resource Quota limit",
+                          "operation": "Creates resource Quota limit request",
+                          "description": "Creates the service limit or quota request for the specified resource"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Quota/quotaRequests/read",
+                      "display": {
+                          "provider": "Microsoft.Quota",
+                          "resource": "Resource Quota limit request",
+                          "operation": "Get Quota limit request",
+                          "description": "Get any service limit request for the specified resource"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Quota/usages/read",
+                      "display": {
+                          "provider": "Microsoft.Quota",
+                          "resource": "usages information",
+                          "operation": "Get the usages for providers",
+                          "description": "Get the usages for resource providers"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Quota/operations/read",
+                      "display": {
+                          "provider": "Microsoft.Quota",
+                          "resource": "Read Operation",
+                          "operation": "Get the Operations supported by Microsoft.Quota",
+                          "description": "Get the Operations supported by Microsoft.Quota"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Quota/register/action",
+                      "display": {
+                          "provider": "Microsoft.Quota",
+                          "resource": "Subscription registration with Resource provider",
+                          "operation": "Register the subscription with Microsoft.Quota Resource Provider",
+                          "description": "Register the subscription with Microsoft.Quota Resource Provider"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Quota/groupQuotas/read",
+                      "display": {
+                          "provider": "Microsoft.Quota",
+                          "resource": "GroupQuota resource",
+                          "operation": "Get GroupQuota resource",
+                          "description": "Get the GroupQuota"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Quota/groupQuotas/write",
+                      "display": {
+                          "provider": "Microsoft.Quota",
+                          "resource": "GroupQuota Resource",
+                          "operation": "Creates GroupQuota resource",
+                          "description": "Creates the GroupQuota resource"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Quota/groupQuotas/delete",
+                      "display": {
+                          "provider": "Microsoft.Quota",
+                          "resource": "GroupQuota Resource",
+                          "operation": "Deletes GroupQuota resource",
+                          "description": "Deletes the GroupQuota resource"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Quota/groupQuotas/subscriptions/read",
+                      "display": {
+                          "provider": "Microsoft.Quota",
+                          "resource": "Subscriptions added to GroupQuota resource",
+                          "operation": "Get GroupQuota subscriptions",
+                          "description": "Get the GroupQuota subscriptions"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Quota/groupQuotas/subscriptions/write",
+                      "display": {
+                          "provider": "Microsoft.Quota",
+                          "resource": "Subscriptions added to GroupQuota resource",
+                          "operation": "Adds subscription to GroupQuota resource",
+                          "description": "Add Subscriptions to GroupQuota resource"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Quota/groupQuotas/subscriptions/delete",
+                      "display": {
+                          "provider": "Microsoft.Quota",
+                          "resource": "Subscription deleted from GroupQuota resource",
+                          "operation": "Deletes subscription from GroupQuota resource",
+                          "description": "Deletes Subscriptions from GroupQuota resource"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Quota/groupQuotas/groupQuotaLimits/read",
+                      "display": {
+                          "provider": "Microsoft.Quota",
+                          "resource": "GroupQuota Resource Quota limit",
+                          "operation": "Get GroupQuota resource Quota limit",
+                          "description": "Get the current GroupQuota of the specified resource"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Quota/groupQuotas/groupQuotaLimits/write",
+                      "display": {
+                          "provider": "Microsoft.Quota",
+                          "resource": "GroupQuota Resource Quota limit",
+                          "operation": "Creates GroupQuota resource Quota limit request",
+                          "description": "Creates the GroupQuota request for the specified resource"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Quota/groupQuotas/groupQuotaRequests/read",
+                      "display": {
+                          "provider": "Microsoft.Quota",
+                          "resource": "GroupQuota request",
+                          "operation": "Get GroupQuota request status",
+                          "description": "Get the GroupQuota request status for the specific request"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Quota/groupQuotas/quotaAllocations/read",
+                      "display": {
+                          "provider": "Microsoft.Quota",
+                          "resource": "GroupQuota to Subscription Quota allocation",
+                          "operation": "Get GroupQuota to Subscription Quota allocation",
+                          "description": "Get the current GroupQuota to Subscription Quota allocation"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Quota/groupQuotas/quotaAllocations/write",
+                      "display": {
+                          "provider": "Microsoft.Quota",
+                          "resource": "GroupQuota to Subscription Quota allocation",
+                          "operation": "Creates GroupQuota to subscription Quota limit request",
+                          "description": "Creates the GroupQuota to subscription Quota limit request for the specified resource"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Quota/groupQuotas/quotaAllocationRequests/read",
+                      "display": {
+                          "provider": "Microsoft.Quota",
+                          "resource": "GroupQuota to Subscription Quota allocation request",
+                          "operation": "Get GroupQuota to Subscription Quota allocation request status",
+                          "description": "Get the GroupQuota to Subscription Quota allocation request status for the specific request"
+                      }
+                  }
+              ]
+          }
+
+docs: |-
+  OID 70- _OAP_SOLV_002_AM_Quota_listOperations_
+
+  [Quota Operation - List - REST API (Azure Quota) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/quota/quota-operation/list?view=rest-quota-2023-02-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

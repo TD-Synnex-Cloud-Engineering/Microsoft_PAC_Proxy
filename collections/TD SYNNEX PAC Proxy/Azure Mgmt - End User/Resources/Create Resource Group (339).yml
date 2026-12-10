@@ -1,0 +1,156 @@
+info:
+  name: Create Resource Group (339)
+  type: http
+  seq: 17
+
+http:
+  method: PUT
+  url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/resourcegroups/:resourceGroupName?api-version=2021-04-01"
+  params:
+    - name: api-version
+      value: 2021-04-01
+      type: query
+      description: The API verision for this operation
+    - name: subscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The subscription ID
+    - name: resourceGroupName
+      value: "{{resourceGroupName}}"
+      type: path
+      description: The name of the resource group to create or update
+  body:
+    type: json
+    data: "{\r
+
+      \  \"location\": \"eastus2\", //Required - The location of the resource group\r
+
+      //  \"managedBy\": \"string\", //Not required - The ID of the resource that manages this resource group.\r
+
+      //  \"properties\": \"ResourceGroupProperties\", //Not required - The resource group properties\r
+
+      //  \"tags\": \"object\" //Not required - The tags attached to the resource group\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Create Resource Group (339)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/resourcegroups/:resourceGroupName?api-version=2021-04-01"
+      method: PUT
+      params:
+        - name: api-version
+          value: 2021-04-01
+          type: query
+          description: The API verision for this operation
+        - name: subscriptionId
+          value: "{{resourceSubscriptionId}}"
+          type: path
+          description: The subscription ID
+        - name: resourceGroupName
+          value: "{{resourceGroupName}}"
+          type: path
+          description: The name of the resource group to create or update
+      body:
+        type: json
+        data: "{\r
+
+          \  \"location\": \"eastus2\", //Required - The location of the resource group\r
+
+          //  \"managedBy\": \"string\", //Not required - The ID of the resource that manages this resource group.\r
+
+          //  \"properties\": \"ResourceGroupProperties\", //Not required - The resource group properties\r
+
+          //  \"tags\": \"object\" //Not required - The tags attached to the resource group\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Date
+          value: Thu, 10 Sep 2026 19:24:41 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Content-Length
+          value: "228"
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_PUT_AM_Create_resource_group
+        - name: x-request-id
+          value: a36cd0d3666cfa7baec99866f58893ef
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_Create_resource_group
+        - name: x-proxy-tenant-id
+          value: b81f2fc7-eed4-46e9-a319-b0688174ac27
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: a19768a2-8f04-479f-b75a-2c7a0eb651e4
+        - name: x-ms-ratelimit-remaining-subscription-global-writes
+          value: "2999"
+        - name: x-ms-ratelimit-remaining-subscription-writes
+          value: "199"
+        - name: x-ms-request-id
+          value: a19768a2-8f04-479f-b75a-2c7a0eb651e4
+        - name: x-ms-routing-request-id
+          value: EASTUS:20260910T192441Z:a19768a2-8f04-479f-b75a-2c7a0eb651e4
+        - name: x-msedge-ref
+          value: "Ref A: 48392C5104DF4AB885DEE8F92E3B0271 Ref B: MNZ221060609017 Ref C: 2026-09-10T19:24:39Z"
+        - name: x-gw-log-id
+          value: 01m26cf00hq92emf3dhb3vtsp3
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=94
+        - name: Connection
+          value: Keep-Alive
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 3-5228407-5228408 NNNN CT(35 74 0) RT(1789068279617 68) q(0 0 1 -1) r(16 16) U6
+      body:
+        type: json
+        data: |-
+          {
+              "id": "/subscriptions/1eb11d16-aaaa-4522-96d4-99bfee854f92/resourceGroups/rg-PacProxyTest",
+              "name": "rg-PacProxyTest",
+              "type": "Microsoft.Resources/resourceGroups",
+              "location": "eastus2",
+              "properties": {
+                  "provisioningState": "Succeeded"
+              }
+          }
+
+docs: |-
+  **OAP_SOLV_002_AM_Create_resource_group**  
+  [https://learn.microsoft.com/en-us/rest/api/resources/resource-groups/create-or-update?view=rest-resources-2021-04-01&amp;tabs=HTTP](https://learn.microsoft.com/en-us/rest/api/resources/resource-groups/create-or-update?view=rest-resources-2021-04-01&tabs=HTTP)

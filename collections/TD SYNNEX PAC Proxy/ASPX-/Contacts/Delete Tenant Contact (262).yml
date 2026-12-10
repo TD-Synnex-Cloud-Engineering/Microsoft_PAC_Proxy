@@ -1,0 +1,91 @@
+info:
+  name: Delete Tenant Contact (262)
+  type: http
+  seq: 7
+
+http:
+  method: DELETE
+  url: "{{aspxBaseURL}}/abss/:version/api/tenants/:tenantId/contactTypes/:contactTypeId/contacts/:contactId"
+  params:
+    - name: version
+      value: v1.3
+      type: path
+      description: The version of the API
+    - name: tenantId
+      value: "{{partnerCenterTenantId}}"
+      type: path
+      description: The customer tenant ID
+    - name: contactTypeId
+      value: "1"
+      type: path
+      description: The ID of the contact type
+    - name: contactId
+      value: "2"
+      type: path
+      description: The ID of the contact
+  body:
+    type: json
+    data: " {\r
+
+      \            \"contactId\": \"544e3c24-4ae4-ea11-a813-000d3a3b189e\",\r
+
+      \            \"tenantId\": \"ff1b2576-d461-4916-97dc-7ada1cd798dc\",\r
+
+      \            \"name\": \"John Doe\",\r
+
+      \            \"email\": \"jdoe@tdsynnex.com\",\r
+
+      \            \"phone\": \"864 555-1212\",\r
+
+      \            \"managerName\": null,\r
+
+      \            \"managerEmail\": null,\r
+
+      \            \"title\": null,\r
+
+      \            \"evidence\": null,\r
+
+      \            \"surveyEligible\": false,\r
+
+      \            \"note\": \"\",\r
+
+      \            \"timeZone\": null,\r
+
+      \            \"countryRegion\": null,\r
+
+      \            \"adminType\": null,\r
+
+      \            \"surveyLanguage\": null,\r
+
+      \            \"contactType\": {\r
+
+      \                \"id\": 1,\r
+
+      \                \"name\": \"Customer\"\r
+
+      \            },\r
+
+      \            \"services\": []\r
+
+      \        }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 262 - OAP_SOLV_002_M365_deleteTenantContact
+
+  [https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#contacts](https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#contacts)
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---
+
+  Delete a tenant contact

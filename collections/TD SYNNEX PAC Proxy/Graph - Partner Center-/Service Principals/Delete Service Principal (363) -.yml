@@ -1,0 +1,27 @@
+info:
+  name: Delete Service Principal (363) *
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{graphBaseURI}}/:version/servicePrincipals(appId='{{clientID}}')"
+  params:
+    - name: version
+      value: v1.0
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 363 - OAP_SOLV_002_Graph_deleteServicePrincipalByAppId
+
+  [Delete servicePrincipal - Microsoft Graph v1.0 | Microsoft Learn](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-delete?view=graph-rest-1.0&tabs=http)
+
+  **Only allowed for TD SYNNEX internal.**

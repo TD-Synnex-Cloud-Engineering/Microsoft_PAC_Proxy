@@ -1,0 +1,36 @@
+info:
+  name: Tenant Entitlement Status (multi) (278)
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/tenants/:customerTenantId/services/entitlements"
+  params:
+    - name: version
+      value: v1.3
+      type: path
+      description: Current API version number
+    - name: customerTenantId
+      value: "{{graphCustomerId}}"
+      type: path
+      description: The customer Tenant ID
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 278 - OAP_SOLV_002_M365_listTenantEntitlements
+  [https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#entitlements](https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#entitlements)
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---
+  Tenant's entitlement status (multi-service)

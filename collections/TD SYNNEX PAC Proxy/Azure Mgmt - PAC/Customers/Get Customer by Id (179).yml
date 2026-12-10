@@ -1,0 +1,200 @@
+info:
+  name: Get Customer by Id (179)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:partnerCenterBillAcctId/billingProfiles/:partnerCenterBillProfileId/customers/:customerId?api-version=2024-04-01"
+  params:
+    - name: api-version
+      value: 2024-04-01
+      type: query
+      description: The version of the API to be used with the client request.
+    - name: partnerCenterBillAcctId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+      description: The TD SYNNEX billing account ID for the PAC
+    - name: partnerCenterBillProfileId
+      value: "{{partnerCenterBillProfileId}}"
+      type: path
+      description: The TD SYNNEX billing profile ID for the PAC
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.id).to.exist;\r
+
+        \    expect(responseData.name, \"Missing Name\").to.exist;\r
+
+        \    expect(responseData.properties, \"Missing properties\").to.be.an('object');\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Customer by Id (179)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/{{partnerCenterBillAcctId}}/billingProfiles/{{partnerCenterBillProfileId}}/customers/{{azureManagementCustomerId}}?api-version=2024-04-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-04-01
+          type: query
+          description: The version of the API to be used with the client request.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 08 Dec 2025 18:02:04 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_Billing_getCustomerById
+        - name: x-request-id
+          value: 97589d369ce1523682f81f321aa0813d
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: DENY
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: api-supported-versions
+          value: 2018-11-01-preview, 2019-10-01-preview, 2020-05-01, 2022-10-01-privatepreview, 2024-04-01, 2024-08-01-preview
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 4b28176e-e497-47ff-a90f-f56ca0bd9354
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 4b28176e-e497-47ff-a90f-f56ca0bd9354
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251208T180203Z:4b28176e-e497-47ff-a90f-f56ca0bd9354
+        - name: x-ms-service-version
+          value: 10.6.3259.1333
+        - name: x-msedge-ref
+          value: "Ref A: FDD07C41907648C7BB4170B94C0253E2 Ref B: SJC211051201039 Ref C: 2025-12-08T18:02:03Z"
+        - name: x-gw-log-id
+          value: 01kbzj1b3engp25wttwj1eeds0
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Set-Cookie
+          value: incap_ses_220_3143981=m9W+Cv5Jmjz0XeZgU5kNA5sSN2kAAAAAyEEy0wfIP3fPIDQ0/jHhVw==; path=/; Domain=.msapi.tdsynnex.com; Secure; SameSite=None
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 13-111083365-111083368 NNNN CT(98 179 0) RT(1765216922368 11) q(0 0 3 4) r(17 17) U16
+      body:
+        type: json
+        data: |-
+          {
+              "id": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-433e-afd7-3b8628313cf2/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287",
+              "name": "e09fe7ba-2840-aaaa-b83e-6f8622172287",
+              "properties": {
+                  "billingProfileDisplayName": "TD SYNNEX (Stellr US)",
+                  "billingProfileId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-433e-afd7-3b8628313cf2",
+                  "displayName": "TD SYNNEX Cloud Engineering",
+                  "systemId": "347a130d-6e6c-aaaa-8a92-19da3c9dacb2",
+                  "enabledAzurePlans": [
+                      {
+                          "skuId": "0001",
+                          "skuDescription": "Microsoft Azure Plan"
+                      }
+                  ],
+                  "resellers": [
+                      {
+                          "resellerId": "1540400",
+                          "description": "TD SYNNEX Corporation"
+                      },
+                      {
+                          "resellerId": "1540401",
+                          "description": "TD SYNNEX Corporation"
+                      },
+                      {
+                          "resellerId": "6851353",
+                          "description": "Td Synnex Corporation"
+                      },
+                      {
+                          "resellerId": "676268",
+                          "description": "Tech Data Corporation"
+                      }
+                  ]
+              },
+              "type": "Microsoft.Billing/billingAccounts/billingProfiles/customers"
+          }
+
+docs: |-
+  Oid 179 - OAP_SOLV_002_AM_Billing_getCustomerById
+
+  [Customers - Get - REST API (Azure Billing) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/billing/customers/get?view=rest-billing-2024-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

@@ -1,0 +1,256 @@
+info:
+  name: List All Reservations (41)
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Capacity/reservations?api-version=2022-03-01&filter=properties/archived ne true&refreshSummary=true"
+  params:
+    - name: api-version
+      value: 2022-03-01
+      type: query
+      description: The API version to use for this operation.
+    - name: filter
+      value: properties/archived ne true
+      type: query
+      description: "May be used to filter by reservation properties. "
+    - name: orderby
+      value: properties/quantity desc
+      type: query
+      description: May be used to sort order by reservation properties.
+      disabled: true
+    - name: skiptoken
+      value: "5"
+      type: query
+      description: The number of reservations to skip from the list before returning results
+      disabled: true
+    - name: refreshSummary
+      value: "true"
+      type: query
+      description: To indicate whether to refresh the roll up counts of the reservations group by provisioning states
+    - name: selectedState
+      value: Cancelled
+      type: query
+      description: The provisioning state
+      disabled: true
+    - name: take
+      value: "5"
+      type: query
+      description: The number of reservations to return
+      disabled: true
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List All Reservations (41)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Capacity/reservations?api-version=2022-03-01&refreshSummary=true&take=2"
+      method: GET
+      params:
+        - name: api-version
+          value: 2022-03-01
+          type: query
+          description: The API version to use for this operation.
+        - name: filter
+          value: properties/archived eq false
+          type: query
+          description: "May be used to filter by reservation properties. "
+          disabled: true
+        - name: orderby
+          value: properties/quantity desc
+          type: query
+          description: May be used to sort order by reservation properties.
+          disabled: true
+        - name: skiptoken
+          value: "5"
+          type: query
+          description: The number of reservations to skip from the list before returning results
+          disabled: true
+        - name: refreshSummary
+          value: "true"
+          type: query
+          description: To indicate whether to refresh the roll up counts of the reservations group by provisioning states
+        - name: selectedState
+          value: Cancelled
+          type: query
+          description: The provisioning state
+          disabled: true
+        - name: take
+          value: "2"
+          type: query
+          description: The number of reservations to return
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 18:05:34 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_listAllReservations
+        - name: x-request-id
+          value: c6566b881f736f24e7e2f03bc3594b0b
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 4cbd3713-a9d0-4992-8b4b-bf331080471a
+        - name: x-ms-request-id
+          value: 4cbd3713-a9d0-4992-8b4b-bf331080471a
+        - name: x-ms-routing-request-id
+          value: SOUTHCENTRALUS:20251204T180534Z:4cbd3713-a9d0-4992-8b4b-bf331080471a
+        - name: x-msedge-ref
+          value: "Ref A: 102DD170EC474710AA8DB08AB8768847 Ref B: BY1AA1072318036 Ref C: 2025-12-04T18:05:34Z"
+        - name: x-gw-log-id
+          value: 01kbn8mxznbg8xs8ghctbw1fex
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 14-64129868-64134380 NNNN CT(79 79 0) RT(1764871502351 31988) q(0 0 2 -1) r(6 6) U16
+      body:
+        type: json
+        data: |-
+          {
+              "additionalProperties": [
+                  {
+                      "name": "summary",
+                      "value": {
+                          "succeededCount": 0,
+                          "failedCount": 0,
+                          "expiringCount": 0,
+                          "expiredCount": 0,
+                          "pendingCount": 0,
+                          "cancelledCount": 15,
+                          "processingCount": 0
+                      }
+                  }
+              ],
+              "value": [
+                  {
+                      "id": "/providers/microsoft.capacity/reservationOrders/fc26c72c-a2d1-aaaa-a7df-8a737ca847d2/reservations/87dff414-7901-bbbb-bae0-72b7cfa39187",
+                      "name": "fc26c72c-a2d1-cccc-a7df-8a737ca847d2/87dff414-7901-dddd-bae0-72b7cfa39187",
+                      "type": "microsoft.capacity/reservationOrders/reservations",
+                      "location": "eastus",
+                      "etag": 12,
+                      "sku": {
+                          "name": "Standard_B1ms"
+                      },
+                      "properties": {
+                          "reservedResourceType": "VirtualMachines",
+                          "userFriendlyRenewState": "NotApplicable",
+                          "renew": false,
+                          "archived": false,
+                          "quantity": 1,
+                          "appliedScopeType": "Shared",
+                          "displayName": "Testing_PS_July24",
+                          "provisioningState": "Cancelled",
+                          "term": "P1Y",
+                          "displayProvisioningState": "Cancelled",
+                          "userFriendlyAppliedScopeType": "Shared",
+                          "expiryDate": "2025-08-15",
+                          "purchaseDate": "2024-08-15",
+                          "effectiveDateTime": "2024-08-15T18:14:45.7352646Z",
+                          "utilization": {
+                              "aggregates": []
+                          }
+                      }
+                  },
+                  {
+                      "id": "/providers/microsoft.capacity/reservationOrders/ad909aeb-5386-aaaa-a632-cb2545477d50/reservations/364f52be-074b-bbbb-9642-de018bfbdd5a",
+                      "name": "ad909aeb-5386-cccc-a632-cb2545477d50/364f52be-074b-dddd-9642-de018bfbdd5a",
+                      "type": "microsoft.capacity/reservationOrders/reservations",
+                      "location": "northcentralus",
+                      "etag": 12,
+                      "sku": {
+                          "name": "Standard_F1"
+                      },
+                      "properties": {
+                          "reservedResourceType": "VirtualMachines",
+                          "userFriendlyRenewState": "NotApplicable",
+                          "renew": false,
+                          "archived": false,
+                          "quantity": 1,
+                          "appliedScopeType": "Shared",
+                          "displayName": "Reserved_VM_Instance_Standard_F1_US_North_Central_1_Year",
+                          "provisioningState": "Cancelled",
+                          "term": "P1Y",
+                          "displayProvisioningState": "Cancelled",
+                          "userFriendlyAppliedScopeType": "Shared",
+                          "expiryDate": "2026-08-20",
+                          "purchaseDate": "2025-08-20",
+                          "effectiveDateTime": "2025-08-20T15:45:25.3458154Z",
+                          "utilization": {
+                              "aggregates": []
+                          }
+                      }
+                  }
+              ],
+              "nextLink": "https://management.azure.com/providers/Microsoft.Capacity/reservations?api-version=2022-03-01&take=2&refreshSummary=true&%24skiptoken=2"
+          }
+
+docs: |-
+  OID 41 - _OAP_SOLV_002_AM_listAllReservations_
+
+  [Reservation - List All - REST API (Azure Reserved VM Instances) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/reserved-vm-instances/reservation/list-all?view=rest-reserved-vm-instances-2022-11-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

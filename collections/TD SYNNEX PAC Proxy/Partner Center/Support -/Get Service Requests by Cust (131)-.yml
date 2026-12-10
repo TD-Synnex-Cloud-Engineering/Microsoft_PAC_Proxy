@@ -1,0 +1,228 @@
+info:
+  name: Get Service Requests by Cust (131)*
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/customers/:customerId/servicerequests/:serviceRequestId"
+  params:
+    - name: Field
+      value: ""
+      type: query
+      disabled: true
+    - name: offset
+      value: ""
+      type: query
+      disabled: true
+    - name: size
+      value: ""
+      type: query
+      disabled: true
+    - name: Value
+      value: ""
+      type: query
+      disabled: true
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+    - name: serviceRequestId
+      value: "{{serviceRequestId}}"
+      type: path
+      description: The ticket number of the request
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Service Requests by Cust (131)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/customers/{{azureManagementCustomerId}}/servicerequests/{{serviceRequestId}}"
+      method: GET
+      params:
+        - name: Field
+          value: ""
+          type: query
+          disabled: true
+        - name: offset
+          value: ""
+          type: query
+          disabled: true
+        - name: size
+          value: ""
+          type: query
+          disabled: true
+        - name: Value
+          value: ""
+          type: query
+          disabled: true
+        - name: version
+          value: v1
+          type: path
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 08 Dec 2025 19:22:13 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_PC_getServiceRequestByCustomer
+        - name: x-request-id
+          value: 03d0ea52cf0d58107447d9818140366f
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: ms-correlationid
+          value: b784f2f1-1c1f-489e-a84b-67695f09d2de
+        - name: ms-requestid
+          value: 24b862c8-ca5b-48b6-bf30-ae5fe2896460
+        - name: request-context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: x-azure-ref
+          value: 20251208T192207Z-185cfcbdf862lgxrhC1DM1684c000000188000000000123t
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-locale
+          value: en-US
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-gw-log-id
+          value: 01kbzpkzfws1enrq3seb9q3erb
+        - name: x-snx-h2c
+          value: "0"
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 13-111537017-111543124 NNNN CT(80 72 0) RT(1765221677100 50435) q(0 0 1 -1) r(61 61) U16
+      body:
+        type: json
+        data: |-
+          {
+              "title": "Requesting quota increase in eastus2 for '0d114067-e014-aaaa-afd0-85e5c0ddf7c4' subscription",
+              "description": "Requesting 12 cores for VM Family - standardDSv2Family in eastus2 region.\n\n",
+              "supportTopicId": "c8800fe7-23e4-aaaa-0d90-2379734c0006",
+              "supportTopicName": "Machine Learning Service: Virtual Machine Quota",
+              "id": "2504290040007496",
+              "status": "closed",
+              "organization": {
+                  "id": "e09fe7ba-2840-aaaa-b83e-6f8622172287",
+                  "name": "TD SYNNEX Cloud Engineering"
+              },
+              "primaryContact": {
+                  "organization": {
+                      "id": "e09fe7ba-2840-aaaa-b83e-6f8622172287",
+                      "name": "TD SYNNEX Cloud Engineering"
+                  },
+                  "contactId": "unknown",
+                  "lastName": "Doe",
+                  "firstName": "John",
+                  "email": "noreply@tdsynnex.com"
+              },
+              "lastUpdatedBy": {
+                  "firstName": "Upn:v-srthanneru@microsoft.com"
+              },
+              "createdDate": "2025-04-29T14:52:08Z",
+              "lastModifiedDate": "2025-06-15T17:34:29Z",
+              "lastClosedDate": "2025-06-15T17:34:28Z",
+              "fileLinks": [],
+              "notes": [
+                  {
+                      "createdByName": "support@mail.support.microsoft.com",
+                      "createdDate": "2025-04-29T14:52:27Z",
+                      "text": "...",
+                      "updatedByName": "support@mail.support.microsoft.com"
+                  },
+                  {
+                      "createdByName": "user@contoso.com",
+                      "createdDate": "2025-05-28T18:42:40Z",
+                      "text": "<pre>This is a test message from a customer!</pre>",
+                      "updatedByName": "user@contoso.com"
+                  },
+                  {
+                      "createdByName": "support@mail.support.microsoft.com",
+                      "createdDate": "2025-05-28T20:10:13Z",
+                      "text": "....",
+                      "updatedByName": "support@mail.support.microsoft.com"
+                  },
+                  {
+                      .
+                      .
+                      .
+                  }
+              ],
+              "countryCode": "US",
+              "severity": "minimal",
+              "issueContext": {
+                  "subscription ID": "0d114067-e014-aaaa-afd0-85e5c0ddf7c4",
+                  "subscriptionType": "UnifiedEnterprise",
+                  "requestTypeId": "AZURE_QUOTA",
+                  "requestTypePesId": "15621",
+                  "originalSupportTopicName": "Machine Learning Service: Virtual Machine Quota",
+                  "resourceTypePesId": "15621",
+                  "cloudEnvironment": "Azure",
+                  "azureCloud": "Azure",
+                  "azureProductSubscriptionID": "0d114067-e014-aaaa-afd0-85e5c0ddf7c4",
+                  "azureProductSubscriptionName": "Production",
+                  "puid": "100320015BA8D08C",
+                  "tenantId": "e09fe7ba-2840-aaaa-b83e-6f8622172287",
+                  "supportPlanDisplayName": "Enterprise Azure PRH As-needed",
+                  "azureCaseFriendlyName": "cb6e8bde-8326-aaaa-9ced-633285228938",
+                  "cmS:CreationSource": "SupportRpApi",
+                  "cmS:QuotaScopingInformation": "{\"MultiRegionQuotaChangeRequests\":{\"QuotaChangeRequestVersion\":\"1.0\",\"QuotaChangeRequestSubType\":\"BatchAml\",\"QuotaChangeRequests\":[{\"Region\":\"eastus2\",\"Payload\":\"{\\\"VMFamily\\\":\\\"standardDSv2Family\\\",\\\"NewLimit\\\":\\\"12\\\",\\\"Type\\\":\\\"Dedicated\\\"}\"}]}}"
+              },
+              "attributes": {
+                  "objectType": "ServiceRequest"
+              }
+          }
+
+docs: |-
+  Oid 131 - OAP_SOLV_002_PC_getServiceRequestByCustomer
+
+  [](https://learn.microsoft.com/en-us/rest/api/partner-center/provide-support/get-all-service-requests-for-a-customer)[Provide support - Get the customer service requests by ID - REST API (Partner Center Rest) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/partner-center/provide-support/get-the-customer-service-requests-by-id)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

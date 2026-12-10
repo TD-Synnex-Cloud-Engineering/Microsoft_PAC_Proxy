@@ -1,0 +1,74 @@
+info:
+  name: Get Plan (198)
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{graphBaseURI}}/rp/product-ingestion/plan?product=67451481-3e1e-470b-9d02-058216564855&$version=2022-07-01"
+  headers:
+    - name: ConsistencyLevel
+      value: eventual
+      disabled: true
+  params:
+    - name: product
+      value: 67451481-3e1e-470b-9d02-058216564855
+      type: query
+    - name: $version
+      value: 2022-07-01
+      type: query
+      description: The API version to use for this operation.
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.value).to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 198 - _OAP_SOLV_002_Graph__rp_getPlan
+
+  [Product Ingestion API for Microsoft Marketplace - Marketplace publisher | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/marketplace-offers/product-ingestion-api)
+
+  ---
+
+  **NOT Supported for resellers and end users**
+
+  ---

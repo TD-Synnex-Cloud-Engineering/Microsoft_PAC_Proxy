@@ -1,0 +1,184 @@
+info:
+  name: List Products (197)
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{graphBaseURI}}/rp/product-ingestion/product?$version=2022-07-01"
+  headers:
+    - name: ConsistencyLevel
+      value: eventual
+      disabled: true
+  params:
+    - name: $version
+      value: 2022-07-01
+      type: query
+      description: The API version to use for this operation.
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.value).to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Products (197)
+    request:
+      url: "{{graphBaseURI}}/rp/product-ingestion/product?$version=2022-07-01"
+      method: GET
+      headers:
+        - name: ConsistencyLevel
+          value: eventual
+          disabled: true
+      params:
+        - name: $version
+          value: 2022-07-01
+          type: query
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Thu, 11 Jun 2026 18:18:20 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_Graph_rp_listProducts
+        - name: x-request-id
+          value: 2a1b21e85cfb45919f7bd8018af568a1
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: accept-ranges
+          value: bytes
+        - name: client-request-id
+          value: ff9e912e-2a59-44e3-82cd-6afca94d25e0
+        - name: mise-correlation-id
+          value: a3f4445b-eb4d-42af-bde8-9604b1b3b861
+        - name: request-context
+          value: appId=cid-v1:fd1de0eb-f097-42ed-87a9-b16242b18e59
+        - name: request-id
+          value: ff9e912e-2a59-44e3-82cd-6afca94d25e0
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: x-azure-ref
+          value: 20260611T181819Z-r16dbb5b55dkh6xwhC1IAD14380000000rf0000000005saw
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-ms-ags-diagnostic
+          value: '{"ServerInfo":{"DataCenter":"East US","Slice":"E","Ring":"5","ScaleUnit":"003","RoleInstance":"BL6PEPF0000F2F3"}}'
+        - name: x-gw-log-id
+          value: 01ktvyg3k5rr08dss1mytsdvj7
+        - name: x-snx-h2c
+          value: "0"
+        - name: set-cookie
+          value: NSC_ESNS=01d3b843-fbec-1a2a-9678-00505689683f_0648215426_2841951949_00000000000030605984; Path=/; Expires=Thu, 11-Jun-2026 18:18:35 GMT
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 3-28910128-28910130 NNYN CT(1 8 0) RT(1781201899070 14) q(0 0 1 -1) r(11 11) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "$schema": "https://schema.mp.microsoft.com/schema/product/2022-03-01-preview3",
+                      "id": "product/c35fe273-0578-4264-b892-89c5adf18444",
+                      "identity": {
+                          "externalId": "infoblox-tdsynnex-nios-1-offer"
+                      },
+                      "type": "softwareAsAService",
+                      "alias": "Infoblox NIOS on Azure"
+                  },
+                  {
+                      "$schema": "https://schema.mp.microsoft.com/schema/product/2022-03-01-preview3",
+                      "id": "product/0f08b7b9-1ba0-4c41-bd7d-51c84eb3737f",
+                      "identity": {
+                          "externalId": "tds-scuagent-lic-1"
+                      },
+                      "type": "softwareAsAService",
+                      "alias": "TD SYNNEX Security Copilot Agent SCU Estimator"
+                  },
+                  {
+                      "$schema": "https://schema.mp.microsoft.com/schema/product/2022-03-01-preview3",
+                      "id": "product/923ef563-dc72-4575-8c16-7cd96a30bd22",
+                      "identity": {
+                          "externalId": "redhat-tdsynnex-group-1-offer"
+                      },
+                      "type": "softwareAsAService",
+                      "alias": "redhat-tdsynnex-group-1-offer"
+                  },
+                  {
+                      "$schema": "https://schema.mp.microsoft.com/schema/product/2022-03-01-preview3",
+                      "id": "product/a0c87464-3416-4aef-922c-9a848a49a55a",
+                      "identity": {
+                          "externalId": "tds-scpagent-staleuser-1"
+                      },
+                      "type": "softwareAsAService",
+                      "alias": "TD SYNNEX Security Copilot Agent Stale User Finder"
+                  }
+              ],
+              "@nextLink": "https://graph.microsoft.com/rp/product-ingestion/product?$version=2022-07-01&continuationToken=eyJMYXN0SWQiOiJbe1widG9rZW5cIjpudWxsLFwicmFuZ2VcIjp7XCJtaW5cIjpcIjA1QzFCOUNENjczMzkwXCIsXCJtYXhcIjpcIjA1QzFDOUNENjczMzkwXCJ9fV0iLCJTb3VyY2UiOm51bGx9"
+          }
+
+docs: |-
+  OID 197 - _OAP_SOLV_002_Graph__rp_listProducts
+
+  [Product Ingestion API for Microsoft Marketplace - Marketplace publisher | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/marketplace-offers/product-ingestion-api)
+
+  ---
+
+  **NOT Supported for resellers and end users**
+
+  ---

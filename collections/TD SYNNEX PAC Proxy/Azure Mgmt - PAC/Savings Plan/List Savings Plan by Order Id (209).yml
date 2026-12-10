@@ -1,0 +1,61 @@
+info:
+  name: List Savings Plan by Order Id (209)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:billingAccountId/savingsPlanOrders/:savingsPlanOrderId/savingsPlans?api-version=2024-04-01"
+  params:
+    - name: api-version
+      value: 2024-04-01
+      type: query
+      description: The version of the API to be used with the client request.
+    - name: billingAccountId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+      description: The billing acct id
+    - name: savingsPlanOrderId
+      value: "{{savingsPlanOrderId}}"
+      type: path
+      description: The savings plan order id
+  auth:
+    type: bearer
+    token: "{{am_access_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 209 - OAP_SOLV_002_AM_SavingsPlans_listBySavingsPlanOrder
+
+  [https://learn.microsoft.com/en-us/rest/api/billing/savings-plans/list-by-savings-plan-order?view=rest-billing-2024-04-01&amp;tabs=HTTP](https://learn.microsoft.com/en-us/rest/api/billing/savings-plans/list-by-savings-plan-order?view=rest-billing-2024-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

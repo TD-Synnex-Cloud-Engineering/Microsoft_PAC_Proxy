@@ -1,0 +1,136 @@
+info:
+  name: Check Storage Account Availability (334)
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId:/providers/Microsoft.Storage/checkNameAvailability?api-version=2026-04-01"
+  params:
+    - name: api-version
+      value: 2026-04-01
+      type: query
+    - name: "subscriptionId:"
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The ID of the target subscription
+  body:
+    type: json
+    data: "{\r
+
+      \  \"name\": \"stpacproxy09102026\", //Required - The ID of the target subscription\r
+
+      \  \"type\": \"Microsoft.Storage/storageAccounts\" //Required - The type of resource\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Check Storage Account Availability (334)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId:/providers/Microsoft.Storage/checkNameAvailability?api-version=2026-04-01"
+      method: POST
+      params:
+        - name: api-version
+          value: 2026-04-01
+          type: query
+        - name: "subscriptionId:"
+          value: "{{resourceSubscriptionId}}"
+          type: path
+          description: The ID of the target subscription
+      body:
+        type: json
+        data: "{\r
+
+          \  \"name\": \"stpacproxy09102026\", //Required - The ID of the target subscription\r
+
+          \  \"type\": \"Microsoft.Storage/storageAccounts\" //Required - The type of resource\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 10 Sep 2026 19:38:15 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Origin,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_POST_AM_Check_Storage_Account_Name_Availability
+        - name: x-request-id
+          value: 0517aed70189bef879216cd32c06d776
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_Check_Storage_Account_Name_Availability
+        - name: x-proxy-tenant-id
+          value: b81f2fc7-eed4-46e9-a319-b0688174ac27
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 790bebab-3c89-4f78-8ac8-0afe499790ad
+        - name: x-ms-operation-identifier
+          value: tenantId=b81f2fc7-eed4-46e9-a319-b0688174ac27,objectId=/eastus2/ece6946d-c643-4a9e-9810-71f642d559cf
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 32c85d53-bc09-4f59-aff3-c49a4eea9634
+        - name: x-ms-routing-request-id
+          value: EASTUS2:20260910T193815Z:790bebab-3c89-4f78-8ac8-0afe499790ad
+        - name: x-msedge-ref
+          value: "Ref A: 121D332804A54D5EAD4A1BF3E2427055 Ref B: BL2AA2010205045 Ref C: 2026-09-10T19:38:15Z"
+        - name: x-gw-log-id
+          value: 01m26d7wfdfw71wtfxaxfkpt0z
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=89
+        - name: Connection
+          value: Keep-Alive
+        - name: X-CDN
+          value: Imperva
+        - name: Content-Encoding
+          value: gzip
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Iinfo
+          value: 13-29413611-29370284 pNYy RT(1789069075441 19939) q(0 0 0 -1) r(4 4) U6
+      body:
+        type: json
+        data: |-
+          {
+              "nameAvailable": true
+          }
+
+docs: |-
+  **OAP_SOLV_002_AM_Check_Storage_Account_Name_Availability**  
+  [https://learn.microsoft.com/en-us/rest/api/storagerp/storage-accounts/check-name-availability?view=rest-storagerp-2026-04-01&amp;tabs=HTTP](https://learn.microsoft.com/en-us/rest/api/storagerp/storage-accounts/check-name-availability?view=rest-storagerp-2026-04-01&tabs=HTTP)

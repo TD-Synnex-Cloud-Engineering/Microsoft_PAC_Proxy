@@ -1,0 +1,76 @@
+info:
+  name: Create File Workspace (96)
+  type: http
+  seq: 1
+
+http:
+  method: PUT
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/Microsoft.Support/fileWorkspaces/:workspaceName?api-version=2024-04-01"
+  params:
+    - name: api-version
+      value: 2024-04-01
+      type: query
+      description: The API version to use for this operation.
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The ID off the resource subscription
+    - name: workspaceName
+      value: ""
+      type: path
+      description: The name of the workspace
+  body:
+    type: json
+    data: "{\r
+
+        \"title\": \"PAC_Proxy_Test_Workspace\",\r
+
+        \"description\": \"A file workspace for testing\",\r
+
+        \"associatedSupportTicketId\": \"aaaaaaaa-1111-2222-bbbb-333333cccccc\",\r
+
+        \"createdBy\": {\r
+
+          \"userPrincipalName\": \"user@domain.com\"\r
+
+        }\r
+
+      }\r\n"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Oid 96 - OAP_SOLV_002_AM_FileWorkspaces_createFileWorkspace
+
+  [File Workspaces - Create - REST API (Azure Support) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/support/file-workspaces/create?view=rest-support-2024-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

@@ -1,0 +1,346 @@
+info:
+  name: List Role Assignments w/o Customer Id (180)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/Microsoft.Authorization/roleAssignments?api-version=2022-04-01&$filter=principalId eq '7ca6f6f9-5f96-411b-9607-296f2a93d3f7'"
+  params:
+    - name: api-version
+      value: 2022-04-01
+      type: query
+      description: The API version to use for this operation.
+    - name: $filter
+      value: ""
+      type: query
+      description: The filter to apply on the operation.
+      disabled: true
+    - name: $filter
+      value: principalId eq '7ca6f6f9-5f96-411b-9607-296f2a93d3f7'
+      type: query
+      description: Filter on a group
+    - name: $skipToken
+      value: ""
+      type: query
+      description: The skipToken to apply on the operation
+      disabled: true
+    - name: tenantId
+      value: ""
+      type: query
+      description: Tenant ID for cross-tenant request
+      disabled: true
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The ID of the resource subscription
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Role Assignments w/o Customer Id (180)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/{{resourceSubscriptionId}}/providers/Microsoft.Authorization/roleAssignments?api-version=2022-04-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2022-04-01
+          type: query
+          description: The API version to use for this operation.
+        - name: $filter
+          value: ""
+          type: query
+          description: The filter to apply on the operation.
+          disabled: true
+        - name: $skipToken
+          value: ""
+          type: query
+          description: The skipToken to apply on the operation
+          disabled: true
+        - name: tenantId
+          value: ""
+          type: query
+          description: Tenant ID for cross-tenant request
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 05 Dec 2025 13:55:01 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_listSubscriptionRoleAssignments
+        - name: x-request-id
+          value: 0340e2397c0a2abb67f617ad508ec129
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: aeeca050-dcfa-4f14-99e8-12053594727c
+        - name: x-ms-operation-identifier
+          value: tenantId=e09fe7ba-2840-4126-b83e-6f8622172287,objectId=/westus2/2676f551-61ab-4a27-a5fe-cfabf5e03cf2
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 1756afc2-f9dd-4087-b40f-9372114d28a5
+        - name: x-ms-routing-request-id
+          value: WESTUS2:20251205T135501Z:aeeca050-dcfa-4f14-99e8-12053594727c
+        - name: x-msedge-ref
+          value: "Ref A: 25D48890621D41E284145D64BE65142B Ref B: BY1AA1072317060 Ref C: 2025-12-05T13:55:00Z"
+        - name: x-gw-log-id
+          value: 01kbqcpv7hw8za8b2m6ye3cn1c
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Set-Cookie
+          value: incap_ses_274_3143981=BqiGUdgjNk8jZW4t/HHNAzTkMmkAAAAAJVO4ewcrX9rsM3XCGl7s2Q==; path=/; Domain=.msapi.tdsynnex.com; Secure; SameSite=None
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 18-129427520-129427522 NNNN CT(73 149 0) RT(1764942900171 11) q(0 0 2 0) r(10 10) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "properties": {
+                          "roleDefinitionId": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/providers/Microsoft.Authorization/roleDefinitions/8e3af657-a8ff-443c-a75c-2fe8c4bcb635",
+                          "principalId": "0682da67-0d9e-bbbb-a44b-4ca4c6b472a5",
+                          "principalType": "User",
+                          "scope": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68",
+                          "condition": null,
+                          "conditionVersion": null,
+                          "createdOn": "2022-06-20T15:55:29.2500185Z",
+                          "updatedOn": "2022-06-20T15:55:29.2500185Z",
+                          "createdBy": "",
+                          "updatedBy": "",
+                          "delegatedManagedIdentityResourceId": null,
+                          "description": null
+                      },
+                      "id": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/providers/Microsoft.Authorization/roleAssignments/9c70d9e3-7cad-4e9d-9627-08e617154b08",
+                      "type": "Microsoft.Authorization/roleAssignments",
+                      "name": "9c70d9e3-7cad-4e9d-9627-08e617154b08"
+                  },
+                  {
+                      "properties": {
+                          "roleDefinitionId": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/providers/Microsoft.Authorization/roleDefinitions/8e3af657-a8ff-443c-a75c-2fe8c4bcb635",
+                          "principalId": "187110db-5f80-4839-a2ee-5fe6b4fdd1aa",
+                          "principalType": "User",
+                          "scope": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68",
+                          "condition": null,
+                          "conditionVersion": null,
+                          "createdOn": "2022-06-20T15:55:29.5172157Z",
+                          "updatedOn": "2022-06-20T15:55:29.5172157Z",
+                          "createdBy": "",
+                          "updatedBy": "",
+                          "delegatedManagedIdentityResourceId": null,
+                          "description": null
+                      },
+                      "id": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/providers/Microsoft.Authorization/roleAssignments/e2f1baf7-b3b4-4195-9cc3-3052fcb7e0f5",
+                      "type": "Microsoft.Authorization/roleAssignments",
+                      "name": "e2f1baf7-b3b4-4195-9cc3-3052fcb7e0f5"
+                  },
+                  {
+                      "properties": {
+                          "roleDefinitionId": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/providers/Microsoft.Authorization/roleDefinitions/18d7d88d-d35e-4fb5-a5c3-7773c20a72d9",
+                          "principalId": "489a2209-48ab-4968-a1e0-46d1d08f1d24",
+                          "principalType": "ServicePrincipal",
+                          "scope": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68",
+                          "condition": null,
+                          "conditionVersion": null,
+                          "createdOn": "2023-09-21T14:53:30.9883807Z",
+                          "updatedOn": "2023-09-21T14:53:30.9883807Z",
+                          "createdBy": "0682da67-0d9e-486b-a44b-4ca4c6b472a5",
+                          "updatedBy": "0682da67-0d9e-486b-a44b-4ca4c6b472a5",
+                          "delegatedManagedIdentityResourceId": null,
+                          "description": null
+                      },
+                      "id": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/providers/Microsoft.Authorization/roleAssignments/ee40d18b-7c71-42cd-9c4c-46d469d857ba",
+                      "type": "Microsoft.Authorization/roleAssignments",
+                      "name": "ee40d18b-7c71-42cd-9c4c-46d469d857ba"
+                  },
+                  {
+                      "properties": {
+                          "roleDefinitionId": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/providers/Microsoft.Authorization/roleDefinitions/8e3af657-a8ff-443c-a75c-2fe8c4bcb635",
+                          "principalId": "b13ae2dd-2d47-4211-89de-5142f8368588",
+                          "principalType": "ForeignGroup",
+                          "scope": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68",
+                          "condition": null,
+                          "conditionVersion": null,
+                          "createdOn": "2024-02-19T20:38:31.6104656Z",
+                          "updatedOn": "2024-02-19T20:38:31.6104656Z",
+                          "createdBy": "0682da67-0d9e-486b-a44b-4ca4c6b472a5",
+                          "updatedBy": "0682da67-0d9e-486b-a44b-4ca4c6b472a5",
+                          "delegatedManagedIdentityResourceId": null,
+                          "description": null
+                      },
+                      "id": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/providers/Microsoft.Authorization/roleAssignments/e0771a04-c09b-425f-bbb9-c5d09641ffde",
+                      "type": "Microsoft.Authorization/roleAssignments",
+                      "name": "e0771a04-c09b-425f-bbb9-c5d09641ffde"
+                  },
+                  {
+                      "properties": {
+                          "roleDefinitionId": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/providers/Microsoft.Authorization/roleDefinitions/8e3af657-a8ff-443c-a75c-2fe8c4bcb635",
+                          "principalId": "817d282f-63af-43bf-a777-93c775495c17",
+                          "principalType": "ForeignGroup",
+                          "scope": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68",
+                          "condition": null,
+                          "conditionVersion": null,
+                          "createdOn": "2024-05-18T16:27:57.9887752Z",
+                          "updatedOn": "2024-05-18T16:27:57.9887752Z",
+                          "createdBy": "0682da67-0d9e-486b-a44b-4ca4c6b472a5",
+                          "updatedBy": "0682da67-0d9e-486b-a44b-4ca4c6b472a5",
+                          "delegatedManagedIdentityResourceId": null,
+                          "description": null
+                      },
+                      "id": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/providers/Microsoft.Authorization/roleAssignments/f6d35b3b-98f7-4256-b717-155d85843a16",
+                      "type": "Microsoft.Authorization/roleAssignments",
+                      "name": "f6d35b3b-98f7-4256-b717-155d85843a16"
+                  },
+                  {
+                      "properties": {
+                          "roleDefinitionId": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/providers/Microsoft.Authorization/roleDefinitions/2b6b77e6-8753-40fd-ae6b-d0fc61873490",
+                          "principalId": "03ac5a9b-c7c4-468d-86de-0fb801aa138f",
+                          "principalType": "User",
+                          "scope": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68",
+                          "condition": "((!(ActionMatches{'Microsoft.Authorization/roleAssignments/write'})) OR (@Request[Microsoft.Authorization/roleAssignments:RoleDefinitionId] ForAnyOfAllValues:GuidNotEquals {434105ed-43f6-45c7-a02f-909b2ba83430, 72fafb9e-0641-4937-9268-a91bfd8191a3, b24988ac-6180-42a0-ab88-20f7382dd24c, acdd72a7-3385-48ef-bd42-f606fba81ae7, fa23ad8b-c56e-40d8-ac0c-ce449e1d2c64})) AND ((!(ActionMatches{'Microsoft.Authorization/roleAssignments/delete'})) OR (@Resource[Microsoft.Authorization/roleAssignments:RoleDefinitionId] ForAnyOfAllValues:GuidNotEquals {434105ed-43f6-45c7-a02f-909b2ba83430, 72fafb9e-0641-4937-9268-a91bfd8191a3, b24988ac-6180-42a0-ab88-20f7382dd24c, acdd72a7-3385-48ef-bd42-f606fba81ae7, fa23ad8b-c56e-40d8-ac0c-ce449e1d2c64}))",
+                          "conditionVersion": "2.0",
+                          "createdOn": "2025-02-07T20:15:44.0012489Z",
+                          "updatedOn": "2025-02-07T20:15:44.0012489Z",
+                          "createdBy": "0682da67-0d9e-486b-a44b-4ca4c6b472a5",
+                          "updatedBy": "0682da67-0d9e-486b-a44b-4ca4c6b472a5",
+                          "delegatedManagedIdentityResourceId": null,
+                          "description": null
+                      },
+                      "id": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/providers/Microsoft.Authorization/roleAssignments/530a1699-31dc-4d6d-af0a-a5e2b00e1e8d",
+                      "type": "Microsoft.Authorization/roleAssignments",
+                      "name": "530a1699-31dc-4d6d-af0a-a5e2b00e1e8d"
+                  },
+                  {
+                      "properties": {
+                          "roleDefinitionId": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/providers/Microsoft.Authorization/roleDefinitions/acdd72a7-3385-48ef-bd42-f606fba81ae7",
+                          "principalId": "b13ae2dd-2d47-4211-89de-5142f8368588",
+                          "principalType": "ForeignGroup",
+                          "scope": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68",
+                          "condition": null,
+                          "conditionVersion": null,
+                          "createdOn": "2025-10-10T15:28:15.8346630Z",
+                          "updatedOn": "2025-10-10T15:28:15.8346630Z",
+                          "createdBy": "0682da67-0d9e-486b-a44b-4ca4c6b472a5",
+                          "updatedBy": "0682da67-0d9e-486b-a44b-4ca4c6b472a5",
+                          "delegatedManagedIdentityResourceId": null,
+                          "description": null
+                      },
+                      "id": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/providers/Microsoft.Authorization/roleAssignments/dfad264f-2cb1-4514-a2d3-2872e60e681f",
+                      "type": "Microsoft.Authorization/roleAssignments",
+                      "name": "dfad264f-2cb1-4514-a2d3-2872e60e681f"
+                  },
+                  {
+                      "properties": {
+                          "roleDefinitionId": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/providers/Microsoft.Authorization/roleDefinitions/18d7d88d-d35e-4fb5-a5c3-7773c20a72d9",
+                          "principalId": "0682da67-0d9e-486b-a44b-4ca4c6b472a5",
+                          "principalType": "User",
+                          "scope": "/",
+                          "condition": null,
+                          "conditionVersion": null,
+                          "createdOn": "2025-04-09T15:13:57.5036065Z",
+                          "updatedOn": "2025-04-09T15:13:57.5036065Z",
+                          "createdBy": "0682da67-0d9e-486b-a44b-4ca4c6b472a5",
+                          "updatedBy": "0682da67-0d9e-486b-a44b-4ca4c6b472a5",
+                          "delegatedManagedIdentityResourceId": null,
+                          "description": null
+                      },
+                      "id": "/providers/Microsoft.Authorization/roleAssignments/2b27b10b-85bd-4806-85b1-a35de8592d39",
+                      "type": "Microsoft.Authorization/roleAssignments",
+                      "name": "2b27b10b-85bd-4806-85b1-a35de8592d39"
+                  },
+                  {
+                      "properties": {
+                          "roleDefinitionId": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/providers/Microsoft.Authorization/roleDefinitions/8e3af657-a8ff-443c-a75c-2fe8c4bcb635",
+                          "principalId": "0682da67-0d9e-486b-a44b-4ca4c6b472a5",
+                          "principalType": "User",
+                          "scope": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam",
+                          "condition": null,
+                          "conditionVersion": null,
+                          "createdOn": "2024-07-09T13:47:42.0894729Z",
+                          "updatedOn": "2024-07-09T13:47:42.0894729Z",
+                          "createdBy": "0682da67-0d9e-486b-a44b-4ca4c6b472a5",
+                          "updatedBy": "0682da67-0d9e-486b-a44b-4ca4c6b472a5",
+                          "delegatedManagedIdentityResourceId": null,
+                          "description": null
+                      },
+                      "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam/providers/Microsoft.Authorization/roleAssignments/5f9592d1-6ef7-40a8-a779-e03479e766e0",
+                      "type": "Microsoft.Authorization/roleAssignments",
+                      "name": "5f9592d1-6ef7-40a8-a779-e03479e766e0"
+                  }
+              ]
+          }
+
+docs: |-
+  OID 180 - _OAP_SOLV_002_AM_listSubscriptionRoleAssignments_
+
+  [Role Assignments - List For Scope - REST API (Azure Authorization) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/authorization/role-assignments/list-for-scope?view=rest-authorization-2022-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---
+
+  Requires a GDAP role that permits the enumeration of the Entra ID directory, such as Global Administrator, Global Reader, or Directory Reader.

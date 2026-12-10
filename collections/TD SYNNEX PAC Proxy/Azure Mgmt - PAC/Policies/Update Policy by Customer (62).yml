@@ -1,0 +1,185 @@
+info:
+  name: Update Policy by Customer (62)
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:partnerCenterBillAcctId/customers/:customerId/policies/default?api-version=2020-05-01"
+  params:
+    - name: api-version
+      value: 2020-05-01
+      type: query
+      description: The version of the API to be used with the client request.
+    - name: partnerCenterBillAcctId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+      description: The TD SYNNEX billing account ID for the PAC
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+  body:
+    type: json
+    data: "{\r
+
+      \  \"properties\": {\r
+
+      \    \"viewCharges\": \"Allowed\"\r
+
+      \  }\r
+
+      }"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.value).to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Update Policy by Customer (62)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/{{partnerCenterBillAcctId}}/customers/{{azureManagementCustomerId}}/policies/default?api-version=2020-05-01"
+      method: PUT
+      params:
+        - name: api-version
+          value: 2020-05-01
+          type: query
+          description: The version of the API to be used with the client request.
+      body:
+        type: json
+        data: "{\r
+
+          \  \"properties\": {\r
+
+          \    \"viewCharges\": \"Allowed\"\r
+
+          \  }\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 08 Dec 2025 18:04:40 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_PUT_AM_Policies_updateCustomer
+        - name: x-request-id
+          value: 6252cc605813bc5f8cbc0d4588f6f29c
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: DENY
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: api-supported-versions
+          value: 2018-11-01-preview, 2019-10-01-preview, 2020-05-01, 2020-11-01-privatepreview, 2022-10-01-privatepreview, 2024-04-01
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 7e6f6532-972e-439f-a795-9a2e41a92398
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-writes
+          value: "199"
+        - name: x-ms-request-id
+          value: 7e6f6532-972e-439f-a795-9a2e41a92398
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251208T180440Z:7e6f6532-972e-439f-a795-9a2e41a92398
+        - name: x-ms-service-version
+          value: 10.6.3259.1333
+        - name: x-msedge-ref
+          value: "Ref A: 93B02E9A60CF4E899E0ACB61ED869A41 Ref B: SJC211051204011 Ref C: 2025-12-08T18:04:39Z"
+        - name: x-gw-log-id
+          value: 01kbzj63k2ec4w6rj6gz1gjxqn
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 6-61382355-61387044 NNNN CT(297 686 0) RT(1765217017943 59892) q(0 0 10 -1) r(26 26) U6
+      body:
+        type: json
+        data: |-
+          {
+              "id": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287/policies/default",
+              "name": "default",
+              "properties": {
+                  "viewCharges": "Allowed"
+              },
+              "type": "Microsoft.Billing/billingAccounts/customers/policies"
+          }
+
+docs: |-
+  Oid 62 - OAP_SOLV_002_AM_Policies_updateCustomer
+
+  [Policies - Update Customer - REST API (Azure Billing) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/billing/policies/update-customer?view=rest-billing-2020-05-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

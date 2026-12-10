@@ -1,0 +1,109 @@
+info:
+  name: Current Usage (292)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/usage/current"
+  params:
+    - name: version
+      value: v1.3
+      type: path
+      description: Current API version number
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Current Usage (292)
+    request:
+      url: "{{aspxBaseURL}}/abss/:version/api/usage/current"
+      method: GET
+      params:
+        - name: version
+          value: v1.3
+          type: path
+          description: Current API version number
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "404"
+        - name: date
+          value: Thu, 12 Nov 2026 14:35:03 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_M365_getUsageCurrent
+        - name: x-request-id
+          value: 4a307eb811ed2b0c16d3752d2a82fd1b
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_M365_getUsageCurrent
+        - name: x-proxy-tenant-id
+          value: ff1b2576-d461-4916-97dc-7ada1cd798dc
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: api-supported-versions
+          value: 1.0,1.1,1.2,1.3,1.5
+        - name: request-context
+          value: appId=cid-v1:36c66925-d330-4de0-b00d-492ef89028e3
+        - name: x-azure-ref
+          value: 20261112T143502Z-169d57f5b45cmh2zhC1TEB8g1n00000007c00000000096n1
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-gw-log-id
+          value: 01m782xz76tc16nd6pt1fz1jgk
+        - name: x-snx-h2c
+          value: "0"
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: set-cookie
+          value: ARRAffinitySameSite=c43f2c042d854441e93fefb9a1b07f93c548e737ca3b8d5ecd38317b2c6e192c;Path=/;HttpOnly;SameSite=None;Secure;Domain=fat-prod-app-eastus2-01.azurewebsites.net,NSC_ESNS=01d6429b-ce96-1af5-9678-00505689683f_4255056294_1918448518_00000000000030359620; Path=/; Expires=Thu, 12-Nov-2026 14:35:18 GMT
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 51-131380197-131380207 PNYN RT(1794494083069 19506) q(0 0 0 -1) r(7 7) U16
+      body:
+        type: json
+        data: |-
+          {
+          //Only supported for resellers, TD SYNNEX has no CPOR records in our PAC.
+
+            "title": "No usage data available",
+            "status": 404,
+            "detail": "No CPOR usage data was found for the provided MPN IDs. This typically means the partner does not have FRP/FPC eligibility, or no workload associations exist for the current fiscal year.",
+            "source": "Microsoft"
+          }
+
+docs: |-
+  OID 292 - OAP_SOLV_002_M365_getUsageCurrent  
+  [https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#current-usage-and-mpnids](https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#current-usage-and-mpnids)
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---
+
+  Current usage for claimed and unclaimed workloads

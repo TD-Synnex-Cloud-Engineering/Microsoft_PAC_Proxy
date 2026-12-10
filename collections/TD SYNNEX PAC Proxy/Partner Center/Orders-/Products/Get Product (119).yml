@@ -1,0 +1,330 @@
+info:
+  name: Get Product (119)
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/products/:productId?country=US"
+  params:
+    - name: country
+      value: US
+      type: query
+      description: The 2 digit country code
+    - name: reservationScope
+      value: ""
+      type: query
+      description: the reservation scope
+      disabled: true
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+    - name: productId
+      value: "{{productId}}"
+      type: path
+      description: The ID of the product to retrieve
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.id).to.exist;\r
+
+        \    expect(responseData.companyName, \"Missing companyName\").to.exist;\r
+
+        \    expect(responseData.defaultAddress, \"Missing address\").to.be.an('object');\r
+
+        });\r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Product (119)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/products/{{productId}}?country=US"
+      method: GET
+      params:
+        - name: country
+          value: US
+          type: query
+          description: The 2 digit country code
+        - name: reservationScope
+          value: ""
+          type: query
+          description: the reservation scope
+          disabled: true
+        - name: version
+          value: v1
+          type: path
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 08 Dec 2025 21:06:15 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_PC_getProduct
+        - name: x-request-id
+          value: e7ce7c088d80b9e00e62540ae297bfcc
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: mise-correlation-id
+          value: c8b10b56-b9bb-4822-9694-444dfe0051e4
+        - name: ms-correlationid
+          value: c22896c6-80ae-412d-807b-45a33121a938
+        - name: ms-requestid
+          value: 56676975-54de-41fd-b2e3-c0ee4d16e132
+        - name: request-context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: x-azure-ref
+          value: 20251208T210614Z-154f7c94665q58fqhC1PHXrxw4000000015g00000000phuy
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-gw-log-id
+          value: 01kbzwjk0jnfc7nk7hzr43q8qr
+        - name: x-snx-h2c
+          value: "0"
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Set-Cookie
+          value: incap_ses_220_3143981=4+efPkfjwRNv0/9gU5kNA8Y9N2kAAAAALH/xT0xbrjn94vlDjmZ4PA==; path=/; Domain=.msapi.tdsynnex.com; Secure; SameSite=None
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 12-88419687-88419689 NNNN CT(85 155 0) RT(1765227973244 16) q(0 0 2 2) r(20 20) U16
+      body:
+        type: json
+        data: |-
+          {
+              "id": "DZH318Z0F7GX",
+              "title": "Virtual Machines NDsrf H100 v5 Series",
+              "description": "Virtual Machines NDsrf H100 v5 Series",
+              "productType": {
+                  "id": "Azure",
+                  "displayName": "Azure",
+                  "subType": {
+                      "id": "VirtualMachines",
+                      "displayName": "VirtualMachines"
+                  }
+              },
+              "isMicrosoftProduct": true,
+              "publisherName": "Microsoft",
+              "links": {
+                  "skus": {
+                      "uri": "/products/DZH318Z0F7GX/skus?country=US",
+                      "method": "GET",
+                      "headers": []
+                  },
+                  "self": {
+                      "uri": "/products/DZH318Z0F7GX?country=US",
+                      "method": "GET",
+                      "headers": []
+                  }
+              },
+              "localizedAttributes": [
+                  {
+                      "key": "1Year",
+                      "value": "1 Year"
+                  },
+                  {
+                      "key": "3Years",
+                      "value": "3 Years"
+                  },
+                  {
+                      "key": "51314ac4-8e19-5bf1-afde-04475af23644",
+                      "value": "51314ac4-8e19-5bf1-afde-04475af23644"
+                  },
+                  {
+                      "key": "5Years",
+                      "value": "5 Years"
+                  },
+                  {
+                      "key": "AU East",
+                      "value": "AU East"
+                  },
+                  {
+                      "key": "Compute",
+                      "value": "Compute"
+                  },
+                  {
+                      "key": "ES Central",
+                      "value": "ES Central"
+                  },
+                  {
+                      "key": "General purpose",
+                      "value": "General purpose"
+                  },
+                  {
+                      "key": "Global",
+                      "value": "Global"
+                  },
+                  {
+                      "key": "ND96isfH100v5",
+                      "value": "ND96isfH100v5"
+                  },
+                  {
+                      "key": "ND96isrfH100v5",
+                      "value": "ND96isrfH100v5"
+                  },
+                  {
+                      "key": "NDsrfH100v5",
+                      "value": "NDsrfH100v5"
+                  },
+                  {
+                      "key": "PL Central",
+                      "value": "PL Central"
+                  },
+                  {
+                      "key": "SE Central",
+                      "value": "SE Central"
+                  },
+                  {
+                      "key": "US Central",
+                      "value": "US Central"
+                  },
+                  {
+                      "key": "US East",
+                      "value": "US East"
+                  },
+                  {
+                      "key": "US East 2",
+                      "value": "US East 2"
+                  },
+                  {
+                      "key": "US Nat",
+                      "value": "US Nat"
+                  },
+                  {
+                      "key": "US Nat East",
+                      "value": "US Nat East"
+                  },
+                  {
+                      "key": "US Nat West",
+                      "value": "US Nat West"
+                  },
+                  {
+                      "key": "US Nat Zone 1",
+                      "value": "US Nat Zone 1"
+                  },
+                  {
+                      "key": "US North Central",
+                      "value": "US North Central"
+                  },
+                  {
+                      "key": "US Sec",
+                      "value": "US Sec"
+                  },
+                  {
+                      "key": "US Sec East",
+                      "value": "US Sec East"
+                  },
+                  {
+                      "key": "US Sec West",
+                      "value": "US Sec West"
+                  },
+                  {
+                      "key": "US Sec West Central",
+                      "value": "US Sec West Central"
+                  },
+                  {
+                      "key": "US Sec Zone 1",
+                      "value": "US Sec Zone 1"
+                  },
+                  {
+                      "key": "US South Central 2",
+                      "value": "US South Central 2"
+                  },
+                  {
+                      "key": "US Southeast",
+                      "value": "US Southeast"
+                  },
+                  {
+                      "key": "US Southeast 5",
+                      "value": "US Southeast 5"
+                  },
+                  {
+                      "key": "US Southwest",
+                      "value": "US Southwest"
+                  },
+                  {
+                      "key": "US West Central",
+                      "value": "US West Central"
+                  },
+                  {
+                      "key": "Virtual Machines",
+                      "value": "Virtual Machines"
+                  },
+                  {
+                      "key": "Zone 1",
+                      "value": "Zone 1"
+                  },
+                  {
+                      "key": "Zone 2",
+                      "value": "Zone 2"
+                  }
+              ]
+          }
+
+docs: |-
+  Oid 119 - OAP_SOLV_002_PC_getProduct
+
+  [Manage orders - Get a product by ID - REST API (Partner Center Rest) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/partner-center/manage-orders/get-a-product-by-id)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

@@ -1,0 +1,140 @@
+info:
+  name: Get Service (91)
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Support/services/:serviceName?api-version=2024-04-01"
+  params:
+    - name: api-version
+      value: 2024-04-01
+      type: query
+      description: The API version to use for this operation.
+    - name: serviceName
+      value: "{{serviceName}}"
+      type: path
+      description: The ID of the service to retrieve
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Service (91)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Support/services/{{serviceName}}?api-version=2024-04-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-04-01
+          type: query
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 11 Dec 2025 19:31:34 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_Services_getService
+        - name: x-request-id
+          value: cac5bfb353f674690cbb476a65dd1af5
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: df6f1336-2c4c-4955-b7a8-2439f85d4ade
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: df6f1336-2c4c-4955-b7a8-2439f85d4ade
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251211T193134Z:df6f1336-2c4c-4955-b7a8-2439f85d4ade
+        - name: x-msedge-ref
+          value: "Ref A: 2F9EE590BB5043D7849D2EA078E5182E Ref B: SJC211051203009 Ref C: 2025-12-11T19:31:34Z"
+        - name: x-gw-log-id
+          value: 01kc7ebd72cgr6naskrtf723sw
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 4-32062051-32062055 NNNN CT(87 97 0) RT(1765481493456 15) q(0 0 2 -1) r(13 13) U16
+      body:
+        type: json
+        data: |-
+          {
+              "id": "/providers/Microsoft.Support/services/517f2da6-78fd-0498-4e22-ad26996b1dfc",
+              "name": "517f2da6-78fd-0498-4e22-ad26996b1dfc",
+              "type": "Microsoft.Support/services",
+              "properties": {
+                  "displayName": "Billing",
+                  "resourceTypes": []
+              }
+          }
+
+docs: |-
+  Oid 91 - OAP_SOLV_002_AM_Services_getService
+
+  [Services - Get - REST API (Azure Support) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/support/services/get?view=rest-support-2024-04-01&tabs=HTTP#code-try-0)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

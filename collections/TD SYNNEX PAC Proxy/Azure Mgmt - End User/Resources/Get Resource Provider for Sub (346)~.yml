@@ -1,0 +1,37 @@
+info:
+  name: Get Resource Provider for Sub (346)~
+  type: http
+  seq: 30
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/:resourceProviderName?api-version=2021-04-01"
+  params:
+    - name: api-version
+      value: 2021-04-01
+      type: query
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The subscription ID
+    - name: resourceProviderName
+      value: Microsoft.SQL
+      type: path
+      description: The resource provider name
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  **OID 346 - OAP_SOLV_002_AM_getResourceProviderForSubscription**
+
+  [Providers - Get](https://learn.microsoft.com/en-us/rest/api/resources/providers/get?view=rest-resources-2021-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for XXXX**

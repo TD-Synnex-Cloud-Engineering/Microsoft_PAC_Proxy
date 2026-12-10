@@ -1,0 +1,96 @@
+info:
+  name: Create Ticket - No Sub (83) *
+  type: http
+  seq: 1
+
+http:
+  method: PUT
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Support/supportTickets/:supportTicketName?api-version=2024-04-01"
+  params:
+    - name: api-version
+      value: 2024-04-01
+      type: query
+      description: The API version to use for this operation.
+    - name: supportTicketName
+      value: ""
+      type: path
+      description: The support case ticket number
+  body:
+    type: json
+    data: "{\r
+
+      \  \"properties\": {\r
+
+      \    \"serviceId\": \"/providers/Microsoft.Support/services/517f2da6-78fd-0498-4e22-ad26996b1dfc\",\r
+
+      \    \"title\": \"Test ticket\",\r
+
+      \    \"description\": \"Ignore and close this case\",\r
+
+      \    \"problemClassificationId\": \"/providers/Microsoft.Support/services/517f2da6-78fd-0498-4e22-ad26996b1dfc/problemClassifications/0c04be9f-8434-be1f-8a08-a6a25a730844\",\r
+
+      \    \"severity\": \"minimal\",\r
+
+      \    \"fileWorkspaceName\": \"3721b448-991f-4870-a014-af4c8f41cf19\",\r
+
+      \    \"advancedDiagnosticConsent\": \"No\",\r
+
+      \    \"contactDetails\": {\r
+
+      \      \"firstName\": \"abc\",\r
+
+      \      \"lastName\": \"xyz\",\r
+
+      \      \"primaryEmailAddress\": \"abc@contoso.com\",\r
+
+      \      \"preferredContactMethod\": \"email\",\r
+
+      \      \"preferredTimeZone\": \"Eastern Standard Time\",\r
+
+      \      \"preferredSupportLanguage\": \"en-US\",\r
+
+      \      \"country\": \"usa\"\r
+
+      \    }\r
+
+      \  }\r
+
+      }"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Oid 83 - OAP_SOLV_002_AM_SupportTickets_createNoSubscription
+
+  [Support Tickets No Subscription - Create - REST API (Azure Support) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/support/support-tickets-no-subscription/create?view=rest-support-2024-04-01&tabs=HTTP)
+
+  ---
+
+  **No supported for resellers and end users**
+
+  ---

@@ -1,0 +1,196 @@
+info:
+  name: Create Unbilled Recon (322)
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{graphBaseURI}}/:version:/reports/partners/billing/reconciliation/unbilled/export"
+  params:
+    - name: "version:"
+      value: v1.0
+      type: path
+      description: The version for this request
+  body:
+    type: json
+    data: "{\r
+
+      \"attributeSet\": \"full\", //Not required\r
+
+      \"billingPeriod\": \"current\", //Required\r
+
+      \"currencyCode\": \"USD\" //Required\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Export Unbilled Recon (322)
+    request:
+      url: "{{graphBaseURI}}/:version:/reports/partners/billing/reconciliation/unbilled/export"
+      method: POST
+      params:
+        - name: "version:"
+          value: v1.0
+          type: path
+          description: The version for this request
+      body:
+        type: json
+        data: "{\r
+
+          \"attributeSet\": \"full\", //Not required\r
+
+          \"billingPeriod\": \"current\", //Required\r
+
+          \"currencyCode\": \"USD\" //Required\r
+
+          }"
+    response:
+      status: 202
+      statusText: Accepted
+      headers:
+        - name: Date
+          value: Thu, 10 Sep 2026 15:58:34 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "0"
+        - name: Vary
+          value: Origin,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_POST_Graph_Submit_Unbilled_recon
+        - name: x-request-id
+          value: 066fa8d1ca49ec1806c3ff44e228a82a
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_Graph_Submit_Unbilled_recon
+        - name: x-proxy-tenant-id
+          value: ff1b2576-aaaa-4916-97dc-7ada1cd798dc
+        - name: x-proxy-client-id
+          value: 2c5...706
+        - name: client-request-id
+          value: 7ed15189-cc91-47b7-843b-026c6652c848
+        - name: Location
+          value: https://graph.msapi.tdsynnex.com/v1.0/reports/partners/billing/operations/b0638102-aaaa-48fd-96b5-d0b2c1fd7c7e
+        - name: request-id
+          value: 7ed15189-cc91-47b7-843b-026c6652c848
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-ms-ags-diagnostic
+          value: '{"ServerInfo":{"DataCenter":"East US","Slice":"E","Ring":"5","ScaleUnit":"006","RoleInstance":"BL6PEPF0006B4E9"}}'
+        - name: x-gw-log-id
+          value: 01m260nkmspqedzjfyfe9k9cn7
+        - name: x-snx-h2c
+          value: "0"
+        - name: Set-Cookie
+          value: ARRAffinity=3acc1e7f69c6ce9fc8438c5c6cdb126363718537ed44876f69cb9f29b4a3e6bc;Path=/;HttpOnly;Secure;Domain=appcs-billinggraphapi-prod-westus-002.azurewebsites.net,ARRAffinitySameSite=3acc1e7f69c6ce9fc8438c5c6cdb126363718537ed44876f69cb9f29b4a3e6bc;Path=/;HttpOnly;SameSite=None;Secure;Domain=appcs-billinggraphapi-prod-westus-002.azurewebsites.net
+        - name: Keep-Alive
+          value: timeout=5, max=49
+        - name: Connection
+          value: Keep-Alive
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 1043-94974617-94974621 NNNN CT(1 16 0) RT(1789055913574 16) q(0 0 1 -1) r(11 11) U6
+      body:
+        type: json
+        data: ""
+  - name: Create Unbilled Recon (322)
+    request:
+      url: "{{graphBaseURI}}/:version:/reports/partners/billing/reconciliation/unbilled/export"
+      method: POST
+      params:
+        - name: "version:"
+          value: v1.0
+          type: path
+          description: The version for this request
+      body:
+        type: json
+        data: "{\r
+
+          \"attributeSet\": \"full\", //Not required\r
+
+          \"billingPeriod\": \"current\", //Required\r
+
+          \"currencyCode\": \"USD\" //Required\r
+
+          }"
+    response:
+      status: 202
+      statusText: Accepted
+      headers:
+        - name: Date
+          value: Thu, 10 Sep 2026 17:44:54 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "0"
+        - name: Vary
+          value: Origin,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_POST_Graph_Submit_Unbilled_recon
+        - name: x-request-id
+          value: 3a161fd8b7c6e827a0d44d9e27466af3
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_Graph_Submit_Unbilled_recon
+        - name: x-proxy-tenant-id
+          value: ff1b2576-d461-4916-97dc-7ada1cd798dc
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: client-request-id
+          value: daa2808b-ee7e-4d13-b5ad-65659bbce6b6
+        - name: Location
+          value: https://graph.msapi.tdsynnex.com/v1.0/reports/partners/billing/operations/d25c2c19-ba2b-4e04-9545-bdc4c9cd6e73
+        - name: request-id
+          value: daa2808b-ee7e-4d13-b5ad-65659bbce6b6
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-ms-ags-diagnostic
+          value: '{"ServerInfo":{"DataCenter":"East US","Slice":"E","Ring":"5","ScaleUnit":"011","RoleInstance":"BL02EPF00040150"}}'
+        - name: x-gw-log-id
+          value: 01m266ra1n7640v92vbysegsw2
+        - name: x-snx-h2c
+          value: "0"
+        - name: Set-Cookie
+          value: ARRAffinity=edad4441c23080036d9f0536b216416688fe1dedbf252eab20f9ce201c265bd6;Path=/;HttpOnly;Secure;Domain=appcs-billinggraphapi-prod-eastus2-002.azurewebsites.net,ARRAffinitySameSite=edad4441c23080036d9f0536b216416688fe1dedbf252eab20f9ce201c265bd6;Path=/;HttpOnly;SameSite=None;Secure;Domain=appcs-billinggraphapi-prod-eastus2-002.azurewebsites.net
+        - name: Keep-Alive
+          value: timeout=5, max=71
+        - name: Connection
+          value: Keep-Alive
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 1010-16785962-16785967 NNNN CT(40 77 0) RT(1789062293318 94) q(0 0 1 -1) r(9 9) U6
+      body:
+        type: json
+        data: ""
+
+docs: |-
+  **OAP_SOLV_002_Graph_Submit_Unbilled_recon**  
+  [https://learn.microsoft.com/en-us/partner-center/developer/get-invoice-unbilled-line-items-asynchronously#submit-a-post-request](https://learn.microsoft.com/en-us/partner-center/developer/get-invoice-unbilled-line-items-asynchronously#submit-a-post-request)

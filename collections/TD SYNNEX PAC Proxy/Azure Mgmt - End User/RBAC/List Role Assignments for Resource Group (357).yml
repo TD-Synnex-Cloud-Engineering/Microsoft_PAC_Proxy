@@ -1,0 +1,156 @@
+info:
+  name: List Role Assignments for Resource Group (357)
+  type: http
+  seq: 11
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/resourceGroups/:resourceGroupName/providers/Microsoft.Authorization/roleAssignments?api-version=2022-04-01"
+  params:
+    - name: api-version
+      value: 2022-04-01
+      type: query
+    - name: subscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+    - name: resourceGroupName
+      value: "{{resourceGroupName}}"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Role Assignments for Resource Group (357)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/resourceGroups/:resourceGroupName/providers/Microsoft.Authorization/roleAssignments?api-version=2022-04-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2022-04-01
+          type: query
+        - name: subscriptionId
+          value: "{{resourceSubscriptionId}}"
+          type: path
+        - name: resourceGroupName
+          value: "{{resourceGroupName}}"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Tue, 17 Nov 2026 16:23:23 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_listRoleAssignmentsForResourceGroup
+        - name: x-request-id
+          value: 336becd8d18612d6f9b2d6b824a7617e
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_listRoleAssignmentsForResourceGroup
+        - name: x-proxy-tenant-id
+          value: b81f2fc7-eed4-46e9-a319-b0688174ac27
+        - name: x-proxy-client-id
+          value: bad3955a-511c-4fcf-81b0-ab5689e531b7
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: a2c521ba-f9d6-44fb-9cec-221bbc41acac
+        - name: x-ms-operation-identifier
+          value: tenantId=b81f2fc7-eed4-46e9-a319-b0688174ac27,objectId=/eastus2/6ca7c9c6-d712-43a3-8377-79e464fc89a2
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: c84dd09d-5ae4-48be-8ef9-884d771c1371
+        - name: x-ms-routing-request-id
+          value: EASTUS2:20261117T162323Z:a2c521ba-f9d6-44fb-9cec-221bbc41acac
+        - name: x-msedge-ref
+          value: "Ref A: 18D1BCD473604A11B10E41BC3C91029F Ref B: IAD011092216062 Ref C: 2026-11-17T16:23:23Z"
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-gw-log-id
+          value: 01m7n53ybhdtsrh1a977f5mrak
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=87
+        - name: Connection
+          value: Keep-Alive
+        - name: Set-Cookie
+          value: NSC_ESNS=061d6659-7f7b-1afc-9678-00505689683f_1078840410_3482051090_00000000000101931841; Path=/; Expires=Tue, 17-Nov-2026 16:23:38 GMT
+        - name: X-CDN
+          value: Imperva
+        - name: Content-Encoding
+          value: gzip
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Iinfo
+          value: 48-22077429-21718028 pNYy RT(1794932603176 46) q(0 0 0 -1) r(6 6) U16
+      body:
+        type: json
+        data: |-
+          {
+            "value": [
+              {
+                "properties": {
+                  "roleDefinitionId": "/subscriptions/1eb11d16-aaaa-bbbb-96d4-99bfee854f92/providers/Microsoft.Authorization/roleDefinitions/cd570a14-e51a-42ad-bac8-bafd67325302",
+                  "principalId": "fe336113-aaaa-bbbb-cc-676183a1ebdc",
+                  "principalType": "ServicePrincipal",
+                  "scope": "/subscriptions/1eb11d16-aaaa-bbbb-96d4-99bfee854f92/resourceGroups/rg-arcdemo",
+                  "condition": null,
+                  "conditionVersion": null,
+                  "createdOn": "2026-07-14T21:18:52.0070422Z",
+                  "updatedOn": "2026-07-14T21:18:52.0070422Z",
+                  "createdBy": "",
+                  "updatedBy": "",
+                  "delegatedManagedIdentityResourceId": null,
+                  "description": null
+                },
+                "id": "/subscriptions/1eb11d16-aaaa-bbbb-96d4-99bfee854f92/resourceGroups/rg-arcdemo/providers/Microsoft.Authorization/roleAssignments/b0e9e322-aaaa-bbbb-8b4e-d4b94cc7e023",
+                "type": "Microsoft.Authorization/roleAssignments",
+                "name": "b0e9e322-aaaa-bbbb-8b4e-d4b94cc7e023"
+              .
+              .
+              .
+              .
+              .
+              }
+            ]
+          }
+
+docs: |-
+  **OID 357 - OAP_SOLV_002_AM_listRoleAssignmentsForResourceGroup**
+
+  [Role Assignments - List For Resource Group - REST API (Azure Authorization) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/authorization/role-assignments/list-for-resource-group?view=rest-authorization-2022-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for XXXX**

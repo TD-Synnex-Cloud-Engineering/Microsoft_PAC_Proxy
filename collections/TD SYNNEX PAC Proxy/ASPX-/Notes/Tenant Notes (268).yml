@@ -1,0 +1,65 @@
+info:
+  name: Tenant Notes (268)
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/tenants/:pacTenantId/notes?noteCategoryId=1"
+  params:
+    - name: noteCategoryId
+      value: "1"
+      type: query
+    - name: rfaId
+      value: ""
+      type: query
+      disabled: true
+    - name: partnerReferralId
+      value: ""
+      type: query
+      disabled: true
+    - name: partnerReferralNumber
+      value: ""
+      type: query
+      disabled: true
+    - name: orderByCreated
+      value: ""
+      type: query
+      description: Sort direction for results
+      disabled: true
+    - name: page
+      value: ""
+      type: query
+      disabled: true
+    - name: pageSize
+      value: ""
+      type: query
+      disabled: true
+    - name: version
+      value: v1.3
+      type: path
+      description: Current API version number
+    - name: pacTenantId
+      value: "{{partnerCenterTenantId}}"
+      type: path
+      description: The tenant id of the Partner Center
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 268 - OAP_SOLV_002_M365_listTenantNotes  
+  [https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#notes](https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#notes)
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---
+
+  Tenant notes (paged)

@@ -1,0 +1,261 @@
+info:
+  name: 1. Calculate Exchange (203)*
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Capacity/calculateExchange?api-version=2022-11-01"
+  params:
+    - name: api-version
+      value: 2022-11-01
+      type: query
+      description: The API version to use for this operation.
+  body:
+    type: json
+    data: "{\r
+
+      \  \"properties\": {\r
+
+      \        \"reservationsToExchange\": [\r
+
+      \      {\r
+
+      \        \"reservationId\": \"/providers/microsoft.capacity/reservationOrders/{{reservationOrderId}}/reservations/{{reservationId}}\",\r
+
+      \        \"quantity\": 1\r
+
+      \      }\r
+
+      \    ],\r
+
+      \    \"reservationsToPurchase\": [\r
+
+      \      {\r
+
+      \        \"sku\": {\r
+
+      \          \"name\": \"Standard_B4als_v2\"\r
+
+      \        },\r
+
+      \        \"location\": \"eastus\",\r
+
+      \        \"properties\": {\r
+
+      \          \"reservedResourceType\": \"VirtualMachines\",\r
+
+      \          \"billingScopeId\": \"/subscriptions/{{resourceSubscriptionId}}\",\r
+
+      \          \"term\": \"P1Y\",\r
+
+      \          \"billingPlan\": \"Monthly\",\r
+
+      \          \"quantity\": 1,\r
+
+      \          \"displayName\": \"testDisplayName\",\r
+
+      \          \"appliedScopeType\": \"Shared\",\r
+
+      \          \"appliedScopes\": null,\r
+
+      \          \"renew\": false,\r
+
+      \          \"reservedResourceProperties\": {\r
+
+      \            \"instanceFlexibility\": \"On\"\r
+
+      \          }\r
+
+      \        }\r
+
+      \      }\r
+
+      \    ]\r
+
+      \  }\r
+
+      }\r\n"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Calculate Exchange (203)*
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Capacity/calculateExchange?api-version=2022-11-01"
+      method: POST
+      params:
+        - name: api-version
+          value: 2022-11-01
+          type: query
+          description: The API version to use for this operation.
+      body:
+        type: json
+        data: "{\r
+
+          \  \"properties\": {\r
+
+          \    \"reservationsToPurchase\": [\r
+
+          \      {\r
+
+          \        \"sku\": {\r
+
+          \          \"name\": \"Standard_B1ls\"\r
+
+          \        },\r
+
+          \        \"location\": \"westus\",\r
+
+          \        \"properties\": {\r
+
+          \          \"reservedResourceType\": \"VirtualMachines\",\r
+
+          \          \"billingScopeId\": \"/subscriptions/cec8dc40-d554-4128-a31a-6f1d39890ab5\",\r
+
+          \          \"term\": \"P1Y\",\r
+
+          \          \"billingPlan\": \"Upfront\",\r
+
+          \          \"quantity\": 1,\r
+
+          \          \"displayName\": \"testDisplayName\",\r
+
+          \          \"appliedScopeType\": \"Shared\",\r
+
+          \          \"appliedScopes\": null,\r
+
+          \          \"renew\": false,\r
+
+          \          \"reservedResourceProperties\": {\r
+
+          \            \"instanceFlexibility\": \"On\"\r
+
+          \          }\r
+
+          \        }\r
+
+          \      }\r
+
+          \    ],\r
+
+          \    \"reservationsToExchange\": [\r
+
+          \      {\r
+
+          \        \"reservationId\": \"/providers/microsoft.capacity/reservationOrders/c3823d18-2d08-4e77-929a-8ca862cb7a15/reservations/d36ee1e0-8f3b-4c7d-88d6-f45110c86190\",\r
+
+          \        \"quantity\": 1\r
+
+          \      }\r
+
+          \    ]\r
+
+          \  }\r
+
+          }\r\n"
+    response:
+      status: 202
+      statusText: Accepted
+      headers:
+        - name: :status
+          value: "202"
+        - name: date
+          value: Tue, 24 Mar 2026 17:37:35 GMT
+        - name: server
+          value: nginx/1.17.10
+        - name: content-type
+          value: application/json
+        - name: vary
+          value: Origin,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_POST_AM_RI_calculateExchange
+        - name: x-request-id
+          value: 219cd84aa1bda369f4b2d693f32869ea
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: azure-asyncoperation
+          value: https://managementazure.msapi.tdsynnex.com/providers/Microsoft.Capacity/operationResults/9fcc0419-72f6-4491-b1cb-dbb738ef66df?api-version=2022-11-01&t=639099706553635812&c=MIIHwzCCBqugAwIBAgIQXVokCjoBy2ohckt4PAvhMjANBgkqhkiG9w0BAQsFADA1MTMwMQYDVQQDEypDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBDVVMgQ0EgMDEwHhcNMjYwMTI4MTQ0MTQ1WhcNMjYwNzIzMjA0MTQ1WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBANgivDnhK_iJT5EjNIU2QtasL0cHOcNgQ8WfzfGrxsHBk-T_-Vp2xK7WjEeU-7QYhGisaPiBuCBGJ1Ij4lv0CslNUMIP0XmlAueDccohU6R646GI0BNqXPc-JKntdxGRsgo2clxHImxy7S_aBExnsMD-gceRyeUyZLIPKh8WjqMb_H9zXdh7ZmFQRiB8BAIxbxnhMhzs7mgq6Ob5kC1i2ZumWN853Kc6mi0ZaKdloecRnSevaUpmpFxKvdMqJ762jdFhzzzoPdHc5eboHurBbz1XAsn_DT7F4U8FR2VRduQucYdJmRjOOEk-ras-QLqZPsuayuDVPPKJUb18ADQaXvUCAwEAAaOCBMIwggS-MIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAMBgNVHRMBAf8EAjAAMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAOBgNVHQ8BAf8EBAMCBaAwHQYDVR0OBBYEFDSwQskzIdGT5SwO57YvjZibE5PQMB8GA1UdIwQYMBaAFPzkWgovhQ7nRLkHc3jg1EQHohkRMIIBygYDVR0fBIIBwTCCAb0wb6BtoGuGaWh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZW50cmFsdXMvY3Jscy9jY21lY2VudHJhbHVzcGtpL2NjbWVjZW50cmFsdXNpY2EwMS82NS9jdXJyZW50LmNybDBxoG-gbYZraHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvY2VudHJhbHVzL2NybHMvY2NtZWNlbnRyYWx1c3BraS9jY21lY2VudHJhbHVzaWNhMDEvNjUvY3VycmVudC5jcmwwYKBeoFyGWmh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS9jZW50cmFsdXMvY3Jscy9jY21lY2VudHJhbHVzcGtpL2NjbWVjZW50cmFsdXNpY2EwMS82NS9jdXJyZW50LmNybDB1oHOgcYZvaHR0cDovL2NjbWVjZW50cmFsdXNwa2kuY2VudHJhbHVzLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZWNlbnRyYWx1c2ljYTAxLzY1L2N1cnJlbnQuY3JsMIIBzwYIKwYBBQUHAQEEggHBMIIBvTByBggrBgEFBQcwAoZmaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L2NlbnRyYWx1cy9jYWNlcnRzL2NjbWVjZW50cmFsdXNwa2kvY2NtZWNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMHQGCCsGAQUFBzAChmhodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZW50cmFsdXMvY2FjZXJ0cy9jY21lY2VudHJhbHVzcGtpL2NjbWVjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjBjBggrBgEFBQcwAoZXaHR0cDovL2NybC5taWNyb3NvZnQuY29tL2NlbnRyYWx1cy9jYWNlcnRzL2NjbWVjZW50cmFsdXNwa2kvY2NtZWNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMGwGCCsGAQUFBzAChmBodHRwOi8vY2NtZWNlbnRyYWx1c3BraS5jZW50cmFsdXMucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21lY2VudHJhbHVzaWNhMDEwDQYJKoZIhvcNAQELBQADggEBABR95kOzyDSa3qXCgFt3xeWoDpaV6sKgGNAPryjMkDMPICfy_zjsgLph4V4HEwF5kFpQENtzNQc6I6cyzCEUCS5bUX9xDsDbLcXuBbwVBQz-lfiq79Vgc4ybyCRh7wSiF3SlYVz0p4wULJVQaQR0iUCIOzCKHA4eXQExg6_6KiUibNu8AGT9qHYSr6PRNafkGpilhCUZ2dFWf5c2iTeLFAHYslomMMPtFmb0Q2zCxSBTlwA7IbfVk1dkz2bNiHzzhqNm7J6-VlEeXpI4__EQ4JMp5yfyObUDHtsZCBLb-OrwI0GV0LevJOiTPSL373hO9aj8tuF1GfkB4svCkHn-mqQ&s=k7B4J6AIIwxVvl95fXUQVEmjdNgwUmNVTqQnJGRD8yoeOs2ynWqmt_A3Ms_Wyl9IfXik6WCogDW0gcduqUWJNZTLe85Da8LwaFa4GM3SzHbAR6GMg5l_hI1osN5avT46Av36eS4C-79-f4oiAtOoj36uGtsFuMbv-KIx9DixZwi_uW3UAw6_3Gdi2g0DSVU3ud1bKivMHrGnIPyo4hhlUf2H_xmgG2TvjNnpKhyLwCGWsagPEzusVta9CYZo8Thb8T-zWVrXN9TFKlAt4NwezEZf9RPMwtixTATWaZTvLd99YW968I2TxKnBZLjewZXuIF72thlitVNjeIcuNp9RJg&h=vKdHkSsokY4Y43P-2rvh0FjVzBwaIkk-t3yEZnRYhXI
+        - name: cache-control
+          value: no-store
+        - name: expires
+          value: "-1"
+        - name: location
+          value: https://managementazure.msapi.tdsynnex.com/providers/Microsoft.Capacity/operationResults/9fcc0419-72f6-4491-b1cb-dbb738ef66df?api-version=2022-11-01&t=639099706553635812&c=MIIHwzCCBqugAwIBAgIQXVokCjoBy2ohckt4PAvhMjANBgkqhkiG9w0BAQsFADA1MTMwMQYDVQQDEypDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBDVVMgQ0EgMDEwHhcNMjYwMTI4MTQ0MTQ1WhcNMjYwNzIzMjA0MTQ1WjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBANgivDnhK_iJT5EjNIU2QtasL0cHOcNgQ8WfzfGrxsHBk-T_-Vp2xK7WjEeU-7QYhGisaPiBuCBGJ1Ij4lv0CslNUMIP0XmlAueDccohU6R646GI0BNqXPc-JKntdxGRsgo2clxHImxy7S_aBExnsMD-gceRyeUyZLIPKh8WjqMb_H9zXdh7ZmFQRiB8BAIxbxnhMhzs7mgq6Ob5kC1i2ZumWN853Kc6mi0ZaKdloecRnSevaUpmpFxKvdMqJ762jdFhzzzoPdHc5eboHurBbz1XAsn_DT7F4U8FR2VRduQucYdJmRjOOEk-ras-QLqZPsuayuDVPPKJUb18ADQaXvUCAwEAAaOCBMIwggS-MIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAMBgNVHRMBAf8EAjAAMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAOBgNVHQ8BAf8EBAMCBaAwHQYDVR0OBBYEFDSwQskzIdGT5SwO57YvjZibE5PQMB8GA1UdIwQYMBaAFPzkWgovhQ7nRLkHc3jg1EQHohkRMIIBygYDVR0fBIIBwTCCAb0wb6BtoGuGaWh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZW50cmFsdXMvY3Jscy9jY21lY2VudHJhbHVzcGtpL2NjbWVjZW50cmFsdXNpY2EwMS82NS9jdXJyZW50LmNybDBxoG-gbYZraHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvY2VudHJhbHVzL2NybHMvY2NtZWNlbnRyYWx1c3BraS9jY21lY2VudHJhbHVzaWNhMDEvNjUvY3VycmVudC5jcmwwYKBeoFyGWmh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS9jZW50cmFsdXMvY3Jscy9jY21lY2VudHJhbHVzcGtpL2NjbWVjZW50cmFsdXNpY2EwMS82NS9jdXJyZW50LmNybDB1oHOgcYZvaHR0cDovL2NjbWVjZW50cmFsdXNwa2kuY2VudHJhbHVzLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZWNlbnRyYWx1c2ljYTAxLzY1L2N1cnJlbnQuY3JsMIIBzwYIKwYBBQUHAQEEggHBMIIBvTByBggrBgEFBQcwAoZmaHR0cDovL3ByaW1hcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L2NlbnRyYWx1cy9jYWNlcnRzL2NjbWVjZW50cmFsdXNwa2kvY2NtZWNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMHQGCCsGAQUFBzAChmhodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZW50cmFsdXMvY2FjZXJ0cy9jY21lY2VudHJhbHVzcGtpL2NjbWVjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjBjBggrBgEFBQcwAoZXaHR0cDovL2NybC5taWNyb3NvZnQuY29tL2NlbnRyYWx1cy9jYWNlcnRzL2NjbWVjZW50cmFsdXNwa2kvY2NtZWNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMGwGCCsGAQUFBzAChmBodHRwOi8vY2NtZWNlbnRyYWx1c3BraS5jZW50cmFsdXMucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21lY2VudHJhbHVzaWNhMDEwDQYJKoZIhvcNAQELBQADggEBABR95kOzyDSa3qXCgFt3xeWoDpaV6sKgGNAPryjMkDMPICfy_zjsgLph4V4HEwF5kFpQENtzNQc6I6cyzCEUCS5bUX9xDsDbLcXuBbwVBQz-lfiq79Vgc4ybyCRh7wSiF3SlYVz0p4wULJVQaQR0iUCIOzCKHA4eXQExg6_6KiUibNu8AGT9qHYSr6PRNafkGpilhCUZ2dFWf5c2iTeLFAHYslomMMPtFmb0Q2zCxSBTlwA7IbfVk1dkz2bNiHzzhqNm7J6-VlEeXpI4__EQ4JMp5yfyObUDHtsZCBLb-OrwI0GV0LevJOiTPSL373hO9aj8tuF1GfkB4svCkHn-mqQ&s=k7B4J6AIIwxVvl95fXUQVEmjdNgwUmNVTqQnJGRD8yoeOs2ynWqmt_A3Ms_Wyl9IfXik6WCogDW0gcduqUWJNZTLe85Da8LwaFa4GM3SzHbAR6GMg5l_hI1osN5avT46Av36eS4C-79-f4oiAtOoj36uGtsFuMbv-KIx9DixZwi_uW3UAw6_3Gdi2g0DSVU3ud1bKivMHrGnIPyo4hhlUf2H_xmgG2TvjNnpKhyLwCGWsagPEzusVta9CYZo8Thb8T-zWVrXN9TFKlAt4NwezEZf9RPMwtixTATWaZTvLd99YW968I2TxKnBZLjewZXuIF72thlitVNjeIcuNp9RJg&h=vKdHkSsokY4Y43P-2rvh0FjVzBwaIkk-t3yEZnRYhXI
+        - name: pragma
+          value: no-cache
+        - name: retry-after
+          value: "5"
+        - name: strict-transport-security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: ccfcbc1e-668e-48cc-8994-af55b776a449
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-writes
+          value: "199"
+        - name: x-ms-request-id
+          value: 673f2828-cbd5-4b7c-bcfb-321f07464649
+        - name: x-ms-routing-request-id
+          value: WESTCENTRALUS:20260324T173735Z:ccfcbc1e-668e-48cc-8994-af55b776a449
+        - name: x-ms-version
+          value: 1.0.3362.1935
+        - name: x-msedge-ref
+          value: "Ref A: 4FBE89B886A4400C806A187B2DA70C9B Ref B: BY1AA1072319036 Ref C: 2026-03-24T17:37:34Z"
+        - name: x-gw-log-id
+          value: 01kmgerqkafyh0w7n9p0n1gy0r
+        - name: x-snx-h2c
+          value: "0"
+        - name: content-length
+          value: "0"
+        - name: x-cdn
+          value: Imperva
+        - name: x-iinfo
+          value: 3-637280-637309 NNNY CT(71 147 0) RT(1774373847959 6807) q(0 0 0 -1) r(7 7) U6
+      body:
+        type: json
+        data: See documentation for response header information.
+
+docs: |-
+  Oid 203 - _OAP_SOLV_002_AM__RI_calculateExchange
+
+  [](https://learn.microsoft.com/en-us/rest/api/reserved-vm-instances/exchange/post?view=rest-reserved-vm-instances-2022-11-01&tabs=HTTP)[Calculate Exchange - Post - REST API (Azure Reserved VM Instances) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/reserved-vm-instances/calculate-exchange/post?view=rest-reserved-vm-instances-2022-11-01&tabs=HTTP)
+
+  **Not supported for resellers and end users**
+
+  ---
+
+  Chalculated the exchange of one or more reservations

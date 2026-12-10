@@ -1,0 +1,205 @@
+info:
+  name: Get Private Offer Details (193)
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{graphBaseURI}}/rp/product-ingestion/private-offer/:mpoOfferId?$ version=2023-07-15"
+  headers:
+    - name: ConsistencyLevel
+      value: eventual
+      disabled: true
+  params:
+    - name: $ version
+      value: 2023-07-15
+      type: query
+      description: The API version to use for this operation.
+    - name: mpoOfferId
+      value: 8c681b86-3cb8-41b4-9fba-565bace884b1
+      type: path
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.value).to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Private Offer Details (193)
+    request:
+      url: "{{graphBaseURI}}/rp/product-ingestion/private-offer/:mpoOfferId?$ version=2023-07-15"
+      method: GET
+      headers:
+        - name: ConsistencyLevel
+          value: eventual
+          disabled: true
+      params:
+        - name: $ version
+          value: 2023-07-15
+          type: query
+          description: The API version to use for this operation.
+        - name: mpoOfferId
+          value: 8c681b86-3cb8-41b4-9fba-565bace884b1
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Thu, 27 Aug 2026 19:31:00 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_Graph_rp_getPrivateOfferDetails
+        - name: x-request-id
+          value: 4de3d2dcdbf094fa483baee06e020991
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_Graph_rp_getPrivateOfferDetails
+        - name: x-proxy-tenant-id
+          value: ff1b2576-d461-4916-97dc-7ada1cd798dc
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: accept-ranges
+          value: bytes
+        - name: client-request-id
+          value: 5224592b-68cb-42e5-96dd-aa000d67cce0
+        - name: request-context
+          value: appId=cid-v1:fd1de0eb-f097-42ed-87a9-b16242b18e59
+        - name: request-id
+          value: 5224592b-68cb-42e5-96dd-aa000d67cce0
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: x-azure-ref
+          value: 20260827T193059Z-15f46447c9bfsx8fhC1IADwta40000000gug000000003ber
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-ms-ags-diagnostic
+          value: '{"ServerInfo":{"DataCenter":"East US","Slice":"E","Ring":"5","ScaleUnit":"008","RoleInstance":"BL02EPF00090C48"}}'
+        - name: x-gw-log-id
+          value: 01m12b8gmwqeggmyjd3pbgkn7f
+        - name: x-snx-h2c
+          value: "0"
+        - name: set-cookie
+          value: NSC_ESNS=01890ebb-906a-1a90-9678-00505689683f_1637988151_4224374227_00000000000025136286; Path=/; Expires=Thu, 27-Aug-2026 19:31:15 GMT
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 15-31410798-31416161 NNYY CT(8 8 0) RT(1787859022961 36381) q(0 0 0 -1) r(13 13) U16
+      body:
+        type: json
+        data: |-
+          {
+              "id": "private-offer/8c681b86-3cb8-41b4-9fba-565bace884b1",
+              "name": "Offer name",
+              "privateOfferType": "multipartyPromotionOriginator",
+              "variableStartDate": true,
+              "offerPricingType": "editExistingOfferPricingOnly",
+              "end": "2027-06-30",
+              "acceptBy": "2026-06-28",
+              "notificationContacts": [
+                  "noreply@tdsynnex.com",
+                  "microsoftmpo@tdsynnex.com"
+              ],
+              "state": "live",
+              "subState": "accepted",
+              "termsAndConditionsDocs": [],
+              "beneficiaries": [
+                  {
+                      "id": "49477788",
+                      "description": "WebQuote 166666630\nExpiration June 28 2026"
+                  }
+              ],
+              "partners": [
+                  {
+                      "id": "69888880",
+                      "partnerName": "Reseller name",
+                      "location": "United States"
+                  }
+              ],
+              "pricing": [
+                  {
+                      "product": "product/213b1136-aaaa-4c61-bea5-a846931b83ea",
+                      "productName": "Red Hat Enterprise Linux Public Sector",
+                      "plan": "plan/213b1136-aaaa-4c61-bea5-a846931b83ea/7f56bf23-bbbb-4d40-b1f9-e88164763ee2",
+                      "planName": "redhat-tdsynnex-rhel-1-plan",
+                      "discountType": "absolute",
+                      "priceDetails": "price-and-availability-private-offer-plan/213b1136-aaaaa-4c61-bea5-a846931b83ea/58f13451-cccc-403a-8ee3-8aec71fee023"
+                  }
+              ],
+              "lastModified": "2026-06-23",
+              "acceptanceLinks": [
+                  {
+                      "beneficiaryId": "49444448",
+                      "link": "https://proposal.microsoft.com/v1/my-org/commercial/getindex?QuoteID=4bfb777778cb"
+                  }
+              ],
+              "notes": "WebQuote 166666630\nExpiration June 28 2026",
+              "eTag": "\"0900241d-0000-0800-0000-6a3e95540000\"",
+              "$schema": "https://schema.mp.microsoft.com/schema/private-offer/2024-09-30",
+              "customerContractRenewal": true
+          }
+
+docs: |-
+  OID 193 - _OAP_SOLV_002_Graph__rp_getPrivateOfferDetails
+
+  [](https://learn.microsoft.com/en-us/partner-center/marketplace-offers/create-multiparty-private-offer-for-a-customer-api)[Job status and retrieve private offer detail via API in Microsoft Partner Center - Marketplace publisher | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/marketplace-offers/job-status-and-retrieve-private-offer-detail-api#obtain-details-of-an-existing-private-offer)
+
+  ---
+
+  **NOT Supported for resellers and end users**
+
+  ---

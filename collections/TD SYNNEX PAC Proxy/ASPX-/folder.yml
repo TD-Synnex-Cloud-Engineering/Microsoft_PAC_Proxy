@@ -1,0 +1,24 @@
+info:
+  name: ASPX*
+  type: folder
+  seq: 6
+
+request:
+  auth:
+    type: bearer
+    token: "{{aspx_access_token}}"
+
+docs:
+  content: |-
+    [Partner API for AI Business Solutions &amp; Security Insights - Partner Center | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api)
+
+    AI Business Solutions & Security Insights Partner Support: [PXPartnerSupport@microsoft.com](https://mailto:PXPartnerSupport@microsoft.com)
+
+    ---
+
+    **ASPX data is only available to TD SYNNEX and ISVs developing tools for TD SYNNEX.**
+
+    ---
+
+    The Partner API for AI Business Solutions & Security Insights enables partners to integrate their existing CRM systems with Microsoft data, including usage signals, upsell propensity, incentive eligibility, referral opportunities, and other key insights.
+  type: text/markdown

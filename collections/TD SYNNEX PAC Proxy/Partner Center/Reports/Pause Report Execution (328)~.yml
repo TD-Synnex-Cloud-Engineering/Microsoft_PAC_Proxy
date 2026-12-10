@@ -1,0 +1,33 @@
+info:
+  name: Pause Report Execution (328)~
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{partnerCenterBaseURI}}/insights/:version/mpn/ScheduledReport/pause/:reportId"
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The version for this request
+    - name: reportId
+      value: ""
+      type: path
+      description: ID of the report being modified
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  **OAP_SOLV_002_PT_Pause_report_execution**  
+  [https://learn.microsoft.com/en-us/partner-center/insights/insights-programmatic-analytics-api-pause-report-executions](https://learn.microsoft.com/en-us/partner-center/insights/insights-programmatic-analytics-api-pause-report-executions)
+
+  ---
+
+  **CURENTLY NOT WORKING**

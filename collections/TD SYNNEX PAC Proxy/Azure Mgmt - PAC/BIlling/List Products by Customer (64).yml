@@ -1,0 +1,187 @@
+info:
+  name: List Products by Customer (64)
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:partnerCenterBillAcctId/customers/:customerId/products?api-version=2020-05-01"
+  params:
+    - name: api-version
+      value: 2020-05-01
+      type: query
+      description: The version of the API to be used with the client request
+    - name: partnerCenterBillAcctId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+      description: The TD SYNNEX billing account ID for the PAC
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant id
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.value).to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Products by Customer (64)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/{{partnerCenterBillAcctId}}/customers/{{azureManagementCustomerId}}/products?api-version=2020-05-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2020-05-01
+          type: query
+          description: The version of the API to be used with the client request
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 05 Dec 2025 20:02:14 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_Products_listByCustomer
+        - name: x-request-id
+          value: d86ddd159597d1c437a1a16fc5ec1451
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: DENY
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: api-supported-versions
+          value: 2018-11-01-preview, 2019-10-01-preview, 2020-05-01, 2024-04-01
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 308c0221-c499-42a1-a9b8-f7d2cb58930a
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 308c0221-c499-42a1-a9b8-f7d2cb58930a
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251205T200214Z:308c0221-c499-42a1-a9b8-f7d2cb58930a
+        - name: x-ms-service-version
+          value: 10.6.3242.1322
+        - name: x-msedge-ref
+          value: "Ref A: C263D1609B7E43D79CEED2F4434C643C Ref B: BY1AA1072319060 Ref C: 2025-12-05T20:02:12Z"
+        - name: x-gw-log-id
+          value: 01kbr1q6n2bdvg602xv8q93db2
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 17-118963119-118963124 NNNN CT(70 73 0) RT(1764964931976 11) q(0 0 1 -1) r(24 24) U16
+      body:
+        type: json
+        data: |-
+          {
+              "totalCount": 39,
+              "value": [
+                  {
+                      "id": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/products/4afbe852-a1dd-aaaa-d00d-727afbafa699",
+                      "name": "4afbe852-a1dd-aaaa-d00d-727afbafa699",
+                      "properties": {
+                          "autoRenew": "Off",
+                          "availabilityId": "CFQ7TTC16MF3",
+                          "billingProfileId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-433e-afd7-3b8628313cf2",
+                          "billingProfileDisplayName": "TD SYNNEX (Stellr US)",
+                          "customerId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/customers/e09fe7ba-2840-4126-b83e-6f8622172287",
+                          "customerDisplayName": "TD SYNNEX Cloud Engineering",
+                          "endDate": "12/08/2025",
+                          "productType": "Windows 365 Enterprise",
+                          "productTypeId": "CFQ7TTC0HHS9",
+                          "skuId": "000V",
+                          "skuDescription": "Windows 365 Enterprise 8 vCPU, 32 GB, 256 GB",
+                          "purchaseDate": "09/09/2024",
+                          "quantity": 1,
+                          "status": "Expiring",
+                          "tenantId": "e09fe7ba-2840-bbbb-b83e-6f8622172287"
+                      },
+                      "type": "Microsoft.Billing/billingAccounts/products"
+                  },
+                  {
+                     .
+                     .
+                     .
+                  }
+              ]
+          }
+
+docs: |-
+  Oid 64 - OAP_SOLV_002_AM_Products_listByCustomer
+
+  [Products - List By Customer - REST API (Azure Billing) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/billing/products/list-by-customer?view=rest-billing-2020-05-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

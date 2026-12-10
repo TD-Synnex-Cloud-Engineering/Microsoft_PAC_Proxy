@@ -1,0 +1,143 @@
+info:
+  name: Delete Role Assignment for Sub (355)
+  type: http
+  seq: 9
+
+http:
+  method: DELETE
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/Microsoft.Authorization/roleAssignments/:roleAssignmentName?api-version=2022-04-01"
+  params:
+    - name: api-version
+      value: 2022-04-01
+      type: query
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+    - name: roleAssignmentName
+      value: "{{roleAssignmentName}}"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Delete Role Assignment for Sub (355)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/Microsoft.Authorization/roleAssignments/:roleAssignmentName?api-version=2022-04-01"
+      method: DELETE
+      params:
+        - name: api-version
+          value: 2022-04-01
+          type: query
+        - name: resourceSubscriptionId
+          value: "{{resourceSubscriptionId}}"
+          type: path
+        - name: roleAssignmentName
+          value: "{{roleAssignmentName}}"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Tue, 17 Nov 2026 16:17:35 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Content-Length
+          value: "773"
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_DELETE_AM_deleteRoleAssignmentFromSub
+        - name: x-request-id
+          value: 567b59398a19c46e0282f3fbddc9ea3c
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_deleteRoleAssignmentFromSub
+        - name: x-proxy-tenant-id
+          value: b81f2fc7-eed4-46e9-a319-b0688174ac27
+        - name: x-proxy-client-id
+          value: bad3955a-511c-4fcf-81b0-ab5689e531b7
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: b32331d4-9ee7-467c-bdd0-621d73472be1
+        - name: x-ms-operation-identifier
+          value: tenantId=b81f2fc7-eed4-46e9-a319-b0688174ac27,objectId=/eastus/14999cb1-83ba-452f-9133-8bf1de5faec1
+        - name: x-ms-ratelimit-remaining-subscription-deletes
+          value: "199"
+        - name: x-ms-ratelimit-remaining-subscription-global-deletes
+          value: "2999"
+        - name: x-ms-request-id
+          value: 08265ca5-4bf7-4830-800c-ece871d7f231
+        - name: x-ms-routing-request-id
+          value: EASTUS:20261117T161735Z:b32331d4-9ee7-467c-bdd0-621d73472be1
+        - name: x-msedge-ref
+          value: "Ref A: 568CFC304A7D47C9A6DFDFC063BA8DE5 Ref B: BL2AA2010205049 Ref C: 2026-11-17T16:17:34Z"
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-gw-log-id
+          value: 01m7n4s9ceb4xvgtkyx6kq14g1
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=94
+        - name: Connection
+          value: Keep-Alive
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 2-516656-506313 pNNy RT(1794932254012 49) q(0 0 0 -1) r(16 16) U6
+      body:
+        type: json
+        data: |-
+          {
+            "properties": {
+              "roleDefinitionId": "/subscriptions/1eb11d16-aaaa-4522-96d4-99bfee854f92/providers/Microsoft.Authorization/roleDefinitions/10984c6c-345a-4157-b1ed-7860f178a437",
+              "principalId": "7ca6f6f9-aaaa-bbbb-cccc-296f2a93d3f7",
+              "principalType": "User",
+              "scope": "/subscriptions/1eb11d16-aaaa-4522-96d4-99bfee854f92",
+              "condition": null,
+              "conditionVersion": null,
+              "createdOn": "2026-11-17T16:13:47.2322666Z",
+              "updatedOn": "2026-11-17T16:17:34.7055925Z",
+              "createdBy": "",
+              "updatedBy": "",
+              "delegatedManagedIdentityResourceId": null,
+              "description": null
+            },
+            "id": "/subscriptions/1eb11d16-aaaa-4522-96d4-99bfee854f92/providers/Microsoft.Authorization/roleAssignments/7bdf14a1-aaaa-46c1-9b80-5a1af951f1cc",
+            "type": "Microsoft.Authorization/roleAssignments",
+            "name": "7bdf14a1-aaaa-46c1-9b80-5a1af951f1cc"
+          }
+
+docs: |-
+  **OID 355 - OAP_SOLV_002_AM_deleteRoleAssignmentFromSub**
+
+  [Role Assignments - Delete - REST API (Azure Authorization) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/authorization/role-assignments/delete?view=rest-authorization-2022-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for XXXX**

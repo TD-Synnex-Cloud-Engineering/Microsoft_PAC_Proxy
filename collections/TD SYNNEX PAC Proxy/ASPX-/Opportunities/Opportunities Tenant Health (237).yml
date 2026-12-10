@@ -1,0 +1,111 @@
+info:
+  name: Opportunities Tenant Health (237)
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/opportunities/categories/:opportunityCategoryId/TenantHealth"
+  params:
+    - name: lXPWorkloadIdFilter
+      value: ""
+      type: query
+      description: Optional filter for workload IDs
+      disabled: true
+    - name: lxpWorkloadRecommendationFilter
+      value: ""
+      type: query
+      description: Optional filter for workload recommendations
+      disabled: true
+    - name: lxpWorkloadHealthFilter
+      value: ""
+      type: query
+      description: Optional filter for workload health statuses
+      disabled: true
+    - name: lXPClaimFilter
+      value: ""
+      type: query
+      description: Optional filter for claim statuses
+      disabled: true
+    - name: requirePotentialEarnings
+      value: ""
+      type: query
+      description: Optional filter to require potential earnings
+      disabled: true
+    - name: requireSeatWhitespace
+      value: ""
+      type: query
+      description: Optional filter to require license whitespace
+      disabled: true
+    - name: requireOpportunityUnits
+      value: ""
+      type: query
+      description: Optional filter to require opportunity units
+      disabled: true
+    - name: usageThresholdFilter
+      value: ""
+      type: query
+      description: Optional filter for usage thresholds
+      disabled: true
+    - name: tenantSegmentFilter
+      value: ""
+      type: query
+      description: Optional filter for tenant segments
+      disabled: true
+    - name: tenantCountryFilter
+      value: ""
+      type: query
+      description: Optional filter for tenant countries/regions
+      disabled: true
+    - name: lXPTenantStateFilter
+      value: ""
+      type: query
+      description: Optional filter for tenant states
+      disabled: true
+    - name: searchTerm
+      value: ""
+      type: query
+      description: Optional search term for filtering results
+      disabled: true
+    - name: eaRenewalDateFilter
+      value: ""
+      type: query
+      description: Optional filter for EA renewal date
+      disabled: true
+    - name: mciEligibilityFilter
+      value: ""
+      type: query
+      description: Optional filter for MCI eligibility
+      disabled: true
+    - name: requireIncentiveEligible
+      value: ""
+      type: query
+      description: Optional filter to require incentive eligibility
+      disabled: true
+    - name: version
+      value: v1.3
+      type: path
+      description: Current API version number
+    - name: opportunityCategoryId
+      value: E3Opportunities
+      type: path
+      description: ID of the opportunity category to retrieve tenant health data for
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 237 - OAP_SOLV_002_M365_getCategoryTenantHealth  
+  [https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#opportunities](https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#opportunities)
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---
+  Tenant health distribution

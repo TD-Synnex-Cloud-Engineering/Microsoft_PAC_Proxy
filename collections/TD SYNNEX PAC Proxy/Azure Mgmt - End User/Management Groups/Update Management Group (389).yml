@@ -1,0 +1,157 @@
+info:
+  name: Update Management Group (389)
+  type: http
+  seq: 2
+
+http:
+  method: PATCH
+  url: "{{azureManagementBaseURI}}//providers/Microsoft.Management/managementGroups/:managementGroupId?api-version=2020-05-01"
+  params:
+    - name: api-version
+      value: 2020-05-01
+      type: query
+    - name: managementGroupId
+      value: TestChild
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \    \"displayName\": \"Updated Display Name - 11172026\",\r
+
+      \    \"parentGroupId\": \"/providers/Microsoft.Management/managementGroups/{{azureManagementCustomerId}}\"\r
+
+      }\r\n"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Update Management Group (389)
+    request:
+      url: "{{azureManagementBaseURI}}//providers/Microsoft.Management/managementGroups/:managementGroupId?api-version=2020-05-01"
+      method: PATCH
+      params:
+        - name: api-version
+          value: 2020-05-01
+          type: query
+        - name: managementGroupId
+          value: TestChild
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \    \"displayName\": \"Updated Display Name - 11172026\",\r
+
+          \    \"parentGroupId\": \"/providers/Microsoft.Management/managementGroups/{{azureManagementCustomerId}}\"\r
+
+          }\r\n"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Tue, 17 Nov 2026 18:36:35 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Content-Length
+          value: "550"
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_PATCH_AM_updateManagementGroup
+        - name: x-request-id
+          value: 46ab4882e51a9d16b99b67660e20023e
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_updateManagementGroup
+        - name: x-proxy-tenant-id
+          value: b81f2fc7-eed4-46e9-a319-b0688174ac27
+        - name: x-proxy-client-id
+          value: bad3955a-511c-4fcf-81b0-ab5689e531b7
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: request-id
+          value: 30e3c22c-0b3c-4101-a4d0-557384c4d91c
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-ba-restapi
+          value: 3.2026.1104.2
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 67d54186-4563-4717-a87c-90e7fc57a2be
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-managementgroups-requests
+          value: "9"
+        - name: x-ms-ratelimit-remaining-tenant-writes
+          value: "199"
+        - name: x-ms-request-id
+          value: eastus2:30e3c22c-0b3c-4101-a4d0-557384c4d91c
+        - name: x-ms-routing-request-id
+          value: EASTUS2:20261117T183635Z:67d54186-4563-4717-a87c-90e7fc57a2be
+        - name: x-msedge-ref
+          value: "Ref A: C27666B7E93444B28E409BD67FD8CC06 Ref B: IAD011092216034 Ref C: 2026-11-17T18:36:29Z"
+        - name: x-gw-log-id
+          value: 01m7ncqnj1e7y1a2vvdekbyq8k
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=69
+        - name: Connection
+          value: Keep-Alive
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 19-1871652-1861158 pNNN RT(1794940589533 52) q(0 0 0 -1) r(56 56) U6
+      body:
+        type: json
+        data: |-
+          {
+            "id": "/providers/Microsoft.Management/managementGroups/TestChild",
+            "type": "Microsoft.Management/managementGroups",
+            "name": "TestChild",
+            "properties": {
+              "tenantId": "b81f2fc7-aaaa-bbbb-a319-b0688174ac27",
+              "displayName": "Updated Display Name - 11172026",
+              "details": {
+                "version": 2,
+                "updatedTime": "2026-11-17T18:36:31.5952513Z",
+                "updatedBy": "b13ae2dd-aaaa-bbbb-89de-5142f8368588",
+                "parent": {
+                  "id": "/providers/Microsoft.Management/managementGroups/b81f2fc7-aaaa-bbbb-a319-b0688174ac27",
+                  "name": "b81f2fc7-aaaa-bbbb-a319-b0688174ac27",
+                  "displayName": "Tenant Root Group"
+                }
+              }
+            }
+          }
+
+docs: |-
+  OID 389 - OAP_SOLV_002_AM_updateManagementGroup
+
+  [Management Groups - Update - REST API (Azure Management Groups) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/managementgroups/management-groups/update?view=rest-managementgroups-2020-05-01&tabs=HTTP)
+
+  ---
+
+  **Supported for XXXX**

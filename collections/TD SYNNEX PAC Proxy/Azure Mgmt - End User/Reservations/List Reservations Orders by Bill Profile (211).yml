@@ -1,0 +1,158 @@
+info:
+  name: List Reservations Orders by Bill Profile (211)
+  type: http
+  seq: 12
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:billingAccountId/billingProfiles/:billingProfileId/reservations?api-version=2024-04-01"
+  params:
+    - name: api-version
+      value: 2024-04-01
+      type: query
+      description: The API version to use for this operation.
+    - name: billingAccountId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+    - name: billingProfileId
+      value: "{{partnerCenterBillProfileId}}"
+      type: path
+  auth:
+    type: bearer
+    token: "{{am_access_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Reservations Orders by Bill Profile (211)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:billingAccountId/billingProfiles/:billingProfileId/reservations?api-version=2024-04-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-04-01
+          type: query
+          description: The API version to use for this operation.
+        - name: billingAccountId
+          value: "{{partnerCenterBillAcctId}}"
+          type: path
+        - name: billingProfileId
+          value: "{{partnerCenterBillProfileId}}"
+          type: path
+    response:
+      status: 500
+      statusText: Internal Server Error
+      headers:
+        - name: Date
+          value: Fri, 02 Oct 2026 15:40:20 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_Reservations_listByBillingProfile
+        - name: x-request-id
+          value: 84dad4e583b141b529d9b49dc97839b5
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_Reservations_listByBillingProfile
+        - name: x-proxy-tenant-id
+          value: b81f2fc7-eed4-46e9-a319-b0688174ac27
+        - name: x-proxy-client-id
+          value: bad3955a-511c-4fcf-81b0-ab5689e531b7
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 2abd106c-cfbc-41ba-961e-1688e77415d2
+        - name: x-ms-failure-cause
+          value: service
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: e41f24b1-fe8c-4300-ade8-240d4f4bf60d
+        - name: x-ms-routing-request-id
+          value: EASTUS:20261002T154020Z:2abd106c-cfbc-41ba-961e-1688e77415d2
+        - name: x-ms-version
+          value: 1.0.3545.2541
+        - name: x-msedge-ref
+          value: "Ref A: F2C5758F2E2C41D595D7623E4DB40CF9 Ref B: BL2AA2011004023 Ref C: 2026-10-02T15:40:19Z"
+        - name: x-gw-log-id
+          value: 01m3ymc15xb8km7v26vze65xsh
+        - name: x-snx-h2c
+          value: "0"
+        - name: Connection
+          value: close
+        - name: Set-Cookie
+          value: NSC_ESNS=032680ee-d064-1abf-9678-00505689683f_3003139675_1019638031_00000000000052745096; Path=/; Expires=Fri, 02-Oct-2026 15:40:35 GMT
+        - name: X-CDN
+          value: Imperva
+        - name: Content-Encoding
+          value: gzip
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Iinfo
+          value: 54-160298781-160222896 pNYN RT(1790955619431 53) q(0 0 0 -1) r(6 7) U16
+      body:
+        type: json
+        data: |-
+          {
+             //Currerntly not functiong in Microsoft's servers
+          }
+
+docs: |-
+  OID 211 - _OAP_SOLV_002_AM_Reservations_listByBillingProfile_
+
+  ---
+
+  [https://learn.microsoft.com/en-us/rest/api/billing/reservations/list-by-billing-profile?view=rest-billing-2024-04-01&amp;tabs=HTTP](https://learn.microsoft.com/en-us/rest/api/billing/reservations/list-by-billing-profile?view=rest-billing-2024-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  **Currently not functioning on Microsoft's servers**
+
+  ---

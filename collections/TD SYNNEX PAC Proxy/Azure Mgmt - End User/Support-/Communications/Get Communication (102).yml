@@ -1,0 +1,63 @@
+info:
+  name: Get Communication (102)
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/Microsoft.Support/supportTickets/:suppoortTicketId/communications/:communicaionName?api-version=2024-04-01"
+  params:
+    - name: api-version
+      value: 2024-04-01
+      type: query
+      description: The API version to use for this operation.
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The ID off the resource subscription
+    - name: suppoortTicketId
+      value: ""
+      type: path
+      description: The support case ticket number
+    - name: communicaionName
+      value: ""
+      type: path
+      description: The name of the communication to retrieve
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Oid 102 - OAP_SOLV_002_AM_Communications_getCommunication
+
+  [Communications - Get - REST API (Azure Support) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/support/communications/get?view=rest-support-2024-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

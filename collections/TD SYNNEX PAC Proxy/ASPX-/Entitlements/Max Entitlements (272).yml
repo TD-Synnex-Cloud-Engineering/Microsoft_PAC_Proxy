@@ -1,0 +1,38 @@
+info:
+  name: Max Entitlements (272)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/partnerTenants/maxEntitlements?tenantIds=e09fe7ba-2840-4126-b83e-6f8622172287"
+  params:
+    - name: tenantIds
+      value: e09fe7ba-2840-4126-b83e-6f8622172287
+      type: query
+    - name: tenantIds
+      value: b81f2fc7-eed4-46e9-a319-b0688174ac27
+      type: query
+      disabled: true
+    - name: version
+      value: v1.5
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 272 - OAP_SOLV_002_M365_listPartnerTenantMaxEntitlements  
+  [https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#entitlements](https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#entitlements)
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---
+  Max entitlement info per tenant (batched by tenantIds)

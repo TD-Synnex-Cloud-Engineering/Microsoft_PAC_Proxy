@@ -1,0 +1,66 @@
+info:
+  name: Update Ticket - Subscription (88) *
+  type: http
+  seq: 5
+
+http:
+  method: PATCH
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/Microsoft.Support/supportTickets/:supportTicketName?api-version=2024-04-01"
+  params:
+    - name: api-version
+      value: 2024-04-01
+      type: query
+      description: The API version to use for this operation.
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The ID off the resource subscription
+    - name: supportTicketName
+      value: ""
+      type: path
+      description: The support case ticket number
+  body:
+    type: json
+    data: "{\r
+
+      \  \"advancedDiagnosticConsent\": \"Yes\"\r
+
+      }"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Oid 88 - OAP_SOLV_002_AM_SupportTickets_updateSupportTicket
+
+  [Support Tickets - Update - REST API (Azure Support) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/support/support-tickets/update?view=rest-support-2024-04-01&tabs=HTTP)
+
+  ---
+
+  **Not supported for resellers and end users**
+
+  ---

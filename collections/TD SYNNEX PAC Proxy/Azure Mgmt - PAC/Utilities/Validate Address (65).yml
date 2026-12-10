@@ -1,0 +1,197 @@
+info:
+  name: Validate Address (65)
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/validateAddress?api-version=2020-05-01"
+  params:
+    - name: api-version
+      value: 2020-05-01
+      type: query
+      description: "The version of the API to be used with the client request. "
+  body:
+    type: json
+    data: "{\r
+
+      \  \"addressLine1\": \"39 Pelham Ridge Drive\",\r
+
+      \  \"city\": \"Greenville\",\r
+
+      \  \"region\": \"SC\",\r
+
+      \  \"postalCode\": \"29615\",\r
+
+      \  \"country\": \"us\"\r
+
+      }"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.value).to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Validate Address (65)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/validateAddress?api-version=2020-05-01"
+      method: POST
+      params:
+        - name: api-version
+          value: 2020-05-01
+          type: query
+          description: "The version of the API to be used with the client request. "
+      body:
+        type: json
+        data: "{\r
+
+          \  \"addressLine1\": \"39 Pelham Ridge Drive\",\r
+
+          \  \"city\": \"Greenville\",\r
+
+          \  \"region\": \"SC\",\r
+
+          \  \"postalCode\": \"29615\",\r
+
+          \  \"country\": \"us\"\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 05 Dec 2025 17:53:39 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_POST_AM_Address_validateAddress
+        - name: x-request-id
+          value: a490c41596469694c0a2789d073f3fa9
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: DENY
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: api-supported-versions
+          value: 2018-11-01-preview, 2019-10-01-preview, 2020-05-01, 2020-11-01-privatepreview, 2022-10-01-privatepreview, 2024-04-01, 2024-08-01-preview
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: cedf8d64-72d6-4f38-b9fa-015187b670ef
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-resource-requests
+          value: "799"
+        - name: x-ms-request-id
+          value: cedf8d64-72d6-4f38-b9fa-015187b670ef
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251205T175339Z:cedf8d64-72d6-4f38-b9fa-015187b670ef
+        - name: x-ms-service-version
+          value: 10.6.3242.1322
+        - name: x-msedge-ref
+          value: "Ref A: C0E47D71390B413A891E38942715AF4F Ref B: BY1AA1072320023 Ref C: 2025-12-05T17:53:38Z"
+        - name: x-rate-limit-limit
+          value: "100"
+        - name: x-rate-limit-remaining
+          value: "99"
+        - name: x-rate-limit-reset
+          value: 2025-12-05T18:53:38.8911311Z
+        - name: x-gw-log-id
+          value: 01kbqtbrt7m16tndvmnfc70a42
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Set-Cookie
+          value: incap_ses_274_3143981=LpZ0DF4I8Cx8N78t/HHNAyMcM2kAAAAA5UQDe9J/SzCGcECbDpiiZQ==; path=/; Domain=.msapi.tdsynnex.com; Secure; SameSite=None
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 18-131963878-131963883 NNNN CT(79 154 0) RT(1764957217305 12) q(0 0 2 0) r(21 21) U6
+      body:
+        type: json
+        data: |-
+          {
+              "status": "Valid",
+              "suggestedAddresses": [
+                  {
+                      "addressLine1": "39 Pelham Ridge Dr",
+                      "city": "Greenville",
+                      "country": "US",
+                      "postalCode": "29615-5939",
+                      "region": "SC"
+                  }
+              ]
+          }
+
+docs: |-
+  OID 65 - _OAP_SOLV_002_AM_Address_validateAddress_
+
+  [Address - Validate - REST API (Azure Billing) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/billing/address/validate?view=rest-billing-2020-05-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

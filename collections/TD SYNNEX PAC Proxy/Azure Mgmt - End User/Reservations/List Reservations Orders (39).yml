@@ -1,0 +1,176 @@
+info:
+  name: List Reservations Orders (39)
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Capacity/reservationOrders?api-version=2022-03-01"
+  params:
+    - name: api-version
+      value: 2022-03-01
+      type: query
+      description: The API version to use for this operation.
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Reservations Orders (39)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Capacity/reservationOrders?api-version=2022-03-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2022-03-01
+          type: query
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 18:25:58 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_listReservationOrders
+        - name: x-request-id
+          value: 5bf7c5ad5262c3673fb28a87b61a3777
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 231fcd12-2799-4cce-84d3-675922a577f4
+        - name: x-ms-request-id
+          value: 231fcd12-2799-4cce-84d3-675922a577f4
+        - name: x-ms-routing-request-id
+          value: WESTUS2:20251204T182558Z:231fcd12-2799-4cce-84d3-675922a577f4
+        - name: x-msedge-ref
+          value: "Ref A: 5F19370EA1EF4E00A86F95A817BB13F8 Ref B: SJC211051205017 Ref C: 2025-12-04T18:25:57Z"
+        - name: x-gw-log-id
+          value: 01kbn9t87r90t551bs74nx5frb
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 12-44969280-44969281 NNNN CT(79 162 0) RT(1764872757177 12) q(0 0 2 -1) r(16 16) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "id": "/providers/microsoft.capacity/reservationOrders/51ee1289-5a18-aaaa-a941-7d3984ec499a",
+                      "type": "Microsoft.Capacity/reservationOrders",
+                      "name": "51ee1289-5a18-aaaa-a941-7d3984ec499a",
+                      "etag": 14,
+                      "properties": {
+                          "displayName": "VM_RI_09-29-2021_16-11",
+                          "requestDateTime": "2021-09-29T20:11:26.5882669Z",
+                          "createdDateTime": "2021-09-29T20:20:53.8297354Z",
+                          "expiryDate": "2022-09-29",
+                          "benefitStartTime": "2021-09-29T20:20:33.5453892Z",
+                          "term": "P1Y",
+                          "provisioningState": "Cancelled",
+                          "reservations": [
+                              {
+                                  "id": "/providers/microsoft.capacity/reservationOrders/51ee1289-5a18-aaaa-a941-7d3984ec499a/reservations/92b0dd46-65bd-aaaa-98cf-a503a2a8be9f"
+                              }
+                          ],
+                          "originalQuantity": 1,
+                          "billingPlan": "Monthly"
+                      }
+                  },
+                  {
+                      "id": "/providers/microsoft.capacity/reservationOrders/ad909aeb-5386-bbbb-a632-cb2545477d50",
+                      "type": "Microsoft.Capacity/reservationOrders",
+                      "name": "ad909aeb-5386-bbbb-a632-cb2545477d50",
+                      "etag": 18,
+                      "properties": {
+                          "displayName": "Reserved_VM_Instance_Standard_F1_US_North_Central_1_Year",
+                          "requestDateTime": "2025-08-20T15:36:00.3329471Z",
+                          "createdDateTime": "2025-08-20T15:37:29.1080121Z",
+                          "expiryDate": "2026-08-20",
+                          "benefitStartTime": "2025-08-20T15:37:07.1708853Z",
+                          "term": "P1Y",
+                          "provisioningState": "Cancelled",
+                          "reservations": [
+                              {
+                                  "id": "/providers/microsoft.capacity/reservationOrders/ad909aeb-5386-bbbb-a632-cb2545477d50/reservations/364f52be-074b-bbbb-9642-de018bfbdd5a"
+                              }
+                          ],
+                          "originalQuantity": 1,
+                          "billingPlan": "Monthly"
+                      }
+                  },
+                  {
+                      .
+                      .
+                      .
+                  }
+              ]
+          }
+
+docs: |-
+  OID 39 - _OAP_SOLV_002_AM_listReservationOrders_
+
+  [Reservation Order - List - REST API (Azure Reserved VM Instances) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/reserved-vm-instances/reservation-order/list?view=rest-reserved-vm-instances-2022-11-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

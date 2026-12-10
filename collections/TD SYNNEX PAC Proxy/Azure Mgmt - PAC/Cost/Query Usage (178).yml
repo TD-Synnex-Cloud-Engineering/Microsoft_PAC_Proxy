@@ -1,0 +1,100 @@
+info:
+  name: Query Usage (178)
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:partnerCenterBillAcctId/customers/:customerId/providers/Microsoft.CostManagement/query?api-version=2025-03-01"
+  params:
+    - name: api-version
+      value: 2025-03-01
+      type: query
+      description: The API version to use for this operation.
+    - name: partnerCenterBillAcctId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+      description: The billing account ID of the TD SYNNEX Partner Center
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+  body:
+    type: json
+    data: "{\r
+
+      \  \"type\": \"Usage\",\r
+
+      \  \"timeframe\": \"TheLastMonth\",\r
+
+      \  \"granularity\": \"Monthly\",\r
+
+      \  \"dataset\": {\r
+
+      \    \"filter\":\r
+
+      \         {\r
+
+      \            \"dimensions\": \r
+
+      \            {\r
+
+      \                \"name\": \"ResourceLocation\",\r
+
+      \                \"operator\": \"In\",\r
+
+      \                \"values\": \r
+
+      \                [\r
+
+      \                    \"East US\",\r
+
+      \                    \"West US\"\r
+
+      \                ]\r
+
+      \            }\r
+
+      \        }\r
+
+      \    }\r
+
+      }"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 178 - _OAP_SOLV_002_AM_costMgmt_queryPartnersUsage_
+
+  [Query - Usage - REST API (Azure Cost Management) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/cost-management/query/usage?view=rest-cost-management-2025-03-01&tabs=HTTP)
+
+  ---
+
+  **IMPORTANT:** Microsoft has severly throttled the use of this endpoint due to the load it puts on their systems. When receiving a 429 (Too Many Request), check the response headers for recommended retry intercal.
+
+  <img src="https://content.pstmn.io/8fc3a96a-9b4b-4b79-96d4-2b72effa9773/aW1hZ2UucG5n" alt="Response%20Header%20Example" width="1118" height="258">

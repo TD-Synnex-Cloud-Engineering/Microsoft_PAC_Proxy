@@ -1,0 +1,176 @@
+info:
+  name: Get Billing Profile (21)
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/customers/:customerId/profiles/billing"
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.id).to.exist;\r
+
+        \    expect(responseData.companyName, \"Missing companyName\").to.exist;\r
+
+        \    expect(responseData.defaultAddress, \"Missing address\").to.be.an('object');\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Billing Profile (21)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/customers/{{azureManagementCustomerId}}/profiles//billing"
+      method: GET
+      params:
+        - name: version
+          value: v1
+          type: path
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 05 Dec 2025 20:51:00 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_PC_getCustomerBillingProfile
+        - name: x-request-id
+          value: 7944a061f3b6ee492d6fe92f97cb1d0d
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: mise-correlation-id
+          value: 05d0716f-83a7-49b0-bcec-a0d6b1028f27
+        - name: ms-correlationid
+          value: da589f10-6e30-4f1c-a689-b26c10ece641
+        - name: ms-requestid
+          value: 4e6394fa-2a6d-4f57-bfb1-8a604358904f
+        - name: request-context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: trace-id
+          value: 01b4f2be8bf6633e3aa223421e63709e
+        - name: x-azure-ref
+          value: 20251205T205059Z-154f7c946658tn76hC1PHX9zrc00000007cg00000000e95t
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-locale
+          value: en-US
+        - name: x-gw-log-id
+          value: 01kbr4gh414atznx8747xt7sp9
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 14-74074024-74078679 NNNN CT(81 81 0) RT(1764967827388 31721) q(0 0 2 -1) r(19 19) U16
+      body:
+        type: json
+        data: |-
+          {
+              "id": "UIAR-UMIE-BG7-PGB",
+              "email": "noreply@tdsynnex.com",
+              "culture": "en-US",
+              "language": "en",
+              "companyName": "TD SYNNEX Cloud Engineering",
+              "defaultAddress": {
+                  "country": "US",
+                  "region": "SC",
+                  "city": "Greenville",
+                  "state": "SC",
+                  "addressLine1": "39 Pelham Ridge Drive",
+                  "postalCode": "29615",
+                  "firstName": "John",
+                  "lastName": "Doe",
+                  "phoneNumber": "864-555-1212"
+              },
+              "links": {
+                  "self": {
+                      "uri": "/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287/profiles/billing",
+                      "method": "GET",
+                      "headers": []
+                  }
+              },
+              "attributes": {
+                  "etag": "UIAR-UMIE-BG7-PGB__1__26",
+                  "objectType": "CustomerBillingProfile"
+              }
+          }
+
+docs: |-
+  Oid 21 - OAP_SOLV_002_PC_getCustomerBillingProfile
+
+  [Get a customer's billing profile - Partner app developer | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/developer/get-all-of-a-customer-s-billing-profiles)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

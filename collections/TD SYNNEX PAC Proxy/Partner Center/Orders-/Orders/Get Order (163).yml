@@ -1,0 +1,226 @@
+info:
+  name: Get Order (163)
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/customers/:customerId/orders/:orderId"
+  params:
+    - name: include_price
+      value: "true"
+      type: query
+      description: Whether to include price in the response.
+      disabled: true
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+    - name: orderId
+      value: "{{orderId}}"
+      type: path
+      description: The order to retrieve
+  auth:
+    type: bearer
+    token: "{{pc_access_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.id).to.exist;\r
+
+        \    expect(responseData.companyName, \"Missing companyName\").to.exist;\r
+
+        \    expect(responseData.defaultAddress, \"Missing address\").to.be.an('object');\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Order (163)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/customers/{{azureManagementCustomerId}}/orders/{{orderId}}"
+      method: GET
+      params:
+        - name: include_price
+          value: "true"
+          type: query
+          description: Whether to include price in the response.
+          disabled: true
+        - name: version
+          value: v1
+          type: path
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Wed, 10 Dec 2025 17:55:08 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_PC_getOrderById
+        - name: x-request-id
+          value: 7c49ba4c8ae8f678363dc946625080ff
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: mise-correlation-id
+          value: a3cd5b0a-41a4-4ead-b988-1d8fc585fcfb
+        - name: ms-correlationid
+          value: 0a5a40af-6674-4c6a-bd2b-7b161f4856d5
+        - name: ms-requestid
+          value: 5eb20e3d-5eca-47d4-9952-0736531fe702
+        - name: request-context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: x-azure-ref
+          value: 20251210T175506Z-185cfcbdf86lzwg5hC1DM14cw8000000111g00000000chke
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-locale
+          value: en-US
+        - name: x-servicefabricrequestid
+          value: e38e2d56-6500-4f51-87d2-bd67dfe90745
+        - name: x-gw-log-id
+          value: 01kc4pe21qbf7n2n9aygdynab1
+        - name: x-snx-h2c
+          value: "0"
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 7-85349344-85349346 NNNN CT(76 152 0) RT(1765389305609 11) q(0 0 2 -1) r(31 31) U16
+      body:
+        type: json
+        data: |-
+          {
+              "id": "2d4b6ed0cc56",
+              "alternateId": "2d4b6ed0cc56",
+              "referenceCustomerId": "e09fe7ba-2840-aaaa-b83e-6f8622172287",
+              "billingCycle": "monthly",
+              "currencyCode": "USD",
+              "currencySymbol": "US$",
+              "lineItems": [
+                  {
+                      "lineItemNumber": 0,
+                      "offerId": "CFQ7TTC0MM8R:001P:CFQ7TTC0LV18",
+                      "subscriptionId": "fafebb76-f656-aaaa-dc0f-35c33617674f",
+                      "termDuration": "P1Y",
+                      "promotionId": "39NFJQT26J7L:0001:084R5MQ9QF2R",
+                      "transactionType": "New",
+                      "friendlyName": "Microsoft 365 Copilot Business",
+                      "quantity": 15,
+                      "partnerIdOnRecord": "6851353",
+                      "additionalPartnerIdsOnRecord": [],
+                      "links": {
+                          "product": {
+                              "uri": "/products/CFQ7TTC0MM8R?country=US",
+                              "method": "GET",
+                              "headers": []
+                          },
+                          "sku": {
+                              "uri": "/products/CFQ7TTC0MM8R/skus/001P?country=US",
+                              "method": "GET",
+                              "headers": []
+                          },
+                          "availability": {
+                              "uri": "/products/CFQ7TTC0MM8R/skus/001P/availabilities/CFQ7TTC0LV18?country=US",
+                              "method": "GET",
+                              "headers": []
+                          }
+                      }
+                  }
+              ],
+              "creationDate": "2025-12-01T21:06:26.0382449Z",
+              "status": "completed",
+              "transactionType": "UserPurchase",
+              "links": {
+                  "self": {
+                      "uri": "/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287/orders/2d4b6ed0cc56",
+                      "method": "GET",
+                      "headers": []
+                  },
+                  "provisioningStatus": {
+                      "uri": "/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287/orders/2d4b6ed0cc56/provisioningstatus",
+                      "method": "GET",
+                      "headers": []
+                  },
+                  "patchOperation": {
+                      "uri": "/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287/orders/2d4b6ed0cc56",
+                      "method": "PATCH",
+                      "headers": []
+                  }
+              },
+              "client": {},
+              "attributes": {
+                  "objectType": "Order"
+              }
+          }
+
+docs: |-
+  Oid 163 - OAP_SOLV_002_PC_getOrderById
+
+  [Manage orders - Get an order by ID - REST API (Partner Center Rest) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/partner-center/manage-orders/get-an-order-by-id)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

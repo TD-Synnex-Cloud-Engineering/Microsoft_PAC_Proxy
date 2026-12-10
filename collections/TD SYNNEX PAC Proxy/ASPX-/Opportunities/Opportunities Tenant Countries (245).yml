@@ -1,0 +1,32 @@
+info:
+  name: Opportunities Tenant Countries (245)
+  type: http
+  seq: 15
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/opportunities/filters/tenantCountries"
+  params:
+    - name: version
+      value: v1.3
+      type: path
+      description: Current API version number
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 245 - OAP_SOLV_002_M365_listOpportunityTenantCountries
+  https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#tenant-countriesregions--current-user-mpn-ids
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---
+  Tenant countries/regions for the current user's MPNs

@@ -1,0 +1,54 @@
+info:
+  name: Update Report (330)~
+  type: http
+  seq: 7
+
+http:
+  method: PUT
+  url: "{{partnerCenterBaseURI}}/insights/:version/mpn/ScheduledReport/:report Id"
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The version for this request
+    - name: report Id
+      value: ""
+      type: path
+      description: ID of the report being modified
+  body:
+    type: json
+    data: "{\r
+
+      \  \"ReportName\": \"string\", //Required - Name to be assigned to the report\r
+
+      \  \"Description\": \"string\", //Not required - Description of the created report\r
+
+      \  \"StartTime\": \"string\", //Not required - Timestamp after which the report generation will begin\r
+
+      \  \"RecurrenceInterval\": 0, //Not required - Frequency at which the report should be generated in hours. Minimum value is 4\r
+
+      \  \"RecurrenceCount\": 0, //Not required - Numbers of report to be generated. Default is indefinite.\r
+
+      \  \"Format\": \"string\", //Not required - File format of the exported file. Default is CSV\r
+
+      \  \"CallbackUrl\": \"string\", //Not required - Https callback URL to be called on report generation\r
+
+      \ \"CallbackMethod\": \"string\" //Not required - Http method to be used for callback\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  **OAP_SOLV_002_PT_Update_report**  
+  [https://learn.microsoft.com/en-us/partner-center/insights/insights-programmatic-analytics-api-update-report](https://learn.microsoft.com/en-us/partner-center/insights/insights-programmatic-analytics-api-update-report)
+
+  ---
+
+  **CURENTLY NOT WORKING**

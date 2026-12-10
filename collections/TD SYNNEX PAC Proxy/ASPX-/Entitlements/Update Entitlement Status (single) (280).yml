@@ -1,0 +1,40 @@
+info:
+  name: Update Entitlement Status (single) (280)
+  type: http
+  seq: 9
+
+http:
+  method: PATCH
+  url: "{{aspxBaseURL}}/abss/:version/api/tenants/:customerTenantId/services/:serviceIds/entitlements"
+  params:
+    - name: version
+      value: v1.3
+      type: path
+      description: Current API version number
+    - name: customerTenantId
+      value: "{{graphCustomerId}}"
+      type: path
+    - name: serviceIds
+      value: "543"
+      type: path
+  auth:
+    type: bearer
+    token: "{{aspxAccessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 280- OAP_SOLV_002_M365_updateTenantServiceEntitlements
+  [https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#entitlements](https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#entitlements)
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---
+  Update all statuses for a service entitlement

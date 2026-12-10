@@ -1,0 +1,183 @@
+info:
+  name: Get Delegated Admin Cust (383) *
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{graphBaseURI}}/:version/tenantRelationships/delegatedAdminCustomers/:relationshipId"
+  params:
+    - name: version
+      value: v1.0
+      type: path
+    - name: relationshipId
+      value: 0000e8d9-252a-40af-9519-ecc05a1234eb
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \  \"displayName\": \"PPTestRelationship\",\r
+
+      \  \"duration\": \"P730D\",\r
+
+      \  \"customer\": {\r
+
+      \    \"tenantId\": \"{{graphCustomerId}}\"\r
+
+      \  },\r
+
+      \  \"accessDetails\": {\r
+
+      \    \"unifiedRoles\": [\r
+
+      \      {\r
+
+      \        \"roleDefinitionId\": \"29232cdf-9323-42fd-ade2-1d097af3e4de\"\r
+
+      \      },\r
+
+      \      {\r
+
+      \        \"roleDefinitionId\": \"3a2c62db-5318-420d-8d74-23affee5d9d5\"\r
+
+      \      }\r
+
+      \    ]\r
+
+      \  },\r
+
+      \  \"autoExtendDuration\": \"P180D\"\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Delegated Admin Cust (383) *
+    request:
+      url: "{{graphBaseURI}}/:version/tenantRelationships/delegatedAdminCustomers/:relationshipId"
+      method: GET
+      params:
+        - name: version
+          value: v1.0
+          type: path
+        - name: relationshipId
+          value: 0000e8d9-252a-40af-9519-ecc05a1234eb
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \  \"displayName\": \"PPTestRelationship\",\r
+
+          \  \"duration\": \"P730D\",\r
+
+          \  \"customer\": {\r
+
+          \    \"tenantId\": \"{{graphCustomerId}}\"\r
+
+          \  },\r
+
+          \  \"accessDetails\": {\r
+
+          \    \"unifiedRoles\": [\r
+
+          \      {\r
+
+          \        \"roleDefinitionId\": \"29232cdf-9323-42fd-ade2-1d097af3e4de\"\r
+
+          \      },\r
+
+          \      {\r
+
+          \        \"roleDefinitionId\": \"3a2c62db-5318-420d-8d74-23affee5d9d5\"\r
+
+          \      }\r
+
+          \    ]\r
+
+          \  },\r
+
+          \  \"autoExtendDuration\": \"P180D\"\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Wed, 28 Oct 2026 17:34:12 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_Graph_listDelegatedadmincustomer
+        - name: x-request-id
+          value: c84aeafc2892b6988c0bdb0ec1149a48
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_Graph_listDelegatedadmincustomer
+        - name: x-proxy-tenant-id
+          value: ff1b2576-d461-4916-97dc-7ada1cd798dc
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: client-request-id
+          value: 84f080ab-4548-4121-8758-51968886d417
+        - name: etag
+          value: W/"JyIwYTAxNDg4Ny0wMDAwLTE5MDAtMDAwMC02M2Q1NzJiNzAwMDAiJw=="
+        - name: odata-version
+          value: "4.0"
+        - name: request-id
+          value: 84f080ab-4548-4121-8758-51968886d417
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: x-ms-ags-diagnostic
+          value: '{"ServerInfo":{"DataCenter":"Canada Central","Slice":"E","Ring":"3","ScaleUnit":"001","RoleInstance":"YT1PEPF00004B42"}}'
+        - name: x-gw-log-id
+          value: 01m61s78af6qc5325d5w05avvg
+        - name: x-snx-h2c
+          value: "0"
+        - name: set-cookie
+          value: NSC_ESNS=197544be-3214-1ae2-9678-00505689683f_2016851488_4159736929_00000000000426561186; Path=/; Expires=Wed, 28-Oct-2026 17:34:27 GMT
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 13-15381799-15381804 PNYN RT(1793208832138 20667) q(0 0 0 -1) r(1 1)
+      body:
+        type: json
+        data: |-
+          {
+            "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#tenantRelationships/delegatedAdminCustomers/$entity",
+            "@odata.etag": "W/\"JyIwYTAxNDg4NyabcdAwLTE5MDAtMDAwMC02M2Q1NzJiNzAwMDAiJw==\"",
+            "id": "0000e8d9-aaaa-40af-9519-ecc05a1234eb",
+            "tenantId": "0000e8d9-aaaa-40af-9519-ecc05a1234eb",
+            "displayName": "END USER CUSTOMER"
+          }
+
+docs: |-
+  OID 383 - OAP_SOLV_002_Graph_listDelegatedadmincustomer
+
+  [Get delegatedAdminCustomer - Microsoft Graph v1.0 | Microsoft Learn](https://learn.microsoft.com/en-us/graph/api/delegatedadmincustomer-get?view=graph-rest-1.0&tabs=http)
+
+  **Not supported for resellers or end users**

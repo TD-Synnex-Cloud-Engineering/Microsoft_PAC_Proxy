@@ -1,0 +1,58 @@
+info:
+  name: Get Savings Plan Order(182)
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.BillingBenefits/savingsPlanOrders/:savingsPlanOrderId?api-version=2022-11-01"
+  params:
+    - name: api-version
+      value: 2022-11-01
+      type: query
+      description: The api-version to be used by the service
+    - name: $expand
+      value: schedule
+      type: query
+      description: May be used to expand the detail information of some properties.
+      disabled: true
+    - name: savingsPlanOrderId
+      value: "{{savingsPlanOrderId}}"
+      type: path
+      description: The order ID of the savings plan order
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Oid 182 - OAP_SOLV_002_AM_SavingsPlan_getSavingsPlanOrder
+
+  [Savings Plan Order - Get - REST API (Azure Billing Benefits) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/billingbenefits/savings-plan-order/get?view=rest-billingbenefits-2022-11-01&tabs=HTTP)
+
+  ---
+
+  **12/5/2025** - RBAC issue with request

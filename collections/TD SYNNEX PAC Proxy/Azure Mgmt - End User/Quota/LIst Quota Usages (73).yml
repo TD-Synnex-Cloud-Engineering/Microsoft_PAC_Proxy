@@ -1,0 +1,184 @@
+info:
+  name: LIst Quota Usages (73)
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/:providerId/locations/:locationId/providers/Microsoft.Quota/usages?api-version=2023-02-01"
+  params:
+    - name: api-version
+      value: 2023-02-01
+      type: query
+      description: The API version to use for this operation.
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The ID of the resoruce subscription
+    - name: providerId
+      value: "{{providerId}}"
+      type: path
+      description: The name of the Microsoft provider
+    - name: locationId
+      value: "{{locationId}}"
+      type: path
+      description: The name of the Azure region
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: LIst Quota Usages (73)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/{{resourceSubscriptionId}}/providers/{{providerId}}/locations/{{locationId}}/providers/Microsoft.Quota/usages?api-version=2023-02-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2023-02-01
+          type: query
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 17:56:41 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_Quota_listUsages
+        - name: x-request-id
+          value: 3cdb402c478727052c39c0c98957d518
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: ms-requestid
+          value: 6TrRuizUoEm0w1k2o0eOkw.0
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 400ac96e-d164-4c48-9334-f49decee189c
+        - name: x-ms-operation-identifier
+          value: tenantId=e09fe7ba-2840-4126-b83e-6f8622172287,objectId=/westus2/252dc668-28c0-4566-b36b-5211441c076f
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 400ac96e-d164-4c48-9334-f49decee189c
+        - name: x-ms-routing-request-id
+          value: WESTUS2:20251204T175641Z:400ac96e-d164-4c48-9334-f49decee189c
+        - name: x-msedge-ref
+          value: "Ref A: D099897CB4EC48FABFE48F81CE86A6D0 Ref B: BY1AA1072317034 Ref C: 2025-12-04T17:56:39Z"
+        - name: x-gw-log-id
+          value: 01kbn84k82nddph6vkwk4db183
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 9-22427102-22427103 NNNN CT(73 151 0) RT(1764870999001 12) q(0 0 2 -1) r(25 25) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "properties": {
+                          "usages": {
+                              "usagesType": "Individual",
+                              "value": 0
+                          },
+                          "name": {
+                              "value": "lowPriorityCores",
+                              "localizedValue": "Total Regional Low-priority vCPUs"
+                          },
+                          "properties": {},
+                          "unit": "Count",
+                          "isQuotaApplicable": true
+                      },
+                      "id": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/providers/Microsoft.Compute/locations/eastus/providers/Microsoft.Quota/usages/lowPriorityCores",
+                      "type": "Microsoft.Quota/Usages",
+                      "name": "lowPriorityCores"
+                  },
+                  {
+                      "properties": {
+                          "usages": {
+                              "usagesType": "Individual",
+                              "value": 0
+                          },
+                          "name": {
+                              "value": "cores",
+                              "localizedValue": "Total Regional vCPUs"
+                          },
+                          "properties": {},
+                          "unit": "Count",
+                          "isQuotaApplicable": true
+                      },
+                      "id": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/providers/Microsoft.Compute/locations/eastus/providers/Microsoft.Quota/usages/cores",
+                      "type": "Microsoft.Quota/Usages",
+                      "name": "cores"
+                  },
+                  {
+                  .
+                  .
+                  .
+                  }
+              ]
+          }
+
+docs: |-
+  OID 73 - _OAP_SOLV_002_AM_Quota_listUsages_
+
+  [Usages - List - REST API (Azure Quota) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/quota/usages/list?view=rest-quota-2023-02-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

@@ -1,0 +1,19 @@
+info:
+  name: Graph - Partner Center*
+  type: folder
+  seq: 3
+
+request:
+  auth:
+    type: bearer
+    token: "{{pac_graph_access_token}}"
+
+docs:
+  content: |-
+    These Graph requests rare made to the Entra ID of the TD SYNNEX Partner Cetner. They are used by ISVs creating portals for TD SYNNEX. They are not usable by resellers or end user customers.
+
+    | Item | Value |
+    | --- | --- |
+    | Base URL | [https://graph.msapi.tdsynnex.com](https://graph.msapi.tdsynnex.com) |
+    | Login Format | [https://login.msapi.tdsynnex.com/{{EUtenantId}}/oauth2/token](https://login.msapi.tdsynnex.com/**%7B%7BtenantId%7D%7D**/oauth2/token) |
+  type: text/markdown

@@ -1,0 +1,179 @@
+info:
+  name: Copilot Usage By Product (227)
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/opportunities/copilot/usageByProductMonthlySnapshot"
+  params:
+    - name: expansionReadyTenantsOnly
+      value: ""
+      type: query
+      disabled: true
+    - name: adoptionReadyTenantsOnly
+      value: ""
+      type: query
+      disabled: true
+    - name: incentiveEligibleTenantsOnly
+      value: ""
+      type: query
+      disabled: true
+    - name: hasPotentialEarningsOnly
+      value: ""
+      type: query
+      disabled: true
+    - name: copilotTargetingScenario
+      value: grow
+      type: query
+      disabled: true
+    - name: version
+      value: v1.3
+      type: path
+      description: Current API version number
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Copilot Usage By Product (227)
+    request:
+      url: "{{aspxBaseURL}}/abss/:version/api/opportunities/copilot/usageByProductMonthlySnapshot"
+      method: GET
+      params:
+        - name: expansionReadyTenantsOnly
+          value: ""
+          type: query
+          disabled: true
+        - name: adoptionReadyTenantsOnly
+          value: ""
+          type: query
+          disabled: true
+        - name: incentiveEligibleTenantsOnly
+          value: ""
+          type: query
+          disabled: true
+        - name: hasPotentialEarningsOnly
+          value: ""
+          type: query
+          disabled: true
+        - name: copilotTargetingScenario
+          value: grow
+          type: query
+          disabled: true
+        - name: version
+          value: v1.3
+          type: path
+          description: Current API version number
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Thu, 03 Sep 2026 14:22:20 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_M365_getCopilotUsageByProductMonthlySnapshot
+        - name: x-request-id
+          value: b8069f53c8f44b384b196453391edcbf
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_M365_getCopilotUsageByProductMonthlySnapshot
+        - name: x-proxy-tenant-id
+          value: ff1b2576-d461-4916-97dc-7ada1cd798dc
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: api-supported-versions
+          value: 1.3,1.4
+        - name: request-context
+          value: appId=cid-v1:36c66925-d330-4de0-b00d-492ef89028e3
+        - name: x-azure-ref
+          value: 20260903T142219Z-185cd67555chgvgvhC1IADs5g80000001m5g000000001hk2
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-gw-log-id
+          value: 01m1ktcc3t78386hcsr07pe436
+        - name: x-snx-h2c
+          value: "0"
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: set-cookie
+          value: ARRAffinitySameSite=6c93468e1f8e8e10b2e9949a0051b58b0158c0bc554bdeec175337574f491c73;Path=/;HttpOnly;SameSite=None;Secure;Domain=fat-prod-app-eastus2-01.azurewebsites.net
+        - name: set-cookie
+          value: NSC_ESNS=03741fef-829b-1a99-9678-00505689683f_3945796138_1693859202_00000000000057100930; Path=/; Expires=Thu, 03-Sep-2026 14:22:35 GMT
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 54-14073022-14137420 pNYN RT(1788444990525 349218) q(0 0 0 -1) r(6 6) U16
+      body:
+        type: json
+        data: |-
+          {
+              "Mar-2026": {
+                  "unlicensedMau": 1536074,
+                  "licensedMau": 264693,
+                  "allMau": 1800767
+              },
+              "Apr-2026": {
+                  "unlicensedMau": 1429506,
+                  "licensedMau": 290270,
+                  "allMau": 1719776
+              },
+              "May-2026": {
+                  "unlicensedMau": 1639005,
+                  "licensedMau": 421340,
+                  "allMau": 2060345
+              },
+              "Jun-2026": {
+                  "unlicensedMau": 1778468,
+                  "licensedMau": 508598,
+                  "allMau": 2287066
+              },
+              "Jul-2026": {
+                  "unlicensedMau": 1819002,
+                  "licensedMau": 576017,
+                  "allMau": 2395019
+              },
+              "Aug-2026": {
+                  "unlicensedMau": 1481469,
+                  "licensedMau": 497604,
+                  "allMau": 1979073
+              },
+              "Feb-2026": {
+                  "unlicensedMau": 1628740,
+                  "licensedMau": 260904,
+                  "allMau": 1889644
+              }
+          }
+
+docs: |-
+  OID 227- OAP_SOLV_002_M365_getCopilotUsageByProductMonthlySnapshot
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---
+
+  Licensed, unlicensed, and all Monthly Active Usage (MAU) monthly snapshot

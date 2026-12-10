@@ -1,0 +1,382 @@
+info:
+  name: List Products (118)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/products?country=US&targetView=AzureReservationsVM"
+  params:
+    - name: country
+      value: US
+      type: query
+      description: Two letter country
+    - name: reservationScope
+      value: AzurePlan
+      type: query
+      description: Exclude for CSP subscriptions
+      disabled: true
+    - name: targetSegment
+      value: commercial
+      type: query
+      description: The optional segment filter.
+      disabled: true
+    - name: targetView
+      value: AzureReservationsVM
+      type: query
+      description: The catalog view being requested.
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.id).to.exist;\r
+
+        \    expect(responseData.companyName, \"Missing companyName\").to.exist;\r
+
+        \    expect(responseData.defaultAddress, \"Missing address\").to.be.an('object');\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Products (118)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/products?country=US&targetView=AzureReservationsVM"
+      method: GET
+      params:
+        - name: country
+          value: US
+          type: query
+          description: Two letter country
+        - name: reservationScope
+          value: AzurePlan
+          type: query
+          description: Exclude for CSP subscriptions
+          disabled: true
+        - name: targetSegment
+          value: commercial
+          type: query
+          description: The optional segment filter.
+          disabled: true
+        - name: targetView
+          value: AzureReservationsVM
+          type: query
+          description: The catalog view being requested.
+        - name: version
+          value: v1
+          type: path
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 08 Dec 2025 19:31:52 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_PC_listProducts
+        - name: x-request-id
+          value: b8fc0ac1136124b08c615c66e42df673
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: mise-correlation-id
+          value: 9c890bd0-438b-4569-9c4c-f824b59cc646
+        - name: ms-correlationid
+          value: 06fe38b0-4c7f-4e50-a6ce-97788ce40267
+        - name: ms-requestid
+          value: b77c9592-c55e-4d7f-86bd-7957e8d808ae
+        - name: request-context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: x-azure-ref
+          value: 20251208T193114Z-r19ff857475p55bzhC1DM14suc0000000ezg0000000014qg
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-gw-log-id
+          value: 01kbzq4ng4aq2yrh15zjvmhcfm
+        - name: x-snx-h2c
+          value: "0"
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 17-152112660-152112662 NNNN CT(78 76 0) RT(1765222274336 10) q(0 0 2 -1) r(380 380) U16
+      body:
+        type: json
+        data: |-
+          {
+              "totalCount": 125,
+              "items": [
+                  {
+                      "id": "DZH318Z09B5Z",
+                      "title": "DCadsv5-series Linux",
+                      "description": "DCadsv5-series Linux",
+                      "productType": {
+                          "id": "Azure",
+                          "displayName": "Azure",
+                          "subType": {
+                              "id": "VirtualMachines",
+                              "displayName": "VirtualMachines"
+                          }
+                      },
+                      "isMicrosoftProduct": true,
+                      "publisherName": "Microsoft",
+                      "links": {
+                          "skus": {
+                              "uri": "/products/DZH318Z09B5Z/skus?country=US",
+                              "method": "GET",
+                              "headers": []
+                          },
+                          "self": {
+                              "uri": "/products/DZH318Z09B5Z?country=US",
+                              "method": "GET",
+                              "headers": []
+                          }
+                      },
+                      "localizedAttributes": [
+                          {
+                              "key": "1Year",
+                              "value": "1 Year"
+                          },
+                          {
+                              "key": "3Years",
+                              "value": "3 Years"
+                          },
+                          {
+                              "key": "51314ac4-8e19-5bf1-afde-04475af23644",
+                              "value": "51314ac4-8e19-5bf1-afde-04475af23644"
+                          },
+                          {
+                              "key": "AE North",
+                              "value": "AE North"
+                          },
+                          {
+                              "key": "AP East",
+                              "value": "AP East"
+                          },
+                          {
+                              "key": "AP Southeast",
+                              "value": "AP Southeast"
+                          },
+                          {
+                              "key": "CH North",
+                              "value": "CH North"
+                          },
+                          {
+                              "key": "Compute",
+                              "value": "Compute"
+                          },
+                          {
+                              "key": "DCadsv5-series Linux",
+                              "value": "DCadsv5-series Linux"
+                          },
+                          {
+                              "key": "DE West Central",
+                              "value": "DE West Central"
+                          },
+                          {
+                              "key": "East US 2 EUAP",
+                              "value": "East US 2 EUAP"
+                          },
+                          {
+                              "key": "EU North",
+                              "value": "EU North"
+                          },
+                          {
+                              "key": "EU West",
+                              "value": "EU West"
+                          },
+                          {
+                              "key": "General purpose",
+                              "value": "General purpose"
+                          },
+                          {
+                              "key": "Global",
+                              "value": "Global"
+                          },
+                          {
+                              "key": "ID Central",
+                              "value": "ID Central"
+                          },
+                          {
+                              "key": "IN Central",
+                              "value": "IN Central"
+                          },
+                          {
+                              "key": "IN Central Jio",
+                              "value": "IN Central Jio"
+                          },
+                          {
+                              "key": "IN West Jio",
+                              "value": "IN West Jio"
+                          },
+                          {
+                              "key": "IT North",
+                              "value": "IT North"
+                          },
+                          {
+                              "key": "JA East",
+                              "value": "JA East"
+                          },
+                          {
+                              "key": "SE Central",
+                              "value": "SE Central"
+                          },
+                          {
+                              "key": "Standard_DC16ads_v5",
+                              "value": "Standard_DC16ads_v5"
+                          },
+                          {
+                              "key": "Standard_DC2ads_v5",
+                              "value": "Standard_DC2ads_v5"
+                          },
+                          {
+                              "key": "Standard_DC32ads_v5",
+                              "value": "Standard_DC32ads_v5"
+                          },
+                          {
+                              "key": "Standard_DC48ads_v5",
+                              "value": "Standard_DC48ads_v5"
+                          },
+                          {
+                              "key": "Standard_DC4ads_v5",
+                              "value": "Standard_DC4ads_v5"
+                          },
+                          {
+                              "key": "Standard_DC64ads_v5",
+                              "value": "Standard_DC64ads_v5"
+                          },
+                          {
+                              "key": "Standard_DC8ads_v5",
+                              "value": "Standard_DC8ads_v5"
+                          },
+                          {
+                              "key": "Standard_DC96ads_v5",
+                              "value": "Standard_DC96ads_v5"
+                          },
+                          {
+                              "key": "UK South",
+                              "value": "UK South"
+                          },
+                          {
+                              "key": "US Central",
+                              "value": "US Central"
+                          },
+                          {
+                              "key": "US East",
+                              "value": "US East"
+                          },
+                          {
+                              "key": "US East 2",
+                              "value": "US East 2"
+                          },
+                          {
+                              "key": "US West",
+                              "value": "US West"
+                          },
+                          {
+                              "key": "Virtual Machines",
+                              "value": "Virtual Machines"
+                          },
+                          {
+                              "key": "Zone 1",
+                              "value": "Zone 1"
+                          },
+                          {
+                              "key": "Zone 2",
+                              "value": "Zone 2"
+                          },
+                          {
+                              "key": "Zone 5",
+                              "value": "Zone 5"
+                          }
+                      ]
+                  },
+                  {
+                      .
+                      .
+                      .
+                  }
+              ],
+              "links": {
+                  "self": {
+                      "uri": "/products?targetView=AzureReservationsVM&market=US",
+                      "method": "GET",
+                      "headers": []
+                  }
+              },
+              "attributes": {
+                  "objectType": "Collection"
+              }
+          }
+
+docs: |-
+  Oid 118 - OAP_SOLV_002_PC_listProducts
+
+  [Manage orders - Get a list of products (by country) - REST API (Partner Center Rest) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/partner-center/manage-orders/get-a-list-of-products(by-country))
+
+  [Get a list of products (by country/region) - Partner app developer | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/developer/get-a-list-of-products)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

@@ -1,0 +1,23 @@
+info:
+  name: Check M365 Opps Export Status (370)~
+  type: http
+  seq: 21
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/exports/status/:exportId"
+  params:
+    - name: version
+      value: v1.5
+      type: path
+    - name: exportId
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

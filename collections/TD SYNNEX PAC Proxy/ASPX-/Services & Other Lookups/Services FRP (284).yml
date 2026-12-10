@@ -1,0 +1,36 @@
+info:
+  name: Services FRP (284)
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/services/frp"
+  params:
+    - name: searchTerm
+      value: ""
+      type: query
+      disabled: true
+    - name: version
+      value: v1.3
+      type: path
+      description: Current API version number
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 284 - OAP_SOLV_002_M365_listServiceFrp
+  [https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#services--other-lookups](https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#services--other-lookups)
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---
+  FRP-implemented services (preferred for dropdowns)

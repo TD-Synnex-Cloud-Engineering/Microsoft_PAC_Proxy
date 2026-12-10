@@ -1,0 +1,23 @@
+info:
+  name: Azure Mgmt - PAC
+  type: folder
+  seq: 5
+
+request:
+  auth:
+    type: bearer
+    token: "{{pac_am_access_token}}"
+
+docs:
+  content: |-
+    Requests that use an access token generated using the **PAC Tenant ID**, not the end user tenant id.
+
+    See: [Azure REST API reference documentation | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/azure/)
+
+    ---
+
+    | Item | Value |
+    | --- | --- |
+    | Base URL | [https://managementazure.msapi.tdsynnex.com](https://managementazure.msapi.tdsynnex.com) |
+    | Login Format | [https://login.msapi.tdsynnex.com/{{PACtenantId}}/oauth2/token](https://login.msapi.tdsynnex.com/**%7B%7BtenantId%7D%7D**/oauth2/token) |
+  type: text/markdown

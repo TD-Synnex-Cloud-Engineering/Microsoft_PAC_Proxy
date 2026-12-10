@@ -1,0 +1,149 @@
+info:
+  name: List Tenants (80)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/tenants?api-version=2024-11-01"
+  params:
+    - name: api-version
+      value: 2024-11-01
+      type: query
+      description: The API version to use for this operation.
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Tenants (80)
+    request:
+      url: "{{azureManagementBaseURI}}/tenants?api-version=2024-11-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-11-01
+          type: query
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 18:00:20 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_Tenants_listTenants
+        - name: x-request-id
+          value: d0887d24eab842215eb2be79a6e87faf
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 9072d1ba-045d-4419-8b9d-af81177fbcde
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 9072d1ba-045d-4419-8b9d-af81177fbcde
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251204T180020Z:9072d1ba-045d-4419-8b9d-af81177fbcde
+        - name: x-msedge-ref
+          value: "Ref A: FFAC2064E77040F7A2BA86B59992E272 Ref B: BY1AA1072320029 Ref C: 2025-12-04T18:00:20Z"
+        - name: x-gw-log-id
+          value: 01kbn8bapy0n60681sd0crdfcf
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 10-33966890-33966891 NNNN CT(72 211 0) RT(1764871219579 13) q(0 0 3 -1) r(9 9) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "id": "/tenants/ff1b2576-d461-aaaa-97dc-7ada1cd798dc",
+                      "tenantId": "ff1b2576-d461-aaaa-97dc-7ada1cd798dc",
+                      "countryCode": "US",
+                      "displayName": "TD SYNNEX US (Stellr)",
+                      "domains": [
+                          "tds.mail.onmicrosoft.com",
+                          "tds.onmicrosoft.com",
+                          "tds.com"
+                      ],
+                      "tenantCategory": "Home",
+                      "defaultDomain": "tds.com",
+                      "tenantType": "AAD",
+                      "tenantBrandingLogoUrl": "https://aadcdn.msftauthimages.net/dbd5a2dd-6jwi1de1hkogv7krfiohuo4cd6zuh8poebrkpavovyq/logintenantbranding/0/bannerlogo?ts=638688566654057912"
+                  },
+                  {
+                      "id": "/tenants/e09fe7ba-2840-4126-aaaa-6f8622172287",
+                      "tenantId": "e09fe7ba-2840-4126-aaa-6f8622172287",
+                      "tenantCategory": "Home"
+                  }
+              ]
+          }
+
+docs: |-
+  Oid 80 - OAP_SOLV_002_AM_Subscriptions_listLocations
+
+  [Tenants - List - REST API (Azure Resource Management) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/resources/tenants/list?view=rest-resources-2022-12-01&tabs=HTTP)
+
+  ---
+
+  **Limted value to end users and resellers as it returns the value from the CSP distributor tenant.**
+
+  ---

@@ -1,0 +1,183 @@
+info:
+  name: Create Trans History Export (300)
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{partnerCenterBaseURI}}/:version/payouts/transactionhistory"
+  params:
+    - name: $filter
+      value: ""
+      type: query
+      description: Optional parameter for creating a export operation
+      disabled: true
+    - name: $filter
+      value: earningAmount ge 2000 and earningAmount le 5000
+      type: query
+      description: Earning amount filter for a export request
+      disabled: true
+    - name: $filter
+      value: earningForDate ge 2023-03-01 and earningForDate le 2023-04-12
+      type: query
+      description: Earning period date filter for a export request
+      disabled: true
+    - name: $filter
+      value: engagementName='Azure CSP motion incentives'
+      type: query
+      description: Engagement name filter for a export request
+      disabled: true
+    - name: $filter
+      value: enrollmentParticipantId=12345
+      type: query
+      description: Enrolled MPN Id filter for a export request
+      disabled: true
+    - name: $filter
+      value: transactionAmount ge 2000 and transactionAmount le 5000
+      type: query
+      description: Transaction amount filter for a export request
+      disabled: true
+    - name: version
+      value: v1.0
+      type: path
+      description: The version for this request
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Create Trans History Export (300)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/payouts/transactionhistory?enrollmentParticipantId=6851353"
+      method: POST
+      params:
+        - name: filter
+          value: ""
+          type: query
+          disabled: true
+        - name: earningAmount
+          value: ""
+          type: query
+          description: Earning amount filter for a export request
+          disabled: true
+        - name: earningForDate
+          value: ""
+          type: query
+          description: Earning period date filter for a export request
+          disabled: true
+        - name: engagementName
+          value: ""
+          type: query
+          description: Engagement name filter for a export request
+          disabled: true
+        - name: enrollmentParticipantId
+          value: "6851353"
+          type: query
+          description: Enrolled MPN Id filter for a export request
+        - name: transactionAmount
+          value: ""
+          type: query
+          description: Transaction amount filter for a export request
+          disabled: true
+        - name: version
+          value: v1.0
+          type: path
+          description: The version for this request
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Wed, 30 Sep 2026 15:41:39 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_POST_PT_Create_Trans_History_Export
+        - name: x-request-id
+          value: 2b2b11b765bca00914b967ba403741a9
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_PT_Create_Trans_History_Export
+        - name: x-proxy-tenant-id
+          value: common
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: ms-cv
+          value: cNO8qUZaI0uTFI16.0
+        - name: request-context
+          value: appId=cid-v1:74eb61e5-e926-46f2-a45e-0d219c205abb
+        - name: request-id
+          value: 5f469b24-c50c-4ebc-b032-9cd743207cce
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-assemblyversion
+          value: 1.0.0.0
+        - name: x-azure-ref
+          value: 20260930T154133Z-16d5c7f4dffxlcjnhC1IADgcan0000001bbg000000008xg0
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-server
+          value: PROD-wn0mdwk00083S
+        - name: x-gw-log-id
+          value: 01m3sfmtn5bt4y15jkqccmgd8a
+        - name: x-snx-h2c
+          value: "0"
+        - name: Set-Cookie
+          value: x-ms-routing-name=self; path=/; HttpOnly; Domain=appservice-exreportsvc-prod-scus.azurewebsites.net; Max-Age=3600; Secure; SameSite=None
+        - name: Keep-Alive
+          value: timeout=5, max=76
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: Content-Encoding
+          value: gzip
+        - name: X-Iinfo
+          value: 48-116604540-116592932 pNYN RT(1790782892633 50) q(0 0 0 -1) r(72 72) U6
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "requestId": "b64e87c8-ea92-4dc4-a193-fa636010a314",
+                      "requestDateTime": "2026-09-30T15:41:39.5326555Z",
+                      "processingStartDateTime": null,
+                      "requestPath": "/api/v1.0/export/earnings/saverequest",
+                      "requestQueryString": "",
+                      "blobLocation": null,
+                      "status": "Queued",
+                      "fileFormat": "csv",
+                      "templateName": "Earnings-Default"
+                  }
+              ],
+              "nextLink": null,
+              "totalCount": 1
+          }
+
+docs: |-
+  **OAP_SOLV_002_PT_Create_Trans_History_Export**
+
+  [https://learn.microsoft.com/en-us/rest/api/partner-center/partner-payouts/create-a-new-transaction-history-export-request](https://learn.microsoft.com/en-us/rest/api/partner-center/partner-payouts/create-a-new-transaction-history-export-request)
+
+  ---

@@ -1,0 +1,307 @@
+info:
+  name: Get Entitlements (20)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/customers/:customerId/entitlements"
+  params:
+    - name: entitlementType
+      value: software
+      type: query
+      description: |
+        reservedinstance, software, unknown, virtual_machine_reserved_instance
+      disabled: true
+    - name: showExpiry
+      value: "false"
+      type: query
+      description: Flag to show expiry date for each asset.
+      disabled: true
+    - name: version
+      value: v1
+      type: path
+      description: The version for this request
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.totalCount,\"No item count\").is.gte(0);\r
+
+        \    expect(responseData.items,\"Items is missing\").to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });\r
+
+        var template = `\r
+
+        <style type=\"text/css\">\r
+
+        \    .tftable {font-size:14px;color:#333333;width:100%;border-width: 1px;border-color: #87ceeb;border-collapse: collapse;}\r
+
+        \    .tftable th {font-size:18px;background-color:#87ceeb;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;text-align:left;}\r
+
+        \    .tftable tr {background-color:#ffffff;}\r
+
+        \    .tftable td {font-size:14px;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;}\r
+
+        \    .tftable tr:hover {background-color:#e0ffff;}\r
+
+        </style>\r
+
+        \r
+
+        <table class=\"tftable\" border=\"1\">\r
+
+        \    <tr>\r
+
+        \        <th>Total Count</th>\r
+
+        \    </tr>\r
+
+        \    <tr>\r
+
+        \        <td>{{response.totalCount}}</td>\r
+
+        \    </tr>\r
+
+        </table>\r
+
+        `;\r
+
+        \r
+
+        function constructVisualizerPayload() {\r
+
+        \    return {response: res.getBody()};\r
+
+        }\r
+
+        \r
+
+        bru.visualize(\"html\", {\r
+
+        \    template: template,\r
+
+        \    data: constructVisualizerPayload()\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Entitlements (20)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/customers/{{azureManagementCustomerId}}/entitlements"
+      method: GET
+      params:
+        - name: entitlementType
+          value: software
+          type: query
+          description: |
+            reservedinstance, software, unknown, virtual_machine_reserved_instance
+          disabled: true
+        - name: showExpiry
+          value: "false"
+          type: query
+          description: Flag to show expiry date for each asset.
+          disabled: true
+        - name: version
+          value: ""
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Wed, 03 Dec 2025 18:17:39 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_PC_listCustomerEntitlements
+        - name: x-request-id
+          value: fb5b7daccaf1f75506d8cb023df61358
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: mise-correlation-id
+          value: 84c4fd57-809d-4c7e-a8da-d0c7d0152869
+        - name: ms-correlationid
+          value: 51bc08cd-98c5-4be7-bc15-503f8814e2dc
+        - name: ms-requestid
+          value: ec82ff10-1873-401f-8961-cc729ba5b707
+        - name: request-context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-azure-ref
+          value: 20251203T181736Z-168b684ff598q4nfhC1SJCdegs0000001kr00000000038q4
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-locale
+          value: en-US
+        - name: x-gw-log-id
+          value: 01kbjpy64r7tsbktcyf0es94zs
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 10-29997320-29997321 NNNY CT(78 166 0) RT(1764785854096 11) q(0 0 0 -1) r(56 56) U16
+      body:
+        type: json
+        data: |-
+          {
+              "totalCount": 3,
+              "items": [
+                  {
+                      "includedEntitlements": [
+                          {
+                              "includedEntitlements": [],
+                              "referenceOrder": {
+                                  "id": "415trIfGFctU1jklGPmoTo-owdC7FvPw1",
+                                  "lineItemId": "0",
+                                  "alternateId": "af26e6c91779"
+                              },
+                              "productId": "DG7GMGF0DWLJ",
+                              "quantity": 1,
+                              "entitledArtifacts": [],
+                              "skuId": "0002",
+                              "entitlementType": "software"
+                          }
+                      ],
+                      "referenceOrder": {
+                          "id": "415trIfGFctU1jklGPmoTo-owdC7FvPw1",
+                          "lineItemId": "0",
+                          "alternateId": "af26e6c91779"
+                      },
+                      "productId": "DG7GMGF0F4LR",
+                      "quantity": 1,
+                      "entitledArtifacts": [],
+                      "skuId": "0002",
+                      "entitlementType": "software"
+                  },
+                  {
+                      "includedEntitlements": [
+                          {
+                              "includedEntitlements": [],
+                              "referenceOrder": {
+                                  "id": "587d7fb2b5f6",
+                                  "lineItemId": "0",
+                                  "alternateId": "587d7fb2b5f6"
+                              },
+                              "productId": "DF77X4D43RKT",
+                              "quantity": 1,
+                              "entitledArtifacts": [],
+                              "skuId": "48F5",
+                              "entitlementType": "software"
+                          }
+                      ],
+                      "referenceOrder": {
+                          "id": "587d7cc2b5f6",
+                          "lineItemId": "0",
+                          "alternateId": "587d7cc2b5f6"
+                      },
+                      "productId": "DG7GMGF0D8H4",
+                      "quantity": 1,
+                      "entitledArtifacts": [],
+                      "skuId": "0002",
+                      "entitlementType": "software"
+                  },
+                  {
+                      "includedEntitlements": [
+                          {
+                              "includedEntitlements": [],
+                              "referenceOrder": {
+                                  "id": "62b07a0bd1a2",
+                                  "lineItemId": "0",
+                                  "alternateId": "62b07a0bd1a2"
+                              },
+                              "productId": "DF77X4D43RKT",
+                              "quantity": 9,
+                              "entitledArtifacts": [],
+                              "skuId": "48F5",
+                              "entitlementType": "software"
+                          }
+                      ],
+                      "referenceOrder": {
+                          "id": "62b07a0bd1a2",
+                          "lineItemId": "0",
+                          "alternateId": "62b07a0bd1a2"
+                      },
+                      "productId": "DG7GMGF0D8H4",
+                      "quantity": 9,
+                      "entitledArtifacts": [],
+                      "skuId": "0002",
+                      "entitlementType": "software"
+                  }
+              ],
+              "attributes": {
+                  "objectType": "Collection"
+              }
+          }
+
+docs: |-
+  OID 20 - _OAP_SOLV_002_PC_listCustomerEntitlements_
+
+  [Manage customer accounts - Get Entitlements - REST API (Partner Center Rest) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/partner-center/manage-customer-accounts/get-entitlements)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

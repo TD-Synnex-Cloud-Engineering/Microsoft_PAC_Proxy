@@ -1,0 +1,583 @@
+info:
+  name: Copilot Opportunities (220)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/opportunities/copilot?page=5&pageSize=50&tenantCountryFilter=United States"
+  params:
+    - name: page
+      value: "5"
+      type: query
+    - name: pageSize
+      value: "50"
+      type: query
+    - name: tenantCountryFilter
+      value: United States
+      type: query
+    - name: adoptionStatusFilter
+      value: ""
+      type: query
+      disabled: true
+    - name: adoptionBlockerFilter
+      value: ""
+      type: query
+      disabled: true
+    - name: adoptionReadyOpportunityFilter
+      value: ""
+      type: query
+      disabled: true
+    - name: expansionReadyOpportunityFilter
+      value: ""
+      type: query
+      disabled: true
+    - name: copilotTargetingScenarios
+      value: ""
+      type: query
+      disabled: true
+    - name: mciFilter
+      value: ""
+      type: query
+      disabled: true
+    - name: cporClaimFilter
+      value: ""
+      type: query
+      disabled: true
+    - name: tenantSegmentFilter
+      value: ""
+      type: query
+      disabled: true
+    - name: eaRenewalDateFilter
+      value: ""
+      type: query
+      disabled: true
+    - name: expansionReadyTenantsOnly
+      value: ""
+      type: query
+      disabled: true
+    - name: adoptionReadyTenantsOnly
+      value: "true"
+      type: query
+      disabled: true
+    - name: incentiveEligibleTenantsOnly
+      value: "true"
+      type: query
+      disabled: true
+    - name: hasPotentialEarningsOnly
+      value: ""
+      type: query
+      disabled: true
+    - name: hasCopilotLicenses
+      value: ""
+      type: query
+      disabled: true
+    - name: mciWorkshopNameFilter
+      value: ""
+      type: query
+      disabled: true
+    - name: isCpor
+      value: ""
+      type: query
+      disabled: true
+    - name: isCsp
+      value: ""
+      type: query
+      disabled: true
+    - name: searchTerm
+      value: ""
+      type: query
+      disabled: true
+    - name: sortColumn
+      value: ""
+      type: query
+      disabled: true
+    - name: sortDirection
+      value: ""
+      type: query
+      disabled: true
+    - name: version
+      value: v1.5
+      type: path
+      description: Current API version number
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Copilot Opportunities (220)
+    request:
+      url: "{{aspxBaseURL}}/abss/:version/api/opportunities/copilot?page=5&pageSize=50&tenantCountryFilter=United States"
+      method: GET
+      params:
+        - name: page
+          value: "5"
+          type: query
+        - name: pageSize
+          value: "50"
+          type: query
+        - name: tenantCountryFilter
+          value: United States
+          type: query
+        - name: adoptionStatusFilter
+          value: ""
+          type: query
+          disabled: true
+        - name: adoptionBlockerFilter
+          value: ""
+          type: query
+          disabled: true
+        - name: adoptionReadyOpportunityFilter
+          value: ""
+          type: query
+          disabled: true
+        - name: expansionReadyOpportunityFilter
+          value: ""
+          type: query
+          disabled: true
+        - name: copilotTargetingScenarios
+          value: ""
+          type: query
+          disabled: true
+        - name: mciFilter
+          value: ""
+          type: query
+          disabled: true
+        - name: cporClaimFilter
+          value: ""
+          type: query
+          disabled: true
+        - name: tenantSegmentFilter
+          value: ""
+          type: query
+          disabled: true
+        - name: eaRenewalDateFilter
+          value: ""
+          type: query
+          disabled: true
+        - name: expansionReadyTenantsOnly
+          value: ""
+          type: query
+          disabled: true
+        - name: adoptionReadyTenantsOnly
+          value: "true"
+          type: query
+          disabled: true
+        - name: incentiveEligibleTenantsOnly
+          value: "true"
+          type: query
+          disabled: true
+        - name: hasPotentialEarningsOnly
+          value: ""
+          type: query
+          disabled: true
+        - name: hasCopilotLicenses
+          value: ""
+          type: query
+          disabled: true
+        - name: mciWorkshopNameFilter
+          value: ""
+          type: query
+          disabled: true
+        - name: isCpor
+          value: ""
+          type: query
+          disabled: true
+        - name: isCsp
+          value: ""
+          type: query
+          disabled: true
+        - name: searchTerm
+          value: ""
+          type: query
+          disabled: true
+        - name: sortColumn
+          value: ""
+          type: query
+          disabled: true
+        - name: sortDirection
+          value: ""
+          type: query
+          disabled: true
+        - name: version
+          value: v1.3
+          type: path
+          description: Current API version number
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Thu, 03 Sep 2026 14:19:28 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_M365_listCopilotOpportunities
+        - name: x-request-id
+          value: a4731a244127556794c024700a05d3e8
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_M365_listCopilotOpportunities
+        - name: x-proxy-tenant-id
+          value: ff1b2576-d461-4916-97dc-7ada1cd798dc
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: api-supported-versions
+          value: 1.3,1.4
+        - name: request-context
+          value: appId=cid-v1:36c66925-d330-4de0-b00d-492ef89028e3
+        - name: x-azure-ref
+          value: 20260903T141927Z-185cd67555c252hghC1IAD564n0000001md0000000009ehb
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-gw-log-id
+          value: 01m1kt73e4bs0ejpwp1rdn3bez
+        - name: x-snx-h2c
+          value: "0"
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: set-cookie
+          value: ARRAffinitySameSite=6c93468e1f8e8e10b2e9949a0051b58b0158c0bc554bdeec175337574f491c73;Path=/;HttpOnly;SameSite=None;Secure;Domain=fat-prod-app-eastus2-01.azurewebsites.net
+        - name: set-cookie
+          value: NSC_ESNS=0367e13d-81f0-1a99-9678-00505689683f_3600955522_1499728191_00000000000057027526; Path=/; Expires=Thu, 03-Sep-2026 14:19:43 GMT
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 54-14073022-14108577 NNYN CT(88 64 0) RT(1788444990525 176338) q(0 0 1 -1) r(17 17) U16
+      body:
+        type: json
+        data: |-
+          {
+              "count": 21551,
+              "hasMore": true,
+              "items": [
+                  {
+                      "tpid": 12345,
+                      "customerName": "MATTCO",
+                      "customerRenewalDate": null,
+                      "tenantId": "25f315b2-aaaa-41b7-a948-52e204630a13",
+                      "tenantName": "My Company",
+                      "tenantCountryRegion": "United States",
+                      "tenantHostName": "example.com",
+                      "tenantSubsegment": "Enterprise",
+                      "tenantParentSegment": "Enterprise",
+                      "licensedMau": 74,
+                      "pau": 76,
+                      "utilizationPercent": 97,
+                      "freeMau": 178,
+                      "allMau": 252,
+                      "coworkMau": null,
+                      "freeToPaidWhitespace": 102,
+                      "adoptionReadyOpportunity": "Medium",
+                      "expansionReadyOpportunity": "Medium",
+                      "eligibleMciEngagements": 0,
+                      "claimStatus": "NotClaimed",
+                      "potentialEarnings": null,
+                      "startingHwm": null,
+                      "priorHwm": null,
+                      "opportunityUnits": null,
+                      "ratePerUnit": null,
+                      "maxCompUnits": null,
+                      "adoptionStatus": "Starting",
+                      "mciPotentialEarnings": null,
+                      "cporPotentialEarnings": null,
+                      "retentionReasons": "The tenant has an average usage on M365 or Security workloads. 12% of users within the tenant have a high likelihood to become engaged.",
+                      "growthReasons": "Account has over 80% of Teams monthly usage from Meetings. M365 Copilot can automate meeting recaps and capture next steps. \nAccount has over 100 Copilot Chat monthly users. M365 Copilot's in-app integration helps users save time. \nAccount has M365 Copilot license requests in the last 30 days, indicating user-driven interest and readiness for license expansion. ",
+                      "cporClaimId": null,
+                      "advancedDeploymentGuideName": null,
+                      "advancedDeploymentGuideLink": null,
+                      "workloadMau": {
+                          "teams": 26,
+                          "outlook": 252,
+                          "word": 17,
+                          "excel": 32,
+                          "powerpoint": 14,
+                          "engage": null,
+                          "onenote": 7,
+                          "sales": null
+                      },
+                      "claimWorkloadLink": "https://go.microsoft.com/fwlink/?linkid=000000",
+                      "claimedByOthers": false,
+                      "resourceName": "Copilot - Licensing",
+                      "resourceLink": "https://aka.ms/PGIM365Copilot",
+                      "extensibility": {
+                          "agentsAllUp": {
+                              "total": 1,
+                              "licensed": 0,
+                              "unlicensed": 1
+                          },
+                          "agentsCopilotChat": {
+                              "total": 1,
+                              "licensed": 0,
+                              "unlicensed": 1
+                          },
+                          "agentsConnectors": {
+                              "total": 0,
+                              "licensed": 0,
+                              "unlicensed": 1
+                          },
+                          "agentsPlugin": {
+                              "total": 0,
+                              "licensed": 0,
+                              "unlicensed": 0
+                          },
+                          "agentsCustom": {
+                              "total": 0,
+                              "licensed": 0,
+                              "unlicensed": 0
+                          }
+                      },
+                      "copilotTargetingScenario": "Monetize",
+                      "copilotEligibleAllUpSeats": 1592,
+                      "m365CopilotAllUpPenetration": 0.05,
+                      "chatPenetration": 0.11,
+                      "m365CopilotAllUpWhitespace": 1516,
+                      "chatWhitespace": 1423,
+                      "isCpor": false,
+                      "isCsp": true,
+                      "isUpor": false,
+                      "isCharityOffer": false,
+                      "workshops": [],
+                      "associationType": "CSP Tier 1(Distributor)",
+                      "largestSeatCspRenewal": "2027-06-02T00:00:00",
+                      "channelType": null,
+                      "resellerName": "Reseller Company",
+                      "resellerId": 000000,
+                      "expiringCspRenewalDate": "2027-06-02T00:00:00",
+                      "partnerName": "SYNNEX Corporation, US, Fremont",
+                      "mpnId": 1540401,
+                      "tier1PartnerId": 1540401,
+                      "tier1PartnerName": "TD SYNNEX Corporation",
+                      "partnerOneId": null,
+                      "cspTransactedLicenses": null,
+                      "cspTransactedLicensesPercent": null,
+                      "customerSubSegment": "Strategic - Commercial",
+                      "industryVertical": "Discrete Manufacturing",
+                      "dataSecurityHealth": "Healthy",
+                      "dataSecurityMaturity": "Limited - Healthy",
+                      "dataSecurityWorkshops": null,
+                      "dataSecurityLicensing": "Limited",
+                      "utilizationMip": 78250,
+                      "utilizationIrm": 200550,
+                      "activeCspPromos": "Active (3)",
+                      "cspPromotionName": "10% off Microsoft 365 E7 annual subscription, 10-9,999 licenses || 15% off Microsoft 365 E7 annual subscription, 100-9,999 licenses || 15% off Microsoft 365 E7 triennial subscription, 300-9,999 licenses",
+                      "dominantSkuGroup": "ME3",
+                      "e7TargetingScenario": "ME3 High Agent Intensity",
+                      "hasE7TargetingScenario": true,
+                      "agentIntensity": "High",
+                      "m365CopilotPenetration": 0.03,
+                      "entraSuitePenetration": "Not Penetrated",
+                      "subScenario": "ME3 alone",
+                      "eaHeroOffer": null,
+                      "eaFallback": null,
+                      "cspHeroOffer": null,
+                      "cspFallback": null,
+                      "dataSecurityRecommendation": "Drive security upsell to unlock advanced data security features to protect against risks",
+                      "usersUsageLimit": null,
+                      "licenseRequest": null,
+                      "freeUsersUsageLimit": null,
+                      "freeChatPenetration": 11,
+                      "selfServePurchase": null,
+                      "frontierEnabledStatus": "Partially Enabled",
+                      "isFrontierEnabledStatusHealthy": true,
+                      "windowsTaskbarPinStatus": "Disabled",
+                      "isWindowsTaskbarPinStatusHealthy": false,
+                      "webGroundingEnabledRatio": 100,
+                      "isWebGroundingEnabledRatioHealthy": true,
+                      "blocked1PAgentsCount": 0,
+                      "isBlocked1PAgentsCountHealthy": true,
+                      "copilotChannelReadinessDesktopWindowsRatio": 99,
+                      "isCopilotChannelReadinessDesktopWindowsRatioHealthy": true,
+                      "copilotAppStatus": "Unblocked",
+                      "isCopilotAppStatusHealthy": true,
+                      "teamsTranscriptionEnabledRatio": null,
+                      "isTeamsTranscriptionEnabledRatioHealthy": null,
+                      "isConsumptionBillingEnabled": null,
+                      "isConsumptionBillingEnabledHealthy": null,
+                      "isConnectorEnabled": null,
+                      "isConnectorEnabledHealthy": null,
+                      "adminSettingsRecommendation": "View Settings"
+                  },
+                  .
+                  .
+                  .        
+                  {
+                      "tpid": 56789,
+                      "customerName": "DaveCo",
+                      "customerRenewalDate": null,
+                      "tenantId": "4bf06c93-aaaa-45e0-8efe-71e5d4002f58",
+                      "tenantName": "Woodworker",
+                      "tenantCountryRegion": "United States",
+                      "tenantHostName": "woodworker.com",
+                      "tenantSubsegment": "SME&C SMB",
+                      "tenantParentSegment": "SME&C SMB",
+                      "licensedMau": 36,
+                      "pau": 33,
+                      "utilizationPercent": 100,
+                      "freeMau": 232,
+                      "allMau": 268,
+                      "coworkMau": 3,
+                      "freeToPaidWhitespace": 199,
+                      "adoptionReadyOpportunity": "Medium",
+                      "expansionReadyOpportunity": "High",
+                      "eligibleMciEngagements": 0,
+                      "claimStatus": "NotClaimed",
+                      "potentialEarnings": null,
+                      "startingHwm": null,
+                      "priorHwm": null,
+                      "opportunityUnits": null,
+                      "ratePerUnit": null,
+                      "maxCompUnits": null,
+                      "adoptionStatus": "Healthy",
+                      "mciPotentialEarnings": null,
+                      "cporPotentialEarnings": null,
+                      "retentionReasons": "The tenant has a number of scheduled meetings of 1,507, and Teams usage days of 713. 15% of users within the tenant have a high likelihood to become engaged.",
+                      "growthReasons": "This customer could save time on their daily tasks and improve collaboration by leveraging Copilot. | Also, more than 70% of this customer's users actively join Teams meetings. Copilot has the ability to automate important tasks like meeting recaps and capturing next steps. | This customer would benefit from additional Copilot for Microsoft 365 licenses to further improve and boost productivity. | More than 90% of this customer's Copilot for Microsoft 365 licenses have been assigned.",
+                      "cporClaimId": null,
+                      "advancedDeploymentGuideName": null,
+                      "advancedDeploymentGuideLink": null,
+                      "workloadMau": {
+                          "teams": 52,
+                          "outlook": 294,
+                          "word": 50,
+                          "excel": 42,
+                          "powerpoint": 9,
+                          "engage": null,
+                          "onenote": 2,
+                          "sales": null
+                      },
+                      "claimWorkloadLink": "https://go.microsoft.com/fwlink/?linkid=000000",
+                      "claimedByOthers": false,
+                      "resourceName": "Copilot - Licensing",
+                      "resourceLink": "https://aka.ms/PGIM365Copilot",
+                      "extensibility": {
+                          "agentsAllUp": {
+                              "total": 37,
+                              "licensed": 0,
+                              "unlicensed": 37
+                          },
+                          "agentsCopilotChat": {
+                              "total": 37,
+                              "licensed": 0,
+                              "unlicensed": 37
+                          },
+                          "agentsConnectors": {
+                              "total": 0,
+                              "licensed": 0,
+                              "unlicensed": 37
+                          },
+                          "agentsPlugin": {
+                              "total": 0,
+                              "licensed": 0,
+                              "unlicensed": 0
+                          },
+                          "agentsCustom": {
+                              "total": 0,
+                              "licensed": 0,
+                              "unlicensed": 0
+                          }
+                      },
+                      "copilotTargetingScenario": "Monetize",
+                      "copilotEligibleAllUpSeats": 1331,
+                      "m365CopilotAllUpPenetration": 0.02,
+                      "chatPenetration": 0.16,
+                      "m365CopilotAllUpWhitespace": 1298,
+                      "chatWhitespace": 1116,
+                      "isCpor": false,
+                      "isCsp": true,
+                      "isUpor": false,
+                      "isCharityOffer": false,
+                      "workshops": [],
+                      "associationType": "CSP Tier 1(Distributor)",
+                      "largestSeatCspRenewal": "2027-07-12T00:00:00",
+                      "channelType": null,
+                      "resellerName": "Reseller Name",
+                      "resellerId": 111111,
+                      "expiringCspRenewalDate": "2026-09-12T00:00:00",
+                      "partnerName": "SYNNEX Corporation, US, Fremont",
+                      "mpnId": 1540401,
+                      "tier1PartnerId": 1540401,
+                      "tier1PartnerName": "TD SYNNEX Corporation",
+                      "partnerOneId": null,
+                      "cspTransactedLicenses": null,
+                      "cspTransactedLicensesPercent": null,
+                      "customerSubSegment": "SME&C - SMB Commercial",
+                      "industryVertical": "Other Professional Services",
+                      "dataSecurityHealth": "Healthy",
+                      "dataSecurityMaturity": "Limited - Healthy",
+                      "dataSecurityWorkshops": null,
+                      "dataSecurityLicensing": "Limited",
+                      "utilizationMip": 0,
+                      "utilizationIrm": 650,
+                      "activeCspPromos": "Active (3)",
+                      "cspPromotionName": "10% off Microsoft 365 E7 annual subscription, 10-9,999 licenses || 15% off Microsoft 365 E7 annual subscription, 100-9,999 licenses || 15% off Microsoft 365 E7 triennial subscription, 300-9,999 licenses",
+                      "dominantSkuGroup": "ME3",
+                      "e7TargetingScenario": null,
+                      "hasE7TargetingScenario": false,
+                      "agentIntensity": "Low",
+                      "m365CopilotPenetration": 0.01,
+                      "entraSuitePenetration": "Not Penetrated",
+                      "subScenario": "",
+                      "eaHeroOffer": null,
+                      "eaFallback": null,
+                      "cspHeroOffer": null,
+                      "cspFallback": null,
+                      "dataSecurityRecommendation": "Drive security upsell to unlock advanced data security features to protect against risks",
+                      "usersUsageLimit": 65,
+                      "licenseRequest": null,
+                      "freeUsersUsageLimit": 28,
+                      "freeChatPenetration": 17,
+                      "selfServePurchase": null,
+                      "frontierEnabledStatus": "Disabled",
+                      "isFrontierEnabledStatusHealthy": false,
+                      "windowsTaskbarPinStatus": "Disabled",
+                      "isWindowsTaskbarPinStatusHealthy": false,
+                      "webGroundingEnabledRatio": 100,
+                      "isWebGroundingEnabledRatioHealthy": true,
+                      "blocked1PAgentsCount": 0,
+                      "isBlocked1PAgentsCountHealthy": true,
+                      "copilotChannelReadinessDesktopWindowsRatio": 100,
+                      "isCopilotChannelReadinessDesktopWindowsRatioHealthy": true,
+                      "copilotAppStatus": "Unblocked",
+                      "isCopilotAppStatusHealthy": true,
+                      "teamsTranscriptionEnabledRatio": null,
+                      "isTeamsTranscriptionEnabledRatioHealthy": null,
+                      "isConsumptionBillingEnabled": null,
+                      "isConsumptionBillingEnabledHealthy": null,
+                      "isConnectorEnabled": null,
+                      "isConnectorEnabledHealthy": null,
+                      "adminSettingsRecommendation": "1 Recommendation"
+                  }
+              ]
+          }
+
+docs: |-
+  OID 220 - OAP_SOLV_002_M365_listCopilotOpportunities
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---
+
+  Paged Copilot opportunities (filters/sort)

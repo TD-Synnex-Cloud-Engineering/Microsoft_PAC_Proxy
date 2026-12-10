@@ -1,0 +1,228 @@
+info:
+  name: List users (3)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{graphBaseURI}}/:version/users?top=5"
+  headers:
+    - name: ConsistencyLevel
+      value: eventual
+      disabled: true
+  params:
+    - name: count
+      value: "true"
+      type: query
+      description: Returns the total count of matching resources.
+      disabled: true
+    - name: expand
+      value: ""
+      type: query
+      description: "Returns related resources.\t"
+      disabled: true
+    - name: filter
+      value: startswith(givenName,'David')
+      type: query
+      description: Filters results
+      disabled: true
+    - name: orderby
+      value: displayName desc
+      type: query
+      description: Orders the results
+      disabled: true
+    - name: search
+      value: '"displayName:Fl"'
+      type: query
+      description: Returns results based on search criteria.
+      disabled: true
+    - name: select
+      value: givenName, surname
+      type: query
+      description: Filters the properties
+      disabled: true
+    - name: top
+      value: "5"
+      type: query
+      description: "Sets the page size of results.\t"
+    - name: version
+      value: v1.0
+      type: path
+      description: The API version to use for this operation.
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.value).to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List users (3)
+    request:
+      url: "{{graphBaseURI}}/:version/users?top=1"
+      method: GET
+      headers:
+        - name: ConsistencyLevel
+          value: eventual
+          disabled: true
+      params:
+        - name: count
+          value: "true"
+          type: query
+          description: Returns the total count of matching resources.
+          disabled: true
+        - name: expand
+          value: ""
+          type: query
+          description: "Returns related resources.\t"
+          disabled: true
+        - name: filter
+          value: startswith(givenName,'David')
+          type: query
+          description: Filters results
+          disabled: true
+        - name: orderby
+          value: displayName desc
+          type: query
+          description: Orders the results
+          disabled: true
+        - name: search
+          value: '"displayName:Fl"'
+          type: query
+          description: Returns results based on search criteria.
+          disabled: true
+        - name: select
+          value: givenName, surname
+          type: query
+          description: Filters the properties
+          disabled: true
+        - name: top
+          value: "1"
+          type: query
+          description: "Sets the page size of results.\t"
+        - name: version
+          value: v1.0
+          type: path
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Wed, 03 Dec 2025 18:40:24 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_Graph_listUsers
+        - name: x-request-id
+          value: 108bab3b9f3e6478467f6cfbf2b6182d
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: client-request-id
+          value: 492cccd7-15c2-4110-8ffb-2d8d94ac901a
+        - name: odata-version
+          value: "4.0"
+        - name: request-id
+          value: 492cccd7-15c2-4110-8ffb-2d8d94ac901a
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-ms-ags-diagnostic
+          value: '{"ServerInfo":{"DataCenter":"West US","Slice":"E","Ring":"4","ScaleUnit":"001","RoleInstance":"BY1PEPF00022149"}}'
+        - name: x-ms-resource-unit
+          value: "1"
+        - name: x-gw-log-id
+          value: 01kbjr7yd48d0m5vms0h5b628k
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 8-21957906-21957907 NNNN CT(81 160 0) RT(1764787222616 13) q(0 0 3 -1) r(21 21) U16
+      body:
+        type: json
+        data: |-
+          {
+              "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users",
+              "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$top=1&$skiptoken=RFNwdAIAAQAAABo6YWFAc254Y3NwLm9ubWljcm9zb2Z0LmNvbSlVc2VyXzE5MWQ4Y2UxLWQ0OTEtNGNhMS1iYTkyLTA2MDliMjVkNGUyNLkAAAAAAAAAAAAA",
+              "value": [
+                  {
+                      "businessPhones": [],
+                      "displayName": "John Doe",
+                      "givenName": "John",
+                      "jobTitle": "Azure Engineer",
+                      "mail": "noreply@tds.onmicrosoft.com",
+                      "mobilePhone": "864-555-1212"",
+                      "officeLocation": "Greenville"",
+                      "preferredLanguage": null,
+                      "surname": "Doe"",
+                      "userPrincipalName": "noreply@tds.onmicrosoft.com",
+                      "id": "191d8ce1-d491-aaaa-ba92-0609b25d4e24"
+                  }
+              ]
+          }
+
+docs: |-
+  OID 3 - _OAP_SOLV_002_Graph_listUsers_
+
+  [List users - Microsoft Graph v1.0 | Microsoft Learn](https://learn.microsoft.com/en-us/graph/api/user-list?view=graph-rest-1.0&tabs=http)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

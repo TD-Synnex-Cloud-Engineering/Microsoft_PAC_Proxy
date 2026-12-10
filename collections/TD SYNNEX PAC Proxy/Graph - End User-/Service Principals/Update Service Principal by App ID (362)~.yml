@@ -1,0 +1,39 @@
+info:
+  name: Update Service Principal by App ID (362)~
+  type: http
+  seq: 4
+
+http:
+  method: PATCH
+  url: "{{graphBaseURI}}/:version/servicePrincipals/:servicePrincipalId"
+  params:
+    - name: version
+      value: v1.0
+      type: path
+    - name: servicePrincipalId
+      value: "{{servicePrincipalId}}"
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \    \"appRoleAssignmentRequired\": true\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  **OID 362 - OAP_SOLV_002_Graph_updateServicePrincipalByAppId**
+
+  [Update service principal - Microsoft Graph v1.0 | Microsoft Learn](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-update?view=graph-rest-1.0&tabs=http)
+
+  ---
+
+  **Supported for XXXX**

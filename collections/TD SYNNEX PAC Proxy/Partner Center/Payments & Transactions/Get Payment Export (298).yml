@@ -1,0 +1,119 @@
+info:
+  name: Get Payment Export (298)
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/payouts/payments/:paymentsRequestId"
+  params:
+    - name: version
+      value: v1.0
+      type: path
+      description: The version for this request
+    - name: paymentsRequestId
+      value: 126d8144-d0d0-494d-a508-168ef98751f0
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Payment Export (298)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/payouts/payments/:paymentsRequestId?fifoo"
+      method: GET
+      params:
+        - name: fifoo
+          value: ""
+          type: query
+        - name: version
+          value: v1.0
+          type: path
+          description: The version for this request
+        - name: paymentsRequestId
+          value: 126d8144-d0d0-494d-a508-168ef98751f0
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Wed, 30 Sep 2026 14:52:00 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_PT_Get_Payment_Export
+        - name: x-request-id
+          value: 6be40a67e83fcfb9afdaadb76df14af3
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_PT_Get_Payment_Export
+        - name: x-proxy-tenant-id
+          value: common
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: ms-cv
+          value: Ue9YmoBx40uFJAz+.0
+        - name: request-context
+          value: appId=cid-v1:74eb61e5-e926-46f2-a45e-0d219c205abb
+        - name: request-id
+          value: 12995a1e-1e61-43b2-b850-34fdf1e0f3e2
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-assemblyversion
+          value: 1.0.0.0
+        - name: x-azure-ref
+          value: 20260930T145156Z-r19f9f9b6d7kjhq7hC1IAD17bn0000001byg00000002srqu
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-server
+          value: PROD-wn1mdwk000AEI
+        - name: x-gw-log-id
+          value: 01m3scszvhx3evxd1ejkmre56a
+        - name: x-snx-h2c
+          value: "0"
+        - name: Set-Cookie
+          value: x-ms-routing-name=self; path=/; HttpOnly; Domain=appservice-exreportsvc-prod-scus.azurewebsites.net; Max-Age=3600; Secure; SameSite=None
+        - name: Set-Cookie
+          value: NSC_ESNS=01234aaa-2210-1abd-9678-00505689683f_2175978845_0242520086_00000000000018974075; Path=/; Expires=Wed, 30-Sep-2026 14:52:15 GMT
+        - name: Keep-Alive
+          value: timeout=5, max=95
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: Content-Encoding
+          value: gzip
+        - name: X-Iinfo
+          value: 38-64974612-64972945 pNYy RT(1790779916053 60) q(0 0 0 -1) r(45 45) U16
+      body:
+        type: json
+        data: ""
+
+docs: |-
+  **OAP_SOLV_002_PT_Get_Payment_Export**
+
+  [https://learn.microsoft.com/en-us/rest/api/partner-center/partner-payouts/get-payments-export-request-by-id](https://learn.microsoft.com/en-us/rest/api/partner-center/partner-payouts/get-payments-export-request-by-id)
+
+  ---

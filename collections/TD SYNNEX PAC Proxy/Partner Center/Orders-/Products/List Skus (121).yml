@@ -1,0 +1,254 @@
+info:
+  name: List Skus (121)
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/products/:productId/skus?country=US"
+  params:
+    - name: country
+      value: US
+      type: query
+      description: Two letter country
+    - name: reservationScope
+      value: AzurePlan
+      type: query
+      description: Exclude for CSP subscriptions
+      disabled: true
+    - name: targetSegment
+      value: commercial
+      type: query
+      description: commercial, education, government, nonprofit
+      disabled: true
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+    - name: productId
+      value: "{{productId}}"
+      type: path
+      description: The product iD for which the SKUs are needed
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.id).to.exist;\r
+
+        \    expect(responseData.companyName, \"Missing companyName\").to.exist;\r
+
+        \    expect(responseData.defaultAddress, \"Missing address\").to.be.an('object');\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Skus (121)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/products/{{productId}}/skus?country=US"
+      method: GET
+      params:
+        - name: country
+          value: US
+          type: query
+          description: Two letter country
+        - name: reservationScope
+          value: AzurePlan
+          type: query
+          description: Exclude for CSP subscriptions
+          disabled: true
+        - name: targetSegment
+          value: commercial
+          type: query
+          description: commercial, education, government, nonprofit
+          disabled: true
+        - name: version
+          value: v1
+          type: path
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Wed, 10 Dec 2025 17:43:45 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_PC_listSkus
+        - name: x-request-id
+          value: 80051b5eb44563fd8a6c7c056d2777b4
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: mise-correlation-id
+          value: 575d4584-4efe-493e-8bff-780a02569c51
+        - name: ms-correlationid
+          value: f1b8880d-9092-45f4-ac3a-d8eaa58ea89b
+        - name: ms-requestid
+          value: 9ae1d892-9ed4-44b5-91ca-ec7eab60557c
+        - name: request-context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: x-azure-ref
+          value: 20251210T174345Z-154f7c946652bsdjhC1PHXt6ag0000000he000000000c4qh
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-gw-log-id
+          value: 01kc4ns956q2m97bstzdzrm9j9
+        - name: x-snx-h2c
+          value: "0"
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 9-34464594-34465762 NNNN CT(71 73 0) RT(1765388603312 21508) q(0 0 1 -1) r(11 11) U16
+      body:
+        type: json
+        data: |-
+          {
+              "totalCount": 50,
+              "items": [
+                  {
+                      "id": "000F",
+                      "productId": "DZH318Z0F7GX",
+                      "title": "Reserved VM Instance, Standard_ND96isrf_H100_v5, SE Central, 5 Years",
+                      "description": "Reserved VM Instance, Standard_ND96isrf_H100_v5, SE Central, 5 Years",
+                      "minimumQuantity": 1,
+                      "maximumQuantity": 2147483647,
+                      "isTrial": false,
+                      "supportedBillingCycles": [
+                          "one_time",
+                          "monthly"
+                      ],
+                      "purchasePrerequisites": [
+                          "AzureSubscriptionRegistration",
+                          "InventoryCheck",
+                          "MicrosoftCloudAgreement"
+                      ],
+                      "inventoryVariables": [
+                          "CustomerId",
+                          "AzureSubscriptionId",
+                          "ArmRegionName"
+                      ],
+                      "provisioningVariables": [
+                          "Scope",
+                          "SubscriptionId",
+                          "Duration"
+                      ],
+                      "actions": [
+                          "Refund"
+                      ],
+                      "dynamicAttributes": {
+                          "isMicrosoftProduct": true,
+                          "armSkuName": "Standard_ND96isrf_H100_v5",
+                          "armRegionName": "swedencentral",
+                          "region": "SE Central",
+                          "acu": "",
+                          "category": "General purpose",
+                          "cores": "96",
+                          "diskSize": "28000 Gb",
+                          "duration": "5Years",
+                          "feature": "Default",
+                          "groupName": "Virtual Machines Ndsrf H100 V5-Series Linux",
+                          "ram": "1900",
+                          "reservationsAutofitGroup": "Virtual Machines Ndsrf H100 V5-Series Linux",
+                          "reservationsAutofitRatio": "106.56",
+                          "skuDisplayName": "ND96isrfH100v5",
+                          "vCpu": "96"
+                      },
+                      "links": {
+                          "availabilities": {
+                              "uri": "/products/DZH318Z0F7GX/skus/000F/availabilities?country=US",
+                              "method": "GET",
+                              "headers": []
+                          },
+                          "self": {
+                              "uri": "/products/DZH318Z0F7GX/skus/000F?country=US",
+                              "method": "GET",
+                              "headers": []
+                          }
+                      }
+                  },
+                  {
+                      .
+                      .
+                      .
+                  }
+              ],
+              "links": {
+                  "self": {
+                      "uri": "/products/DZH318Z0F7GX/skus?country=US",
+                      "method": "GET",
+                      "headers": []
+                  }
+              },
+              "attributes": {
+                  "objectType": "Collection"
+              }
+          }
+
+docs: |-
+  Oid 121 - OAP_SOLV_002_PC_listSkus
+
+  [Manage orders - Get a list of Skus (by country) - REST API (Partner Center Rest) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/partner-center/manage-orders/get-a-list-of-skus(by-country))
+
+  [Get a list of SKUs for a product (by country/region) - Partner app developer | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/developer/get-a-list-of-skus-for-a-product)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

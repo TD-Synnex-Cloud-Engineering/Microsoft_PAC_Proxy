@@ -1,0 +1,315 @@
+info:
+  name: List Charges Billing Acct (15)*
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:partnerCenterBillAcctId/providers/Microsoft.Consumption/charges?api-version=2021-10-01"
+  params:
+    - name: api-version
+      value: 2021-10-01
+      type: query
+      description: The API version to use for this operation.
+    - name: apply
+      value: properties/customerId
+      type: query
+      description: "May be used to group charges for billingAccount "
+      disabled: true
+    - name: filter
+      value: ""
+      type: query
+      description: May be used to filter charges
+      disabled: true
+    - name: startDate
+      value: 2025-01-01
+      type: query
+      description: Start date
+      disabled: true
+    - name: endDate
+      value: 2025-12-31
+      type: query
+      description: End date
+      disabled: true
+    - name: partnerCenterBillAcctId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+      description: The TD SYNNEX billing account ID for the PAC
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.value).to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Charges Billing Acct (15)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/{{partnerCenterBillAcctId}}/providers/Microsoft.Consumption/charges?api-version=2021-10-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2021-10-01
+          type: query
+          description: The API version to use for this operation.
+        - name: apply
+          value: properties/customerId
+          type: query
+          description: "May be used to group charges for billingAccount "
+          disabled: true
+        - name: filter
+          value: ""
+          type: query
+          description: May be used to filter charges
+          disabled: true
+        - name: startDate
+          value: 2025-01-01
+          type: query
+          description: Start date
+          disabled: true
+        - name: endDate
+          value: 2025-12-31
+          type: query
+          description: End date
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 08 Dec 2025 17:51:27 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_listChangesForBillingAccount
+        - name: x-request-id
+          value: f72c8d4c3074c09865170aafe0808fef
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: session-id
+          value: 7107d8a8-8b71-4212-9394-f99ad75901b2
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-client-request-id
+          value: 8e7f9c73-f321-4551-b5c6-ec9a988082e3
+        - name: x-ms-correlation-id
+          value: 47a47f33-395f-457e-bdf4-761afddca39f
+        - name: x-ms-correlation-request-id
+          value: ce5d7ac1-60f1-4dd4-9e22-daf9ca035f45
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-armcharges-retry-after
+          value: "60"
+        - name: x-ms-ratelimit-armcharges_f1ededed-c840-4f24-9dcc-e91f75551bb04fb93974-a809-4f13-b0ff-2cafed7ff63d_2018-09-30-retry-after
+          value: "60"
+        - name: x-ms-ratelimit-remaining-armcharges-requests
+          value: "118"
+        - name: x-ms-ratelimit-remaining-armcharges_f1ededed-c840-4f24-9dcc-e91f75551bb04fb93974-a809-4f13-b0ff-2cafed7ff63d_2018-09-30-requests
+          value: "19"
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "250"
+        - name: x-ms-request-id
+          value: 026fc2e5-4531-4c9f-b245-d8ca6f344b72
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251208T175127Z:ce5d7ac1-60f1-4dd4-9e22-daf9ca035f45
+        - name: x-msedge-ref
+          value: "Ref A: 4E1890C4E58F403E82998E80A4A9817A Ref B: BY1AA1072319060 Ref C: 2025-12-08T17:51:14Z"
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-gw-log-id
+          value: 01kbzhdhgtad59qq91eb495tf2
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 13-111019418-111019420 NNNN CT(78 163 0) RT(1765216273619 14) q(0 0 2 -1) r(139 139) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "kind": "modern",
+                      "id": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/providers/Microsoft.Consumption/charges/3A67CF1B5C9381D195FF5CF5E2B84B7340A47E245FC9AEA39EADCE557B841DC5",
+                      "name": "3A67CF1B5C9381D195FF5CF5E2B84B7340A47E245FC9AEA39EADCE557B841DC5",
+                      "type": "Microsoft.Consumption/charges",
+                      "eTag": null,
+                      "properties": {
+                          "isInvoiced": false,
+                          "billingPeriodId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-4f24-aaaa-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/providers/Microsoft.Billing/billingPeriods/202512",
+                          "usageStart": "2025-12-01",
+                          "usageEnd": "2025-12-31",
+                          "azureCharges": {
+                              "currency": "USD",
+                              "value": 0
+                          },
+                          "chargesBilledSeparately": {
+                              "currency": "USD",
+                              "value": 2084.868087073234453762651
+                          },
+                          "marketplaceCharges": {
+                              "currency": "USD",
+                              "value": 284.97003696528600006599
+                          },
+                          "billingAccountId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-4f24-aaaa-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30",
+                          "billingProfileId": null,
+                          "invoiceSectionId": null
+                      }
+                  },
+                  {
+                      "kind": "modern",
+                      "id": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-4f24-aaaa-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/providers/Microsoft.Consumption/charges/BCC6FAF9033B7E5B4195265209F03F588BEC85F2FDA98FC4251D41DD06CC15DC",
+                      "name": "BCC6FAF9033B7E5B4195265209F03F588BEC85F2FDA98FC4251D41DD06CC15DC",
+                      "type": "Microsoft.Consumption/charges",
+                      "eTag": null,
+                      "properties": {
+                          "isInvoiced": true,
+                          "billingPeriodId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-4f24-aaaa-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/providers/Microsoft.Billing/billingPeriods/202512",
+                          "usageStart": "2025-12-01",
+                          "usageEnd": "2025-12-31",
+                          "azureCharges": {
+                              "currency": "USD",
+                              "value": 0
+                          },
+                          "chargesBilledSeparately": {
+                              "currency": "USD",
+                              "value": -36.4499999999980813
+                          },
+                          "marketplaceCharges": {
+                              "currency": "USD",
+                              "value": 0
+                          },
+                          "billingAccountId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-4f24-aaaa-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30",
+                          "billingProfileId": null,
+                          "invoiceSectionId": null
+                      }
+                  },
+                  {
+                      "kind": "modern",
+                      "id": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-4f24-aaaa-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/providers/Microsoft.Consumption/charges/FCCE265BF5DC74BD1404FD4464BB5DEFDC741865ADC4E5C9EF55F6948FE1F43E",
+                      "name": "FCCE265BF5DC74BD1404FD4464BB5DEFDC741865ADC4E5C9EF55F6948FE1F43E",
+                      "type": "Microsoft.Consumption/charges",
+                      "eTag": null,
+                      "properties": {
+                          "isInvoiced": false,
+                          "billingPeriodId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-4f24-aaaa-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/providers/Microsoft.Billing/billingPeriods/202511",
+                          "usageStart": "2025-11-01",
+                          "usageEnd": "2025-11-30",
+                          "azureCharges": {
+                              "currency": "USD",
+                              "value": 0
+                          },
+                          "chargesBilledSeparately": {
+                              "currency": "USD",
+                              "value": 2406.498994613415298330241
+                          },
+                          "marketplaceCharges": {
+                              "currency": "USD",
+                              "value": 51.00201338302600008218102
+                          },
+                          "billingAccountId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-4f24-aaaa-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30",
+                          "billingProfileId": null,
+                          "invoiceSectionId": null
+                      }
+                  },
+                  {
+                      "kind": "modern",
+                      "id": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-4f24-aaaa-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/providers/Microsoft.Consumption/charges/6C80A23844CEFE076332F1B34930108003ED31FEF370E7B2F1B71D458FFAFD20",
+                      "name": "6C80A23844CEFE076332F1B34930108003ED31FEF370E7B2F1B71D458FFAFD20",
+                      "type": "Microsoft.Consumption/charges",
+                      "eTag": null,
+                      "properties": {
+                          "isInvoiced": true,
+                          "billingPeriodId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-4f24-aaaa-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/providers/Microsoft.Billing/billingPeriods/202511",
+                          "usageStart": "2025-11-01",
+                          "usageEnd": "2025-11-30",
+                          "azureCharges": {
+                              "currency": "USD",
+                              "value": 0
+                          },
+                          "chargesBilledSeparately": {
+                              "currency": "USD",
+                              "value": 241.67999999986197898
+                          },
+                          "marketplaceCharges": {
+                              "currency": "USD",
+                              "value": 163.35
+                          },
+                          "billingAccountId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-4f24-aaaa-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30",
+                          "billingProfileId": null,
+                          "invoiceSectionId": null
+                      }
+                  }
+              ]
+          }
+
+docs: |-
+  Oid 15 - OAP_SOLV_002_AM_listChangesForBilling
+
+  [Charges - List - REST API (Azure Consumption) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/consumption/charges/list?view=rest-consumption-2024-08-01&tabs=HTTP)
+
+  ---
+
+  **TD SYNNEX only - Not supported for resellers or end users**
+
+  ---

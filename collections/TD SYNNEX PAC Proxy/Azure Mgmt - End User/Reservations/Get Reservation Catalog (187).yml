@@ -1,0 +1,467 @@
+info:
+  name: Get Reservation Catalog (187)
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/Microsoft.Capacity/catalogs?api-version=2022-11-01&location=eastus"
+  params:
+    - name: api-version
+      value: 2022-11-01
+      type: query
+      description: |
+        The API version to use for this operation.
+    - name: $filter
+      value: resourceType eq 'VirtualMachines'
+      type: query
+      description: May be used to filter by Catalog properties
+      disabled: true
+    - name: $skip
+      value: ""
+      type: query
+      description: The number of reservations to skip from the list before returning results
+      disabled: true
+    - name: $take
+      value: "5"
+      type: query
+      description: To number of reservations to return.
+      disabled: true
+    - name: location
+      value: eastus
+      type: query
+      description: Filters the skus based on the location specified in this parameter. This can be an Azure region or global
+    - name: offerId
+      value: ""
+      type: query
+      description: Offer id used to get the third party products
+      disabled: true
+    - name: planId
+      value: ""
+      type: query
+      description: Plan id used to get the third party products
+      disabled: true
+    - name: publisherId
+      value: ""
+      type: query
+      description: Publisher id used to get the third party products
+      disabled: true
+    - name: reservedResourceType
+      value: VirtualMachine
+      type: query
+      description: The type of the resource for which the skus should be provided.
+      disabled: true
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The ID of the resoruce subscription
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Reservation Catalog (187)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/{{resourceSubscriptionId}}/providers/Microsoft.Capacity/catalogs?api-version=2022-11-01&location=eastus"
+      method: GET
+      params:
+        - name: api-version
+          value: 2022-11-01
+          type: query
+          description: |+
+            Supported version.
+
+        - name: $filter
+          value: resourceType eq 'VirtualMachines'
+          type: query
+          description: May be used to filter by Catalog properties
+          disabled: true
+        - name: $skip
+          value: ""
+          type: query
+          description: The number of reservations to skip from the list before returning results
+          disabled: true
+        - name: $take
+          value: "5"
+          type: query
+          description: To number of reservations to return.
+          disabled: true
+        - name: location
+          value: eastus
+          type: query
+          description: Filters the skus based on the location specified in this parameter. This can be an Azure region or global
+        - name: offerId
+          value: ""
+          type: query
+          description: Offer id used to get the third party products
+          disabled: true
+        - name: planId
+          value: ""
+          type: query
+          description: Plan id used to get the third party products
+          disabled: true
+        - name: publisherId
+          value: ""
+          type: query
+          description: Publisher id used to get the third party products
+          disabled: true
+        - name: reservedResourceType
+          value: VirtualMachine
+          type: query
+          description: The type of the resource for which the skus should be provided.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 18:16:22 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_getReservationCatalogs
+        - name: x-request-id
+          value: 085ce9e96f1a68e409ae99b96a6b718c
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: c22cdc57-7f91-459f-b52e-4a9dde5d8d39
+        - name: x-ms-operation-identifier
+          value: tenantId=e09fe7ba-2840-4126-b83e-6f8622172287,objectId=/westcentralus/f789a9ed-7557-49f5-9950-9b78ef486482
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 7381e905-ffde-4c20-9046-3501b48f4be4
+        - name: x-ms-routing-request-id
+          value: WESTCENTRALUS:20251204T181622Z:c22cdc57-7f91-459f-b52e-4a9dde5d8d39
+        - name: x-ms-version
+          value: 1.0.3243.1669
+        - name: x-msedge-ref
+          value: "Ref A: B1930C641C9F4681A19285EB5AA94DF2 Ref B: BY1AA1072318023 Ref C: 2025-12-04T18:16:21Z"
+        - name: x-gw-log-id
+          value: 01kbn98n41brcw6ym5dj7fwfqg
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 6-13066266-13067468 NNNY CT(77 77 0) RT(1764872147112 33685) q(0 0 0 -1) r(21 21) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "resourceType": "virtualMachines",
+                      "name": "Standard_A1_v2",
+                      "terms": [
+                          "P1Y",
+                          "P3Y",
+                          "P5Y"
+                      ],
+                      "locations": [
+                          "eastus"
+                      ],
+                      "billingPlans": {
+                          "p1Y": [
+                              "Upfront",
+                              "Monthly"
+                          ]
+                      },
+                      "msrp": {
+                          "p1Y": {
+                              "currencyCode": "USD",
+                              "amount": 222
+                          }
+                      },
+                      "skuProperties": [
+                          {
+                              "name": "Cores",
+                              "value": "1"
+                          },
+                          {
+                              "name": "RAM",
+                              "value": "2"
+                          },
+                          {
+                              "name": "ReservationsAutofitGroup",
+                              "value": "Av2 Series"
+                          },
+                          {
+                              "name": "ReservationSwappableArmSkuName",
+                              "value": ""
+                          },
+                          {
+                              "name": "vCpu",
+                              "value": "1"
+                          },
+                          {
+                              "name": "ReservationsAutofitRatio",
+                              "value": "1"
+                          },
+                          {
+                              "name": "ProductShortName",
+                              "value": "Av2 Series VM"
+                          },
+                          {
+                              "name": "ProductTitle",
+                              "value": "Virtual Machines Av2 Series"
+                          },
+                          {
+                              "name": "SkuName",
+                              "value": "A1 v2"
+                          },
+                          {
+                              "name": "MeterId",
+                              "value": "f9c45122-2ec1-432c-92d3-32d7bb5de82a"
+                          },
+                          {
+                              "name": "MeterType",
+                              "value": "1 Compute Hour"
+                          },
+                          {
+                              "name": "SkuDisplayName",
+                              "value": "A1 v2"
+                          },
+                          {
+                              "name": "billingPlans",
+                              "value": "[\"Upfront\",\"Monthly\"]"
+                          },
+                          {
+                              "name": "ProductId",
+                              "value": "DZH318Z0BPRJ"
+                          }
+                      ],
+                      "restrictions": [
+                          {
+                              "type": "Term",
+                              "values": [
+                                  "P3Y"
+                              ],
+                              "reasonCode": "NotAvailableForSubscription"
+                          },
+                          {
+                              "type": "Term",
+                              "values": [
+                                  "P5Y"
+                              ],
+                              "reasonCode": "NotAvailableForSubscription"
+                          },
+                          {
+                              "type": "Term",
+                              "values": [
+                                  "P1M"
+                              ],
+                              "reasonCode": "NotAvailableForSubscription"
+                          },
+                          {
+                              "type": "Term",
+                              "values": [
+                                  "P2Y"
+                              ],
+                              "reasonCode": "NotAvailableForSubscription"
+                          },
+                          {
+                              "type": "Term",
+                              "values": [
+                                  "P4Y"
+                              ],
+                              "reasonCode": "NotAvailableForSubscription"
+                          }
+                      ]
+                  },
+                  {
+                      "resourceType": "virtualMachines",
+                      "name": "Standard_A2m_v2",
+                      "terms": [
+                          "P1Y",
+                          "P3Y",
+                          "P5Y"
+                      ],
+                      "locations": [
+                          "eastus"
+                      ],
+                      "billingPlans": {
+                          "p1Y": [
+                              "Upfront",
+                              "Monthly"
+                          ]
+                      },
+                      "msrp": {
+                          "p1Y": {
+                              "currencyCode": "USD",
+                              "amount": 613
+                          }
+                      },
+                      "skuProperties": [
+                          {
+                              "name": "Cores",
+                              "value": "2"
+                          },
+                          {
+                              "name": "RAM",
+                              "value": "16"
+                          },
+                          {
+                              "name": "ReservationsAutofitGroup",
+                              "value": "Av2 Series High Memory"
+                          },
+                          {
+                              "name": "ReservationSwappableArmSkuName",
+                              "value": ""
+                          },
+                          {
+                              "name": "vCpu",
+                              "value": "2"
+                          },
+                          {
+                              "name": "ReservationsAutofitRatio",
+                              "value": "2"
+                          },
+                          {
+                              "name": "ProductShortName",
+                              "value": "Av2 Series VM"
+                          },
+                          {
+                              "name": "ProductTitle",
+                              "value": "Virtual Machines Av2 Series"
+                          },
+                          {
+                              "name": "SkuName",
+                              "value": "A2m v2"
+                          },
+                          {
+                              "name": "MeterId",
+                              "value": "ca1abbca-7110-4bd1-ae63-fcbe038fde4a"
+                          },
+                          {
+                              "name": "MeterType",
+                              "value": "1 Compute Hour"
+                          },
+                          {
+                              "name": "SkuDisplayName",
+                              "value": "A2m v2"
+                          },
+                          {
+                              "name": "billingPlans",
+                              "value": "[\"Upfront\",\"Monthly\"]"
+                          },
+                          {
+                              "name": "ProductId",
+                              "value": "DZH318Z0BPRJ"
+                          }
+                      ],
+                      "restrictions": [
+                          {
+                              "type": "Term",
+                              "values": [
+                                  "P3Y"
+                              ],
+                              "reasonCode": "NotAvailableForSubscription"
+                          },
+                          {
+                              "type": "Term",
+                              "values": [
+                                  "P5Y"
+                              ],
+                              "reasonCode": "NotAvailableForSubscription"
+                          },
+                          {
+                              "type": "Term",
+                              "values": [
+                                  "P1M"
+                              ],
+                              "reasonCode": "NotAvailableForSubscription"
+                          },
+                          {
+                              "type": "Term",
+                              "values": [
+                                  "P2Y"
+                              ],
+                              "reasonCode": "NotAvailableForSubscription"
+                          },
+                          {
+                              "type": "Term",
+                              "values": [
+                                  "P4Y"
+                              ],
+                              "reasonCode": "NotAvailableForSubscription"
+                          }
+                      ]
+                  },
+                  {
+                    .     
+                    .
+                    .  
+                  }
+              ],
+              "nextLink": "https://management.azure.com/subscriptions/a19ec555-1836-470f-83bc-82f505d54f68/providers/Microsoft.Capacity/catalogs?api-version=2022-11-01&location=eastus&%24skip=50",
+              "totalItems": 1006
+          }
+
+docs: |-
+  OID 187 - _OAP_SOLV_002_AM_getReservationCatalogs_
+
+  [Get Catalog - Get Catalog - REST API (Azure Reserved VM Instances) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/reserved-vm-instances/get-catalog/get-catalog?view=rest-reserved-vm-instances-2022-11-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---
+
+  The location query paramter is not required; however, no data will be returned without it.

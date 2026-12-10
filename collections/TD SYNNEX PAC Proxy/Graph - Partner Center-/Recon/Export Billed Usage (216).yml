@@ -1,0 +1,165 @@
+info:
+  name: Export Billed Usage (216)
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{graphBaseURI}}/:version/reports/partners/billing/usage/billed/export"
+  headers:
+    - name: ConsistencyLevel
+      value: eventual
+      disabled: true
+  params:
+    - name: version
+      value: v1.0
+      type: path
+      description: The API version to use for this operation.
+  body:
+    type: json
+    data: "{\r
+
+      \  \"attributeSet\": \"full\",\r
+
+      \  \"invoiceId\" : \"G162499161\"\r
+
+      }"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 202\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(202);\r
+
+        });\r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });\r
+
+        \r
+
+        test(\"Write operation id to Collection Variable\", function () {\r
+
+        \    const location = res.getHeader(\"Location\");\r
+
+        \        expect(location).to.not.be.empty;\r
+
+        \r
+
+        \    const value = location\r
+
+        \        ? location.substring(location.lastIndexOf(\"/\") + 1).split(\"?\")[0]\r
+
+        \        : \"\";\r
+
+        \r
+
+        \    bru.setCollectionVar(\"asyncOperationId\", value);\r
+
+        \r
+
+        \    test(`asyncOperationId = ${value}`, function () {\r
+
+        \        expect(value).to.not.be.empty;\r
+
+        \    });        \r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Export Billed Usage (216)
+    request:
+      url: "{{graphBaseURI}}/:version/reports/partners/billing/usage/billed/export"
+      method: POST
+      headers:
+        - name: ConsistencyLevel
+          value: eventual
+          disabled: true
+      params:
+        - name: version
+          value: v1.0
+          type: path
+          description: The API version to use for this operation.
+      body:
+        type: json
+        data: "{\r
+
+          \  \"attributeSet\": \"full\",\r
+
+          \  \"invoiceId\" : \"G162499161\"\r
+
+          }"
+    response:
+      status: 202
+      statusText: Accepted
+      headers:
+        - name: :status
+          value: "202"
+        - name: date
+          value: Thu, 11 Jun 2026 18:15:56 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json
+        - name: content-length
+          value: "0"
+        - name: vary
+          value: Origin,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_POST_Graph_report_exportBilledUsage
+        - name: x-request-id
+          value: cd0ceba4dfcdd62d55ff84498c4c9478
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: client-request-id
+          value: bed87715-85b2-4237-acdd-af1bc4fa1f17
+        - name: location
+          value: https://graph.msapi.tdsynnex.com/v1.0/reports/partners/billing/operations/eab57792-ebc7-41c3-b4c2-6540ad679f97
+        - name: request-id
+          value: bed87715-85b2-4237-acdd-af1bc4fa1f17
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: x-ms-ags-diagnostic
+          value: '{"ServerInfo":{"DataCenter":"East US 2","Slice":"E","Ring":"5","ScaleUnit":"005","RoleInstance":"BN2PEPF0000A2E8"}}'
+        - name: x-gw-log-id
+          value: 01ktvybq2k0y0m90zmhjftpx09
+        - name: x-snx-h2c
+          value: "0"
+        - name: set-cookie
+          value: ARRAffinity=b38557ed155804dc1c4cfb9b76411b0366cffab27791977a73712943928b2ff7;Path=/;HttpOnly;Secure;Domain=appcs-billinggraphapi-prod-seasia-002.azurewebsites.net,ARRAffinitySameSite=b38557ed155804dc1c4cfb9b76411b0366cffab27791977a73712943928b2ff7;Path=/;HttpOnly;SameSite=None;Secure;Domain=appcs-billinggraphapi-prod-seasia-002.azurewebsites.net
+        - name: x-cdn
+          value: Imperva
+        - name: x-iinfo
+          value: 7-106322320-106322329 PNNN RT(1781201741539 13665) q(0 0 0 -1) r(12 12) U6
+      body:
+        type: json
+        data: ""
+
+docs: |-
+  OID 216 - _OAP_SOLV_002_Graph_report_exportBilledUsage_
+
+  [https://learn.microsoft.com/en-us/graph/api/partners-billing-billedusage-export?view=graph-rest-1.0&amp;tabs=http](https://learn.microsoft.com/en-us/graph/api/partners-billing-billedusage-export?view=graph-rest-1.0&tabs=http)
+
+  ---
+
+  **NOT Supported for resellers and end users**
+
+  ---

@@ -1,0 +1,27 @@
+info:
+  name: Get Price Sheet Period (36)^
+  type: http
+  seq: 5
+
+http:
+  method: DEPRECATED
+  url: DOES NOT APPLY TO CSP; EA ONLY
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 36 - OAP_SOLV_002_AM_downloadPriceSheetByPeriod
+
+  [Price Sheet - Download By Billing Account - REST API (Azure Cost Management) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/cost-management/price-sheet/download-by-billing-account?view=rest-cost-management-2024-08-01&tabs=HTTP)
+
+  ---
+
+  **Only applies to EA, does not apply to CSP**
+
+  ---

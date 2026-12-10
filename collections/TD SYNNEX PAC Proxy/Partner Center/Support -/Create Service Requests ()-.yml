@@ -1,0 +1,78 @@
+info:
+  name: Create Service Requests ()*
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{partnerCenterBaseURI}}/:version/customers/:customerId/servicerequests"
+  headers:
+    - name: IncludeOrganizationRequests
+      value: ""
+      description: When present, will authorize the caller for the Support Request Admin role before attempting to retrieve organization requests.
+      disabled: true
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+  body:
+    type: json
+    data: "{\r
+
+      \  \"title\": \"Tsesting Partner Center API\",\r
+
+      \  \"description\": \"Please close this ticket.\",\r
+
+      \  \"severity\": \"minimal\",\r
+
+      \  \"supportTopicId\": \"32637264\",\r
+
+      \  \"supportTopicName\": \"Exchange Online > Mailbox Access Issues\",\r
+
+      \  \"primaryContact\": {\r
+
+      \    \"firstName\": \"John\",\r
+
+      \    \"lastName\": \"Doe\",\r
+
+      \    \"email\": \"admin@example.com\",\r
+
+      \    \"phoneNumber\": \"555-123-4567\"\r
+
+      \  }\r
+
+      }"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Oid XXX - OAP_SOLV_002_???
+
+  Derived from information at: [](https://learn.microsoft.com/en-us/rest/api/partner-center/provide-support/get-all-service-requests-for-a-customer)[Service request resources - Partner app developer | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/developer/service-request-resources)  
+  No specific documentation found
+
+  ---
+
+  **TD SYNNEX Only - Not supported for resellers or end users**
+
+  ---

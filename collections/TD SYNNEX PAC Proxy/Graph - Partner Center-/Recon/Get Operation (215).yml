@@ -1,0 +1,205 @@
+info:
+  name: Get Operation (215)
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{graphBaseURI}}/:version/reports/partners/billing/operations/:id"
+  headers:
+    - name: ConsistencyLevel
+      value: eventual
+      disabled: true
+  params:
+    - name: $version
+      value: 2022-03-01-preview5
+      type: query
+      description: The API version to use for this operation.
+      disabled: true
+    - name: version
+      value: v1.0
+      type: path
+      description: The API version to use for this operation.
+    - name: id
+      value: "{{asyncOperationId}}"
+      type: path
+      description: The operation id from the export response
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.value).to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Operation (215)
+    request:
+      url: "{{graphBaseURI}}/:version/reports/partners/billing/operations/:id"
+      method: GET
+      headers:
+        - name: ConsistencyLevel
+          value: eventual
+          disabled: true
+      params:
+        - name: $version
+          value: 2022-03-01-preview5
+          type: query
+          description: The API version to use for this operation.
+          disabled: true
+        - name: version
+          value: v1.0
+          type: path
+          description: The API version to use for this operation.
+        - name: id
+          value: 90356222-c53a-4966-98b2-07b52f2a4397
+          type: path
+          description: The operation id from the export response
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Thu, 11 Jun 2026 18:09:39 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_Graph_report_getOperation
+        - name: x-request-id
+          value: e3db6622efa3a720f2c88318cbb1db90
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: client-request-id
+          value: 0bf40166-88c5-4d4d-ab19-16bec5412c08
+        - name: odata-version
+          value: "4.0"
+        - name: request-id
+          value: 0bf40166-88c5-4d4d-ab19-16bec5412c08
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: x-ms-ags-diagnostic
+          value: '{"ServerInfo":{"DataCenter":"East US 2","Slice":"E","Ring":"5","ScaleUnit":"005","RoleInstance":"BN2PEPF0000367E"}}'
+        - name: x-gw-log-id
+          value: 01ktvy05w2cy4ttwq0m1b9tg29
+        - name: x-snx-h2c
+          value: "0"
+        - name: set-cookie
+          value: ARRAffinity=006f3a877650c8894a7c9a69aad8c3672f3df4fde8fbcf6f3eb9aa72ada2b265;Path=/;HttpOnly;Secure;Domain=appcs-billinggraphapi-prod-seasia-001.azurewebsites.net,ARRAffinitySameSite=006f3a877650c8894a7c9a69aad8c3672f3df4fde8fbcf6f3eb9aa72ada2b265;Path=/;HttpOnly;SameSite=None;Secure;Domain=appcs-billinggraphapi-prod-seasia-001.azurewebsites.net
+        - name: set-cookie
+          value: NSC_ESNS=01daf91b-f9e3-1a2a-9678-00505689683f_3215023814_0812082260_00000000000030415520; Path=/; Expires=Thu, 11-Jun-2026 18:09:54 GMT
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 10-121089765-121089768 PNYN RT(1781201365051 12092) q(0 0 0 -1) r(26 26) U16
+      body:
+        type: json
+        data: |-
+          {
+              "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#reports/partners/billing/operations/$entity",
+              "@odata.type": "#microsoft.graph.partners.billing.exportSuccessOperation",
+              "id": "90356222-c53a-4966-98b2-07b52f2a4397",
+              "createdDateTime": "2026-06-11T18:02:16Z",
+              "lastActionDateTime": "2026-06-11T18:09:39.6391595Z",
+              "status": "succeeded",
+              "resourceLocation": {
+                  "id": "edf9a100-1210-4637-ae10-a3097b5e202d",
+                  "createdDateTime": "2026-06-11T09:48:10.655Z",
+                  "schemaVersion": "2",
+                  "dataFormat": "compressedJSON",
+                  "partitionType": "default",
+                  "eTag": "kIatKS6DcyPGyx50c",
+                  "partnerTenantId": "ff1b2576-d461-4916-97dc-7ada1cd798dc",
+                  "rootDirectory": "https://adlsreconprodeastus2001.blob.core.windows.net/unbilledusagefastpath/v1/202606110907/PartnerTenantId=ff1b2576-d461-4916-97dc-7ada1cd798dc/BillingMonth=202606/Currency=USD/Fragment=full/PartitionType=default",
+                  "sasToken": "skoid=40706424-05c5-4dad-93a8-98ca58341514&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-06-11T18%3A09%3A39Z&ske=2026-06-12T18%3A09%3A39Z&sks=b&skv=2021-08-06&sv=2021-08-06&se=2026-06-11T22%3A09%3A39Z&sr=d&sp=rl&sdd=7&sig=BmYcQpxrTFdc8s9V%2BcqnxFqHYTWfNAnsGOnzCGA2AC4%3D",
+                  "blobCount": 7,
+                  "blobs": [
+                      {
+                          "name": "part-00159-da3afdb8-7311-47fe-b0a4-1efa327a0f1f.c000.json.gz",
+                          "partitionValue": "default"
+                      },
+                      {
+                          "name": "part-00159-da3afdb8-7311-47fe-b0a4-1efa327a0f1f.c001.json.gz",
+                          "partitionValue": "default"
+                      },
+                      {
+                          "name": "part-00159-da3afdb8-7311-47fe-b0a4-1efa327a0f1f.c002.json.gz",
+                          "partitionValue": "default"
+                      },
+                      {
+                          "name": "part-00159-da3afdb8-7311-47fe-b0a4-1efa327a0f1f.c003.json.gz",
+                          "partitionValue": "default"
+                      },
+                      {
+                          "name": "part-00159-da3afdb8-7311-47fe-b0a4-1efa327a0f1f.c004.json.gz",
+                          "partitionValue": "default"
+                      },
+                      {
+                          "name": "part-00159-da3afdb8-7311-47fe-b0a4-1efa327a0f1f.c005.json.gz",
+                          "partitionValue": "default"
+                      },
+                      {
+                          "name": "part-00159-da3afdb8-7311-47fe-b0a4-1efa327a0f1f.c006.json.gz",
+                          "partitionValue": "default"
+                      }
+                  ]
+              }
+          }
+
+docs: |-
+  OID 215 - _OAP_SOLV_002_Graph_report_getOperation_
+
+  [https://learn.microsoft.com/en-us/graph/api/partners-billing-operation-get?view=graph-rest-1.0&amp;tabs=http](https://learn.microsoft.com/en-us/graph/api/partners-billing-operation-get?view=graph-rest-1.0&tabs=http)
+
+  ---
+
+  **NOT Supported for resellers and end users**
+
+  ---

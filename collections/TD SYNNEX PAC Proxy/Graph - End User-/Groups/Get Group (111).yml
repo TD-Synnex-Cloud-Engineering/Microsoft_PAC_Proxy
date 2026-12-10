@@ -1,0 +1,182 @@
+info:
+  name: Get Group (111)
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{graphBaseURI}}/:version/groups/:groupId"
+  headers:
+    - name: ConsistencyLevel
+      value: eventual
+      disabled: true
+  params:
+    - name: version
+      value: v1.0
+      type: path
+      description: The API version to use for this operation.
+    - name: groupId
+      value: "{{groupId}}"
+      type: path
+      description: The ID of the group to retrieve
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.value).to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Group (111)
+    request:
+      url: "{{graphBaseURI}}/:version/groups/{{groupId}}"
+      method: GET
+      headers:
+        - name: ConsistencyLevel
+          value: eventual
+          disabled: true
+      params:
+        - name: version
+          value: v1.0
+          type: path
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 16:05:07 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_Graph_getGroup
+        - name: x-request-id
+          value: 2eeafe27c9c0483c0a90a6fc59a28fda
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: client-request-id
+          value: eb4fdafa-2c50-4f4f-86a2-ece1491b1432
+        - name: odata-version
+          value: "4.0"
+        - name: request-id
+          value: eb4fdafa-2c50-4f4f-86a2-ece1491b1432
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-ms-ags-diagnostic
+          value: '{"ServerInfo":{"DataCenter":"West US","Slice":"E","Ring":"4","ScaleUnit":"004","RoleInstance":"BY3PEPF00010586"}}'
+        - name: x-ms-resource-unit
+          value: "1"
+        - name: x-gw-log-id
+          value: 01kbn1rbd3wzq5005sr79e1vrh
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 10-33464794-33464796 NNNN CT(73 76 0) RT(1764864306286 11) q(0 0 2 -1) r(10 10) U16
+      body:
+        type: json
+        data: |-
+          {
+              "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#groups/$entity",
+              "id": "002f44c4-9e33-aaaa-b081-8c5051ce4ab1",
+              "deletedDateTime": null,
+              "classification": null,
+              "createdDateTime": "2017-05-10T22:27:52Z",
+              "creationOptions": [],
+              "description": "DNS Administrators Group",
+              "displayName": "DnsAdmins",
+              "expirationDateTime": null,
+              "groupTypes": [],
+              "isAssignableToRole": null,
+              "mail": null,
+              "mailEnabled": false,
+              "mailNickname": "DnsAdmins",
+              "membershipRule": null,
+              "membershipRuleProcessingState": null,
+              "onPremisesDomainName": null,
+              "onPremisesLastSyncDateTime": "2017-05-10T22:27:52Z",
+              "onPremisesNetBiosName": null,
+              "onPremisesSamAccountName": null,
+              "onPremisesSecurityIdentifier": "S-1-5-21-956435192-1619803709-1950908446-1102",
+              "onPremisesSyncEnabled": true,
+              "preferredDataLocation": null,
+              "preferredLanguage": null,
+              "proxyAddresses": [],
+              "renewedDateTime": "2017-05-10T22:27:52Z",
+              "resourceBehaviorOptions": [],
+              "resourceProvisioningOptions": [],
+              "securityEnabled": true,
+              "securityIdentifier": "S-1-12-1-3097796-1079212883-1351385520-2974469713",
+              "theme": null,
+              "uniqueName": null,
+              "visibility": null,
+              "onPremisesProvisioningErrors": [],
+              "serviceProvisioningErrors": []
+          }
+
+docs: |-
+  Oid 111 - OAP_SOLV_002_Graph_getGroup
+
+  [Get group - Microsoft Graph v1.0 | Microsoft Learn](https://learn.microsoft.com/en-us/graph/api/group-get?view=graph-rest-1.0&tabs=http)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

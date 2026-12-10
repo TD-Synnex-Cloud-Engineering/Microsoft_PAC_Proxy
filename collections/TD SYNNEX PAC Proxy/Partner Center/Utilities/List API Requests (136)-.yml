@@ -1,0 +1,79 @@
+info:
+  name: List API Requests (136)*
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/partnerRequests"
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: "test(\"Got access token from collection variable\", function () {\r
+
+        bru.getCollectionVar(\"pc_access_token\");\r
+
+        });"
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.id).to.exist;\r
+
+        \    expect(responseData.commerceId, \"Missing commerceId\").to.exist;\r
+
+        \    expect(responseData.companyProfile, \"Missing companyProfile\").to.exist;\r
+
+        \    expect(responseData.billingProfile, \"Missing billingProfile\").to.exist;\r
+
+        \    console.log (\"Tenant ID:\" + responseData.companyProfile.tenantId + \" (\" + responseData.companyProfile.companyName + \")\")\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 136 - _OAP_SOLV_002_PC_listPartnerRequests_
+
+  [Get a list of all partner user requests - Partner app developer | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/developer/get-api-request-details)
+
+  ---
+
+  **TD SYNNEX Only - not supported for resellers or end users**
+
+  ---

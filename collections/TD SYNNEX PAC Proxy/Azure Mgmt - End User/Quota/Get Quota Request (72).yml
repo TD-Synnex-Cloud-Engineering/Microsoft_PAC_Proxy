@@ -1,0 +1,168 @@
+info:
+  name: Get Quota Request (72)
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/:providerId/locations/:locationId/providers/Microsoft.Quota/quotaRequests/:requestId?api-version=2023-02-01"
+  params:
+    - name: api-version
+      value: 2023-02-01
+      type: query
+      description: The API version to use for this operation.
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+    - name: providerId
+      value: "{{providerId}}"
+      type: path
+    - name: locationId
+      value: "{{locationId}}"
+      type: path
+    - name: requestId
+      value: 4704d6c1-ec6c-4cb6-b3e7-198c382a1b77
+      type: path
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Quota Request (72)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/{{resourceSubscriptionId}}/providers/{{providerId}}/locations/{{locationId}}/providers/Microsoft.Quota/quotaRequests/{{requestId}}?api-version=2023-02-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2023-02-01
+          type: query
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 17:54:56 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_Quota_getQuotaRequest
+        - name: x-request-id
+          value: bb8d8ba8344cb3b19901989b3f7924be
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Location
+          value: https://managementazure.msapi.tdsynnex.com/subscriptions/a19ec555-1836-470f-83bc-82f505d54f68/providers/Microsoft.Compute/locations/eastus/providers/Microsoft.Quota/quotaRequests/d00846c3-837b-4e95-a196-704f9b4eebec?api-version=2023-02-01
+        - name: ms-requestid
+          value: O__LpIuL9UWdur_fBudloQ.0
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 84cadc78-383a-4066-b0fd-f0f490488a05
+        - name: x-ms-operation-identifier
+          value: tenantId=e09fe7ba-2840-4126-b83e-6f8622172287,objectId=/westus/95ecfbbb-2359-4cce-8f1b-7b25969baafc
+        - name: x-ms-ratelimit-remaining-subscription-resource-requests
+          value: "1099"
+        - name: x-ms-request-id
+          value: 84cadc78-383a-4066-b0fd-f0f490488a05
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251204T175456Z:84cadc78-383a-4066-b0fd-f0f490488a05
+        - name: x-msedge-ref
+          value: "Ref A: 09505363B26C42249CD3516BB363A34A Ref B: BY1AA1072320036 Ref C: 2025-12-04T17:54:56Z"
+        - name: x-gw-log-id
+          value: 01kbn81egbjazj3k1akd7tty9g
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 7-56652643-56652645 NNNN CT(70 76 0) RT(1764870895919 14) q(0 0 1 -1) r(6 6) U16
+      body:
+        type: json
+        data: |-
+          {
+              "properties": {
+                  "error": {
+                      "code": "ContactSupport",
+                      "message": "Request failed."
+                  },
+                  "message": "Request failed.",
+                  "provisioningState": "Failed",
+                  "requestSubmitTime": "2025-12-04T17:49:04Z",
+                  "value": [
+                      {
+                          "limit": {
+                              "limitObjectType": "LimitValue",
+                              "limitType": "Independent",
+                              "value": 52
+                          },
+                          "message": "Request failed.",
+                          "name": {
+                              "value": "STANDARDNDSFAMILY"
+                          },
+                          "provisioningState": "Failed",
+                          "subRequestId": "d00846c3-837b-aaaa-a196-704f9b4eebec"
+                      }
+                  ]
+              },
+              "id": "/subscriptions/a19ec555-1836-bbbb-83bc-82f505d54f68/providers/Microsoft.Compute/locations/eastus/providers/Microsoft.Quota/quotaRequests/d00846c3-837b-cccc-a196-704f9b4eebec",
+              "type": "Microsoft.Quota/QuotaRequests",
+              "name": "d00846c3-837b-dddd-a196-704f9b4eebec"
+          }
+
+docs: |-
+  OID 72 - _OAP_SOLV_002_AM_Quota_getQuotaRequest_
+
+  [Quota Request Status - Get - REST API (Azure Quota) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/quota/quota-request-status/get?view=rest-quota-2023-02-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

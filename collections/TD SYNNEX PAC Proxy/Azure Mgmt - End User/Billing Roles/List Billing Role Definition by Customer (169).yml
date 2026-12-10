@@ -1,0 +1,249 @@
+info:
+  name: List Billing Role Definition by Customer (169)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:partnerCenterBillAcctId/billingProfiles/:partnerCenterBillProfileId/customers/:customerId/billingRoleDefinitions?api-version=2024-04-01"
+  params:
+    - name: api-version
+      value: 2024-04-01
+      type: query
+      description: The version of the API to be used with the client request.
+    - name: partnerCenterBillAcctId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+      description: The TD SYNNEX billing account ID for the Partner Center
+    - name: partnerCenterBillProfileId
+      value: "{{partnerCenterBillProfileId}}"
+      type: path
+      description: The TD SYNNEX billing profile ID for the Partner Center
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Billing Role Definition by Customer (169)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/{{partnerCenterBillAcctId}}/billingProfiles/{{partnerCenterBillProfileId}}/customers/{{azureManagementCustomerId}}/billingRoleDefinitions?api-version=2024-04-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-04-01
+          type: query
+          description: The version of the API to be used with the client request.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 20:56:56 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_Billing_listBillingRoleDefinitionByCustomer
+        - name: x-request-id
+          value: adf96ecf77f56f9e1f16ff904d828d06
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: DENY
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: api-supported-versions
+          value: 2019-10-01-preview, 2020-05-01, 2020-12-15-privatepreview, 2022-10-01-privatepreview, 2024-04-01, 2024-08-01-preview
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 2b3f62e7-8182-4e43-ae2f-d9d5738f653f
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 2b3f62e7-8182-4e43-ae2f-d9d5738f653f
+        - name: x-ms-routing-request-id
+          value: WESTUS3:20251204T205656Z:2b3f62e7-8182-4e43-ae2f-d9d5738f653f
+        - name: x-ms-service-version
+          value: 10.6.3242.1322
+        - name: x-msedge-ref
+          value: "Ref A: C07ED011C51747AD801783C2255E8D4B Ref B: SJC211051201009 Ref C: 2025-12-04T20:56:55Z"
+        - name: x-gw-log-id
+          value: 01kbnjentgtnkr2mjt092d5b9w
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 11-34979329-34979331 NNNN CT(157 73 0) RT(1764881815059 15) q(0 0 2 -1) r(12 12) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "id": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaa-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-aaaa-afd7-3b8628313cf2/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287/billingRoleDefinitions/30000000-aaaa-bbbb-cccc-100000000000",
+                      "name": "30000000-aaaa-bbbb-cccc-100000000000",
+                      "properties": {
+                          "description": "The Owner role gives the user all permissions including access management rights to the Project.",
+                          "permissions": [
+                              {
+                                  "actions": [
+                                      "30000000-aaaa-bbbb-cccc-200000000000",
+                                      "30000000-aaaa-bbbb-cccc-200000000001",
+                                      "30000000-aaaa-bbbb-cccc-200000000003",
+                                      "30000000-aaaa-bbbb-cccc-200000000004",
+                                      "30000000-aaaa-bbbb-cccc-200000000005",
+                                      "30000000-aaaa-bbbb-cccc-200000000006",
+                                      "30000000-aaaa-bbbb-cccc-200000000007",
+                                      "30000000-aaaa-bbbb-cccc-200000000008",
+                                      "30000000-aaaa-bbbb-cccc-200000000009",
+                                      "30000000-aaaa-bbbb-cccc-200000000010",
+                                      "30000000-aaaa-bbbb-cccc-200000000011",
+                                      "30000000-aaaa-bbbb-cccc-200000000012",
+                                      "30000000-aaaa-bbbb-cccc-200000000013",
+                                      "30000000-aaaa-bbbb-cccc-200000000015",
+                                      "30000000-aaaa-bbbb-cccc-200000000016",
+                                      "30000000-aaaa-bbbb-cccc-200000000017",
+                                      "30000000-aaaa-bbbb-cccc-200000000018"
+                                  ]
+                              }
+                          ],
+                          "roleName": "Customer owner"
+                      },
+                      "type": "Microsoft.Billing/billingAccounts/billingProfiles/customers/billingRoleDefinitions"
+                  },
+                  {
+                      "id": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-4f13-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-433e-afd7-3b8628313cf2/customers/e09fe7ba-2840-4126-b83e-6f8622172287/billingRoleDefinitions/30000000-aaaa-bbbb-cccc-100000000001",
+                      "name": "30000000-aaaa-bbbb-cccc-100000000001",
+                      "properties": {
+                          "description": "The Contributor role gives the user all permissions except access management rights to the Project.",
+                          "permissions": [
+                              {
+                                  "actions": [
+                                      "30000000-aaaa-bbbb-cccc-200000000001",
+                                      "30000000-aaaa-bbbb-cccc-200000000003",
+                                      "30000000-aaaa-bbbb-cccc-200000000004",
+                                      "30000000-aaaa-bbbb-cccc-200000000005",
+                                      "30000000-aaaa-bbbb-cccc-200000000006",
+                                      "30000000-aaaa-bbbb-cccc-200000000007",
+                                      "30000000-aaaa-bbbb-cccc-200000000008",
+                                      "30000000-aaaa-bbbb-cccc-200000000009",
+                                      "30000000-aaaa-bbbb-cccc-200000000010",
+                                      "30000000-aaaa-bbbb-cccc-200000000011",
+                                      "30000000-aaaa-bbbb-cccc-200000000012",
+                                      "30000000-aaaa-bbbb-cccc-200000000013",
+                                      "30000000-aaaa-bbbb-cccc-200000000015",
+                                      "30000000-aaaa-bbbb-cccc-200000000016",
+                                      "30000000-aaaa-bbbb-cccc-200000000017",
+                                      "30000000-aaaa-bbbb-cccc-200000000018"
+                                  ]
+                              }
+                          ],
+                          "roleName": "Customer contributor"
+                      },
+                      "type": "Microsoft.Billing/billingAccounts/billingProfiles/customers/billingRoleDefinitions"
+                  },
+                  {
+                      "id": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-aaaa-afd7-3b8628313cf2/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287/billingRoleDefinitions/30000000-aaaa-bbbb-cccc-100000000002",
+                      "name": "30000000-aaaa-bbbb-cccc-100000000002",
+                      "properties": {
+                          "description": "The reader role gives the user read only access to the Project.",
+                          "permissions": [
+                              {
+                                  "actions": [
+                                      "30000000-aaaa-bbbb-cccc-200000000001",
+                                      "30000000-aaaa-bbbb-cccc-200000000007",
+                                      "30000000-aaaa-bbbb-cccc-200000000004",
+                                      "30000000-aaaa-bbbb-cccc-200000000015",
+                                      "30000000-aaaa-bbbb-cccc-200000000017"
+                                  ]
+                              }
+                          ],
+                          "roleName": "Customer reader"
+                      },
+                      "type": "Microsoft.Billing/billingAccounts/billingProfiles/customers/billingRoleDefinitions"
+                  },
+                  {
+                      "id": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-aaaa-afd7-3b8628313cf2/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287/billingRoleDefinitions/30000000-aaaa-bbbb-cccc-100000000006",
+                      "name": "30000000-aaaa-bbbb-cccc-100000000006",
+                      "properties": {
+                          "description": "This Asset Depositor gives the user the ability to deposit assets to a Project.",
+                          "permissions": [
+                              {
+                                  "actions": [
+                                      "30000000-aaaa-bbbb-cccc-200000000001",
+                                      "30000000-aaaa-bbbb-cccc-200000000013"
+                                  ]
+                              }
+                          ],
+                          "roleName": "Azure subscription creator"
+                      },
+                      "type": "Microsoft.Billing/billingAccounts/billingProfiles/customers/billingRoleDefinitions"
+                  }
+              ]
+          }
+
+docs: |-
+  OID 169 - _OAP_SOLV_002_AM_Billing_listBillingRoleDefinitionByCustomer_
+
+  [BIlling Role Definition - LIst By Customer](https://learn.microsoft.com/en-us/rest/api/billing/billing-role-definition/list-by-customer?view=rest-billing-2024-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---
+
+  Lists the role definitions for a customer. The operation is supported for billing accounts with agreement the type Microsoft Partner Agreement.

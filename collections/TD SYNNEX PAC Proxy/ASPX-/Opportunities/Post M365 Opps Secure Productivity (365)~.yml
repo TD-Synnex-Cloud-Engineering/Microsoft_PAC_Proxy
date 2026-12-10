@@ -1,0 +1,20 @@
+info:
+  name: Post M365 Opps Secure Productivity (365)~
+  type: http
+  seq: 17
+
+http:
+  method: POST
+  url: "{{aspxBaseURL}}/abss/:version/api/opportunities/secureproductivity"
+  params:
+    - name: version
+      value: v1.5
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

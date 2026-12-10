@@ -1,0 +1,182 @@
+info:
+  name: Get Azure Resource Usage (28)
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/customers/:customerId/subscriptions/:azurePlanSubscriptionId/resourceusagerecords"
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+    - name: azurePlanSubscriptionId
+      value: "{{azurePlanSubscriptionId}}"
+      type: path
+      description: The Azure Plan subscription ID, not a resoruce subscription
+  auth:
+    type: bearer
+    token: "{{pc_access_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Azure Resource Usage (28)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/customers/{{azureManagementCustomerId}}/subscriptions/{{azurePlanSubscriptionId}}/resourceusagerecords"
+      method: GET
+      params:
+        - name: version
+          value: v1
+          type: path
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 08 Dec 2025 16:31:33 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_PC_getAzureResourceUsageRecords
+        - name: x-request-id
+          value: 69090836d2fbd506c3a43abcc5fb83d1
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: mise-correlation-id
+          value: e94e8701-a2e6-409e-86b1-ea5d77a3042e
+        - name: ms-correlationid
+          value: 8eabc4c9-40f3-476d-85ce-7ee9630fc630
+        - name: ms-requestid
+          value: 0454e093-b01d-4b14-b578-43e33c0cf350
+        - name: request-context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-azure-ref
+          value: 20251208T163132Z-154f7c94665wcbzchC1PHXt47s0000000wv000000000m1ts
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-locale
+          value: en-US
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-gw-log-id
+          value: 01kbzcvm48c89g821z1m85f4af
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 13-110556434-110556436 NNNN CT(72 74 0) RT(1765211492243 18) q(0 0 2 -1) r(12 12) U16
+      body:
+        type: json
+        data: |-
+          {
+              "totalCount": 160,
+              "items": [
+                  {
+                      "subscriptionId": "0730abac-9d20-aaaa-5848-6ca4ed62a76d",
+                      "resourceUri": "/subscriptions/afd37ab3-b021-aaaa-92c8-36a537a4e8f8/resourceGroups/asclab/providers/Microsoft.Web/serverFarms/asclab-splan",
+                      "resourceType": "Microsoft.Web",
+                      "entitlementId": "afd37ab3-b021-aaaa-92c8-36a537a4e8f8",
+                      "entitlementName": "Corp",
+                      "resourceGroupName": "asclab",
+                      "name": "asclab-splan",
+                      "resourceName": "asclab-splan",
+                      "totalCost": 14.688,
+                      "currencyCode": "USD",
+                      "usdTotalCost": 14.688,
+                      "lastModifiedDate": "2025-12-08T01:55:45.43+00:00",
+                      "attributes": {
+                          "objectType": "ResourceUsageRecord"
+                      }
+                  },
+                  {
+                      "subscriptionId": "0730abac-9d20-aaaa-5848-6ca4ed62a76d",
+                      "resourceUri": "/subscriptions/afd37ab3-b021-aaaa-92c8-36a537a4e8f8/resourceGroups/TJ-Test-RG/providers/Microsoft.Storage/storageAccounts/tjdemostorage",
+                      "resourceType": "Microsoft.Storage",
+                      "entitlementId": "afd37ab3-b021-aaaa-92c8-36a537a4e8f8",
+                      "entitlementName": "Corp",
+                      "resourceGroupName": "TJ-Test-RG",
+                      "name": "tjdemostorage",
+                      "resourceName": "tjdemostorage",
+                      "totalCost": 2.497116825,
+                      "currencyCode": "USD",
+                      "usdTotalCost": 2.497116825,
+                      "lastModifiedDate": "2025-12-08T01:55:45.43+00:00",
+                      "attributes": {
+                          "objectType": "ResourceUsageRecord"
+                      }
+                  },
+                  {
+                      .
+                      .
+                      .
+                  }
+              },
+              "attributes": {
+                  "objectType": "Collection"
+              }
+          }
+
+docs: |-
+  OID 28 - OAP_SOLV_002_PC_getAzureResourceUsageRecords
+
+  [Get usage data for subscription by resource - Partner app developer | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/developer/get-a-customer-subscription-resource-usage-records)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

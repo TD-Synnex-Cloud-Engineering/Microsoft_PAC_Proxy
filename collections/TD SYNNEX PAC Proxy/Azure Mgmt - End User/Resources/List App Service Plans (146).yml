@@ -1,0 +1,226 @@
+info:
+  name: List App Service Plans (146)
+  type: http
+  seq: 21
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/Microsoft.Web/serverfarms?api-version=2024-11-01"
+  params:
+    - name: api-version
+      value: 2024-11-01
+      type: query
+      description: The API version to use for this operation.
+    - name: detailed
+      value: "true"
+      type: query
+      description: "Specify true to return all App Service plan properties. "
+      disabled: true
+    - name: resourceSubscriptionId
+      value: "{{vmSubscriptionId}}"
+      type: path
+      description: The ID off the resource subscription
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List App Service Plans (146)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/{{vmSubscriptionId}}/providers/Microsoft.Web/serverfarms?api-version=2024-11-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-11-01
+          type: query
+          description: The API version to use for this operation.
+        - name: detailed
+          value: "true"
+          type: query
+          description: "Specify true to return all App Service plan properties. "
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 20:44:17 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_AppService_listAppServicePlans
+        - name: x-request-id
+          value: 54ce15c7df00de3b2bd22910ad868e91
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-aspnet-version
+          value: 4.0.30319
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 7616ee5a-c76a-4fac-acc6-ef506412049f
+        - name: x-ms-original-request-ids
+          value: b35ca6bf-138b-4958-a4b3-ef692a889830
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 7616ee5a-c76a-4fac-acc6-ef506412049f
+        - name: x-ms-routing-request-id
+          value: WESTUS2:20251204T204417Z:7616ee5a-c76a-4fac-acc6-ef506412049f
+        - name: x-msedge-ref
+          value: "Ref A: 02B648A928B74F1C9FB778D3088D511A Ref B: SJC211051201011 Ref C: 2025-12-04T20:44:17Z"
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-gw-log-id
+          value: 01kbnhqh762zv3cggj77fa9408
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 4-19976230-19976487 NNNY CT(78 161 0) RT(1764881045481 11446) q(0 0 0 -1) r(9 9) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "id": "/subscriptions/afd37ab3-b021-aaaa-92c8-36a537a4e8f8/resourceGroups/asclab/providers/Microsoft.Web/serverfarms/asclab-splan",
+                      "name": "asclab-splan",
+                      "type": "Microsoft.Web/serverfarms",
+                      "kind": "app",
+                      "location": "East US",
+                      "tags": {
+                          "Demo": "ASC",
+                          "ProvisionedBy": "CxE"
+                      },
+                      "properties": {
+                          "serverFarmId": 6481532,
+                          "name": "asclab-splan",
+                          "workerSize": "Small",
+                          "workerSizeId": 0,
+                          "workerTierName": null,
+                          "numberOfWorkers": 1,
+                          "currentWorkerSize": null,
+                          "currentWorkerSizeId": null,
+                          "currentNumberOfWorkers": null,
+                          "status": "Ready",
+                          "webSpace": "asclab-EastUSwebspace",
+                          "subscription": null,
+                          "adminSiteName": null,
+                          "hostingEnvironment": null,
+                          "hostingEnvironmentProfile": null,
+                          "maximumNumberOfWorkers": 10,
+                          "planName": "VirtualDedicatedPlan",
+                          "adminRuntimeSiteName": null,
+                          "computeMode": "Shared",
+                          "siteMode": null,
+                          "geoRegion": "East US",
+                          "perSiteScaling": null,
+                          "elasticScaleEnabled": null,
+                          "maximumElasticWorkerCount": null,
+                          "numberOfSites": 0,
+                          "hostingEnvironmentId": null,
+                          "isSpot": null,
+                          "spotExpirationTime": null,
+                          "freeOfferExpirationTime": null,
+                          "tags": {
+                              "Demo": "ASC",
+                              "ProvisionedBy": "CxE"
+                          },
+                          "kind": "app",
+                          "resourceGroup": "asclab",
+                          "reserved": null,
+                          "isXenon": null,
+                          "hyperV": null,
+                          "mdmId": null,
+                          "targetWorkerCount": null,
+                          "targetWorkerSizeId": null,
+                          "targetWorkerSku": null,
+                          "provisioningState": null,
+                          "webSiteId": null,
+                          "existingServerFarmIds": null,
+                          "kubeEnvironmentProfile": null,
+                          "zoneRedundant": null,
+                          "maximumNumberOfZones": 3,
+                          "currentNumberOfZonesUtilized": 1,
+                          "migrateToVMSS": null,
+                          "vnetConnectionsUsed": null,
+                          "vnetConnectionsMax": null,
+                          "createdTime": "0001-01-01T00:00:00",
+                          "asyncScalingEnabled": null,
+                          "isCustomMode": null,
+                          "powerState": null,
+                          "eligibleLogCategories": null
+                      },
+                      "sku": {
+                          "name": "S1",
+                          "tier": "Standard",
+                          "size": "S1",
+                          "family": "S",
+                          "capacity": 1
+                      }
+                  }
+              ]
+          }
+
+docs: |-
+  OID 146 - _OAP_SOLV_002_AM_AppService_listAppServicePlans_
+
+  [App Service Plans - List - REST API (Azure App Service) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/appservice/app-service-plans/list?view=rest-appservice-2024-11-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

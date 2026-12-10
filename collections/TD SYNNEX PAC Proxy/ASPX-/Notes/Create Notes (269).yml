@@ -1,0 +1,37 @@
+info:
+  name: Create Notes (269)
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{aspxBaseURL}}/abss/:version/api/partnerTenants/:customerTenantId/notes"
+  params:
+    - name: version
+      value: v1.3
+      type: path
+      description: Current API version number
+    - name: customerTenantId
+      value: "{{graphCustomerId}}"
+      type: path
+      description: The customer Tenant ID
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 269 - OAP_SOLV_002_M365_createTenantNote  
+  [https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#notes](https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#notes)
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---
+
+  Create a tenant note

@@ -1,0 +1,186 @@
+info:
+  name: Get Manifest (217)
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{graphBaseURI}}/:version/reports/partners/billing/manifests/:id"
+  headers:
+    - name: ConsistencyLevel
+      value: eventual
+      disabled: true
+  params:
+    - name: $version
+      value: 2022-03-01-preview5
+      type: query
+      description: The API version to use for this operation.
+      disabled: true
+    - name: version
+      value: v1.0
+      type: path
+      description: The API version to use for this operation.
+    - name: id
+      value: "{{manifestResourceId}}"
+      type: path
+      description: The operation id from the export response
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.value).to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Manifest (217)
+    request:
+      url: "{{graphBaseURI}}/:version/reports/partners/billing/manifests/:id"
+      method: GET
+      headers:
+        - name: ConsistencyLevel
+          value: eventual
+          disabled: true
+      params:
+        - name: $version
+          value: 2022-03-01-preview5
+          type: query
+          description: The API version to use for this operation.
+          disabled: true
+        - name: version
+          value: v1.0
+          type: path
+          description: The API version to use for this operation.
+        - name: id
+          value: "{{manifestResourceId}}"
+          type: path
+          description: The resource id from the export response
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Wed, 02 Sep 2026 15:12:00 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_Graph_report_getManifest
+        - name: x-request-id
+          value: b72c07f8df810a1825f0fd0810354287
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_Graph_report_getManifest
+        - name: x-proxy-tenant-id
+          value: ff1b2576-d461-4916-97dc-7ada1cd798dc
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: client-request-id
+          value: 1903e601-2682-473a-a026-8596f4f104f4
+        - name: odata-version
+          value: "4.0"
+        - name: request-id
+          value: 1903e601-2682-473a-a026-8596f4f104f4
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: x-ms-ags-diagnostic
+          value: '{"ServerInfo":{"DataCenter":"East US","Slice":"E","Ring":"5","ScaleUnit":"009","RoleInstance":"BL6PEPF0006A609"}}'
+        - name: x-gw-log-id
+          value: 01m1hatj2492syg52n5vx381cc
+        - name: x-snx-h2c
+          value: "0"
+        - name: set-cookie
+          value: ARRAffinity=310e1434e5550cf33c9f5d9c365b4c9b21039e41d5c4df575126c23bd85b4441;Path=/;HttpOnly;Secure;Domain=appcs-billinggraphapi-prod-seasia-001.azurewebsites.net,ARRAffinitySameSite=310e1434e5550cf33c9f5d9c365b4c9b21039e41d5c4df575126c23bd85b4441;Path=/;HttpOnly;SameSite=None;Secure;Domain=appcs-billinggraphapi-prod-seasia-001.azurewebsites.net
+        - name: set-cookie
+          value: NSC_ESNS=025c21f9-3cc0-1a98-9678-00505689683f_1382156353_3718531140_00000000000039453645; Path=/; Expires=Wed, 02-Sep-2026 15:12:15 GMT
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 35-780062-780068 NNYN CT(33 50 0) RT(1788361918395 33) q(0 0 1 -1) r(24 24) U16
+      body:
+        type: json
+        data: |-
+          {
+              "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#reports/partners/billing/manifests/$entity",
+              "id": "272b8517-7d24-4e79-8823-fdf7ca812193",
+              "createdDateTime": "2026-06-06T17:41:17.725Z",
+              "schemaVersion": "2",
+              "dataFormat": "compressedJSON",
+              "partitionType": "default",
+              "eTag": "C1NHjjvLsBezfhbkE",
+              "partnerTenantId": "ff1b2576-aaaa-4916-97dc-7ada1cd798dc",
+              "rootDirectory": "https://adlsbnrinvoiceprodeus201.blob.core.windows.net/billedinvoicerecon/v1/PartnerTenantId=ff1b2576-aaaa-4916-97dc-7ada1cd798dc/BillingMonth=202605/InvoiceId=G162411111/InvoiceVersion=202606061735/Fragment=full/PartitionType=default",
+              "sasToken": "skoid=40706424-...41514&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-09-02T15%3A12%3A00Z&ske=2026-09-03T15%3A12%3A00Z&sks=b&skv=2024-05-04&sv=2024-05-04&se=2026-09-02T19%3A12%3A00Z&sr=d&sp=rl&sdd=7&sig=n6QC9NLDlROH5MjY8qWGBDWUgwXohXG%2F3HPP%2FeCZITg%3D",
+              "blobCount": 1,
+              "blobs": [
+                  {
+                      "name": "part-00173-a7b24036-03df-4eab-9464-19001f318453.c000.json.gz",
+                      "partitionValue": "default"
+                  }
+              ]
+          }
+
+docs: |-
+  OID 217 - OAP_SOLV_002_Graph_report_getManifest
+
+  [https://learn.microsoft.com/en-us/graph/api/partners-billing-manifest-get?view=graph-rest-1.0&amp;tabs=http](https://learn.microsoft.com/en-us/graph/api/partners-billing-manifest-get?view=graph-rest-1.0&tabs=http)
+
+  Gets the resource information for the BLOB containing the data. This is a subbet of the infomaiton provide by OID 215. It uses the ID from the data in OID 215.
+
+  <img src="https://content.pstmn.io/b26c5bee-9d51-495f-ad8a-086af5a6af54/aW1hZ2UucG5n" alt="Response%20from%20OID%2025%20-%20Get%20Operation" width="744" height="279">
+
+  ---
+
+  **NOT Supported for resellers and end users**
+
+  ---

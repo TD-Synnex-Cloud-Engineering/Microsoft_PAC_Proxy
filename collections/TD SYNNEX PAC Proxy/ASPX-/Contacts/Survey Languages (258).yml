@@ -1,0 +1,190 @@
+info:
+  name: Survey Languages (258)
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/surveyLanguages"
+  params:
+    - name: version
+      value: v1.5
+      type: path
+      description: Current API version number
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Survey Languages (258)
+    request:
+      url: "{{aspxBaseURL}}/abss/:version/api/surveyLanguages"
+      method: GET
+      params:
+        - name: version
+          value: v1.3
+          type: path
+          description: Current API version number
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Thu, 03 Sep 2026 14:17:10 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_M365_listSurveyLanguages
+        - name: x-request-id
+          value: a3f0d293f96435af8a2a27eba6f25cab
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_M365_listSurveyLanguages
+        - name: x-proxy-tenant-id
+          value: ff1b2576-d461-4916-97dc-7ada1cd798dc
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: api-supported-versions
+          value: 1.0,1.1,1.2,1.3,1.5
+        - name: request-context
+          value: appId=cid-v1:36c66925-d330-4de0-b00d-492ef89028e3
+        - name: x-azure-ref
+          value: 20260903T141710Z-164c8545976cldsvhC1IADmf5w0000001m50000000004nyv
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-gw-log-id
+          value: 01m1kt2xsfnpabqaz302wchgj2
+        - name: x-snx-h2c
+          value: "0"
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: set-cookie
+          value: ARRAffinitySameSite=6c93468e1f8e8e10b2e9949a0051b58b0158c0bc554bdeec175337574f491c73;Path=/;HttpOnly;SameSite=None;Secure;Domain=fat-prod-app-eastus2-01.azurewebsites.net
+        - name: set-cookie
+          value: NSC_ESNS=036a9a56-8166-1a99-9678-00505689683f_3473661992_1087221460_00000000000056976052; Path=/; Expires=Thu, 03-Sep-2026 14:17:25 GMT
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 54-14073022-14078808 PNYN RT(1788444990525 39639) q(0 0 0 -1) r(6 6) U16
+      body:
+        type: json
+        data: |-
+          [
+              {
+                  "id": "d45649c5-4d66-ed11-9562-000d3a5bc5e6",
+                  "name": "Portuguese"
+              },
+              {
+                  "id": "b91875ae-4366-ed11-9562-000d3a5bc7cc",
+                  "name": "English"
+              },
+              {
+                  "id": "bb1875ae-4366-ed11-9562-000d3a5bc7cc",
+                  "name": "English"
+              },
+              {
+                  "id": "bd1875ae-4366-ed11-9562-000d3a5bc7cc",
+                  "name": "English"
+              },
+              {
+                  "id": "bf1875ae-4366-ed11-9562-000d3a5bc7cc",
+                  "name": "French"
+              },
+              {
+                  "id": "c11875ae-4366-ed11-9562-000d3a5bc7cc",
+                  "name": "German"
+              },
+              {
+                  "id": "c31875ae-4366-ed11-9562-000d3a5bc7cc",
+                  "name": "Japanese"
+              },
+              {
+                  "id": "c51875ae-4366-ed11-9562-000d3a5bc7cc",
+                  "name": "Spanish"
+              },
+              {
+                  "id": "c71875ae-4366-ed11-9562-000d3a5bc7cc",
+                  "name": "Spanish"
+              },
+              {
+                  "id": "3db74c74-2be3-ea11-a813-000d3a3b189e",
+                  "name": "English"
+              },
+              {
+                  "id": "50b74c74-2be3-ea11-a813-000d3a3b189e",
+                  "name": "Spanish"
+              },
+              {
+                  "id": "53316b7a-2be3-ea11-a813-000d3a3b189e",
+                  "name": "Thai"
+              },
+              {
+                  "id": "54316b7a-2be3-ea11-a813-000d3a3b189e",
+                  "name": "Vietnamese"
+              },
+              {
+                  "id": "3fb74c74-2be3-ea11-a813-000d3a3b189e",
+                  "name": "Brazilian Portuguese"
+              },
+              {
+                  "id": "40b74c74-2be3-ea11-a813-000d3a3b189e",
+                  "name": "Chinese Simplified"
+              },
+              {
+                  "id": "42b74c74-2be3-ea11-a813-000d3a3b189e",
+                  "name": "Chinese Traditional"
+              },
+              {
+                  "id": "45b74c74-2be3-ea11-a813-000d3a3b189e",
+                  "name": "French"
+              },
+              {
+                  "id": "48b74c74-2be3-ea11-a813-000d3a3b189e",
+                  "name": "German"
+              },
+              {
+                  "id": "49b74c74-2be3-ea11-a813-000d3a3b189e",
+                  "name": "Italian"
+              },
+              {
+                  "id": "4db74c74-2be3-ea11-a813-000d3a3b189e",
+                  "name": "Japanese"
+              },
+              {
+                  "id": "4fb74c74-2be3-ea11-a813-000d3a3b189e",
+                  "name": "Korean"
+              }
+          ]
+
+docs: |-
+  OID 258 - OAP_SOLV_002_M365_listSurveyLanguages
+
+  [https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#contacts](https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#contacts)
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---
+
+  Survey languages for contacts

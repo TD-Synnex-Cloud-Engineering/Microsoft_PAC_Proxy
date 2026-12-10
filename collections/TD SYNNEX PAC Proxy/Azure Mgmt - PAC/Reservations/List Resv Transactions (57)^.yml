@@ -1,0 +1,70 @@
+info:
+  name: List Resv Transactions (57)^
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:BillingAcctId/providers/Microsoft.Consumption/reservationTransactions?api-version=2024-08-01"
+  params:
+    - name: api-version
+      value: 2024-08-01
+      type: query
+      description: The API version to use for this operation.
+    - name: filter
+      value: properties/eventDate ge 2024-05-01 AND properties/eventDate le 2024-05-31
+      type: query
+      description: Filter reservation transactions by date range.
+      disabled: true
+    - name: previewMarkupPercentage
+      value: "50.3"
+      type: query
+      description: Preview markup percentage to be applied.
+      disabled: true
+    - name: useMarkupIfPartner
+      value: "true"
+      type: query
+      description: Applies mark up to the transactions if the caller is a partner.
+      disabled: true
+    - name: BillingAcctId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+      description: The Billing Account ID of the EA subscription
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Oid 57 - OAP_SOLV_002_AM_listReservationTransactionsByBilling
+
+  [Reservation Transactions - List - REST API (Azure Consumption) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/consumption/reservation-transactions/list?view=rest-consumption-2024-08-01&tabs=HTTP)
+
+  ---
+
+  **Only works with EA**
+
+  ---

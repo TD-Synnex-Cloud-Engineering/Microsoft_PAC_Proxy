@@ -1,0 +1,205 @@
+info:
+  name: Get Storage Account Properties (335)
+  type: http
+  seq: 15
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/resourceGroups/:resourceGroupName/providers/Microsoft.Storage/storageAccounts/:accountName?api-version=2026-04-01"
+  params:
+    - name: api-version
+      value: 2026-04-01
+      type: query
+      description: The API version to use for this operation
+    - name: subscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The ID of the target subscription
+    - name: resourceGroupName
+      value: "{{resourceGroupName}}"
+      type: path
+      description: The name of the resource group. The name is case insensitive.
+    - name: accountName
+      value: ""
+      type: path
+      description: The name of the storage account within the specified resource group
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Storage Account Properties (335)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/resourceGroups/:resourceGroupName/providers/Microsoft.Storage/storageAccounts/:accountName?api-version=2026-04-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2026-04-01
+          type: query
+          description: The API version to use for this operation
+        - name: subscriptionId
+          value: "{{resourceSubscriptionId}}"
+          type: path
+          description: The ID of the target subscription
+        - name: resourceGroupName
+          value: "{{resourceGroupName}}"
+          type: path
+          description: The name of the resource group. The name is case insensitive.
+        - name: accountName
+          value: amylab6056
+          type: path
+          description: The name of the storage account within the specified resource group
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 10 Sep 2026 18:15:31 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_Get_storage_account_properties
+        - name: x-request-id
+          value: dd292e1a0e420d9a084e0e4c5b370115
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_Get_storage_account_properties
+        - name: x-proxy-tenant-id
+          value: e09fe7ba-2840-4126-b83e-6f8622172287
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 026a4c54-5e4d-40e3-b2d9-c1d391013ddf
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 0590bd00-565a-4152-86e0-413de031f4cf
+        - name: x-ms-routing-request-id
+          value: EASTUS:20260910T181531Z:026a4c54-5e4d-40e3-b2d9-c1d391013ddf
+        - name: x-msedge-ref
+          value: "Ref A: D3DA19C1D881491DA3AD4FB9A6C95378 Ref B: IAD011092219040 Ref C: 2026-09-10T18:15:31Z"
+        - name: x-gw-log-id
+          value: 01m268gckybgr2dy50e1mfhy6f
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=82
+        - name: Connection
+          value: Keep-Alive
+        - name: Set-Cookie
+          value: NSC_ESNS=04a80482-f3c3-1aa2-9678-00505689720f_2917557982_0572532102_00000000000077301373; Path=/; Expires=Thu, 10-Sep-2026 18:15:46 GMT
+        - name: X-CDN
+          value: Imperva
+        - name: Content-Encoding
+          value: gzip
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Iinfo
+          value: 12-26778047-26748082 pNYy RT(1789064131108 57) q(0 0 0 -1) r(7 7) U16
+      body:
+        type: json
+        data: |-
+          {
+              "sku": {
+                  "name": "Standard_LRS",
+                  "tier": "Standard"
+              },
+              "kind": "StorageV2",
+              "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/MYDEV/providers/Microsoft.Storage/storageAccounts/amylab6056",
+              "name": "amylab6056",
+              "type": "Microsoft.Storage/storageAccounts",
+              "location": "eastus",
+              "tags": {
+                  "hidden-DevTestLabs-LabUId": "de848f69-968c-40e0-ba72-acc22839110b",
+                  "PO": "Azure_University"
+              },
+              "properties": {
+                  "keyCreationTime": {
+                      "key1": "2023-05-12T09:21:44.7152502Z",
+                      "key2": "2023-05-12T09:21:44.7152502Z"
+                  },
+                  "privateEndpointConnections": [],
+                  "minimumTlsVersion": "TLS1_0",
+                  "allowBlobPublicAccess": true,
+                  "networkAcls": {
+                      "ipv6Rules": [],
+                      "resourceAccessRules": [
+                          {
+                              "tenantId": "e09fe7ba-2840-4126-b83e-6f8622172287",
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/Microsoft.Security/datascanners/storageDataScanner"
+                          }
+                      ],
+                      "bypass": "AzureServices",
+                      "virtualNetworkRules": [
+                          {
+                              "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/MYDEV/providers/Microsoft.Network/virtualNetworks/DtlMyLab/subnets/DtlMyLabSubnet",
+                              "action": "Allow",
+                              "state": "Succeeded"
+                          }
+                      ],
+                      "ipRules": [],
+                      "defaultAction": "Deny"
+                  },
+                  "supportsHttpsTrafficOnly": true,
+                  "encryption": {
+                      "services": {
+                          "file": {
+                              "keyType": "Account",
+                              "enabled": true,
+                              "lastEnabledTime": "2023-05-12T09:21:44.7152502Z"
+                          },
+                          "blob": {
+                              "keyType": "Account",
+                              "enabled": true,
+                              "lastEnabledTime": "2023-05-12T09:21:44.7152502Z"
+                          }
+                      },
+                      "keySource": "Microsoft.Storage"
+                  },
+                  "accessTier": "Hot",
+                  "provisioningState": "Succeeded",
+                  "creationTime": "2023-05-12T09:21:44.5902536Z",
+                  "primaryEndpoints": {
+                      "dfs": "https://amylab6056.dfs.core.windows.net/",
+                      "web": "https://amylab6056.z13.web.core.windows.net/",
+                      "blob": "https://amylab6056.blob.core.windows.net/",
+                      "queue": "https://amylab6056.queue.core.windows.net/",
+                      "table": "https://amylab6056.table.core.windows.net/",
+                      "file": "https://amylab6056.file.core.windows.net/"
+                  },
+                  "primaryLocation": "eastus",
+                  "statusOfPrimary": "available"
+              }
+          }
+
+docs: |-
+  **OAP_SOLV_002_AM_Get_storage_account_properties**  
+  [https://learn.microsoft.com/en-us/rest/api/storagerp/storage-accounts/get-properties?view=rest-storagerp-2026-04-01&amp;tabs=HTTP](https://learn.microsoft.com/en-us/rest/api/storagerp/storage-accounts/get-properties?view=rest-storagerp-2026-04-01&tabs=HTTP)

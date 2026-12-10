@@ -1,0 +1,225 @@
+info:
+  name: Generate Detailed Cost Report (61)
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:partnerCenterBillAcctId/customers/:customerId/providers/Microsoft.CostManagement/generateDetailedCostReport?api-version=2024-08-01"
+  params:
+    - name: api-version
+      value: 2024-08-01
+      type: query
+      description: The API version to use for this operation.
+    - name: partnerCenterBillAcctId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+      description: The TD SYNNEX billing account ID for the PAC
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+  body:
+    type: json
+    data: "{\r
+
+      \  \"metric\": \"ActualCost\",\r
+
+      \  \"timePeriod\": {\r
+
+      \    \"start\": \"2026-04-01\",\r
+
+      \    \"end\": \"2026-04-30\"\r
+
+      \  }\r
+
+      }"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 202\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(202);\r
+
+        });\r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });\r
+
+        \r
+
+        test(\"Write operation id to Collection Variable\", function () {\r
+
+        \    const location = res.getHeader(\"azure-asyncoperation\");\r
+
+        \        expect(location).to.not.be.empty;\r
+
+        \    const value = location\r
+
+        \        ? location.split(\"operationStatus/\")[1]?.split(\"?\")[0] || \"\"\r
+
+        \        : \"\";\r
+
+        \r
+
+        \    bru.setCollectionVar(\r
+
+        \        \"asyncOperationId\",\r
+
+        \        value\r
+
+        \    );\r
+
+        \    test(`asyncOperationId = ${value}`, function () {\r
+
+        \        expect(value).to.not.be.empty;\r
+
+        \    });        \r
+
+        \r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Generate Detailed Cost Report (61)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/{{partnerCenterBillAcctId}}/customers/{{azureManagementCustomerId}}/providers/Microsoft.CostManagement/generateDetailedCostReport?api-version=2024-08-01"
+      method: POST
+      params:
+        - name: api-version
+          value: 2024-08-01
+          type: query
+          description: The API version to use for this operation.
+      body:
+        type: json
+        data: "{\r
+
+          \  \"metric\": \"ActualCost\",\r
+
+          \  \"timePeriod\": {\r
+
+          \    \"start\": \"2025-04-01\",\r
+
+          \    \"end\": \"2025-04-30\"\r
+
+          \  }\r
+
+          }"
+    response:
+      status: 202
+      statusText: Accepted
+      headers:
+        - name: Date
+          value: Mon, 08 Dec 2025 18:29:44 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Origin,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_POST_AM_generateDetailedCostReport
+        - name: x-request-id
+          value: 7affdf43605357be40a65123a48128cc
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: azure-asyncoperation
+          value: https://managementazure.msapi.tdsynnex.com/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-4f24-9dcc-e91f75551bb0:4fb93974-a809-4f13-b0ff-2cafed7ff63d_2018-09-30/customers/e09fe7ba-2840-4126-b83e-6f8622172287/providers/Microsoft.CostManagement/operationStatus/17971a3b-7069-4308-9f43-0d2026885afa?api-version=2021-10-01&t=639008153849241020&c=MIIHhzCCBm-gAwIBAgITfAla5jyv8QRP_5ow7AAACVrmPDANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSW5mcmEgQ0EgMDUwHhcNMjUxMDIwMDQzNjIzWhcNMjYwNDE4MDQzNjIzWjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMddVfpiBdDmUhIBJwKZ3KQON7oBNDWmOOmY4g1ElyXgEkjon3Gv6o2iUWBTlxPP_EZQJhupEuO2DlNcI72qn4SyWwWct2tCEYRZJerV4rv1id9sCDj3fEamCo4QEH3xMKcGXqtPe3f3eb4VUSK8a2gJFqPiH-B-2oetOTm_-t1_J9TkLUFEUdYIHsylTl0OH2FEQVYAAgRXhe4lJ-WGzZ1ffooW6zFScKcbHC-ij1AA2xiuPbLogZIDjkgpOYoQbn9dJCcXDjro2GtBWEIEIaRIheA5TONmvBvNjwgvM95OihgVouEt3T1X5Jz2jgZVe8XVf5WuHz-a-o1TsKrZzcECAwEAAaOCBHQwggRwMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFghfmRS4WsmTQCAWQCAQcwggHLBggrBgEFBQcBAQSCAb0wggG5MGMGCCsGAQUFBzAChldodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQ08xUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwNS5jcnQwUwYIKwYBBQUHMAKGR2h0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0NPMVBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDUuY3J0MFMGCCsGAQUFBzAChkdodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9DTzFQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSW5mcmElMjBDQSUyMDA1LmNydDBTBggrBgEFBQcwAoZHaHR0cDovL2NybDMuYW1lLmdibC9haWEvQ08xUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwNS5jcnQwUwYIKwYBBQUHMAKGR2h0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0NPMVBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDUuY3J0MB0GA1UdDgQWBBSklsMGrs_eAsv_RTi_q4qgDc9qNDAOBgNVHQ8BAf8EBAMCBaAwggEmBgNVHR8EggEdMIIBGTCCARWgggERoIIBDYY_aHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJbmZyYSUyMENBJTIwMDUuY3JshjFodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDUuY3JshjFodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDUuY3JshjFodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDUuY3JshjFodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDUuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBR61hmFKHlscXYeYPjzS--iBUIWHTAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAJ51PdAaul136rrBMSwKBqaPsalRACK88HnU3-MuFwPY3EKcBNfr_DcyIemG6qcdAt6oBTDGXSVm8qGYJ2eHSVBH91yTQvJd5-a7_b9xta0wy4EJYoK-Olj6bE5ygF6klhRzpEyjfq2vFjpc2SF6xPxtXMaj4I7ACMq2QHy3CO_thX0U9_MhBYBb-v3ICmOFIZIBb4wOpeX0BsfrYbqwos0TpMW5k0T0RtCs4mpGUt-7YgEXCPIwlt7JN4fLqGTiEElAPaYcSl4-0aYA_RVN98y83vlGlM0kIjglh8_t1QOAUw0jy8LA4CNtMdgL_ncOt66gFr9ocwuFusQMx11WpTM&s=sl1jbEWuQ_CJPqjKb55aYpGPJV_gHha4-QQOkkAIgVjCFjXeX2tVmqbZYYYUypAU6S1T1uf51yGOb7b9Jppj8pFXXLZ96P9z4ew2jPrX-m6NKltLX56asKoszHPVa2a_A36KaYSEBm0xNA4QcChqa-925Z2hC13m2co1OV9ahqdJNqMcvggVK8kth8wlFeCRs5BfL0LCFmlSCkWNTrNdvw2Co60tVFSc2HRZy0zZPPQjS2wQWczkYLmQivRXX4-w1Y1ZoaKLIwL9OCLFZk8XyXGTRA2u05xO6XS0tGNTjeE-5_9s-pMNkfEABVyrT-M_HefSP38U1QiPljfSjZViLA&h=A3-dbEuEyHAwERDfsTQyWszWsCcM7wtvnjdmnP7-pZ4
+        - name: azure-consumption-asyncoperation
+          value: https://managementazure.msapi.tdsynnex.com:443/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-4f24-9dcc-e91f75551bb0:4fb93974-a809-4f13-b0ff-2cafed7ff63d_2018-09-30/customers/e09fe7ba-2840-4126-b83e-6f8622172287/providers/Microsoft.CostManagement/operationStatus/17971a3b-7069-4308-9f43-0d2026885afa?api-version=2021-10-01
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Location
+          value: https://managementazure.msapi.tdsynnex.com/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-4f24-9dcc-e91f75551bb0:4fb93974-a809-4f13-b0ff-2cafed7ff63d_2018-09-30/customers/e09fe7ba-2840-4126-b83e-6f8622172287/providers/Microsoft.CostManagement/operationResults/17971a3b-7069-4308-9f43-0d2026885afa?api-version=2021-10-01&t=639008153849397710&c=MIIHhzCCBm-gAwIBAgITfAla5jyv8QRP_5ow7AAACVrmPDANBgkqhkiG9w0BAQsFADBEMRMwEQYKCZImiZPyLGQBGRYDR0JMMRMwEQYKCZImiZPyLGQBGRYDQU1FMRgwFgYDVQQDEw9BTUUgSW5mcmEgQ0EgMDUwHhcNMjUxMDIwMDQzNjIzWhcNMjYwNDE4MDQzNjIzWjBAMT4wPAYDVQQDEzVhc3luY29wZXJhdGlvbnNpZ25pbmdjZXJ0aWZpY2F0ZS5tYW5hZ2VtZW50LmF6dXJlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMddVfpiBdDmUhIBJwKZ3KQON7oBNDWmOOmY4g1ElyXgEkjon3Gv6o2iUWBTlxPP_EZQJhupEuO2DlNcI72qn4SyWwWct2tCEYRZJerV4rv1id9sCDj3fEamCo4QEH3xMKcGXqtPe3f3eb4VUSK8a2gJFqPiH-B-2oetOTm_-t1_J9TkLUFEUdYIHsylTl0OH2FEQVYAAgRXhe4lJ-WGzZ1ffooW6zFScKcbHC-ij1AA2xiuPbLogZIDjkgpOYoQbn9dJCcXDjro2GtBWEIEIaRIheA5TONmvBvNjwgvM95OihgVouEt3T1X5Jz2jgZVe8XVf5WuHz-a-o1TsKrZzcECAwEAAaOCBHQwggRwMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwEwCgYIKwYBBQUHAwIwPQYJKwYBBAGCNxUHBDAwLgYmKwYBBAGCNxUIhpDjDYTVtHiE8Ys-hZvdFs6dEoFghfmRS4WsmTQCAWQCAQcwggHLBggrBgEFBQcBAQSCAb0wggG5MGMGCCsGAQUFBzAChldodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vcGtpaW5mcmEvQ2VydHMvQ08xUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwNS5jcnQwUwYIKwYBBQUHMAKGR2h0dHA6Ly9jcmwxLmFtZS5nYmwvYWlhL0NPMVBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDUuY3J0MFMGCCsGAQUFBzAChkdodHRwOi8vY3JsMi5hbWUuZ2JsL2FpYS9DTzFQS0lJTlRDQTAxLkFNRS5HQkxfQU1FJTIwSW5mcmElMjBDQSUyMDA1LmNydDBTBggrBgEFBQcwAoZHaHR0cDovL2NybDMuYW1lLmdibC9haWEvQ08xUEtJSU5UQ0EwMS5BTUUuR0JMX0FNRSUyMEluZnJhJTIwQ0ElMjAwNS5jcnQwUwYIKwYBBQUHMAKGR2h0dHA6Ly9jcmw0LmFtZS5nYmwvYWlhL0NPMVBLSUlOVENBMDEuQU1FLkdCTF9BTUUlMjBJbmZyYSUyMENBJTIwMDUuY3J0MB0GA1UdDgQWBBSklsMGrs_eAsv_RTi_q4qgDc9qNDAOBgNVHQ8BAf8EBAMCBaAwggEmBgNVHR8EggEdMIIBGTCCARWgggERoIIBDYY_aHR0cDovL2NybC5taWNyb3NvZnQuY29tL3BraWluZnJhL0NSTC9BTUUlMjBJbmZyYSUyMENBJTIwMDUuY3JshjFodHRwOi8vY3JsMS5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDUuY3JshjFodHRwOi8vY3JsMi5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDUuY3JshjFodHRwOi8vY3JsMy5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDUuY3JshjFodHRwOi8vY3JsNC5hbWUuZ2JsL2NybC9BTUUlMjBJbmZyYSUyMENBJTIwMDUuY3JsMIGdBgNVHSAEgZUwgZIwDAYKKwYBBAGCN3sBATBmBgorBgEEAYI3ewICMFgwVgYIKwYBBQUHAgIwSh5IADMAMwBlADAAMQA5ADIAMQAtADQAZAA2ADQALQA0AGYAOABjAC0AYQAwADUANQAtADUAYgBkAGEAZgBmAGQANQBlADMAMwBkMAwGCisGAQQBgjd7AwIwDAYKKwYBBAGCN3sEAjAfBgNVHSMEGDAWgBR61hmFKHlscXYeYPjzS--iBUIWHTAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAJ51PdAaul136rrBMSwKBqaPsalRACK88HnU3-MuFwPY3EKcBNfr_DcyIemG6qcdAt6oBTDGXSVm8qGYJ2eHSVBH91yTQvJd5-a7_b9xta0wy4EJYoK-Olj6bE5ygF6klhRzpEyjfq2vFjpc2SF6xPxtXMaj4I7ACMq2QHy3CO_thX0U9_MhBYBb-v3ICmOFIZIBb4wOpeX0BsfrYbqwos0TpMW5k0T0RtCs4mpGUt-7YgEXCPIwlt7JN4fLqGTiEElAPaYcSl4-0aYA_RVN98y83vlGlM0kIjglh8_t1QOAUw0jy8LA4CNtMdgL_ncOt66gFr9ocwuFusQMx11WpTM&s=AwRvsIKB_7Ype1YpCtRC-5HlXl5KXaV_lhoJJ4zxf-NzGckJ9qN16m29CabACmJo6JDtV4KaercRha3hiPKDc0hMscKyBtmenjBvVfQtDT2VrO7piXAMH9ARUK0EhT2rp47KfO4VaiN63lNaMsK7bBezUHqL9DhZyI0cv2w4nHiCnodW39cS5R85Ym5LhfKIGUrEHXToi-LkRUcpuxdX8JtIvhif2RffcF6p5fsmhvVU8ClqbwVCXsCF3bByg7xFuhV62vGmh9X-z6itUKLVDNg0ifRSVjFRxC16_JCct9FNuAdcyrJsp6o7_lgXme7LkuJJxD1xQuB9iuHcU6C9eQ&h=eR32x0ucuxA6qZtoWSsWYOG3rqisRIIBLzebZ9rgamo
+        - name: odata-entityid
+          value: 17971a3b-7069-4308-9f43-0d2026885afa
+        - name: Pragma
+          value: no-cache
+        - name: Retry-After
+          value: "20"
+        - name: session-id
+          value: 38694880-e09b-4162-abb2-c219b401a83f
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-client-request-id
+          value: becd06f5-c8b6-41ab-b626-0eee457b7beb
+        - name: x-ms-correlation-id
+          value: 6ea65354-971c-4657-a8f1-378909d12e7d
+        - name: x-ms-correlation-request-id
+          value: c6acb755-2d60-49e3-83c1-bb21617952c1
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-microsoft.costmanagement-clientappid-retry-after
+          value: "60"
+        - name: x-ms-ratelimit-microsoft.costmanagement-commercial-retry-after
+          value: "60"
+        - name: x-ms-ratelimit-microsoft.costmanagement-tenant-retry-after
+          value: "60"
+        - name: x-ms-ratelimit-remaining-microsoft.costmanagement-clientappid-requests
+          value: "59"
+        - name: x-ms-ratelimit-remaining-microsoft.costmanagement-commercial-requests
+          value: "5"
+        - name: x-ms-ratelimit-remaining-microsoft.costmanagement-tenant-requests
+          value: "39"
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: c81e97fa-0ff4-48f4-97bb-17fb0771c931
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251208T182944Z:c6acb755-2d60-49e3-83c1-bb21617952c1
+        - name: x-msedge-ref
+          value: "Ref A: BF91C48DA3874FEBA71D9F8B6C12528B Ref B: SJC211051201031 Ref C: 2025-12-08T18:29:37Z"
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-gw-log-id
+          value: 01kbzkkts6kfhhagxahjpqfszs
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Length
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 14-128867158-128867159 NNNN CT(77 163 0) RT(1765218576864 13) q(0 0 3 -1) r(82 82) U6
+      body:
+        type: json
+        data: //The link to get the report is in the response header. See documentation.
+
+docs: |-
+  OID 61 - OAP_SOLV_002_AM_generateDetailedCostReport
+
+  [](https://learn.microsoft.com/en-us/rest/api/cost-management/generate-cost-details-report/create-operation?view=rest-cost-management-2024-08-01&tabs=HTTP)[Generate Detailed Cost Report - Create Operation - REST API (Azure Cost Management) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/cost-management/generate-detailed-cost-report/create-operation?view=rest-cost-management-2024-08-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

@@ -1,0 +1,157 @@
+info:
+  name: List Problem Classifications (92)
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Support/services/:serviceName/problemClassifications?api-version=2024-04-01"
+  params:
+    - name: api-version
+      value: 2024-04-01
+      type: query
+      description: The API version to use for this operation.
+    - name: serviceName
+      value: "{{serviceName}}"
+      type: path
+      description: The ID of the service
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Problem Classifications (92)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Support/services/{{serviceName}}/problemClassifications?api-version=2024-04-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-04-01
+          type: query
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 11 Dec 2025 19:32:42 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_listProblemClassifications
+        - name: x-request-id
+          value: ea3eae38687269923d7df2dd8eca979e
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: edbe8be9-cf02-4a60-8c4b-357a92c83d32
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: edbe8be9-cf02-4a60-8c4b-357a92c83d32
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251211T193242Z:edbe8be9-cf02-4a60-8c4b-357a92c83d32
+        - name: x-msedge-ref
+          value: "Ref A: 8F5A26B3AF0E45FD9E579F832FADFB0D Ref B: BY1AA1072316031 Ref C: 2025-12-11T19:32:41Z"
+        - name: x-gw-log-id
+          value: 01kc7edfgk8r4k09gmv4fxgmkx
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 16-171891921-171891925 NNNN CT(94 89 0) RT(1765481561355 13) q(0 0 1 -1) r(8 8) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "id": "/providers/Microsoft.Support/services/517f2da6-78fd-0498-4e22-ad26996b1dfc/problemClassifications/3ec1a070-f242-9ecf-5a7c-e1a88ce029ef",
+                      "name": "3ec1a070-f242-9ecf-5a7c-e1a88ce029ef",
+                      "type": "Microsoft.Support/problemClassifications",
+                      "properties": {
+                          "displayName": "Add or update VAT, tax id, PO number or profile information"
+                      }
+                  },
+                  {
+                      "id": "/providers/Microsoft.Support/services/517f2da6-78fd-0498-4e22-ad26996b1dfc/problemClassifications/0d4803c5-724f-3049-9f74-09f07d81cb1b",
+                      "name": "0d4803c5-724f-3049-9f74-09f07d81cb1b",
+                      "type": "Microsoft.Support/problemClassifications",
+                      "properties": {
+                          "displayName": "Account Review"
+                      }
+                  },
+                  {
+                      .
+                      .
+                      .
+                      
+                  }
+              ]
+          }
+
+docs: |-
+  Oid 92 - OAP_SOLV_002_AM_listProblemClassifications
+
+  [Problem Classifications - List - REST API (Azure Support) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/support/problem-classifications/list?view=rest-support-2024-04-01&tabs=HTTP#code-try-0)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

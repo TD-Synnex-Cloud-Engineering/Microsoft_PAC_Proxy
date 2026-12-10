@@ -1,0 +1,48 @@
+info:
+  name: List Audit Records (306)~
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/auditactivity/:version/auditrecords?auditRequest.startDate=2026-09-01T00:00:00Z"
+  params:
+    - name: auditRequest.startDate
+      value: 2026-09-01T00:00:00Z
+      type: query
+    - name: auditRequest.filter.field
+      value: ""
+      type: query
+      disabled: true
+    - name: auditRequest.filter.operator
+      value: ""
+      type: query
+      disabled: true
+    - name: auditRequest.filter.value
+      value: ""
+      type: query
+      disabled: true
+    - name: auditRequest.size
+      value: ""
+      type: query
+      disabled: true
+    - name: version
+      value: v1
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  **OAP_SOLV_002_PT_List_Audit_Records**
+
+  [Audit operations - Gets Audit Records - REST API (Partner Center Rest) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/partner-center/audit-operations/gets-audit-records)
+
+  ---
+
+  **CURENTLY NOT WORKING**

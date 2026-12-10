@@ -1,0 +1,161 @@
+info:
+  name: Get Quota Usage (74)
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/:providerId/locations/:locationId/providers/Microsoft.Quota/usages/:quotaResourceName?api-version=2023-02-01"
+  params:
+    - name: api-version
+      value: 2023-02-01
+      type: query
+      description: The API version to use for this operation.
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The ID of the resoruce subscription
+    - name: providerId
+      value: "{{providerId}}"
+      type: path
+      description: The name of the Microsoft provider
+    - name: locationId
+      value: "{{locationId}}"
+      type: path
+      description: The name of the Azure region
+    - name: quotaResourceName
+      value: standardEPSv5Family
+      type: path
+      description: The name of the resource
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Quota Usage (74)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/{{resourceSubscriptionId}}/providers/{{providerId}}/locations/{{locationId}}/providers/Microsoft.Quota/usages/{{quotaResourceName}}?api-version=2023-02-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2023-02-01
+          type: query
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 17:59:02 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_Quota_getUsages
+        - name: x-request-id
+          value: 4852d54de04eafa53f15ebda5206d1e8
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: ms-requestid
+          value: 2ZDtuT4Ki06nD0VIPpBx1A.0
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: c0905413-7d39-4a96-a21f-dba43cd2e097
+        - name: x-ms-operation-identifier
+          value: tenantId=e09fe7ba-2840-4126-b83e-6f8622172287,objectId=/westcentralus/58fee43c-60a8-4c31-bc11-373cf193fe6d
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: c0905413-7d39-4a96-a21f-dba43cd2e097
+        - name: x-ms-routing-request-id
+          value: WESTCENTRALUS:20251204T175902Z:c0905413-7d39-4a96-a21f-dba43cd2e097
+        - name: x-msedge-ref
+          value: "Ref A: 4BAD1EF012F04F2E81916CE0F01E6A48 Ref B: SJC211051201029 Ref C: 2025-12-04T17:59:01Z"
+        - name: x-gw-log-id
+          value: 01kbn88y7bd3fhekk1m68559d4
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 6-44749818-44749820 NNNN CT(68 69 0) RT(1764871141376 15) q(0 0 2 -1) r(16 16) U16
+      body:
+        type: json
+        data: |-
+          {
+              "properties": {
+                  "usages": {
+                      "usagesType": "Individual",
+                      "value": -1
+                  },
+                  "name": {
+                      "value": "standardNDSFamily",
+                      "localizedValue": "Standard NDS Family vCPUs"
+                  },
+                  "properties": {},
+                  "unit": "Count",
+                  "isQuotaApplicable": true
+              },
+              "id": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/providers/Microsoft.Compute/locations/eastus/providers/Microsoft.Quota/usages/standardNDSFamily",
+              "type": "Microsoft.Quota/Usages",
+              "name": "standardNDSFamily"
+          }
+
+docs: |-
+  OID 74 - _OAP_SOLV_002_AM_Quota_getUsages_
+
+  [Usages - Get - REST API (Azure Quota) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/quota/usages/get?view=rest-quota-2023-02-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

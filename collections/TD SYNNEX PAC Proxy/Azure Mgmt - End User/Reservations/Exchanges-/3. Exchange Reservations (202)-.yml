@@ -1,0 +1,64 @@
+info:
+  name: 3. Exchange Reservations (202)*
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Capacity/exchange?api-version=2022-11-01"
+  params:
+    - name: api-version
+      value: 2022-11-01
+      type: query
+      description: The API version to use for this operation.
+  body:
+    type: json
+    data: "{\r
+
+      \  \"properties\": {\r
+
+      \    \"sessionId\": \"{{exchangeSessionId}}\"\r
+
+      \  }\r
+
+      }"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Oid 202 - _OAP_SOLV_002_AM__RI_exchangeReservation
+
+  [https://learn.microsoft.com/en-us/rest/api/reserved-vm-instances/exchange/post?view=rest-reserved-vm-instances-2022-11-01&amp;tabs=HTTP#exchangerequestproperties](https://learn.microsoft.com/en-us/rest/api/reserved-vm-instances/exchange/post?view=rest-reserved-vm-instances-2022-11-01&tabs=HTTP#exchangerequestproperties)
+
+  ---
+
+  **Not supported for resellers and end users**
+
+  ---
+
+  Exchanges a reservation

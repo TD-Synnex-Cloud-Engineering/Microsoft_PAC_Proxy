@@ -1,0 +1,181 @@
+info:
+  name: Get Price Sheet by Billing Profile (296)
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{azureManagementBaseURI}}/providers/microsoft.Billing/billingAccounts/:BillingAcctId/billingProfiles/:BillingProfileId/providers/Microsoft.CostManagement/pricesheets/default/download?api-version=2024-08-01"
+  params:
+    - name: api-version
+      value: 2024-08-01
+      type: query
+      description: The version of the API to be used with the client request
+    - name: BillingAcctId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+      description: The billing account ID for the EA account
+    - name: BillingProfileId
+      value: "{{partnerCenterBillProfileId}}"
+      type: path
+      description: The Billing Profile for the EA account
+  auth:
+    type: bearer
+    token: "{{pac_am_access_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Price Sheet by Billing Profile (296)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/microsoft.Billing/billingAccounts/:BillingAcctId/billingProfiles/:BillingProfileId/providers/Microsoft.CostManagement/pricesheets/default/download?api-version=2024-08-01"
+      method: POST
+      params:
+        - name: api-version
+          value: 2024-08-01
+          type: query
+          description: The version of the API to be used with the client request
+        - name: BillingAcctId
+          value: "{{partnerCenterBillAcctId}}"
+          type: path
+          description: The billing account ID for the EA account
+        - name: BillingProfileId
+          value: "{{partnerCenterBillProfileId}}"
+          type: path
+          description: The Billing Profile for the EA account
+    response:
+      status: 202
+      statusText: Accepted
+      headers:
+        - name: :status
+          value: "202"
+        - name: date
+          value: Wed, 02 Sep 2026 15:47:05 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json
+        - name: content-length
+          value: "0"
+        - name: vary
+          value: Origin,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_POST_AM_PriceSheet_downloadByBillingProfile
+        - name: x-request-id
+          value: 8a9216c86755286d6eb14ab8c188ce30
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_PriceSheet_downloadByBillingProfile
+        - name: x-proxy-tenant-id
+          value: ff1b2576-d461-4916-97dc-7ada1cd798dc
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: azure-asyncoperation
+          value: https://managementazure.msapi.tdsynnex.com/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-4f24-9dcc-e91f75551bb0:4fb93974-a809-4f13-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-433e-afd7-3b8628313cf2/providers/Microsoft.CostManagement/operationStatus/3c042800-f587-4104-82ce-88d5ffb4ed54?sessiontoken=0%3A5108704&api-version=2024-08-01&OperationType=PriceSheet&t=639239608254549271&c=MIIHlDCCBnygAwIBAgIQfT1i8kvhfoEiJowKzJPkqjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBFVVMyIENBIDAxMB4XDTI2MDgxMTE2MDkzMFoXDTI3MDIwNjIyMDkzMFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCxd12mc8IQQmAFdTvFzsb5ZWMRl3GqNfiZohC1r_3u2BjZbyYlQLsy-6EDN6Omve3virp1Fy-Q42KrIz5VNhPu7SQyVKnPhXmluUUAiYzxY0G6k-pqoH0kng2xeLvCmz1mcwGGDzGQF_34NaJ83kUQFJUhJhQQ-hlXeALVUYJNLJ1UqxKUdTo_w5vxH1TxfprKs669Ykx_EPQSMHHutYEeJDBiW5d9PH8P_axXmkEHWcVLCoMEk8OYn3gzFhRP0eExTIH_S7Kyi_V8gbeBMwchl5PgS3EdlOdG296Omg5gZFpEtF_ja1yfWzGri7P_dZYTyU3soCb1aOGG0VDWoTuxAgMBAAGjggSSMIIEjjCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRxntewVQ24gx9RQn28Ocnz1BSdGTAfBgNVHSMEGDAWgBT87D7bqnwfgh4FuKEG-UPnArMKuTCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvZWFzdHVzMi9jcmxzL2NjbWVlYXN0dXMycGtpL2NjbWVlYXN0dXMyaWNhMDEvMTgvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L2Vhc3R1czIvY3Jscy9jY21lZWFzdHVzMnBraS9jY21lZWFzdHVzMmljYTAxLzE4L2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vZWFzdHVzMi9jcmxzL2NjbWVlYXN0dXMycGtpL2NjbWVlYXN0dXMyaWNhMDEvMTgvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21lZWFzdHVzMnBraS5lYXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZWVhc3R1czJpY2EwMS8xOC9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC9lYXN0dXMyL2NhY2VydHMvY2NtZWVhc3R1czJwa2kvY2NtZWVhc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvZWFzdHVzMi9jYWNlcnRzL2NjbWVlYXN0dXMycGtpL2NjbWVlYXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS9lYXN0dXMyL2NhY2VydHMvY2NtZWVhc3R1czJwa2kvY2NtZWVhc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWVlYXN0dXMycGtpLmVhc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21lZWFzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA1qcO5loUY-uNe5bLwqVdOyEGCAkkDfD3nrjc7Qobnrr7NQug06nRSQUmsiN7CvJBULrJpt--kbOeDmJ0-le5CzhJ5iHa78XpMs0nK4eD6acpJFy4jI9e_MBVYztdXAyGdDrHt8s5qFTP07UM0F36ScqAKaEna9wlBk0QbdZaISlBD6mGrTHiGtV3WK0KcwAsXSJ8mM7riRsqK3ajqDA7SoSDg27fpFv4uWoX3OZFlf1w_66y20DsfbDWvcdXrZGWDtqwBjIrTzlIBVDI3Q_bgm9rVczhu1AqohQCtPq6cNDL5LS4IhHkA-RVQK0xu5Qol3dQkSSYh14i_vmf8czre&s=BfaxfT74ApWvgncjaIyJSAIwQU934J8ZRfSp6mVRQ8PXTDQMP-lmSd9Ef7Dt50TzQ5uzjbhToUjWkBUcdwcqlfUzDeSrQu2VH1uDNx641iPIrcaw442stYqDBjIu-6MXNLZXhtw5LOET7pbGuyP6h6ypW1Tws8cHZA27DACi6NtDIURwJI3kslAf3Glcla6Fwy-KfWrxSG5l8nMYcndmUShMy2tjES7chl-s7F51HCt27vSkGkCiBuV1SFrw6tQAhXkwwovna5XlSwvYboW0VT3-gnWS_YHQVBIyefM7IIdA354bpOKANxPb4Uog7tUaJ8vSK2zOi5_XOlcRXaLNhQ&h=gexW4jyGFhIzoJvi0fxhT_RHfx-Sy2DN0M2FGGTCegk
+        - name: azure-consumption-asyncoperation
+          value: https://managementazure.msapi.tdsynnex.com:443/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-4f24-9dcc-e91f75551bb0:4fb93974-a809-4f13-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-433e-afd7-3b8628313cf2/providers/Microsoft.CostManagement/operationStatus/3c042800-f587-4104-82ce-88d5ffb4ed54?sessiontoken=0:5108704&api-version=2024-08-01&OperationType=PriceSheet
+        - name: expires
+          value: "-1"
+        - name: location
+          value: https://managementazure.msapi.tdsynnex.com/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-4f24-9dcc-e91f75551bb0:4fb93974-a809-4f13-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-433e-afd7-3b8628313cf2/providers/Microsoft.CostManagement/operationResults/3c042800-f587-4104-82ce-88d5ffb4ed54?sessiontoken=0%3A5108704&api-version=2024-08-01&OperationType=PriceSheet&t=639239608254549271&c=MIIHlDCCBnygAwIBAgIQfT1i8kvhfoEiJowKzJPkqjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBFVVMyIENBIDAxMB4XDTI2MDgxMTE2MDkzMFoXDTI3MDIwNjIyMDkzMFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCxd12mc8IQQmAFdTvFzsb5ZWMRl3GqNfiZohC1r_3u2BjZbyYlQLsy-6EDN6Omve3virp1Fy-Q42KrIz5VNhPu7SQyVKnPhXmluUUAiYzxY0G6k-pqoH0kng2xeLvCmz1mcwGGDzGQF_34NaJ83kUQFJUhJhQQ-hlXeALVUYJNLJ1UqxKUdTo_w5vxH1TxfprKs669Ykx_EPQSMHHutYEeJDBiW5d9PH8P_axXmkEHWcVLCoMEk8OYn3gzFhRP0eExTIH_S7Kyi_V8gbeBMwchl5PgS3EdlOdG296Omg5gZFpEtF_ja1yfWzGri7P_dZYTyU3soCb1aOGG0VDWoTuxAgMBAAGjggSSMIIEjjCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRxntewVQ24gx9RQn28Ocnz1BSdGTAfBgNVHSMEGDAWgBT87D7bqnwfgh4FuKEG-UPnArMKuTCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvZWFzdHVzMi9jcmxzL2NjbWVlYXN0dXMycGtpL2NjbWVlYXN0dXMyaWNhMDEvMTgvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L2Vhc3R1czIvY3Jscy9jY21lZWFzdHVzMnBraS9jY21lZWFzdHVzMmljYTAxLzE4L2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vZWFzdHVzMi9jcmxzL2NjbWVlYXN0dXMycGtpL2NjbWVlYXN0dXMyaWNhMDEvMTgvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21lZWFzdHVzMnBraS5lYXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZWVhc3R1czJpY2EwMS8xOC9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC9lYXN0dXMyL2NhY2VydHMvY2NtZWVhc3R1czJwa2kvY2NtZWVhc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvZWFzdHVzMi9jYWNlcnRzL2NjbWVlYXN0dXMycGtpL2NjbWVlYXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS9lYXN0dXMyL2NhY2VydHMvY2NtZWVhc3R1czJwa2kvY2NtZWVhc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWVlYXN0dXMycGtpLmVhc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21lZWFzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA1qcO5loUY-uNe5bLwqVdOyEGCAkkDfD3nrjc7Qobnrr7NQug06nRSQUmsiN7CvJBULrJpt--kbOeDmJ0-le5CzhJ5iHa78XpMs0nK4eD6acpJFy4jI9e_MBVYztdXAyGdDrHt8s5qFTP07UM0F36ScqAKaEna9wlBk0QbdZaISlBD6mGrTHiGtV3WK0KcwAsXSJ8mM7riRsqK3ajqDA7SoSDg27fpFv4uWoX3OZFlf1w_66y20DsfbDWvcdXrZGWDtqwBjIrTzlIBVDI3Q_bgm9rVczhu1AqohQCtPq6cNDL5LS4IhHkA-RVQK0xu5Qol3dQkSSYh14i_vmf8czre&s=NjRTk0_FPF_ScFGMlMmeA3YkGFC6M25uuNICYzUmOOILU9NtiqsBu2xOCT0_lIcqf4-0er8awR3v2ypXvOfcuSLDPl0_8ftHzolpaShBU-HLs6vE5LO1IMz55TeM3n2bWJi5tQDdIcym-JC0H9WIQJWeyHPCXEl3yf08vDqrveb2Tvu5dp5TAzLAkLFFA3Zvs0Ng99odt8UQCl5CsQdVHGTZYG8zP3p2qynDjzI8dglEMKq7Za59vXvVi2oDJzKsCwkZDG9_cl0GqdlEHCwtOrw6O_1GYwb_1QNgRVO6YjPN2iiGYqk8cdSOPcOcEz8ht8w_Rzu23D4C2X7ttPInSw&h=VTR3NkzskFMmbryiz2Uxpb_Iiuxwv8brewrh_eZl6a0
+        - name: odata-entityid
+          value: 3c042800-f587-4104-82ce-88d5ffb4ed54
+        - name: pragma
+          value: no-cache
+        - name: retry-after
+          value: "10"
+        - name: session-id
+          value: 515adc07-e65e-440a-8183-f9b8d0042846
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-client-request-id
+          value: b37ceea2-7571-42d8-a14a-91307a068674
+        - name: x-ms-correlation-id
+          value: 1e05ce78-69de-4348-8fd4-15c70dea312f
+        - name: x-ms-correlation-request-id
+          value: 5e311cb5-7e92-4788-8039-399b5ede9373
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-armgtmpricesheetsv2-retry-after
+          value: "300"
+        - name: x-ms-ratelimit-armgtmpricesheetsv2_f1ededed-c840-4f24-9dcc-e91f75551bb04fb93974-a809-4f13-b0ff-2cafed7ff63d_2018-09-30-retry-after
+          value: "300"
+        - name: x-ms-ratelimit-armgtmpricesheetsv2_ff1b2576-d461-4916-97dc-7ada1cd798dc-retry-after
+          value: "300"
+        - name: x-ms-ratelimit-armgtmpricesheetsv2_ff1b2576-d461-4916-97dc-7ada1cd798dc_f75afa49-c47f-4a3c-9618-1b7b66f47a2a_10032004042ac1d4-retry-after
+          value: "300"
+        - name: x-ms-ratelimit-remaining-armgtmpricesheetsv2-requests
+          value: "1594"
+        - name: x-ms-ratelimit-remaining-armgtmpricesheetsv2_f1ededed-c840-4f24-9dcc-e91f75551bb04fb93974-a809-4f13-b0ff-2cafed7ff63d_2018-09-30-requests
+          value: "1"
+        - name: x-ms-ratelimit-remaining-armgtmpricesheetsv2_ff1b2576-d461-4916-97dc-7ada1cd798dc-requests
+          value: "13"
+        - name: x-ms-ratelimit-remaining-armgtmpricesheetsv2_ff1b2576-d461-4916-97dc-7ada1cd798dc_f75afa49-c47f-4a3c-9618-1b7b66f47a2a_10032004042ac1d4-requests
+          value: "3"
+        - name: x-ms-ratelimit-remaining-tenant-writes
+          value: "199"
+        - name: x-ms-request-id
+          value: 01c09c76-0728-4f9e-b0da-18310c14dceb
+        - name: x-ms-routing-request-id
+          value: EASTUS2:20260902T154705Z:5e311cb5-7e92-4788-8039-399b5ede9373
+        - name: x-msedge-ref
+          value: "Ref A: 41A48805E9DA452884121870BD743C01 Ref B: BL2AA2010205011 Ref C: 2026-09-02T15:47:00Z"
+        - name: x-powered-by
+          value: ASP.NET
+        - name: x-gw-log-id
+          value: 01m1hctpz95e89yp3qd0xf7j4r
+        - name: x-snx-h2c
+          value: "0"
+        - name: x-cdn
+          value: Imperva
+        - name: x-iinfo
+          value: 53-2886354-2893000 NNNY CT(36 36 0) RT(1788363987043 33648) q(0 0 0 -1) r(48 49) U6
+      body:
+        type: json
+        data: ""
+
+docs: |-
+  OID 296 - OAP_SOLV_002_AM_PriceSheet_downloadByBillingProfile
+
+  ---
+
+  Pr[ice Sheet - Download By Billing Profile - REST API (Azure Cost Management) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/cost-management/price-sheet/download-by-billing-profile?view=rest-cost-management-2024-08-01&tabs=HTTP)
+
+  ---
+
+  A 202 will be returned if accepted. Check the location field for the operation id used to retrieve the file.
+
+  ---

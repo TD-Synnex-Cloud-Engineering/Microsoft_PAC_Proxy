@@ -1,0 +1,172 @@
+info:
+  name: List Azure Entitlements (25)
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/customers/:customerId/subscriptions/:azurePlanSubscriptionId/azureEntitlements"
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+    - name: azurePlanSubscriptionId
+      value: "{{azurePlanSubscriptionId}}"
+      type: path
+      description: The Azure Plan ID, not a resource subscripton ID
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.totalCount,\"No item count\").is.gte(0);\r
+
+        \    expect(responseData.items,\"Items is missing\").to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Azure Entitlements (25)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/customers/{{azureManagementCustomerId}}/subscriptions/{{azurePlanSubscriptionId}}/azureEntitlements"
+      method: GET
+      params:
+        - name: version
+          value: v1
+          type: path
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Wed, 03 Dec 2025 18:21:14 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_PC_listAzureEntitlements
+        - name: x-request-id
+          value: 057d340689afa5d88f1214c0a6a8cd51
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: mise-correlation-id
+          value: ef0c741c-09d0-45f8-b748-99b9d07129b4
+        - name: ms-correlationid
+          value: 445add4f-d3ce-4306-9ddf-4b0c7d2dcb8a
+        - name: ms-requestid
+          value: 977b5682-9b05-4888-997c-b98e0b60261b
+        - name: request-context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: x-azure-ref
+          value: 20251203T182111Z-164596d54676pd9chC1LAXrb1000000007g000000000kp82
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-locale
+          value: en-US
+        - name: x-servicefabricrequestid
+          value: d63e9136-8057-4a6e-9bec-aa9199633d2d
+        - name: x-gw-log-id
+          value: 01kbjq4rn6d2regwhm2p3qj3e6
+        - name: x-snx-h2c
+          value: "0"
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 1-6282054-6282055 NNNN CT(85 78 0) RT(1764786069918 11) q(0 0 1 -1) r(48 48) U16
+      body:
+        type: json
+        data: |-
+          {
+              "totalCount": 3,
+              "items": [
+                  {
+                      "id": "09ce43b5-8bd8-aaaa-8f06-59d4876bbe2d",
+                      "friendlyName": "Production",
+                      "status": "active",
+                      "subscriptionId": "4cfa966e-3f49-bbbb-df5c-255b5ac2a57c",
+                      "links": {
+                          "self": {
+                              "uri": "/customers/e09fe7ba-2840-cccc-b83e-6f8622172287/subscriptions/4cfa966e-3f49-bbbb-df5c-255b5ac2a57c/azureEntitlements/09ce43b5-8bd8-aaaa-8f06-59d4876bbe2d",
+                              "method": "GET",
+                              "headers": []
+                          }
+                      }
+                  },
+              ],
+              "attributes": {
+                  "objectType": "Collection"
+              }
+          }
+
+docs: |-
+  OID 25 - _OAP_SOLV_002_PC_listAzureEntitlements_
+
+  [Get a list of Azure entitlements for a subscription - Partner app developer | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/developer/get-a-list-of-azure-entitlements-for-subscription)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---
+
+  Used to get a collection of resources that belong to a subscription.

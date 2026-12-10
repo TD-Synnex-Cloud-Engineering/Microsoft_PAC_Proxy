@@ -1,0 +1,220 @@
+info:
+  name: List Customer Subscriptions (161)
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/customers/:customerId/subscriptions"
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.totalCount,\"No item count\").is.gte(0);\r
+
+        \    expect(responseData.items,\"Items is missing\").to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Customer Subscriptions (161)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/customers/{{azureManagementCustomerId}}/subscriptions"
+      method: GET
+      params:
+        - name: version
+          value: v1
+          type: path
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 08 Dec 2025 16:04:55 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_PC_getCustomerSubscriptions
+        - name: x-request-id
+          value: a88e4e5c0885ff8f016d4ba41ea0a266
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: mise-correlation-id
+          value: 166fe565-35ba-44a1-91ad-5e2b7b4baae5
+        - name: ms-correlationid
+          value: 124fed60-abaa-4be8-ae03-52c041a0be38
+        - name: ms-requestid
+          value: 93efeda6-f4ed-44a4-be98-98ba6aede93c
+        - name: request-context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: x-azure-ref
+          value: 20251208T160443Z-r16756d69dfnnfnphC1SJCufkg00000025b0000000002qym
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-locale
+          value: en-US
+        - name: x-servicefabricrequestid
+          value: 9daabd62-0afc-44ee-b90a-737cc1922de7
+        - name: x-gw-log-id
+          value: 01kbzbagekjvvp6mg2hnc7fdxf
+        - name: x-snx-h2c
+          value: "0"
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 14-127933471-127938658 NNNN CT(77 79 0) RT(1765209858995 23871) q(0 0 2 -1) r(128 128) U16
+      body:
+        type: json
+        data: |-
+          {
+              "totalCount": 109,
+              "items": [
+                  {
+                      "id": "fafebb76-f656-aaaa-dc0f-35c33617674f",
+                      "offerId": "CFQ7TTC0MM8R:001P:CFQ7TTC0LV18",
+                      "offerName": "Microsoft 365 Copilot Business",
+                      "friendlyName": "Microsoft 365 Copilot Business",
+                      "productType": {
+                          "id": "OnlineServicesNCE",
+                          "displayName": "OnlineServicesNCE"
+                      },
+                      "quantity": 15,
+                      "unitType": "Licenses",
+                      "hasPurchasableAddons": false,
+                      "creationDate": "2025-12-01T21:06:38.6311747Z",
+                      "effectiveStartDate": "2025-12-01T00:00:00Z",
+                      "commitmentEndDate": "2026-11-30T00:00:00Z",
+                      "commitmentEndDateTime": "2026-11-30T23:59:59Z",
+                      "cancellationAllowedUntilDate": "2025-12-08T21:07:21.6267203Z",
+                      "billingCycleEndDate": "2025-12-31T00:00:00Z",
+                      "billingCycleEndDateTime": "2025-12-31T23:59:59Z",
+                      "status": "active",
+                      "autoRenewEnabled": true,
+                      "isTrial": false,
+                      "billingType": "license",
+                      "billingCycle": "monthly",
+                      "termDuration": "P1Y",
+                      "termLifeCycleState": "GA",
+                      "renewalTermDuration": "",
+                      "isMicrosoftProduct": true,
+                      "partnerId": "6851353",
+                      "additionalPartnerIds": [],
+                      "attentionNeeded": false,
+                      "actionTaken": false,
+                      "contractType": "subscription",
+                      "links": {
+                          "product": {
+                              "uri": "/products/CFQ7TTC0MM8R?country=US",
+                              "method": "GET",
+                              "headers": []
+                          },
+                          "sku": {
+                              "uri": "/products/CFQ7TTC0MM8R/skus/001P?country=US",
+                              "method": "GET",
+                              "headers": []
+                          },
+                          "availability": {
+                              "uri": "/products/CFQ7TTC0MM8R/skus/001P/availabilities/CFQ7TTC0LV18?country=US",
+                              "method": "GET",
+                              "headers": []
+                          },
+                          "self": {
+                              "uri": "/customers/e09fe7ba-2840-4126-b83e-6f8622172287/subscriptions/fafebb76-f656-aaaa-dc0f-35c33617674f",
+                              "method": "GET",
+                              "headers": []
+                          }
+                      },
+                      "publisherName": "Microsoft Corporation",
+                      "promotionId": "39NFJQT26J7L:0001:084R5MQ9QF2R",
+                      "orderId": "2d4b6ed0cc56",
+                      "attributes": {
+                          "objectType": "Subscription"
+                      }
+                  },
+                  {
+                    .
+                    .
+                    .
+                  }
+              },
+              "attributes": {
+                  "objectType": "Collection"
+              }
+          }
+
+docs: |-
+  OID 161 - OAP_SOLV_002_PC_getCustomerSubscriptions
+
+  [Get a customer's subscriptions - Partner app developer | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/developer/get-all-of-a-customer-s-subscriptions)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

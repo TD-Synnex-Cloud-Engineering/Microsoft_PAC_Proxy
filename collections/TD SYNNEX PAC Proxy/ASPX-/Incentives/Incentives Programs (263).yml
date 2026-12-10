@@ -1,0 +1,210 @@
+info:
+  name: Incentives Programs (263)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/incentives/Programs"
+  params:
+    - name: version
+      value: v1.3
+      type: path
+      description: Current API version number
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Incentives Programs (263)
+    request:
+      url: "{{aspxBaseURL}}/abss/:version/api/incentives/Programs"
+      method: GET
+      params:
+        - name: version
+          value: v1.3
+          type: path
+          description: Current API version number
+    response:
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Thu, 12 Nov 2026 14:58:41 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_M365_listIncentivePrograms
+        - name: x-request-id
+          value: 6a0e0ae00610804cb2a14f56fd7c68ac
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_M365_listIncentivePrograms
+        - name: x-proxy-tenant-id
+          value: ff1b2576-d461-4916-97dc-7ada1cd798dc
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: api-supported-versions
+          value: 1.0,1.1,1.2,1.3,1.5
+        - name: request-context
+          value: appId=cid-v1:36c66925-d330-4de0-b00d-492ef89028e3
+        - name: x-azure-ref
+          value: 20261112T145841Z-17f9699445cr5475hC1NYCby2n0000001rtg00000000dpa0
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-gw-log-id
+          value: 01m78498cfxmtkey3c11rt3fpe
+        - name: x-snx-h2c
+          value: "0"
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: set-cookie
+          value: ARRAffinitySameSite=c43f2c042d854441e93fefb9a1b07f93c548e737ca3b8d5ecd38317b2c6e192c;Path=/;HttpOnly;SameSite=None;Secure;Domain=fat-prod-app-eastus2-01.azurewebsites.net,NSC_ESNS=01d89cac-d421-1af5-9678-00505689683f_0138680425_2273457961_00000000000030918762; Path=/; Expires=Thu, 12-Nov-2026 14:58:56 GMT
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 29-49690349-49713006 NNYN CT(72 41 0) RT(1794495370742 150258) q(0 0 2 -1) r(8 8) U16
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "id": 1,
+              "name": "FRP / OSU"
+            },
+            {
+              "id": 2,
+              "name": "MRPP"
+            },
+            {
+              "id": 3,
+              "name": "EPCIP"
+            },
+            {
+              "id": 4,
+              "name": "FLW"
+            },
+            {
+              "id": 5,
+              "name": "Win11Offer"
+            },
+            {
+              "id": 6,
+              "name": "SDS"
+            },
+            {
+              "id": 7,
+              "name": "MDE as a Service"
+            },
+            {
+              "id": 8,
+              "name": "EMMIP"
+            },
+            {
+              "id": 11,
+              "name": "CSO"
+            },
+            {
+              "id": 12,
+              "name": "MWSDO"
+            },
+            {
+              "id": 13,
+              "name": "Copilot"
+            },
+            {
+              "id": 14,
+              "name": "BAP"
+            },
+            {
+              "id": 16,
+              "name": "NHS"
+            },
+            {
+              "id": 17,
+              "name": "RAP"
+            },
+            {
+              "id": 18,
+              "name": "ALB Intel"
+            },
+            {
+              "id": 20,
+              "name": "GMMIP"
+            },
+            {
+              "id": 21,
+              "name": "CSP"
+            },
+            {
+              "id": 22,
+              "name": "E3/E5/E7"
+            },
+            {
+              "id": 23,
+              "name": "AIBPV"
+            },
+            {
+              "id": 24,
+              "name": "MEPM"
+            },
+            {
+              "id": 25,
+              "name": "COA"
+            },
+            {
+              "id": 26,
+              "name": "Frontline Worker Teams Program"
+            },
+            {
+              "id": 27,
+              "name": "BCM"
+            },
+            {
+              "id": 28,
+              "name": "COC"
+            },
+            {
+              "id": 29,
+              "name": "Elevate CSP"
+            },
+            {
+              "id": 30,
+              "name": "Elevate GTP"
+            },
+            {
+              "id": 31,
+              "name": "FY27 Elevate GTP"
+            },
+            {
+              "id": 32,
+              "name": "MTR"
+            }
+          ]
+
+docs: |-
+  OID 263 - OAP_SOLV_002_M365_listIncentivePrograms
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---

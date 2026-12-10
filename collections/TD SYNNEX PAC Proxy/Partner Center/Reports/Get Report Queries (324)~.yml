@@ -1,0 +1,49 @@
+info:
+  name: Get Report Queries (324)~
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/insights/:version/mpn/ScheduledQueries"
+  params:
+    - name: queryId
+      value: ""
+      type: query
+      description: Filter to get details of only queries with the ID given in the argument
+      disabled: true
+    - name: queryName
+      value: ""
+      type: query
+      description: Filter to get details of only queries with the name given in the argument
+      disabled: true
+    - name: IncludeSystemQueries
+      value: ""
+      type: query
+      description: Include predefined system queries in the response
+      disabled: true
+    - name: IncludeOnlySystemQueries
+      value: ""
+      type: query
+      description: Include only system queries in the response
+      disabled: true
+    - name: version
+      value: v1
+      type: path
+      description: The version for this request
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  **OAP_SOLV_002_PT_Get_report_queries**  
+  [https://learn.microsoft.com/en-us/partner-center/insights/insights-programmatic-analytics-api-get-report-queries](https://learn.microsoft.com/en-us/partner-center/insights/insights-programmatic-analytics-api-get-report-queries)
+
+  ---
+
+  **CURENTLY NOT WORKING**

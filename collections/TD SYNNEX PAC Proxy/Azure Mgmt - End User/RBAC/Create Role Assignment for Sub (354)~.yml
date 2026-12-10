@@ -1,0 +1,50 @@
+info:
+  name: Create Role Assignment for Sub (354)~
+  type: http
+  seq: 8
+
+http:
+  method: PUT
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/Microsoft.Authorization/roleAssignments/:roleAssignmentName?api-version=2022-04-01"
+  params:
+    - name: api-version
+      value: 2022-04-01
+      type: query
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+    - name: roleAssignmentName
+      value: "{{roleAssignmentName}}"
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \  \"properties\": {\r
+
+      \    \"principalId\": \"{{userPrincipalId}}\",\r
+
+      \    \"principalType\": \"User\",\r
+
+      \    \"roleDefinitionId\": \"/subscriptions/a925f2f7-5c63-4b7b-8799-25a5f97bc3b2/providers/Microsoft.Authorization/roleDefinitions/{{roleDefintionId}}\"\r
+
+      \  }\r
+
+      }\r\n"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  **OID 354 - OAP_SOLV_002_AM_createRoleAssignmentForSub**
+
+  [Role Assignments - Create - REST API (Azure Authorization) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/authorization/role-assignments/create?view=rest-authorization-2022-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for XXXX**

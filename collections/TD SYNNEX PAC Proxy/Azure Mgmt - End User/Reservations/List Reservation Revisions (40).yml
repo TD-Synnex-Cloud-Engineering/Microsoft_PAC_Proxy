@@ -1,0 +1,202 @@
+info:
+  name: List Reservation Revisions (40)
+  type: http
+  seq: 13
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Capacity/reservationOrders/:reservationOrderId/reservations/:reservationId/revisions?api-version=2022-11-01"
+  params:
+    - name: api-version
+      value: 2022-11-01
+      type: query
+      description: The API version to use for this operation.
+    - name: reservationOrderId
+      value: "{{reservationOrderId}}"
+      type: path
+      description: The order id of the reservation order
+    - name: reservationId
+      value: "{{reservationId}}"
+      type: path
+      description: The ID of the reservation
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Reservation Revisions (40)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Capacity/reservationOrders/{{reservationOrderId}}/reservations/{{reservationId}}/revisions?api-version=2022-11-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2022-11-01
+          type: query
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 19:41:59 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_listRevisions
+        - name: x-request-id
+          value: f3afd88b3b90a83417521c4afc2742ae
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-aspnet-version
+          value: 4.0.30319
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: f3beb287-85be-44b6-a4b5-d19fa6a5b3b0
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: westus:c206aada-5b7a-49df-8c07-40ec2a3bb2f4
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251204T194155Z:f3beb287-85be-44b6-a4b5-d19fa6a5b3b0
+        - name: x-msedge-ref
+          value: "Ref A: E744FC2FF7A642B5945DE7D645455B50 Ref B: SJC211051204017 Ref C: 2025-12-04T19:41:54Z"
+        - name: x-gw-log-id
+          value: 01kbne59tr5an5h66x45qdmpdx
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 18-119478866-119478869 NNNN CT(68 69 0) RT(1764877313664 10) q(0 0 1 -1) r(61 61) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "sku": {
+                          "name": "Standard_B1ms"
+                      },
+                      "id": "/providers/microsoft.capacity/reservationOrders/fc26c72c-a2d1-aaa-a7df-8a737ca847d2/reservations/87dff414-7901-aaaa-bae0-72b7cfa39187/revisions/12",
+                      "type": "Microsoft.Capacity/reservationOrders/reservations/revisions",
+                      "name": "12",
+                      "etag": 12,
+                      "location": "eastus",
+                      "properties": {
+                          "appliedScopeType": "Shared",
+                          "quantity": 1,
+                          "provisioningState": "Cancelled",
+                          "expiryDateTime": "2025-08-15T17:46:27.7069544Z",
+                          "benefitStartTime": "2024-08-15T17:46:27.7069544Z",
+                          "displayName": "Testing_PS_July24",
+                          "effectiveDateTime": "2024-08-15T18:14:45.7352646Z",
+                          "lastUpdatedDateTime": "2024-08-15T18:14:45.7352646Z",
+                          "reservedResourceType": "VirtualMachines",
+                          "instanceFlexibility": "On",
+                          "skuDescription": "Reserved VM Instance, Standard_B1ms, US East, 1 Year",
+                          "renew": false,
+                          "archived": false
+                      }
+                  },
+                  {
+                      "sku": {
+                          "name": "Standard_B1ms"
+                      },
+                      "id": "/providers/microsoft.capacity/reservationOrders/fc26c72c-a2d1-aaaa-a7df-8a737ca847d2/reservations/87dff414-7901-aaaa-bae0-72b7cfa39187/revisions/11",
+                      "type": "Microsoft.Capacity/reservationOrders/reservations/revisions",
+                      "name": "11",
+                      "etag": 11,
+                      "location": "eastus",
+                      "properties": {
+                          "appliedScopeType": "Shared",
+                          "quantity": 1,
+                          "provisioningState": "Pending",
+                          "expiryDateTime": "2025-08-15T17:46:27.7069544Z",
+                          "benefitStartTime": "2024-08-15T17:46:27.7069544Z",
+                          "displayName": "Testing_PS_July24",
+                          "effectiveDateTime": "2024-08-15T17:46:28.8476577Z",
+                          "extendedStatusInfo": {
+                              "statusCode": "Pending",
+                              "message": "An operation is in progress on your benefit. Please wait for operation to complete before taking further action."
+                          },
+                          "lastUpdatedDateTime": "2024-08-15T18:09:28.5448041Z",
+                          "reservedResourceType": "VirtualMachines",
+                          "instanceFlexibility": "On",
+                          "skuDescription": "Reserved VM Instance, Standard_B1ms, US East, 1 Year",
+                          "renew": true,
+                          "archived": false
+                      }
+                  },
+                  {
+                      
+                      .
+                      .
+                      .
+                      .
+                  }
+              ]
+          }
+
+docs: |-
+  OID 40 - _OAP_SOLV_002_AM_listRevisions_
+
+  [Reservation - List Revisions - REST API (Azure Reserved VM Instances) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/reserved-vm-instances/reservation/list-revisions?view=rest-reserved-vm-instances-2022-11-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

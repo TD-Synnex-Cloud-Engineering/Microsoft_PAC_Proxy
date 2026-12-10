@@ -1,0 +1,145 @@
+info:
+  name: Get Problem Classification (93)
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Support/services/:serviceName/problemClassifications/:problemClassificationId?api-version=2024-04-01"
+  params:
+    - name: api-version
+      value: 2024-04-01
+      type: query
+      description: The API version to use for this operation.
+    - name: serviceName
+      value: "{{serviceName}}"
+      type: path
+      description: The ID of the service
+    - name: problemClassificationId
+      value: "{{problemClassificationId}}"
+      type: path
+      description: The ID of the problem classification
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Problem Classification (93)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Support/services/{{serviceName}}/problemClassifications/{{problemClassificationId}}?api-version=2024-04-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-04-01
+          type: query
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 11 Dec 2025 20:03:59 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_getProblemClassification
+        - name: x-request-id
+          value: bbdb6c550bcead915cd722d1e659c9c7
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: afacc291-f9a5-456d-a952-9165528a3efe
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: afacc291-f9a5-456d-a952-9165528a3efe
+        - name: x-ms-routing-request-id
+          value: WESTUS2:20251211T200359Z:afacc291-f9a5-456d-a952-9165528a3efe
+        - name: x-msedge-ref
+          value: "Ref A: BA9B09F4D29D4DD3B2397EAAC72F700E Ref B: BY1AA1072320042 Ref C: 2025-12-11T20:03:59Z"
+        - name: x-gw-log-id
+          value: 01kc7g6s0ctycahm67pz3p6hkw
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Set-Cookie
+          value: incap_ses_274_3143981=W7PpYyCx9XziiSI1/HHNA68jO2kAAAAA+4NaMwaQNnBnIwrqzyGgEQ==; path=/; Domain=.msapi.tdsynnex.com; Secure; SameSite=None
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 17-187645254-187645258 NNNN CT(72 157 0) RT(1765483438799 10) q(0 0 2 0) r(8 8) U16
+      body:
+        type: json
+        data: |-
+          {
+              "id": "/providers/Microsoft.Support/services/517f2da6-78fd-0498-4e22-ad26996b1dfc/problemClassifications/0d4803c5-724f-3049-9f74-09f07d81cb1b",
+              "name": "0d4803c5-724f-3049-9f74-09f07d81cb1b",
+              "type": "Microsoft.Support/problemClassifications",
+              "properties": {
+                  "displayName": "Account Review"
+              }
+          }
+
+docs: |-
+  Oid 92 - 93 - OAP_SOLV_002_AM_getProblemClassification
+
+  [Problem Classifications - Get - REST API (Azure Support) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/support/problem-classifications/get?view=rest-support-2024-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

@@ -1,0 +1,120 @@
+info:
+  name: Check Resource Group Existence (341)
+  type: http
+  seq: 5
+
+http:
+  method: HEAD
+  url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/resourcegroups/:resourceGroupName?api-version=2021-04-01"
+  params:
+    - name: api-version
+      value: 2021-04-01
+      type: query
+      description: "The API version for "
+    - name: subscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The subscription ID
+    - name: resourceGroupName
+      value: "{{resourceGroupName}}"
+      type: path
+      description: The name of the resource group to check
+  body:
+    type: json
+    data: ""
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Check Resource Group Existence (341)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/resourcegroups/:resourceGroupName?api-version=2021-04-01"
+      method: HEAD
+      params:
+        - name: api-version
+          value: 2021-04-01
+          type: query
+          description: "The API version for "
+        - name: subscriptionId
+          value: "{{resourceSubscriptionId}}"
+          type: path
+          description: The subscription ID
+        - name: resourceGroupName
+          value: "{{resourceGroupName}}"
+          type: path
+          description: The name of the resource group to check
+    response:
+      status: 204
+      statusText: No Content
+      headers:
+        - name: Date
+          value: Thu, 10 Sep 2026 18:23:42 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Origin,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_HEAD_AM_Check_Resource_Group_Existence
+        - name: x-request-id
+          value: 3013d69b3e2cadba7f2c408257ffee2e
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_Check_Resource_Group_Existence
+        - name: x-proxy-tenant-id
+          value: e09fe7ba-2840-4126-b83e-6f8622172287
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 11f5ef16-757b-4f64-9527-3d220cf585d6
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 11f5ef16-757b-4f64-9527-3d220cf585d6
+        - name: x-ms-routing-request-id
+          value: EASTUS:20260910T182342Z:11f5ef16-757b-4f64-9527-3d220cf585d6
+        - name: x-msedge-ref
+          value: "Ref A: B56165D5B00D4E4DA30E34957DC2EAFC Ref B: BL2AA2030101005 Ref C: 2026-09-10T18:23:42Z"
+        - name: x-gw-log-id
+          value: 01m268zbvrbv1y3psd9fdvb5t9
+        - name: x-snx-h2c
+          value: "0"
+        - name: Connection
+          value: close
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 11-21554203-21554213 NNNN CT(41 73 0) RT(1789064621736 63) q(0 0 1 -1) r(8 8) U6
+      body:
+        type: json
+        data: ""
+
+docs: |-
+  **OAP_SOLV_002_AM_Check_Resource_Group_Existence**  
+  [https://learn.microsoft.com/en-us/rest/api/resources/resource-groups/check-existence?view=rest-resources-2021-04-01](https://learn.microsoft.com/en-us/rest/api/resources/resource-groups/check-existence?view=rest-resources-2021-04-01)

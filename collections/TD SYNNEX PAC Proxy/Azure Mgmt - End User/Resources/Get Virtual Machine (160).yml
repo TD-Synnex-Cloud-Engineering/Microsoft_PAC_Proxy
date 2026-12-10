@@ -1,0 +1,269 @@
+info:
+  name: Get Virtual Machine (160)
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/resourceGroups/:resourceGroupName/providers/Microsoft.Compute/virtualMachines/:vmName?api-version=2024-11-01"
+  params:
+    - name: api-version
+      value: 2024-11-01
+      type: query
+      description: The API version to use for this operation.
+    - name: $expand
+      value: instanceView
+      type: query
+      description: The expand expression to apply on the operation.
+      disabled: true
+    - name: resourceSubscriptionId
+      value: "{{vmSubscriptionId}}"
+      type: path
+      description: The ID of the resrouce subscription
+    - name: resourceGroupName
+      value: "{{resourceGroupName}}"
+      type: path
+      description: The resource group name
+    - name: vmName
+      value: "{{vmName}}"
+      type: path
+      description: The VM name
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Virtual Machine (160)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/{{vmSubscriptionId}}/resourceGroups/{{resourceGroupName}}/providers/Microsoft.Compute/virtualMachines/{{vmName}}?api-version=2024-11-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-11-01
+          type: query
+          description: The API version to use for this operation.
+        - name: $expand
+          value: instanceView
+          type: query
+          description: The expand expression to apply on the operation.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 20:15:23 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_VM_getVirtualMachine
+        - name: x-request-id
+          value: 2415735b135aa2b5dfcc536ffd91a5c9
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: ETag
+          value: W/"974472"
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: ab04c2ea-c46c-403a-86a7-9f74b561d9c1
+        - name: x-ms-need-to-refresh-epl-cache
+          value: "False"
+        - name: x-ms-ratelimit-remaining-resource
+          value: Microsoft.Compute/LowCostGetSubscriptionMaximum;23998,Microsoft.Compute/LowCostGetResource;34
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 048189d7-6729-48e4-a5a1-216886e68161
+        - name: x-ms-routing-request-id
+          value: WESTUS3:20251204T201523Z:ab04c2ea-c46c-403a-86a7-9f74b561d9c1
+        - name: x-msedge-ref
+          value: "Ref A: F2698386643D41B3A0038A5790756B2D Ref B: BY1AA1072317054 Ref C: 2025-12-04T20:15:23Z"
+        - name: x-gw-log-id
+          value: 01kbng2kycf80ea1apnwgynt9q
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 13-50083714-50085740 NNNY CT(168 76 0) RT(1764879308811 14169) q(0 0 0 -1) r(9 9) U16
+      body:
+        type: json
+        data: |-
+          {
+              "name": "TJ-DemoVM",
+              "id": "/subscriptions/afd37ab3-b021-4b55-92c8-36a537a4e8f8/resourceGroups/TJ-TEST-RG/providers/Microsoft.Compute/virtualMachines/TJ-DemoVM",
+              "type": "Microsoft.Compute/virtualMachines",
+              "location": "eastus2",
+              "tags": {
+                  "CreatedBy": "TJ Turner",
+                  "CreateDate": "10/2021",
+                  "Department": "Dev",
+                  "DfCExclude": "True"
+              },
+              "identity": {
+                  "type": "SystemAssigned",
+                  "principalId": "e8c105da-f0d5-4acf-96c4-52de60830ded",
+                  "tenantId": "e09fe7ba-2840-4126-b83e-6f8622172287"
+              },
+              "properties": {
+                  "hardwareProfile": {
+                      "vmSize": "Standard_B2s"
+                  },
+                  "provisioningState": "Succeeded",
+                  "vmId": "5150ff19-8e63-4d30-85fa-654549f26a81",
+                  "storageProfile": {
+                      "imageReference": {
+                          "publisher": "MicrosoftWindowsServer",
+                          "offer": "WindowsServer",
+                          "sku": "2022-datacenter-g2",
+                          "version": "latest",
+                          "exactVersion": "20348.405.2112080106"
+                      },
+                      "osDisk": {
+                          "osType": "Windows",
+                          "name": "TJ-DemoVM_OsDisk_1_baf020dc5de3451eb97a292b1a2726f9",
+                          "createOption": "FromImage",
+                          "caching": "ReadWrite",
+                          "managedDisk": {
+                              "id": "/subscriptions/afd37ab3-b021-4b55-92c8-36a537a4e8f8/resourceGroups/TJ-TEST-RG/providers/Microsoft.Compute/disks/TJ-DemoVM_OsDisk_1_baf020dc5de3451eb97a292b1a2726f9"
+                          },
+                          "deleteOption": "Detach"
+                      },
+                      "dataDisks": [],
+                      "diskControllerType": "SCSI"
+                  },
+                  "osProfile": {
+                      "computerName": "TJ-DemoVM",
+                      "adminUsername": "demouser",
+                      "windowsConfiguration": {
+                          "provisionVMAgent": true,
+                          "enableAutomaticUpdates": true,
+                          "patchSettings": {
+                              "patchMode": "AutomaticByOS",
+                              "assessmentMode": "ImageDefault",
+                              "enableHotpatching": false
+                          }
+                      },
+                      "secrets": [],
+                      "allowExtensionOperations": true,
+                      "requireGuestProvisionSignal": true
+                  },
+                  "networkProfile": {
+                      "networkInterfaces": [
+                          {
+                              "id": "/subscriptions/afd37ab3-b021-4b55-92c8-36a537a4e8f8/resourceGroups/TJ-Test-RG/providers/Microsoft.Network/networkInterfaces/tj-demovm299"
+                          }
+                      ]
+                  },
+                  "diagnosticsProfile": {
+                      "bootDiagnostics": {
+                          "enabled": true
+                      }
+                  },
+                  "licenseType": "None",
+                  "timeCreated": "2022-01-03T20:39:06.686121+00:00"
+              },
+              "etag": "\"974472\"",
+              "resources": [
+                  {
+                      "name": "MDE.Windows",
+                      "id": "/subscriptions/afd37ab3-b021-4b55-92c8-36a537a4e8f8/resourceGroups/TJ-TEST-RG/providers/Microsoft.Compute/virtualMachines/TJ-DemoVM/extensions/MDE.Windows",
+                      "type": "Microsoft.Compute/virtualMachines/extensions",
+                      "location": "eastus2",
+                      "properties": {
+                          "autoUpgradeMinorVersion": true,
+                          "forceUpdateTag": "17acda84-2127-4a29-a29b-f6afed89658e",
+                          "provisioningState": "Succeeded",
+                          "publisher": "Microsoft.Azure.AzureDefenderForServers",
+                          "type": "MDE.Windows",
+                          "typeHandlerVersion": "1.0",
+                          "settings": {
+                              "azureResourceId": "/subscriptions/afd37ab3-b021-4b55-92c8-36a537a4e8f8/resourceGroups/TJ-TEST-RG/providers/Microsoft.Compute/virtualMachines/TJ-DemoVM",
+                              "forceReOnboarding": false,
+                              "vNextEnabled": true,
+                              "autoUpdate": true
+                          }
+                      }
+                  },
+                  {
+                      "name": "MicrosoftMonitoringAgent",
+                      "id": "/subscriptions/afd37ab3-b021-4b55-92c8-36a537a4e8f8/resourceGroups/TJ-TEST-RG/providers/Microsoft.Compute/virtualMachines/TJ-DemoVM/extensions/MicrosoftMonitoringAgent",
+                      "type": "Microsoft.Compute/virtualMachines/extensions",
+                      "location": "eastus2",
+                      "properties": {
+                          "autoUpgradeMinorVersion": true,
+                          "provisioningState": "Succeeded",
+                          "publisher": "Microsoft.EnterpriseCloud.Monitoring",
+                          "type": "MicrosoftMonitoringAgent",
+                          "typeHandlerVersion": "1.0",
+                          "settings": {
+                              "workspaceId": "117f13cf-025b-4bd0-8da2-c00fb7312ddb"
+                          }
+                      }
+                  }
+              ]
+          }
+
+docs: |-
+  OID 160 - _OAP_SOLV_002_AM_VM_getVirtualMachine_
+
+  [Virtual Machines - Get - REST API (Azure Compute) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/compute/virtual-machines/get?view=rest-compute-2025-02-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

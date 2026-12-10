@@ -1,0 +1,125 @@
+opencollection: 1.0.0
+
+info:
+  name: TD SYNNEX PAC Proxy
+
+request:
+  variables:
+    - name: loginBaseURI
+      value: https://login.msapi.tdsynnex.com
+    - name: partnerCenterBaseURI
+      value: https://apipartnercenter.msapi.tdsynnex.com
+    - name: graphBaseURI
+      value: https://graph.msapi.tdsynnex.com
+    - name: azureManagementBaseURI
+      value: https://managementazure.msapi.tdsynnex.com
+    - name: aspxBaseURL
+      value: https://m365partner.msapi.tdsynnex.com
+    - name: graph_access_token
+      value: eyJraWQiOiJCTmRrVVNneUx1SUpzQnNIVF9ZRVV0WEtvdU09IiwieDV0IjoiQk5ka1VTZ3lMdUlKc0JzSFRfWUVVdFhLb3VNPSIsImFsZyI6IlJTMjU2IiwidHlwIjoiSldUIn0.eyJpc3MiOiJodHRwczovL2xvZ2luLm1zYXBpLnRkc3lubmV4LmNvbSIsImlzc19zeXMiOiJVUyIsImlzc19zeXNfbm8iOiIxMDAiLCJpc3NfcmVxIjoiNDllMjVkZjhmMGY5YzJiMTNiYjYxNzRkYTE0ZmI3YzMiLCJzdWIiOiJmYThhZTRlYi1hMjAwLTQzMDEtYTFkYy01NDNhOThhMGQyMzUiLCJhdWQiOiJodHRwczovL3d3dy50ZHN5bm5leC5jb20iLCJNaWNyb3NvZnRBcGlQcm94eV90ZW5hbnQiOiJmYWVjNjgzNS1jNjg5LTRlMGItYmFjOS01MmVmY2U5NGU3ZjciLCJ1c2FnZSI6ImFjY2Vzc190b2tlbiIsImp0aSI6ImNmOTVlMzZhMzRmMDRiNzZiYWIxNThjMzBjODIzNjQ4IiwiZXhwIjoxNzgyODUwODA1LCJpYXQiOjE3ODI4NDM2MDUsIm5iZiI6MTc4Mjg0MzU0NSwiY2xpZW50X2lkIjoiZmE4YWU0ZWItYTIwMC00MzAxLWExZGMtNTQzYTk4YTBkMjM1Iiwib2F1dGhfY2xpZW50X2lkIjoiZmE4YWU0ZWItYTIwMC00MzAxLWExZGMtNTQzYTk4YTBkMjM1In0.HJ3i3r1hmKZ-9YO5EWnEWXfQwMY_USmBszQH20Hc4i98GjhrKNkAGkg0zi8FBgOJrBhPpxsPwF97C9LNsUs4nude80Xu817bIMFCPt_6nmzijR4jrCxPGWTwHKVxA5wXJvrrjSgpFPD7FLJmtHlsgVNsb6wUQ0p00cCEsoezexTS6dKuL1xqoVKKWHuGF8BAGiZH_Vgi6wIdsmztEh7-ld9a5wxgO9xKvSEM8Ct-tkjvnjRiQYyvYaPd7af__RsX4FYZdCwBRxh7fTZ9wN1N90O9YU7aK-ikZLG_67vJ6TKXrVXYZnf0De6Hicfv-UckeUqicGs0hyJ8YSgr5pf0rQ
+    - name: pac_graph_access_token
+      value: eyJraWQiOiJCTmRrVVNneUx1SUpzQnNIVF9ZRVV0WEtvdU09IiwieDV0IjoiQk5ka1VTZ3lMdUlKc0JzSFRfWUVVdFhLb3VNPSIsImFsZyI6IlJTMjU2IiwidHlwIjoiSldUIn0.eyJpc3MiOiJodHRwczovL2xvZ2luLm1zYXBpLnRkc3lubmV4LmNvbSIsImlzc19zeXMiOiJVUyIsImlzc19zeXNfbm8iOiIxMDAiLCJpc3NfcmVxIjoiOWI3OGI2YTQ3ODUzZDUxZmFmOWViZjZhMzRlODYyZjIiLCJzdWIiOiIyYzU2N2M5YTg2NmU0ZjYxYTA0YWM5NmI2NmQxMjcwNiIsImF1ZCI6Imh0dHBzOi8vd3d3LnRkc3lubmV4LmNvbSIsIk1pY3Jvc29mdEFwaVByb3h5X3RlbmFudCI6ImZmMWIyNTc2LWQ0NjEtNDkxNi05N2RjLTdhZGExY2Q3OThkYyIsInVzYWdlIjoiYWNjZXNzX3Rva2VuIiwianRpIjoiZmYxMDU0MjgyNWI2NDg4ZmEwNTdmNzRlMWYwZGNjNDYiLCJleHAiOjE3ODI0MjY0NTgsImlhdCI6MTc4MjQxOTI1OCwibmJmIjoxNzgyNDE5MTk4LCJjbGllbnRfaWQiOiIyYzU2N2M5YTg2NmU0ZjYxYTA0YWM5NmI2NmQxMjcwNiIsIm9hdXRoX2NsaWVudF9pZCI6IjJjNTY3YzlhODY2ZTRmNjFhMDRhYzk2YjY2ZDEyNzA2In0.QbQPNQ5yLSJ23qkkCvqDVwZBa-ERYcwlKVnDN1za3F-YZ_lt78_KDgrAcyVmG75zF7TpLd5Xsjn_RjzrmTL_VaVJny4JThV9Z1Cq93ScMDIH0RktI12HRHwiJ8IqI5V5jAfeThDECe-35wUIYtKMZriKwLUlU_NxLtlot4VtCBfGY4qS-AvC3K9yeJymX7S-fFAlMELGOBPHY2wjYq2N1aumTEYU_JhjIkE4AVnmXZckwnYQe19BA2dxlbaFiKOzw0kv8Ta_ZZ3PT5wyZIO9K6pXKS7dNOmFVPOY1p04D93aPjMgkkktHb9kRJ5vPmw6sUGykf93C9VdLE9nLBFXkQ
+    - name: am_access_token
+      value: eyJraWQiOiJCTmRrVVNneUx1SUpzQnNIVF9ZRVV0WEtvdU09IiwieDV0IjoiQk5ka1VTZ3lMdUlKc0JzSFRfWUVVdFhLb3VNPSIsImFsZyI6IlJTMjU2IiwidHlwIjoiSldUIn0.eyJpc3MiOiJodHRwczovL2xvZ2luLm1zYXBpLnRkc3lubmV4LmNvbSIsImlzc19zeXMiOiJVUyIsImlzc19zeXNfbm8iOiIxMDAiLCJpc3NfcmVxIjoiODQ1MjBhMjk1MTUzMjI0NjEyMGE4YWNiNzJjYWM5MGYiLCJzdWIiOiIyYzU2N2M5YTg2NmU0ZjYxYTA0YWM5NmI2NmQxMjcwNiIsImF1ZCI6Imh0dHBzOi8vd3d3LnRkc3lubmV4LmNvbSIsIk1pY3Jvc29mdEFwaVByb3h5X3RlbmFudCI6ImQwOWE3ZjhiLTE4MWUtNGM0OC04NWUzLTQ0ZGE5Njg0ZWNlMCIsInVzYWdlIjoiYWNjZXNzX3Rva2VuIiwianRpIjoiZmVlYTkxMDU3ZmU0NDI0MTgzZjJkZmUzZTVlZGEwZTAiLCJleHAiOjE3ODQ2Njc4NDEsImlhdCI6MTc4NDY2MDY0MSwibmJmIjoxNzg0NjYwNTgxLCJjbGllbnRfaWQiOiIyYzU2N2M5YTg2NmU0ZjYxYTA0YWM5NmI2NmQxMjcwNiIsIm9hdXRoX2NsaWVudF9pZCI6IjJjNTY3YzlhODY2ZTRmNjFhMDRhYzk2YjY2ZDEyNzA2In0.mtkuOxJHudXSu5oiplZ0TQhh0VJVhU-FkcpBxeGyo4z8WvWqW_7Jun04MCE6xZK5sFEcEl89WzrkYGAHd0ERNte1Lx4EL5kWQ4eEAuYLMT7gglt9611xNgu-Tf49VwlFoOTJTgvZ9lzw6DpD2rhGeF4t_Yf30760Hp3m-OtG-upNIq8YXtJh4icsRSp1oBaF02-EBlzNbz_ITrwsQhE6Cv7A03EmBI67MS6Gf8FwqB7Km1M0guzpDfxLVXVblWPHzkq1kOVLPmMKkdZ1xt8mJsvcLLMSqBq4UImzEc7Y0BKABnkHNrP4gPhNNc5ObzOsHBWlPp8HlMxK_fail4yL9Q
+    - name: pac_am_access_token
+      value: eyJraWQiOiJCTmRrVVNneUx1SUpzQnNIVF9ZRVV0WEtvdU09IiwieDV0IjoiQk5ka1VTZ3lMdUlKc0JzSFRfWUVVdFhLb3VNPSIsImFsZyI6IlJTMjU2IiwidHlwIjoiSldUIn0.eyJpc3MiOiJodHRwczovL2xvZ2luLm1zYXBpLnRkc3lubmV4LmNvbSIsImlzc19zeXMiOiJVUyIsImlzc19zeXNfbm8iOiIxMDAiLCJpc3NfcmVxIjoiM2YzODk3YmMxYTk2MWNhMjhmMWU1ZWFjY2IyMjUwYTMiLCJzdWIiOiIyYzU2N2M5YTg2NmU0ZjYxYTA0YWM5NmI2NmQxMjcwNiIsImF1ZCI6Imh0dHBzOi8vd3d3LnRkc3lubmV4LmNvbSIsIk1pY3Jvc29mdEFwaVByb3h5X3RlbmFudCI6ImZmMWIyNTc2LWQ0NjEtNDkxNi05N2RjLTdhZGExY2Q3OThkYyIsInVzYWdlIjoiYWNjZXNzX3Rva2VuIiwianRpIjoiMDUxNmFkZjZmOWVjNDMyZmE2NTkzMDNjN2ExZTJhYTMiLCJleHAiOjE3ODQ2Njc1NTcsImlhdCI6MTc4NDY2MDM1NywibmJmIjoxNzg0NjYwMjk3LCJjbGllbnRfaWQiOiIyYzU2N2M5YTg2NmU0ZjYxYTA0YWM5NmI2NmQxMjcwNiIsIm9hdXRoX2NsaWVudF9pZCI6IjJjNTY3YzlhODY2ZTRmNjFhMDRhYzk2YjY2ZDEyNzA2In0.NkX11m6Ei7U6qnjHlMV8oYQNvVAN48rt5Yrx-EqDgnRYEmGWjuFquZFEr13QtgimcaJzXcSnbZqaoX7unGBKWa3UBHotgQ8tYKmY9X486gT1kXLQQBgAnavWOLOk-4IaCADqFnGGy1JDLeysRYG9dMQb-cRie-L4xbhzUUNexfm1cJecM6i_OtPiDP_QK6mTcLtUaAew4bejFGdSRWhqSoIGdPjwPDiBO5Q8tnJQ4kP9mO1l7lAxYVQ51x9_vaWMvMOTwE3Uuoz7cFLYV2rFBVS514bUfdUJ7r5jKlmDo9e1WYsnGxQ1FVUOqK3QE5UluyCjpol2ASRTdiDM8-xdug
+    - name: aspx_access_token
+      value: eyJraWQiOiJCTmRrVVNneUx1SUpzQnNIVF9ZRVV0WEtvdU09IiwieDV0IjoiQk5ka1VTZ3lMdUlKc0JzSFRfWUVVdFhLb3VNPSIsImFsZyI6IlJTMjU2IiwidHlwIjoiSldUIn0.eyJpc3MiOiJodHRwczovL2xvZ2luLm1zYXBpLnRkc3lubmV4LmNvbSIsImlzc19zeXMiOiJVUyIsImlzc19zeXNfbm8iOiIxMDAiLCJpc3NfcmVxIjoiYjY3ODA0ZTQyMzEyNTBjYWYxZjNmNzhkOGU1YmNkOWEiLCJzdWIiOiIyYzU2N2M5YTg2NmU0ZjYxYTA0YWM5NmI2NmQxMjcwNiIsImF1ZCI6Imh0dHBzOi8vd3d3LnRkc3lubmV4LmNvbSIsIk1pY3Jvc29mdEFwaVByb3h5X3RlbmFudCI6ImZmMWIyNTc2LWQ0NjEtNDkxNi05N2RjLTdhZGExY2Q3OThkYyIsInVzYWdlIjoiYWNjZXNzX3Rva2VuIiwianRpIjoiNzA0YjI0MDBkMjk2NGI1M2E4ZmY1YWRkZWJjNmE5YjIiLCJleHAiOjE3ODIzMTgxNDEsImlhdCI6MTc4MjMxMDk0MSwibmJmIjoxNzgyMzEwODgxLCJjbGllbnRfaWQiOiIyYzU2N2M5YTg2NmU0ZjYxYTA0YWM5NmI2NmQxMjcwNiIsIm9hdXRoX2NsaWVudF9pZCI6IjJjNTY3YzlhODY2ZTRmNjFhMDRhYzk2YjY2ZDEyNzA2In0.mc3a1kQrgOUsYp2QTHQCaUMsy4yeSGLbaCoLTZpZY-2Jb3DKcU_AKGfnpUlHz5_V-7JNRR8eN3z5JL8odxM0p0DRi53YjstYCqyVdzcBjmF_wFBH-oDR49N7lKbzvEEdCNMTW3dIZCYXIinRdK_KFEo388hfLc-v563iaP_tyedqBbEWw0S8pXPdGh2ttpIYoJD0696zL35qOaKS4KlJlTYHqtwgOvlRPY7xm-cUmkD07hn72SaKWrp-QBekTajeaQ8hzXMuPtHC17PDKGEerbeieNElA67PqGv8ISLOS1tvpIQeb1WjOnQsGo69MMrh3rdky0vexk0hImG1ZyJ3ww
+    - name: partnerCenterBillAcctId
+      value: ""
+    - name: partnerCenterBillProfileId
+      value: ""
+    - name: graphCustomerId
+      value: 8e535b6d-58d3-47a0-a64a-dd9ccd33c9f0
+    - name: azureManagementCustomerId
+      value: ""
+    - name: azurePlanSubscriptionId
+      value: ""
+    - name: resourceSubscriptionId
+      value: ""
+    - name: serviceCostBillingPeriod
+      value: mostrecent
+    - name: productId
+      value: DZH318Z09B5Z
+    - name: skuId
+      value: "0002"
+    - name: availabilityId
+      value: DZH318Z0BQR3
+    - name: providerId
+      value: Microsoft.Compute
+    - name: locationId
+      value: eastus
+    - name: quotaResourceName
+      value: standardNDSFamily
+    - name: serviceName
+      value: 517f2da6-78fd-0498-4e22-ad26996b1dfc
+    - name: problemClassificationId
+      value: 0d4803c5-724f-3049-9f74-09f07d81cb1b
+    - name: resourceGroupName
+      value: ""
+    - name: vmName
+      value: ""
+    - name: entitlementId
+      value: 09ce43b5-8bd8-47ae-8f06-59d4876bbe2d
+    - name: cartId
+      value: 459c957f-365f-4616-90b0-2421c847f731
+    - name: orderId
+      value: 679d6cce88cc
+    - name: lineItemId
+      value: ""
+    - name: serviceRequestId
+      value: "2504290040007496"
+    - name: domainPrefix
+      value: snxcsp
+    - name: userId
+      value: 191d8ce1-d491-4ca1-ba92-0609b25d4e24
+    - name: groupId
+      value: 002f44c4-9e33-4055-b081-8c5051ce4ab1
+    - name: secureScoreId
+      value: e09fe7ba-2840-4126-b83e-6f8622172287_2025-12-03
+    - name: asyncOperationId
+      value: ""
+    - name: pacProxyClientSecret
+      value: ""
+    - name: partnerCenterTenantId
+      value: ""
+    - name: pc_access_token
+      value: ""
+    - name: ""
+      value: ""
+
+docs:
+  content: |-
+    The TD SYNNEX PAC Proxy service allows a customer to access API requests that they otherwise may not be able to acess.
+
+    The primary API that is acessible is the Partner Center API. It also allows use of the Graph and Azure Management APIs in the context of a TD SYNNEX user.
+
+    **For more information contact:** [Msft-SE-Azure-NA@tdsynnex.com](https://mailto:Msft-SE-Azure-NA@tdsynnex.com)
+
+    ---
+
+    **Note:**
+
+    - A \* by a request means it is not supported for reseller/end user access.
+        
+    - A ^ by a request means it is not supported for CSP.
+        
+    - A \~ by the request means it is not currently working.
+        
+    - A ! by the request means it is not used for the reason identified in the documentation.
+        
+
+    ---
+
+    **IMPORTANT:** PAC Proxy treats the PATH as case seneitive. Using the the wrong case will return a "no upstream API" error.
+
+    ---
+
+    The versions of the endpoints that are show are the versions with which we tested. Other versions of the endpoints are supported.
+  type: text/markdown
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

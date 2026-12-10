@@ -1,0 +1,145 @@
+info:
+  name: Get Graph API Token
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{loginBaseURI}}/:graphTenantId/oauth2/token"
+  params:
+    - name: graphTenantId
+      value: "{{graphCustomerId}}"
+      type: path
+      description: The end useer tenant ID
+  body:
+    type: form-urlencoded
+    data:
+      - name: client_id
+        value: "{{pacProxyClientId}}"
+        description: The application (client) id provided by TD SYNNEX
+      - name: client_secret
+        value: "{{pacProxyClientSecret}}"
+        description: The client secret provided by TD SYNNEX
+      - name: grant_type
+        value: client_credentials
+        description: What type of grant is being requested
+      - name: resource
+        value: https://graph.microsoft.com
+        description: The API to be accessed
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Ok, access token written to environment variable\", function () {\r
+
+        \    var jsonData = res.getBody();\r
+
+        \    bru.deleteCollectionVar(\"graph_access__token\");\r
+
+        \    bru.setCollectionVar(\"graph_access_token\", jsonData.access_token);\r
+
+        });\r
+
+        test(\"Status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        test(\"Token type is Bearer\", function () {\r
+
+        \    var jsonData = res.getBody();\r
+
+        \    expect(jsonData.token_type).to.eql(\"Bearer\")\r
+
+        });\r
+
+        test(\"Access token property exists\", function () {\r
+
+        \    var jsonData = res.getBody();\r
+
+        \    expect(jsonData).to.have.property(\"access_token\")\r
+
+        });\r
+
+        test(\"Access token is not null\", function () {\r
+
+        \    var jsonData = res.getBody();\r
+
+        \    expect(jsonData.access_token).not.eq(undefined)\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Graph API Token
+    request:
+      url: "{{loginBaseURI}}/{{graphCustomerId}}/oauth2/token"
+      method: POST
+      body:
+        type: form-urlencoded
+        data:
+          - name: client_id
+            value: "{{pacProxyClientId}}"
+            description: The application (client) id provided by TD SYNNEX
+          - name: client_secret
+            value: "{{pacProxyClientSecret}}"
+            description: The client secret provided by TD SYNNEX
+          - name: grant_type
+            value: client_credentials
+            description: What type of grant is being requested
+          - name: resource
+            value: https://graph.microsoft.com
+            description: The API to be accessed
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Wed, 03 Dec 2025 18:36:28 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-snx-aloha-id
+          value: 6ef15ec17490857cc17cedc6c4bb01a0
+        - name: x-request-id
+          value: 6ef15ec17490857cc17cedc6c4bb01a0
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 14-52764589-52764592 NNNN CT(70 149 0) RT(1764786987464 10) q(0 0 2 -1) r(8 8) U6
+      body:
+        type: json
+        data: |-
+          {
+              "access_token": "eyJraWQ........h6kJK4nQ",
+              "token_type": "Bearer",
+              "expires_in": 7139
+          }
+
+docs: When sending the request to TD SYNNEX ensure the body content type is z-www-form-urlencoded.

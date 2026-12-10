@@ -1,0 +1,386 @@
+info:
+  name: List Usage Details (9)
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:partnerCenterBillAcctId/customers/:customerId/providers/Microsoft.Consumption/usageDetails?api-version=2024-08-01"
+  params:
+    - name: api-version
+      value: 2024-08-01
+      type: query
+      description: The API version to use for this operation.
+    - name: expand
+      value: properties/additionalInfo
+      type: query
+      description: May be used to expand results
+      disabled: true
+    - name: filter
+      value: properties/publisherType eq 'Microsoft'
+      type: query
+      description: "May be used to filter usageDetails "
+      disabled: true
+    - name: skiptoken
+      value: ""
+      type: query
+      description: Skiptoken is only used if a previous operation returned a partial result.
+      disabled: true
+    - name: top
+      value: "10"
+      type: query
+      description: May be used to limit the number of results
+      disabled: true
+    - name: metric
+      value: actualcost
+      type: query
+      description: Allows to select different type of cost/usage records.
+      disabled: true
+    - name: partnerCenterBillAcctId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+      description: The TD SYNNEX billing account ID for the PAC
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.value).to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Usage Details (9)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/{{partnerCenterBillAcctId}}/customers/{{azureManagementCustomerId}}/providers/Microsoft.Consumption/usageDetails?api-version=2024-08-01&top=10"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-08-01
+          type: query
+          description: The API version to use for this operation.
+        - name: expand
+          value: properties/additionalInfo
+          type: query
+          description: May be used to expand results
+          disabled: true
+        - name: filter
+          value: properties/publisherType eq 'Microsoft'
+          type: query
+          description: "May be used to filter usageDetails "
+          disabled: true
+        - name: skiptoken
+          value: ""
+          type: query
+          description: Skiptoken is only used if a previous operation returned a partial result.
+          disabled: true
+        - name: top
+          value: "10"
+          type: query
+          description: May be used to limit the number of results
+        - name: metric
+          value: actualcost
+          type: query
+          description: Allows to select different type of cost/usage records.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 08 Dec 2025 17:58:07 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_listUsageDetails
+        - name: x-request-id
+          value: 1a69614453d12bccd84ea5ab681c0512
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: odata-version
+          value: "4.0"
+        - name: session-id
+          value: 4496a587-f773-4c9a-9ca7-3c94a6771360
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-client-request-id
+          value: 87d4bb3d-15eb-40db-8c1b-45af6bf1431e
+        - name: x-ms-correlation-id
+          value: 9f60baa1-f52b-46a7-8977-2665b6d5d115
+        - name: x-ms-correlation-request-id
+          value: 5c98840d-b6cf-44fe-971e-5328228e618e
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-microsoft.consumption-clientappid-retry-after
+          value: "60"
+        - name: x-ms-ratelimit-microsoft.consumption-commercial-retry-after
+          value: "60"
+        - name: x-ms-ratelimit-remaining-microsoft.consumption-clientappid-requests
+          value: "59"
+        - name: x-ms-ratelimit-remaining-microsoft.consumption-commercial-requests
+          value: "4"
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 5479ee9f-83ce-48d9-9cb6-0a514de834a2
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251208T175807Z:5c98840d-b6cf-44fe-971e-5328228e618e
+        - name: x-msedge-ref
+          value: "Ref A: AC832B3C22C2462C90CFB095655BD208 Ref B: BY1AA1072319060 Ref C: 2025-12-08T17:57:57Z"
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-gw-log-id
+          value: 01kbzhstqfq20fphjdkt44ehtx
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 9-47058229-47058230 NNNN CT(68 70 0) RT(1765216676370 10) q(0 0 1 -1) r(113 113) U16
+      body:
+        type: json
+        data: |-
+          {
+              "nextLink": "https://management.azure.com/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287/providers/Microsoft.Consumption/usageDetails?api-version=2024-08-01&$top=10&sessiontoken=eyJTZXNzaW9uVG9rZW5zIjpbeyJTZXNzaW9uVG9rZW4iOiI3OjQjODU1NDk2ODAjNz0tMSMxMj0tMSIsIlNvdXJjZVR5cGUiOjF9XX0=&$skiptoken=317C31307C31307C46616C73657C547275657C30&skiptokenver=v1&id=02796d05-6faa-430f-9ad3-dc77a396c9b2",
+              "value": [
+                  {
+                      "kind": "modern",
+                      "id": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287/providers/Microsoft.Consumption/usageDetails/4f89b61e-d724-aaaa-535b-24b4e5f16b85",
+                      "name": "4f89b61e-d724-aaaa-535b-24b4e5f16b85",
+                      "type": "Microsoft.Consumption/usageDetails",
+                      "tags": null,
+                      "properties": {
+                          "additionalInfo": "",
+                          "billingAccountId": "f1ededed-c840-aaaa-9dcc-e91f75551bb0",
+                          "billingAccountName": "",
+                          "billingCurrencyCode": "USD",
+                          "billingPeriodEndDate": "0001-01-01T00:00:00Z",
+                          "billingPeriodStartDate": "0001-01-01T00:00:00Z",
+                          "billingProfileId": "4dc7e73e-8af4-433e-afd7-3b8628313cf2",
+                          "billingProfileName": "TD SYNNEX (Stellr US)",
+                          "chargeType": "Purchase",
+                          "consumedService": "",
+                          "costInBillingCurrency": 9.98,
+                          "costInPricingCurrency": 9.98,
+                          "costCenter": "",
+                          "date": "2025-12-01T02:08:08Z",
+                          "exchangeRate": "1",
+                          "exchangeRateDate": "0001-01-01T00:00:00Z",
+                          "instanceName": "/organizations/4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/assets/83fa6509-ccf8-42cd-da06-afffbcea58d4",
+                          "invoiceId": "",
+                          "invoiceSectionId": "347a130d-6e6c-4036-8a92-19da3c9dacb2",
+                          "invoiceSectionName": "TD SYNNEX Cloud Engineering",
+                          "isAzureCreditEligible": false,
+                          "meterCategory": "Microsoft Defender",
+                          "meterId": "",
+                          "meterName": "",
+                          "meterRegion": "",
+                          "meterSubCategory": "Microsoft Defender for Endpoint P2",
+                          "previousInvoiceId": "",
+                          "pricingCurrencyCode": "USD",
+                          "product": "Microsoft Defender for Endpoint P2",
+                          "productIdentifier": "CFQ7TTC0LGV00001",
+                          "productOrderId": "83fa6509-ccf8-42cd-da06-afffbcea58d4",
+                          "productOrderName": "Microsoft Defender for Endpoint P2",
+                          "publisherName": "Microsoft Corporation",
+                          "publisherType": "Microsoft",
+                          "quantity": 2,
+                          "resourceGroup": "",
+                          "resourceLocation": "",
+                          "resourceLocationNormalized": "",
+                          "serviceFamily": "Windows Commercial",
+                          "serviceInfo1": "",
+                          "serviceInfo2": "",
+                          "servicePeriodEndDate": "2025-12-31T00:00:00Z",
+                          "servicePeriodStartDate": "2025-12-01T00:00:00Z",
+                          "subscriptionGuid": "",
+                          "subscriptionName": "",
+                          "unitOfMeasure": "",
+                          "unitPrice": 4.99,
+                          "customerTenantId": "e09fe7ba-2840-aaaa-b83e-6f8622172287",
+                          "customerName": "TD SYNNEX Cloud Engineering",
+                          "partnerTenantId": "ff1b2576-d461-4916-97dc-7ada1cd798dc",
+                          "partnerName": "SYNNEX Corporation",
+                          "resellerMpnId": "676268",
+                          "resellerName": "",
+                          "publisherId": "",
+                          "reservationId": "",
+                          "reservationName": "",
+                          "frequency": "",
+                          "term": "",
+                          "payGPrice": 4.99,
+                          "costInUSD": 9.98,
+                          "paygCostInBillingCurrency": 9.98,
+                          "paygCostInUSD": 9.98,
+                          "exchangeRatePricingToBilling": 1,
+                          "partnerEarnedCreditRate": 0,
+                          "partnerEarnedCreditApplied": "0",
+                          "pricingModel": "OnDemand",
+                          "effectivePrice": 4.99,
+                          "costAllocationRuleName": "",
+                          "provider": "",
+                          "benefitId": "",
+                          "benefitName": ""
+                      }
+                  },
+                  {
+                      "kind": "modern",
+                      "id": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287/providers/Microsoft.Consumption/usageDetails/328a2620-dfa2-28f8-8280-c319a3edc965",
+                      "name": "328a2620-dfa2-28f8-8280-c319a3edc965",
+                      "type": "Microsoft.Consumption/usageDetails",
+                      "tags": null,
+                      "properties": {
+                          "additionalInfo": "",
+                          "billingAccountId": "f1ededed-c840-aaaa-9dcc-e91f75551bb0",
+                          "billingAccountName": "",
+                          "billingCurrencyCode": "USD",
+                          "billingPeriodEndDate": "0001-01-01T00:00:00Z",
+                          "billingPeriodStartDate": "0001-01-01T00:00:00Z",
+                          "billingProfileId": "4dc7e73e-8af4-433e-afd7-3b8628313cf2",
+                          "billingProfileName": "TD SYNNEX (Stellr US)",
+                          "chargeType": "Purchase",
+                          "consumedService": "",
+                          "costInBillingCurrency": 2.4,
+                          "costInPricingCurrency": 2.4,
+                          "costCenter": "",
+                          "date": "2025-12-03T08:18:29Z",
+                          "exchangeRate": "1",
+                          "exchangeRateDate": "0001-01-01T00:00:00Z",
+                          "instanceName": "/organizations/4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/assets/83854810-bd3d-4e2e-c475-39ec08d942ce",
+                          "invoiceId": "",
+                          "invoiceSectionId": "347a130d-6e6c-4036-8a92-19da3c9dacb2",
+                          "invoiceSectionName": "TD SYNNEX Cloud Engineering",
+                          "isAzureCreditEligible": false,
+                          "meterCategory": "Security",
+                          "meterId": "",
+                          "meterName": "",
+                          "meterRegion": "",
+                          "meterSubCategory": "Microsoft Defender for Business servers",
+                          "previousInvoiceId": "",
+                          "pricingCurrencyCode": "USD",
+                          "product": "Microsoft Defender for Business servers",
+                          "productIdentifier": "CFQ7TTC0QKW20005",
+                          "productOrderId": "83854810-bd3d-4e2e-c475-39ec08d942ce",
+                          "productOrderName": "Microsoft Defender for Business servers",
+                          "publisherName": "Microsoft Corporation",
+                          "publisherType": "Microsoft",
+                          "quantity": 1,
+                          "resourceGroup": "",
+                          "resourceLocation": "",
+                          "resourceLocationNormalized": "",
+                          "serviceFamily": "Office 365 Global",
+                          "serviceInfo1": "",
+                          "serviceInfo2": "",
+                          "servicePeriodEndDate": "2026-01-02T00:00:00Z",
+                          "servicePeriodStartDate": "2025-12-03T00:00:00Z",
+                          "subscriptionGuid": "",
+                          "subscriptionName": "",
+                          "unitOfMeasure": "",
+                          "unitPrice": 2.4,
+                          "customerTenantId": "e09fe7ba-2840-aaaa-b83e-6f8622172287",
+                          "customerName": "TD SYNNEX Cloud Engineering",
+                          "partnerTenantId": "ff1b2576-d461-4916-97dc-7ada1cd798dc",
+                          "partnerName": "SYNNEX Corporation",
+                          "resellerMpnId": "676268",
+                          "resellerName": "",
+                          "publisherId": "",
+                          "reservationId": "",
+                          "reservationName": "",
+                          "frequency": "",
+                          "term": "",
+                          "payGPrice": 2.4,
+                          "costInUSD": 2.4,
+                          "paygCostInBillingCurrency": 2.4,
+                          "paygCostInUSD": 2.4,
+                          "exchangeRatePricingToBilling": 1,
+                          "partnerEarnedCreditRate": 0,
+                          "partnerEarnedCreditApplied": "0",
+                          "pricingModel": "OnDemand",
+                          "effectivePrice": 2.4,
+                          "costAllocationRuleName": "",
+                          "provider": "",
+                          "benefitId": "",
+                          "benefitName": ""
+                      }
+                  },
+                  {
+                     .
+                     .
+                     .
+                  }
+              ]
+          }
+
+docs: |-
+  Oid 9 - OAP_SOLV_002_AM_listUsageDetails
+
+  [Usage Details - List - REST API (Azure Consumption) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/consumption/usage-details/list?view=rest-consumption-2024-08-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---
+
+  **Note:Microsoft will be retiring the Consumption Usage Details API at some point in the future. We do not recommend that you take a new dependency on this API. Please use the Cost Details API instead.**

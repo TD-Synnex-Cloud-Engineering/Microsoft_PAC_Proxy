@@ -1,0 +1,229 @@
+info:
+  name: List Quota Requests (71)
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/:providerId/locations/:locationId/providers/Microsoft.Quota/quotaRequests?api-version=2023-02-01"
+  params:
+    - name: api-version
+      value: 2023-02-01
+      type: query
+      description: The API version to use for this operation.
+    - name: filter
+      value: ""
+      type: query
+      description: Filters the results (rows)
+      disabled: true
+    - name: skiptoken
+      value: ""
+      type: query
+      description: Specifies a starting point to use for subsequent calls.
+      disabled: true
+    - name: top
+      value: "5"
+      type: query
+      description: Number of records to return.
+      disabled: true
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The ID of the resoruce subscription
+    - name: providerId
+      value: "{{providerId}}"
+      type: path
+      description: The name of the Microsoft provider
+    - name: locationId
+      value: "{{locationId}}"
+      type: path
+      description: The name of the Azure region
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Quota Requests (71)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/{{resourceSubscriptionId}}/providers/{{providerId}}/locations/{{locationId}}/providers/Microsoft.Quota/quotaRequests?api-version=2023-02-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2023-02-01
+          type: query
+          description: The API version to use for this operation.
+        - name: filter
+          value: ""
+          type: query
+          description: Filters the results (rows)
+          disabled: true
+        - name: skiptoken
+          value: ""
+          type: query
+          description: Specifies a starting point to use for subsequent calls.
+          disabled: true
+        - name: top
+          value: "5"
+          type: query
+          description: Number of records to return.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 17:52:12 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_Quota_listQuotaRequests
+        - name: x-request-id
+          value: 46a28d2711dcec0e8c011287131ca230
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: ms-requestid
+          value: eeH9X_sl_E2vroFFqMuqbg.0
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: e9c3b413-4976-4150-a4e8-eaac8e47ceca
+        - name: x-ms-operation-identifier
+          value: tenantId=e09fe7ba-2840-4126-b83e-6f8622172287,objectId=/southcentralus/045083b6-cd6f-4ec0-bdc5-f230a5fb3c9c
+        - name: x-ms-ratelimit-remaining-subscription-resource-requests
+          value: "1099"
+        - name: x-ms-request-id
+          value: e9c3b413-4976-4150-a4e8-eaac8e47ceca
+        - name: x-ms-routing-request-id
+          value: SOUTHCENTRALUS:20251204T175212Z:e9c3b413-4976-4150-a4e8-eaac8e47ceca
+        - name: x-msedge-ref
+          value: "Ref A: 905DE29734144C37A2E7B10A8B5ACC5A Ref B: BY1AA1072319040 Ref C: 2025-12-04T17:52:11Z"
+        - name: x-gw-log-id
+          value: 01kbn7we4kqfprar7gg2me7wg4
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 4-19608504-19610076 NNNN CT(70 146 0) RT(1764870702534 29106) q(0 0 2 -1) r(11 11) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "properties": {
+                          "error": {
+                              "code": "ContactSupport",
+                              "message": "Request failed."
+                          },
+                          "message": "Request failed.",
+                          "provisioningState": "Failed",
+                          "requestSubmitTime": "2025-12-04T17:49:04Z",
+                          "value": [
+                              {
+                                  "limit": {
+                                      "limitObjectType": "LimitValue",
+                                      "limitType": "Independent",
+                                      "value": 52
+                                  },
+                                  "message": "Request failed.",
+                                  "name": {
+                                      "value": "STANDARDNDSFAMILY"
+                                  },
+                                  "provisioningState": "Failed",
+                                  "subRequestId": "d00846c3-837b-4e95-aaaa-704f9b4eebec"
+                              }
+                          ]
+                      },
+                      "id": "/subscriptions/a19ec555-1836-bbbb-83bc-82f505d54f68/providers/Microsoft.Compute/locations/eastus/providers/Microsoft.Quota/quotaRequests/d00846c3-837b-cccc-a196-704f9b4eebec",
+                      "type": "Microsoft.Quota/QuotaRequests",
+                      "name": "d00846c3-837b-dddd-a196-704f9b4eebec"
+                  },
+                  {
+                      "properties": {
+                          "error": {
+                              "code": "ContactSupport",
+                              "message": "Request failed."
+                          },
+                          "message": "Request failed.",
+                          "provisioningState": "Failed",
+                          "requestSubmitTime": "2025-12-04T17:48:14Z",
+                          "value": [
+                              {
+                                  "limit": {
+                                      "limitObjectType": "LimitValue",
+                                      "limitType": "Independent",
+                                      "value": 51
+                                  },
+                                  "message": "Request failed.",
+                                  "name": {
+                                      "value": "STANDARDNDSFAMILY"
+                                  },
+                                  "provisioningState": "Failed",
+                                  "subRequestId": "fbcbdb37-13d2-aaaa-83b3-dcc08c5ff92e"
+                              }
+                          ]
+                      },
+                      "id": "/subscriptions/a19ec555-1836-bbbb-83bc-82f505d54f68/providers/Microsoft.Compute/locations/eastus/providers/Microsoft.Quota/quotaRequests/fbcbdb37-13d2-cccc-83b3-dcc08c5ff92e",
+                      "type": "Microsoft.Quota/QuotaRequests",
+                      "name": "fbcbdb37-13d2-dddd-83b3-dcc08c5ff92e"
+                  }
+              ]
+          }
+
+docs: |-
+  OID 71 - _OAP_SOLV_002_AM_Quota_listQuotaRequests_
+
+  [Quota Request Status - List - REST API (Azure Quota) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/quota/quota-request-status/list?view=rest-quota-2023-02-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

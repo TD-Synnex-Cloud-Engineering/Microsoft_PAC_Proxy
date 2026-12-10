@@ -1,0 +1,157 @@
+info:
+  name: List All Savings Plans (213)
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.BillingBenefits/savingsPlans?api-version=2022-11-01"
+  params:
+    - name: api-version
+      value: 2022-11-01
+      type: query
+      description: The version of the API to be used with the client request.
+  auth:
+    type: bearer
+    token: "{{am_access_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List All Savings Plans (213)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.BillingBenefits/savingsPlans?api-version=2022-11-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2022-11-01
+          type: query
+          description: The version of the API to be used with the client request.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Tue, 02 Jun 2026 15:14:31 GMT
+        - name: server
+          value: nginx/1.17.10
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_SavingsPlan_listSavingsPlans
+        - name: x-request-id
+          value: 927ab60b7bfdecf92609d48e33f1e797
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: expires
+          value: "-1"
+        - name: pragma
+          value: no-cache
+        - name: strict-transport-security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: f4af7202-1a46-4049-9992-54df4b54d8d7
+        - name: x-ms-request-id
+          value: f4af7202-1a46-4049-9992-54df4b54d8d7
+        - name: x-ms-routing-request-id
+          value: WESTUS:20260602T151431Z:f4af7202-1a46-4049-9992-54df4b54d8d7
+        - name: x-msedge-ref
+          value: "Ref A: ED26C918C8EC4653951AC26947793FA2 Ref B: SJC211051205025 Ref C: 2026-06-02T15:14:30Z"
+        - name: x-gw-log-id
+          value: 01kt4ed1k8e1r9km9x0ra9jz8y
+        - name: x-snx-h2c
+          value: "0"
+        - name: content-encoding
+          value: gzip
+        - name: x-cdn
+          value: Imperva
+        - name: x-iinfo
+          value: 12-97193561-97193567 NNNN CT(61 131 0) RT(1780413269337 19) q(0 0 2 -1) r(21 21) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "id": "/providers/microsoft.billingbenefits/savingsPlanOrders/023442d2-aaaa-49a2-ba5b-7ffb0223043e/savingsPlans/b1601f56-bbbb-4f06-a1d7-bce2b153a55c",
+                      "name": "b1601f56-bbbb-4f06-a1d7-bce2b153a55c",
+                      "type": "microsoft.billingbenefits/savingsPlanOrders/savingsPlans",
+                      "sku": {
+                          "name": "Compute_Savings_Plan"
+                      },
+                      "properties": {
+                          "billingScopeId": "/subscriptions/a19ec555-cccc-470f-83bc-82f505d54f68",
+                          "billingAccountId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-4f13-b0ff-2cafed7ff63d_2018-09-30",
+                          "billingProfileId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-4f13-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-bbbb-afd7-3b8628313cf2",
+                          "billingPlan": "P1M",
+                          "commitment": {
+                              "grain": "Hourly",
+                              "currencyCode": "USD",
+                              "amount": 0.001
+                          },
+                          "customerId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-4f13-b0ff-2cafed7ff63d_2018-09-30/customers/e09fe7ba-bbbb-4126-b83e-6f8622172287",
+                          "renew": false,
+                          "appliedScopeType": "Shared",
+                          "displayName": "David_04-09-2025",
+                          "provisioningState": "Expired",
+                          "term": "P1Y",
+                          "displayProvisioningState": "Expired",
+                          "userFriendlyAppliedScopeType": "Shared",
+                          "expiryDateTime": "2026-04-09T14:46:55.6428866Z",
+                          "purchaseDateTime": "2025-04-09T14:45:38.2479833Z",
+                          "benefitStartTime": "2025-04-09T14:46:55.6428866Z",
+                          "effectiveDateTime": "2026-04-09T15:46:56.5475795Z",
+                          "utilization": {
+                              "aggregates": []
+                          }
+                      }
+                  }
+              ]
+          }
+
+docs: |-
+  OID 213 - OAP_SOLV_002_AM_SavingsPlan_listSavingsPlans
+
+  [https://learn.microsoft.com/en-us/rest/api/billingbenefits/savings-plan/list-all?view=rest-billingbenefits-2022-11-01&amp;tabs=HTTP](https://learn.microsoft.com/en-us/rest/api/billingbenefits/savings-plan/list-all?view=rest-billingbenefits-2022-11-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

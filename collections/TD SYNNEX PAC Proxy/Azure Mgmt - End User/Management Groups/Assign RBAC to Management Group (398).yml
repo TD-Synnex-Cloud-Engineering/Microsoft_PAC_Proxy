@@ -1,0 +1,154 @@
+info:
+  name: Assign RBAC to Management Group (398)
+  type: http
+  seq: 10
+
+http:
+  method: PUT
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Management/managementGroups/:managementGroupId/providers/Microsoft.Authorization/roleAssignments/:roleAssignmentId?api-version=2015-07-01"
+  params:
+    - name: api-version
+      value: 2015-07-01
+      type: query
+    - name: managementGroupId
+      value: "{{managementGroupId}}"
+      type: path
+    - name: roleAssignmentId
+      value: "{{roleAssignmentId}}"
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "properties": {
+          "roleDefinitionId": "/providers/Microsoft.Management/managementGroups/{{managementGroupId}}/providers/Microsoft.Authorization/roleDefinitions/{{roleDefinitionId}}",
+          "principalId": "{{principalId}}"
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Assign RBAC to Management Group (398)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Management/managementGroups/:managementGroupId/providers/Microsoft.Authorization/roleAssignments/:roleAssignmentId?api-version=2015-07-01"
+      method: PUT
+      params:
+        - name: api-version
+          value: 2015-07-01
+          type: query
+        - name: managementGroupId
+          value: "{{managementGroupId}}"
+          type: path
+        - name: roleAssignmentId
+          value: "{{roleAssignmentId}}"
+          type: path
+      body:
+        type: json
+        data: |-
+          {
+            "properties": {
+              "roleDefinitionId": "/providers/Microsoft.Management/managementGroups/{{managementGroupId}}/providers/Microsoft.Authorization/roleDefinitions/{{roleDefinitionId}}",
+              "principalId": "{{principalId}}"
+            }
+          }
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Date
+          value: Tue, 17 Nov 2026 19:10:23 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Content-Length
+          value: "613"
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_PUT_AM_assignRbacToManagementGroup
+        - name: x-request-id
+          value: 161b9b280f52c82eb0d0b48ddcefc72a
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_assignRbacToManagementGroup
+        - name: x-proxy-tenant-id
+          value: b81f2fc7-eed4-46e9-a319-b0688174ac27
+        - name: x-proxy-client-id
+          value: bad3955a-511c-4fcf-81b0-ab5689e531b7
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 0096751c-5382-4b83-b453-bb09a8d16c38
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-writes
+          value: "199"
+        - name: x-ms-request-id
+          value: cc4d8bda-2078-47d6-ab10-752fb17b481b
+        - name: x-ms-routing-request-id
+          value: EASTUS:20261117T191023Z:0096751c-5382-4b83-b453-bb09a8d16c38
+        - name: x-msedge-ref
+          value: "Ref A: 766FBC3C20374EA590A7073D9C819C61 Ref B: MNZ221060619037 Ref C: 2026-11-17T19:10:22Z"
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-gw-log-id
+          value: 01m7nenpaj1jwfzww7d70qzns3
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=95
+        - name: Connection
+          value: Keep-Alive
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 28-7441665-7441671 NNNN CT(36 78 0) RT(1794942621800 70) q(0 0 2 -1) r(15 15) U6
+      body:
+        type: json
+        data: |-
+          {
+            "properties": {
+              "roleDefinitionId": "/providers/Microsoft.Authorization/roleDefinitions/b24988ac-aaaa-bbbb-ab88-20f7382dd24c",
+              "principalId": "647a2b70-aaaa-bbbb-a8b4-b8f2c7707307",
+              "scope": "/providers/Microsoft.Management/managementGroups/TestChild",
+              "createdOn": "2026-11-17T19:10:22.3876917Z",
+              "updatedOn": "2026-11-17T19:10:22.5946917Z",
+              "createdBy": null,
+              "updatedBy": ""
+            },
+            "id": "/providers/Microsoft.Management/managementGroups/TestChild/providers/Microsoft.Authorization/roleAssignments/b12e0968-aaaa-bbbb-ad61-2972c224c029",
+            "type": "Microsoft.Authorization/roleAssignments",
+            "name": "b12e0968-da2e-4a79-ad61-2972c224c029"
+          }
+
+docs: |-
+  **OID 398 - OAP_SOLV_002_AM_assignRbacToManagementGroup**
+
+  [Assign Azure roles using the REST API - Azure RBAC | Microsoft Learn](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-rest)
+
+  ---
+
+  **Supported for XXXX**

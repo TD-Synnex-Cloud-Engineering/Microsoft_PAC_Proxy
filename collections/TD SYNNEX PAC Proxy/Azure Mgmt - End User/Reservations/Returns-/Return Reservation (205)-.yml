@@ -1,0 +1,228 @@
+info:
+  name: Return Reservation (205)*
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Capacity/reservationOrders/:reservationOrderId/return?api-version=2022-11-01"
+  params:
+    - name: api-version
+      value: 2022-11-01
+      type: query
+      description: The API version to use for this operation.
+    - name: reservationOrderId
+      value: "{{reservationOrderId}}"
+      type: path
+      description: The order id of the reservation order
+  body:
+    type: json
+    data: "{\r
+
+      \  \"properties\": {\r
+
+      \    \"reservationToReturn\": {\r
+
+      \      \"quantity\": 1,\r
+
+      \      \"reservationId\": \"/providers/microsoft.capacity/reservationOrders/{{reservationOrderId}}/reservations/{{reservationId}}\"\r
+
+      \    },\r
+
+      \    \"returnReason\": \"PurchasedWrongProduct\",\r
+
+      \    \"scope\": \"Reservation\",\r
+
+      \    \"sessionId\": \"{{sessionId}}\"\r
+
+      \  }\r
+
+      }"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Return a Reservation (205)*
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Capacity/reservationOrders/:reservationOrderId/return?api-version=2022-11-01"
+      method: POST
+      params:
+        - name: api-version
+          value: 2022-11-01
+          type: query
+          description: The API version to use for this operation.
+        - name: reservationOrderId
+          value: c3823d18-2d08-4e77-929a-8ca862cb7a15
+          type: path
+          description: The order id of the reservation order
+      body:
+        type: json
+        data: "{\r
+
+          \  \"properties\": {\r
+
+          \    \"reservationToReturn\": {\r
+
+          \      \"quantity\": 1,\r
+
+          \      \"reservationId\": \"/providers/microsoft.capacity/reservationOrders/c3823d18-2d08-4e77-929a-8ca862cb7a15/reservations/d36ee1e0-8f3b-4c7d-88d6-f45110c86190\"\r
+
+          \    },\r
+
+          \    \"returnReason\": \"PurchasedWrongProduct\",\r
+
+          \    \"scope\": \"Reservation\",\r
+
+          \    \"sessionId\": \"579c62e7-97a6-4b99-aef7-8cbaa95321f3\"\r
+
+          \  }\r
+
+          }"
+    response:
+      status: 202
+      statusText: Accepted
+      headers:
+        - name: :status
+          value: "202"
+        - name: date
+          value: Tue, 24 Mar 2026 17:44:16 GMT
+        - name: server
+          value: nginx/1.17.10
+        - name: content-type
+          value: application/json
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_POST_AM_RI_returnReservations
+        - name: x-request-id
+          value: c0e76fc8888d57edd7d6bbbca9fd620b
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: cache-control
+          value: no-store
+        - name: expires
+          value: "-1"
+        - name: location
+          value: https://managementazure.msapi.tdsynnex.com/providers/Microsoft.Capacity/reservationOrders/c3823d18-2d08-4e77-929a-8ca862cb7a15?api-version=2022-11-01
+        - name: pragma
+          value: no-cache
+        - name: retry-after
+          value: "120"
+        - name: strict-transport-security
+          value: max-age=15724800; includeSubDomains
+        - name: x-aspnet-version
+          value: 4.0.30319
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: dc6f0774-950a-4d50-b5c3-c9dcb084f5f3
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-writes
+          value: "199"
+        - name: x-ms-request-id
+          value: westus:4c64c647-764d-422d-9d85-aa3a5b0f1d1c
+        - name: x-ms-routing-request-id
+          value: WESTUS:20260324T174416Z:dc6f0774-950a-4d50-b5c3-c9dcb084f5f3
+        - name: x-msedge-ref
+          value: "Ref A: E05727468DCF4A09977F346F89274FD7 Ref B: BY1AA1072319029 Ref C: 2026-03-24T17:44:10Z"
+        - name: x-gw-log-id
+          value: 01kmgf4t3sebhpcds85fz21a3e
+        - name: x-snx-h2c
+          value: "0"
+        - name: content-encoding
+          value: gzip
+        - name: x-cdn
+          value: Imperva
+        - name: x-iinfo
+          value: 9-6759327-6759330 NNNN CT(71 73 0) RT(1774374250388 11) q(0 0 2 -1) r(65 65) U6
+      body:
+        type: json
+        data: |-
+          {
+              "id": "/providers/Microsoft.Capacity/reservationOrders/c3823d18-aaaa-4e77-929a-8ca862cb7a15/reservations/d36ee1e0-bbbb-4c7d-88d6-f45110c86190",
+              "properties": {
+                  "sessionId": "579c62e7-cccc-4b99-aef7-8cbaa95321f3",
+                  "quantity": 1,
+                  "billingRefundAmount": {
+                      "currencyCode": "USD",
+                      "amount": 17.75
+                  },
+                  "pricingRefundAmount": {
+                      "currencyCode": "USD",
+                      "amount": 17.75
+                  },
+                  "policyResult": {
+                      "properties": {
+                          "consumedRefundsTotal": {
+                              "currencyCode": "USD",
+                              "amount": 270.96
+                          },
+                          "maxRefundLimit": {
+                              "currencyCode": "USD",
+                              "amount": 50000
+                          },
+                          "policyErrors": []
+                      }
+                  },
+                  "billingInformation": {
+                      "billingPlan": "Monthly",
+                      "completedTransactions": 1,
+                      "totalTransactions": 12,
+                      "billingCurrencyTotalPaidAmount": {
+                          "currencyCode": "USD",
+                          "amount": 17.75
+                      },
+                      "billingCurrencyProratedAmount": {
+                          "currencyCode": "USD",
+                          "amount": 0
+                      },
+                      "billingCurrencyRemainingCommitmentAmount": {
+                          "currencyCode": "USD",
+                          "amount": 195.25
+                      }
+                  }
+              }
+          }
+
+docs: |-
+  Oid 205 - _OAP_SOLV_002_AM__RI_returnReservations
+
+  [https://learn.microsoft.com/en-us/rest/api/reserved-vm-instances/return/post?view=rest-reserved-vm-instances-2022-11-01&amp;tabs=HTTP](https://learn.microsoft.com/en-us/rest/api/reserved-vm-instances/return/post?view=rest-reserved-vm-instances-2022-11-01&tabs=HTTP)
+
+  **Not supported for resellers and end users**
+
+  ---
+
+  Returns a reservation and gets refund status

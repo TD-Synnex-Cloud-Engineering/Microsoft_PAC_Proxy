@@ -1,0 +1,191 @@
+info:
+  name: Get Subscription Locations (79)
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/locations?api-version=2024-11-01"
+  params:
+    - name: api-version
+      value: 2024-11-01
+      type: query
+      description: The API version to use for this operation.
+    - name: includeExtendedLocations
+      value: "true"
+      type: query
+      description: |+
+        Whether to include extended locations.
+
+      disabled: true
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The ID off the resource subscription
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Subscription Locations (79)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/{{resourceSubscriptionId}}/locations?api-version=2024-11-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-11-01
+          type: query
+          description: The API version to use for this operation.
+        - name: includeExtendedLocations
+          value: "true"
+          type: query
+          description: |+
+            Whether to include extended locations.
+
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 05 Dec 2025 17:33:08 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_Subscriptions_listLocations
+        - name: x-request-id
+          value: 7ddd747ee2127d5e2ab3d140a16c285c
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 5b67b4cf-9827-4286-b292-bab45d340094
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 5b67b4cf-9827-4286-b292-bab45d340094
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251205T173308Z:5b67b4cf-9827-4286-b292-bab45d340094
+        - name: x-msedge-ref
+          value: "Ref A: 08F11932066A4F67AE0003D8F8AEC539 Ref B: BY1AA1072315023 Ref C: 2025-12-05T17:33:06Z"
+        - name: x-gw-log-id
+          value: 01kbqs6676js1kx7k72t7hhvcs
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 10-23319303-23319304 NNNN CT(75 153 0) RT(1764955985810 13) q(0 0 2 -1) r(26 26) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "id": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/locations/eastus",
+                      "name": "eastus",
+                      "type": "Region",
+                      "displayName": "East US",
+                      "regionalDisplayName": "(US) East US",
+                      "metadata": {
+                          "regionType": "Physical",
+                          "regionCategory": "Recommended",
+                          "geography": "United States",
+                          "geographyGroup": "US",
+                          "longitude": "-79.8164",
+                          "latitude": "37.3719",
+                          "physicalLocation": "Virginia",
+                          "pairedRegion": [
+                              {
+                                  "name": "westus",
+                                  "id": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/locations/westus"
+                              }
+                          ]
+                      },
+                      "availabilityZoneMappings": [
+                          {
+                              "logicalZone": "1",
+                              "physicalZone": "eastus-az3"
+                          },
+                          {
+                              "logicalZone": "2",
+                              "physicalZone": "eastus-az2"
+                          },
+                          {
+                              "logicalZone": "3",
+                              "physicalZone": "eastus-az1"
+                          }
+                      ]
+                  },
+                  {
+                      .   
+                      .
+                      .
+                      .
+                  }
+              ]
+          }
+
+docs: |-
+  OID 79 - _OAP_SOLV_002_AM_Tenants_listTenants_
+
+  [Subscriptions - List Locations - REST API (Azure Resource Management) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/resources/subscriptions/list-locations?view=rest-resources-2022-12-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

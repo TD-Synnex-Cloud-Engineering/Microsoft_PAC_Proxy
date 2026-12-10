@@ -1,0 +1,239 @@
+info:
+  name: List Charges Billing Profile (13)*
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:partnerCenterBillAcctId/billingProfiles/:partnerCenterBillProfileId/providers/Microsoft.Consumption/charges?api-version=2021-10-01&filter=properties/usageEnd gt 2026-01-01"
+  params:
+    - name: api-version
+      value: 2021-10-01
+      type: query
+      description: The API version to use for this operation.
+    - name: apply
+      value: properties/customerId
+      type: query
+      description: May be used to group charges for billingAccount
+      disabled: true
+    - name: filter
+      value: properties/usageEnd gt 2026-01-01
+      type: query
+      description: May be used to filter charges
+    - name: startDate
+      value: 2026-01-01
+      type: query
+      description: Start date
+      disabled: true
+    - name: endDate
+      value: 2026-12-31
+      type: query
+      description: End date
+      disabled: true
+    - name: partnerCenterBillAcctId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+      description: The TD SYNNEX billing account ID for the PAC
+    - name: partnerCenterBillProfileId
+      value: "{{partnerCenterBillProfileId}}"
+      type: path
+      description: The TD SYNNEX billing profile ID for the PAC
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.value).to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Charges Billing Profile (13)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/{{partnerCenterBillAcctId}}/billingProfiles/{{partnerCenterBillProfileId}}/providers/Microsoft.Consumption/charges?api-version=2021-10-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2021-10-01
+          type: query
+          description: The API version to use for this operation.
+        - name: apply
+          value: properties/customerId
+          type: query
+          description: May be used to group charges for billingAccount
+          disabled: true
+        - name: filter
+          value: properties/usageEnd gt 2025-01-01
+          type: query
+          description: May be used to filter charges
+          disabled: true
+        - name: startDate
+          value: 2025-01-01
+          type: query
+          description: Start date
+          disabled: true
+        - name: endDate
+          value: 2025-12-31
+          type: query
+          description: End date
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 05 Dec 2025 19:41:37 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_listChangesForBillingProfile
+        - name: x-request-id
+          value: dca7e278dd1399a3fb11dc502593859c
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: session-id
+          value: ba5932e1-8c20-4a4b-a16b-4aa9d9ad66f3
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-client-request-id
+          value: e7fc70ea-cf59-4303-81d8-de8eac655f31
+        - name: x-ms-correlation-id
+          value: 564dfa45-a82a-4090-b686-13113008dc0a
+        - name: x-ms-correlation-request-id
+          value: c2091d51-2342-4421-8eab-1fc1a4671bc0
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-armcharges-retry-after
+          value: "60"
+        - name: x-ms-ratelimit-armcharges_f1ededed-c840-4f24-9dcc-e91f75551bb04fb93974-a809-4f13-b0ff-2cafed7ff63d_2018-09-30-retry-after
+          value: "60"
+        - name: x-ms-ratelimit-remaining-armcharges-requests
+          value: "141"
+        - name: x-ms-ratelimit-remaining-armcharges_f1ededed-c840-4f24-9dcc-e91f75551bb04fb93974-a809-4f13-b0ff-2cafed7ff63d_2018-09-30-requests
+          value: "18"
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 1b34561b-fb5b-4d1f-b637-71983ed99d07
+        - name: x-ms-routing-request-id
+          value: WESTUS2:20251205T194137Z:c2091d51-2342-4421-8eab-1fc1a4671bc0
+        - name: x-msedge-ref
+          value: "Ref A: B8E45E8F2A074180AFF22A1A33BA626D Ref B: BY1AA1072316040 Ref C: 2025-12-05T19:41:28Z"
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-gw-log-id
+          value: 01kbr0h7e423g9nyawd6zcvrct
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 6-50951909-50952678 NNNY CT(77 159 0) RT(1764963677466 10339) q(0 0 0 -1) r(98 98) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "kind": "modern",
+                      "id": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-aaaa-afd7-3b8628313cf2/providers/Microsoft.Consumption/charges/7BAFC46244ADDC4AF6B909D8C17DC33622AF7EECAAB49AF9D63BCFA4A792658E",
+                      "name": "7BAFC46244ADDC4AF6B909DDC17D7DD622AF7EECAAB49AF9D63BCFA4A792658E",
+                      "type": "Microsoft.Consumption/charges",
+                      "eTag": null,
+                      "properties": {
+                          "isInvoiced": false,
+                          "billingPeriodId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/providers/Microsoft.Billing/billingPeriods/202512",
+                          "usageStart": "2025-12-01",
+                          "usageEnd": "2025-12-31",
+                          "azureCharges": {
+                              "currency": "USD",
+                              "value": 0
+                          },
+                          "chargesBilledSeparately": {
+                              "currency": "USD",
+                              "value": 2587.025066341061568225839
+                          },
+                          "marketplaceCharges": {
+                              "currency": "USD",
+                              "value": 120.92623576461200001889
+                          },
+                          "billingAccountId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30",
+                          "billingProfileId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-aaaa-afd7-3b8628313cf2",
+                          "invoiceSectionId": null
+                      }
+                  },
+                  {
+                    .
+                    .
+                    .
+                  }
+              ]
+          }
+
+docs: |-
+  Oid 13 - OAP_SOLV_002_AM_listChangesForBillingProfile
+
+  [](https://learn.microsoft.com/en-us/rest/api/billing/billing-profiles/get?view=rest-billing-2024-04-01&tabs=HTTP)[Charges - List - REST API (Azure Consumption) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/consumption/charges/list?view=rest-consumption-2024-08-01&tabs=HTTP)
+
+  ---
+
+  **TD SYNNEX only - Not supported for resellers or end users**
+
+  Provides TD SYNNEX's aggregate invoice.
+
+  ---

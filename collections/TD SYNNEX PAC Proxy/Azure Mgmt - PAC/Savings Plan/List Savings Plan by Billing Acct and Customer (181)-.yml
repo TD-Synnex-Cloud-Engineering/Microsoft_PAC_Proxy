@@ -1,0 +1,239 @@
+info:
+  name: List Savings Plan by Billing Acct and Customer (181)*
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:partnerCenterBillAcctId/savingsPlans?api-version=2024-04-01"
+  params:
+    - name: api-version
+      value: 2024-04-01
+      type: query
+      description: "The version of the API to be used with the client request. "
+    - name: orderBy
+      value: name
+      type: query
+      description: The orderby query option allows clients to request resources in a particular order.
+      disabled: true
+    - name: refreshSummary
+      value: "true"
+      type: query
+      description: To indicate whether to refresh the roll up counts of the savings plans group by provisioning states
+      disabled: true
+    - name: selectedState
+      value: Succeeded
+      type: query
+      description: The selected provisioning state
+      disabled: true
+    - name: skiptoken
+      value: ""
+      type: query
+      description: The number of savings plans to skip from the list before returning results
+      disabled: true
+    - name: take
+      value: "5"
+      type: query
+      description: The number of savings plans to return
+      disabled: true
+    - name: filter
+      value: properties/customerId eq '/providers/Microsoft.Billing/billingAccounts/{{partnerCenterBillAcctId}}/customers/{{azureManagementCustomerId}}'
+      type: query
+      disabled: true
+    - name: partnerCenterBillAcctId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Savings Plan by Billing Acct and Customer (181)*
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:partnerCenterBillAcctId/savingsPlans?api-version=2024-04-01&filter=properties/billingProfileId eq '/providers/Microsoft.Billing/billingAccounts/{{partnerCenterBillAcctId}}/billingProfiles/{{partnerCenterBillProfileId}}' AND properties/customerId eq '/providers/Microsoft.Billing/billingAccounts/{{partnerCenterBillAcctId}}/customers/{{azureManagementCustomerId}}'"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-04-01
+          type: query
+          description: "The version of the API to be used with the client request. "
+        - name: filter
+          value: properties/billingProfileId eq '/providers/Microsoft.Billing/billingAccounts/{{partnerCenterBillAcctId}}/billingProfiles/{{partnerCenterBillProfileId}}' AND properties/customerId eq '/providers/Microsoft.Billing/billingAccounts/{{partnerCenterBillAcctId}}/customers/{{azureManagementCustomerId}}'
+          type: query
+          description: The filter query option allows clients to filter a collection of resources that are addressed by a request URL.
+        - name: orderBy
+          value: name
+          type: query
+          description: The orderby query option allows clients to request resources in a particular order.
+          disabled: true
+        - name: refreshSummary
+          value: "true"
+          type: query
+          description: To indicate whether to refresh the roll up counts of the savings plans group by provisioning states
+          disabled: true
+        - name: selectedState
+          value: Succeeded
+          type: query
+          description: The selected provisioning state
+          disabled: true
+        - name: skiptoken
+          value: ""
+          type: query
+          description: The number of savings plans to skip from the list before returning results
+          disabled: true
+        - name: take
+          value: "5"
+          type: query
+          description: The number of savings plans to return
+          disabled: true
+        - name: partnerCenterBillAcctId
+          value: "{{partnerCenterBillAcctId}}"
+          type: path
+          description: The TD SYNNEX billing profile ID for the Partner Center
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: date
+          value: Wed, 21 Oct 2026 19:31:44 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_SavingsPlan_listByBillingAccount
+        - name: x-request-id
+          value: cfa4ea07591302b8078303fc5a5386db
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_SavingsPlan_listByBillingAccount
+        - name: x-proxy-tenant-id
+          value: ff1b2576-d461-4916-97dc-7ada1cd798dc
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: expires
+          value: "-1"
+        - name: pragma
+          value: no-cache
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 6458a70e-f10c-4bdc-9be4-17c186f87f45
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 6f6ee53c-01b4-4f75-a130-6bbd434250bb
+        - name: x-ms-routing-request-id
+          value: EASTUS2:20261021T193144Z:6458a70e-f10c-4bdc-9be4-17c186f87f45
+        - name: x-ms-version
+          value: 1.0.3565.2626
+        - name: x-msedge-ref
+          value: "Ref A: C8C7361E044543FA90F2FE62A5C25D9E Ref B: MNZ221060619035 Ref C: 2026-10-21T19:31:44Z"
+        - name: x-gw-log-id
+          value: 01m5fz5da3xwrmb3fcp8nx7mwt
+        - name: x-snx-h2c
+          value: "0"
+        - name: keep-alive
+          value: timeout=5, max=100
+        - name: connection
+          value: Keep-Alive
+        - name: set-cookie
+          value: NSC_ESNS=130e8660-1320-1ad9-9678-00505689683f_1256599691_3307212428_00000000000319111313; Path=/; Expires=Wed, 21-Oct-2026 19:31:59 GMT
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: transfer-encoding
+          value: chunked
+        - name: x-iinfo
+          value: 54-7295166-7291046 pNYy RT(1792611103980 61) q(0 0 0 -1) r(9 9) U16
+      body:
+        type: json
+        data: |-
+          {
+            "value": [
+              {
+                "id": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-4f24-9dcc-e91f75551bb0:4fb93974-a809-4f13-b0ff-2cafed7ff63d_2018-09-30/savingsPlanOrders/023442d2-78c3-49a2-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-4f06-a1d7-bce2b153a55c",
+                "name": "b1601f56-1b19-4f06-a1d7-bce2b153a55c",
+                "type": "microsoft.billing/billingAccounts/savingsPlanOrders/savingsPlans",
+                "sku": {
+                  "name": "Compute_Savings_Plan"
+                },
+                "properties": {
+                  "productCode": "0001d726-0000-0160-330f-a0b98cdbbdc4",
+                  "billingScopeId": "/subscriptions/a19ec555-1836-470f-83bc-82f505d54f68",
+                  "billingAccountId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-4f24-9dcc-e91f75551bb0:4fb93974-a809-4f13-b0ff-2cafed7ff63d_2018-09-30",
+                  "billingProfileId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-4f24-9dcc-e91f75551bb0:4fb93974-a809-4f13-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-433e-afd7-3b8628313cf2",
+                  "billingPlan": "P1M",
+                  "commitment": {
+                    "grain": "Hourly",
+                    "currencyCode": "USD",
+                    "amount": 0.001
+                  },
+                  "customerId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-4f24-9dcc-e91f75551bb0:4fb93974-a809-4f13-b0ff-2cafed7ff63d_2018-09-30/customers/e09fe7ba-2840-4126-b83e-6f8622172287",
+                  "renew": false,
+                  "appliedScopeType": "Shared",
+                  "displayName": "David_04-09-2025",
+                  "provisioningState": "Expired",
+                  "term": "P1Y",
+                  "displayProvisioningState": "Expired",
+                  "userFriendlyAppliedScopeType": "Shared",
+                  "expiryDateTime": "2026-04-09T14:46:55.6428866Z",
+                  "purchaseDateTime": "2025-04-09T14:45:38.2479833Z",
+                  "benefitStartTime": "2025-04-09T14:46:55.6428866Z",
+                  "effectiveDateTime": "2026-04-09T15:46:56.5475795Z",
+                  "utilization": {
+                    "aggregates": []
+                  }
+                }
+              }
+            ]
+          }
+
+docs: |-
+  Oid 181 - OAP_SOLV_002_AM_SavingsPlan_listByBillingAccount
+
+  [Savings Plans - List By Billing Account - REST API (Azure Billing) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/billing/savings-plans/list-by-billing-account?view=rest-billing-2024-04-01&tabs=HTTP)
+
+  ---
+
+  **12/5/2025** - Need to resolve issues with filter

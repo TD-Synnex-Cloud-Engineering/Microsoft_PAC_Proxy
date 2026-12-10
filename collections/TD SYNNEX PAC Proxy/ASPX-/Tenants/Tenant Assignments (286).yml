@@ -1,0 +1,36 @@
+info:
+  name: Tenant Assignments (286)
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/tenants/:tenantId/assignments"
+  params:
+    - name: version
+      value: v1.3
+      type: path
+      description: Current API version number
+    - name: tenantId
+      value: "{{graphCustomerId}}"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 286 - OAP_SOLV_002_M365_listTenantAssignments  
+  [https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#tenants](https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#tenants)
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---
+
+  Assignments at tenant/service level

@@ -1,0 +1,30 @@
+info:
+  name: Get Management Group Descendants (392)!
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Management/managementGroups/:managementGroupId/descendants?api-version=2020-05-01"
+  params:
+    - name: api-version
+      value: 2020-05-01
+      type: query
+    - name: managementGroupId
+      value: mg-allSubscriptionsforPOPolicy
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  **OID 392 - OAP_SOLV_002_AM_getManagementGroupDescendants**
+
+  ---
+
+  **DO NOT USE - CONFLICTS WITH OID 156**

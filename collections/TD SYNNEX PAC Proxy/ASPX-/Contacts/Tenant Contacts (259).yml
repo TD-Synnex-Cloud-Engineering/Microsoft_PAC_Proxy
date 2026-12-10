@@ -1,0 +1,194 @@
+info:
+  name: Tenant Contacts (259)
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/tenants/:tenantId/contactTypes/:contactTypeId/contacts"
+  params:
+    - name: rfaId
+      value: ""
+      type: query
+      disabled: true
+    - name: partnerReferralId
+      value: ""
+      type: query
+      disabled: true
+    - name: partnerReferralNumber
+      value: ""
+      type: query
+      disabled: true
+    - name: page
+      value: ""
+      type: query
+      disabled: true
+    - name: pageSize
+      value: ""
+      type: query
+      disabled: true
+    - name: version
+      value: v1.5
+      type: path
+      description: Current API version number
+    - name: tenantId
+      value: "{{partnerCenterTenantId}}"
+      type: path
+      description: The tenant ID for which the contacts are retrieved.
+    - name: contactTypeId
+      value: "1"
+      type: path
+      description: The ID for the contact type
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Tenant Contacts (259)
+    request:
+      url: "{{aspxBaseURL}}/abss/:version/api/tenants/:tenantId/contactTypes/:contactTypeId/contacts"
+      method: GET
+      params:
+        - name: rfaId
+          value: ""
+          type: query
+          disabled: true
+        - name: partnerReferralId
+          value: ""
+          type: query
+          disabled: true
+        - name: partnerReferralNumber
+          value: ""
+          type: query
+          disabled: true
+        - name: page
+          value: ""
+          type: query
+          disabled: true
+        - name: pageSize
+          value: ""
+          type: query
+          disabled: true
+        - name: version
+          value: v1.3
+          type: path
+          description: Current API version number
+        - name: tenantId
+          value: "{{partnerCenterTenantId}}"
+          type: path
+          description: The tenant ID for which the contacts are retrieved.
+        - name: contactTypeId
+          value: "1"
+          type: path
+          description: The ID for the contact type
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Thu, 03 Sep 2026 14:17:21 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_M365_listTenantContacts
+        - name: x-request-id
+          value: efad8ee3ff0bf2b8d596281899df2bbf
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_M365_listTenantContacts
+        - name: x-proxy-tenant-id
+          value: ff1b2576-d461-4916-97dc-7ada1cd798dc
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: api-supported-versions
+          value: 1.2,1.3,1.5
+        - name: request-context
+          value: appId=cid-v1:36c66925-d330-4de0-b00d-492ef89028e3
+        - name: x-azure-ref
+          value: 20260903T141720Z-164c8545976k9f4jhC1IADemrn0000000kt0000000002cyd
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-gw-log-id
+          value: 01m1kt37y5bc8pfsn4j4n72fdc
+        - name: x-snx-h2c
+          value: "0"
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: set-cookie
+          value: ARRAffinitySameSite=6c93468e1f8e8e10b2e9949a0051b58b0158c0bc554bdeec175337574f491c73;Path=/;HttpOnly;SameSite=None;Secure;Domain=fat-prod-app-eastus2-01.azurewebsites.net
+        - name: set-cookie
+          value: NSC_ESNS=0373ca74-8170-1a99-9678-00505689683f_2989729938_1039525486_00000000000056981187; Path=/; Expires=Thu, 03-Sep-2026 14:17:36 GMT
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 54-14073022-14078808 PNYN RT(1788444990525 50027) q(0 0 0 -1) r(8 8) U16
+      body:
+        type: json
+        data: |-
+          {
+              "tenantId": "ff1b2576-d461-4916-97dc-7ada1cd798dc",
+              "tenantName": null,
+              "count": 1,
+              "hasMore": false,
+              "items": [
+                  {
+                      "contactId": "544e3c24-4ae4-ea11-a813-000d3a3b189e",
+                      "tenantId": "ff1b2576-d461-4916-97dc-7ada1cd798dc",
+                      "name": "Brock Johnson ",
+                      "email": "brockj@synnex.com",
+                      "phone": "864 349-4051",
+                      "managerName": null,
+                      "managerEmail": null,
+                      "title": "n/a",
+                      "evidence": null,
+                      "surveyEligible": false,
+                      "note": "",
+                      "created": "2016-07-14T15:20:53Z",
+                      "createdBy": "# FTOP Data Integration User",
+                      "modified": "2024-03-22T06:10:50Z",
+                      "modifiedBy": "# FTOP Data Integration User",
+                      "timeZone": null,
+                      "countryRegion": null,
+                      "adminType": null,
+                      "surveyLanguage": null,
+                      "contactType": {
+                          "id": 1,
+                          "name": "Customer"
+                      },
+                      "services": []
+                  }
+              ]
+          }
+
+docs: |-
+  OID 259 - OAP_SOLV_002_M365_listTenantContacts
+
+  [https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#contacts](https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#contacts)
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---
+
+  Tenant contacts by contact type (paged)

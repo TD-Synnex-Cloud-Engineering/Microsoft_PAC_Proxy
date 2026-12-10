@@ -1,0 +1,765 @@
+info:
+  name: Incentives Workloads (264)
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/incentives/Workloads"
+  params:
+    - name: version
+      value: v1.3
+      type: path
+      description: Current API version number
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Incentives Workloads (264)
+    request:
+      url: "{{aspxBaseURL}}/abss/:version/api/incentives/Workloads"
+      method: GET
+      params:
+        - name: version
+          value: v1.3
+          type: path
+          description: Current API version number
+    response:
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Thu, 12 Nov 2026 14:58:56 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_M365_listIncentiveWorkloads
+        - name: x-request-id
+          value: 34ff4cd3bc1f0751eb9bef0c641adbbc
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_M365_listIncentiveWorkloads
+        - name: x-proxy-tenant-id
+          value: ff1b2576-d461-4916-97dc-7ada1cd798dc
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: api-supported-versions
+          value: 1.0,1.1,1.2,1.3,1.5
+        - name: request-context
+          value: appId=cid-v1:36c66925-d330-4de0-b00d-492ef89028e3
+        - name: x-azure-ref
+          value: 20261112T145856Z-17f9699445cr5475hC1NYCby2n0000001rtg00000000dqnf
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-gw-log-id
+          value: 01m7849q9knq2rwarvjvfrw2as
+        - name: x-snx-h2c
+          value: "0"
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: set-cookie
+          value: ARRAffinitySameSite=c43f2c042d854441e93fefb9a1b07f93c548e737ca3b8d5ecd38317b2c6e192c;Path=/;HttpOnly;SameSite=None;Secure;Domain=fat-prod-app-eastus2-01.azurewebsites.net,NSC_ESNS=01d8ce78-d430-1af5-9678-00505689683f_3522921590_1581099830_00000000000030924503; Path=/; Expires=Thu, 12-Nov-2026 14:59:11 GMT
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 29-49690349-49713006 PNYN RT(1794495370742 165682) q(0 0 0 -1) r(4 4) U16
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "workloadId": 100,
+              "name": "SFB",
+              "program": null
+            },
+            {
+              "workloadId": 101,
+              "name": "Exchange",
+              "program": {
+                "id": 1,
+                "name": "FRP / OSU"
+              }
+            },
+            {
+              "workloadId": 102,
+              "name": "Microsoft Entra ID",
+              "program": {
+                "id": 1,
+                "name": "FRP / OSU"
+              }
+            },
+            {
+              "workloadId": 103,
+              "name": "Teams",
+              "program": null
+            },
+            {
+              "workloadId": 104,
+              "name": "OneDrive",
+              "program": null
+            },
+            {
+              "workloadId": 105,
+              "name": "Microsoft 365 Apps",
+              "program": {
+                "id": 1,
+                "name": "FRP / OSU"
+              }
+            },
+            {
+              "workloadId": 106,
+              "name": "Intune",
+              "program": {
+                "id": 1,
+                "name": "FRP / OSU"
+              }
+            },
+            {
+              "workloadId": 107,
+              "name": "SharePoint",
+              "program": {
+                "id": 1,
+                "name": "FRP / OSU"
+              }
+            },
+            {
+              "workloadId": 108,
+              "name": "Yammer",
+              "program": null
+            },
+            {
+              "workloadId": 200,
+              "name": "Other Incentives",
+              "program": null
+            },
+            {
+              "workloadId": 202,
+              "name": "OLM - Intune",
+              "program": null
+            },
+            {
+              "workloadId": 206,
+              "name": "Azure AD App Integration",
+              "program": null
+            },
+            {
+              "workloadId": 212,
+              "name": "MDI",
+              "program": {
+                "id": 1,
+                "name": "FRP / OSU"
+              }
+            },
+            {
+              "workloadId": 213,
+              "name": "Microsoft Defender for Cloud Apps",
+              "program": {
+                "id": 1,
+                "name": "FRP / OSU"
+              }
+            },
+            {
+              "workloadId": 214,
+              "name": "Microsoft Defender for Endpoint",
+              "program": {
+                "id": 1,
+                "name": "FRP / OSU"
+              }
+            },
+            {
+              "workloadId": 215,
+              "name": "Purview IP",
+              "program": {
+                "id": 1,
+                "name": "FRP / OSU"
+              }
+            },
+            {
+              "workloadId": 216,
+              "name": "Teams Platform",
+              "program": {
+                "id": 1,
+                "name": "FRP / OSU"
+              }
+            },
+            {
+              "workloadId": 217,
+              "name": "Teams Phone System",
+              "program": {
+                "id": 1,
+                "name": "FRP / OSU"
+              }
+            },
+            {
+              "workloadId": 218,
+              "name": "Teams Meetings",
+              "program": {
+                "id": 1,
+                "name": "FRP / OSU"
+              }
+            },
+            {
+              "workloadId": 219,
+              "name": "MRPP",
+              "program": {
+                "id": 2,
+                "name": "MRPP"
+              }
+            },
+            {
+              "workloadId": 223,
+              "name": "EPCIP: Teams Platform",
+              "program": {
+                "id": 3,
+                "name": "EPCIP"
+              }
+            },
+            {
+              "workloadId": 224,
+              "name": "EPCIP: Teams Phone System",
+              "program": {
+                "id": 3,
+                "name": "EPCIP"
+              }
+            },
+            {
+              "workloadId": 225,
+              "name": "EPCIP: Teams Meetings",
+              "program": {
+                "id": 3,
+                "name": "EPCIP"
+              }
+            },
+            {
+              "workloadId": 226,
+              "name": "EPCIP: Intune",
+              "program": {
+                "id": 3,
+                "name": "EPCIP"
+              }
+            },
+            {
+              "workloadId": 227,
+              "name": "EPCIP: Microsoft Defender for Cloud Apps",
+              "program": {
+                "id": 3,
+                "name": "EPCIP"
+              }
+            },
+            {
+              "workloadId": 228,
+              "name": "EPCIP: Microsoft Defender for Endpoint",
+              "program": {
+                "id": 3,
+                "name": "EPCIP"
+              }
+            },
+            {
+              "workloadId": 229,
+              "name": "EPCIP: Purview IP",
+              "program": {
+                "id": 3,
+                "name": "EPCIP"
+              }
+            },
+            {
+              "workloadId": 230,
+              "name": "EPCIP: MDI",
+              "program": {
+                "id": 3,
+                "name": "EPCIP"
+              }
+            },
+            {
+              "workloadId": 231,
+              "name": "FLW: Teams Platform",
+              "program": {
+                "id": 4,
+                "name": "FLW"
+              }
+            },
+            {
+              "workloadId": 232,
+              "name": "Viva Connections",
+              "program": {
+                "id": 1,
+                "name": "FRP / OSU"
+              }
+            },
+            {
+              "workloadId": 233,
+              "name": "Viva Insights",
+              "program": {
+                "id": 1,
+                "name": "FRP / OSU"
+              }
+            },
+            {
+              "workloadId": 234,
+              "name": "Viva Learning",
+              "program": {
+                "id": 1,
+                "name": "FRP / OSU"
+              }
+            },
+            {
+              "workloadId": 235,
+              "name": "Viva Topics",
+              "program": {
+                "id": 1,
+                "name": "FRP / OSU"
+              }
+            },
+            {
+              "workloadId": 236,
+              "name": "Insider Risk Management (IRM)",
+              "program": {
+                "id": 1,
+                "name": "FRP / OSU"
+              }
+            },
+            {
+              "workloadId": 237,
+              "name": "Microsoft Defender for Office",
+              "program": {
+                "id": 1,
+                "name": "FRP / OSU"
+              }
+            },
+            {
+              "workloadId": 243,
+              "name": "EPCIP: Microsoft Defender for Office",
+              "program": {
+                "id": 3,
+                "name": "EPCIP"
+              }
+            },
+            {
+              "workloadId": 244,
+              "name": "EPCIP: AADP CA",
+              "program": {
+                "id": 3,
+                "name": "EPCIP"
+              }
+            },
+            {
+              "workloadId": 245,
+              "name": "EMMIP: Intune",
+              "program": {
+                "id": 8,
+                "name": "EMMIP"
+              }
+            },
+            {
+              "workloadId": 247,
+              "name": "Business Applications Offer",
+              "program": {
+                "id": 14,
+                "name": "BAP"
+              }
+            },
+            {
+              "workloadId": 250,
+              "name": "Migration Voucher",
+              "program": {
+                "id": 12,
+                "name": "MWSDO"
+              }
+            },
+            {
+              "workloadId": 252,
+              "name": "M365 Voucher (MW)",
+              "program": {
+                "id": 12,
+                "name": "MWSDO"
+              }
+            },
+            {
+              "workloadId": 253,
+              "name": "M365 Voucher (SEC)",
+              "program": {
+                "id": 12,
+                "name": "MWSDO"
+              }
+            },
+            {
+              "workloadId": 254,
+              "name": "Migration Voucher (MW)",
+              "program": {
+                "id": 12,
+                "name": "MWSDO"
+              }
+            },
+            {
+              "workloadId": 255,
+              "name": "Migration Voucher (SEC)",
+              "program": {
+                "id": 12,
+                "name": "MWSDO"
+              }
+            },
+            {
+              "workloadId": 256,
+              "name": "Copilot Voucher (MW)",
+              "program": {
+                "id": 13,
+                "name": "Copilot"
+              }
+            },
+            {
+              "workloadId": 257,
+              "name": "Copilot Voucher (SEC)",
+              "program": {
+                "id": 13,
+                "name": "Copilot"
+              }
+            },
+            {
+              "workloadId": 259,
+              "name": "NHS - Microsoft Defender for Endpoint",
+              "program": {
+                "id": 16,
+                "name": "NHS"
+              }
+            },
+            {
+              "workloadId": 260,
+              "name": "NHS - Intune",
+              "program": {
+                "id": 16,
+                "name": "NHS"
+              }
+            },
+            {
+              "workloadId": 262,
+              "name": "NHS - Teams Phone",
+              "program": {
+                "id": 16,
+                "name": "NHS"
+              }
+            },
+            {
+              "workloadId": 264,
+              "name": "NHS - Windows Client OS Deployment",
+              "program": {
+                "id": 16,
+                "name": "NHS"
+              }
+            },
+            {
+              "workloadId": 265,
+              "name": "Rapid Adoption Program",
+              "program": {
+                "id": 17,
+                "name": "RAP"
+              }
+            },
+            {
+              "workloadId": 266,
+              "name": "Azure Local Boost - Intel",
+              "program": {
+                "id": 18,
+                "name": "ALB Intel"
+              }
+            },
+            {
+              "workloadId": 268,
+              "name": "GIGA Modern Management",
+              "program": {
+                "id": 20,
+                "name": "GMMIP"
+              }
+            },
+            {
+              "workloadId": 269,
+              "name": "MW & Security CSP Voucher (MW)",
+              "program": {
+                "id": 21,
+                "name": "CSP"
+              }
+            },
+            {
+              "workloadId": 270,
+              "name": "MW & Security CSP Voucher (SEC)",
+              "program": {
+                "id": 21,
+                "name": "CSP"
+              }
+            },
+            {
+              "workloadId": 271,
+              "name": "M365 E3/E5 Security",
+              "program": {
+                "id": 22,
+                "name": "E3/E5/E7"
+              }
+            },
+            {
+              "workloadId": 272,
+              "name": "M365 E3/E5 Migration and Deployment (MW)",
+              "program": {
+                "id": 22,
+                "name": "E3/E5/E7"
+              }
+            },
+            {
+              "workloadId": 273,
+              "name": "M365 E3/E5 Modern Work",
+              "program": {
+                "id": 22,
+                "name": "E3/E5/E7"
+              }
+            },
+            {
+              "workloadId": 274,
+              "name": "M365 E3/E5 Deployment (SEC)",
+              "program": {
+                "id": 22,
+                "name": "E3/E5/E7"
+              }
+            },
+            {
+              "workloadId": 275,
+              "name": "AI Business Process Voucher",
+              "program": {
+                "id": 23,
+                "name": "AIBPV"
+              }
+            },
+            {
+              "workloadId": 276,
+              "name": "Microsoft Entra Permissions Management",
+              "program": {
+                "id": 24,
+                "name": "MEPM"
+              }
+            },
+            {
+              "workloadId": 277,
+              "name": "Copilot Agents",
+              "program": {
+                "id": 25,
+                "name": "COA"
+              }
+            },
+            {
+              "workloadId": 278,
+              "name": "GMMIP - GIGA Modern Management",
+              "program": {
+                "id": 20,
+                "name": "GMMIP"
+              }
+            },
+            {
+              "workloadId": 279,
+              "name": "M365 E3/E5 Migration and Deployment (SEC)",
+              "program": {
+                "id": 22,
+                "name": "E3/E5/E7"
+              }
+            },
+            {
+              "workloadId": 280,
+              "name": "M365 E3/E5 Deployment (MW)",
+              "program": {
+                "id": 22,
+                "name": "E3/E5/E7"
+              }
+            },
+            {
+              "workloadId": 281,
+              "name": "Modern Work & Security CSP (MW)",
+              "program": {
+                "id": 21,
+                "name": "CSP"
+              }
+            },
+            {
+              "workloadId": 282,
+              "name": "Modern Work & Security CSP (SEC)",
+              "program": {
+                "id": 21,
+                "name": "CSP"
+              }
+            },
+            {
+              "workloadId": 283,
+              "name": "M365 Rapid Adoption Program",
+              "program": {
+                "id": 17,
+                "name": "RAP"
+              }
+            },
+            {
+              "workloadId": 284,
+              "name": "M365 Copilot Voucher",
+              "program": {
+                "id": 13,
+                "name": "Copilot"
+              }
+            },
+            {
+              "workloadId": 285,
+              "name": "Business Applications Deployment",
+              "program": {
+                "id": 14,
+                "name": "BAP"
+              }
+            },
+            {
+              "workloadId": 286,
+              "name": "M365 Deployment Voucher (MW)",
+              "program": {
+                "id": 12,
+                "name": "MWSDO"
+              }
+            },
+            {
+              "workloadId": 287,
+              "name": "M365 Deployment Voucher (SEC)",
+              "program": {
+                "id": 12,
+                "name": "MWSDO"
+              }
+            },
+            {
+              "workloadId": 288,
+              "name": "M365 Migration & Deployment Voucher (MW)",
+              "program": {
+                "id": 12,
+                "name": "MWSDO"
+              }
+            },
+            {
+              "workloadId": 289,
+              "name": "M365 Migration & Deployment Voucher (SEC)",
+              "program": {
+                "id": 12,
+                "name": "MWSDO"
+              }
+            },
+            {
+              "workloadId": 290,
+              "name": "FLW",
+              "program": {
+                "id": 26,
+                "name": "Frontline Worker Teams Program"
+              }
+            },
+            {
+              "workloadId": 291,
+              "name": "NHS - Copilot",
+              "program": {
+                "id": 16,
+                "name": "NHS"
+              }
+            },
+            {
+              "workloadId": 292,
+              "name": "NHS - Copilot Chat",
+              "program": {
+                "id": 16,
+                "name": "NHS"
+              }
+            },
+            {
+              "workloadId": 293,
+              "name": "NHS - Windows 365",
+              "program": {
+                "id": 16,
+                "name": "NHS"
+              }
+            },
+            {
+              "workloadId": 296,
+              "name": "Business Central Migration",
+              "program": {
+                "id": 27,
+                "name": "BCM"
+              }
+            },
+            {
+              "workloadId": 297,
+              "name": "Copilot Chat",
+              "program": {
+                "id": 28,
+                "name": "COC"
+              }
+            },
+            {
+              "workloadId": 299,
+              "name": "ME3/MA3/MA5/MBP Security Suites, Security Suites for BP",
+              "program": {
+                "id": 29,
+                "name": "Elevate CSP"
+              }
+            },
+            {
+              "workloadId": 300,
+              "name": "ME5",
+              "program": {
+                "id": 29,
+                "name": "Elevate CSP"
+              }
+            },
+            {
+              "workloadId": 301,
+              "name": "Elevate GTP",
+              "program": {
+                "id": 30,
+                "name": "Elevate GTP"
+              }
+            },
+            {
+              "workloadId": 302,
+              "name": "M365 E7 Migration and Deployment (MW)",
+              "program": {
+                "id": 22,
+                "name": "E3/E5/E7"
+              }
+            },
+            {
+              "workloadId": 304,
+              "name": "Elevate Global Training Partner",
+              "program": {
+                "id": 31,
+                "name": "FY27 Elevate GTP"
+              }
+            },
+            {
+              "workloadId": 305,
+              "name": "Teams Meeting Rooms",
+              "program": {
+                "id": 32,
+                "name": "MTR"
+              }
+            }
+          ]
+
+docs: |-
+  OID 264 - OAP_SOLV_002_M365_listIncentiveWorkloads
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---

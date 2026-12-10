@@ -1,0 +1,395 @@
+info:
+  name: Get Resource Provider Permissions (348)
+  type: http
+  seq: 32
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/:resourceProviderName/providerPermissions?api-version=2021-04-01"
+  params:
+    - name: api-version
+      value: 2021-04-01
+      type: query
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The subscription ID
+    - name: resourceProviderName
+      value: Microsoft.SQL
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Resource Provider Permissions (348)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/:resourceProviderName/providerPermissions?api-version=2021-04-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2021-04-01
+          type: query
+        - name: resourceSubscriptionId
+          value: "{{resourceSubscriptionId}}"
+          type: path
+          description: The subscription ID
+        - name: resourceProviderName
+          value: Microsoft.SQL
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Tue, 10 Nov 2026 20:57:19 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_getResourceProviderPermissions
+        - name: x-request-id
+          value: e301aa5f33ad3045287426af4a2a7f25
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_getResourceProviderPermissions
+        - name: x-proxy-tenant-id
+          value: e09fe7ba-2840-4126-b83e-6f8622172287
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 80188f6a-c0ff-4b1a-b884-ff3cfa13b649
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 80188f6a-c0ff-4b1a-b884-ff3cfa13b649
+        - name: x-ms-routing-request-id
+          value: EASTUS2:20261110T205719Z:80188f6a-c0ff-4b1a-b884-ff3cfa13b649
+        - name: x-msedge-ref
+          value: "Ref A: 9088CFAD5665476CB6D8213E3629FF06 Ref B: IAD011092219042 Ref C: 2026-11-10T20:57:18Z"
+        - name: x-gw-log-id
+          value: 01m73m0f7bngzpctwvw89brqm1
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=87
+        - name: Connection
+          value: Keep-Alive
+        - name: Set-Cookie
+          value: NSC_ESNS=00194e28-852e-1af3-9678-00505689683f_1876360990_3759193267_00000000000001087128; Path=/; Expires=Tue, 10-Nov-2026 20:57:34 GMT
+        - name: X-CDN
+          value: Imperva
+        - name: Content-Encoding
+          value: gzip
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Iinfo
+          value: 31-53868732-53868737 NNYN CT(4 10 0) RT(1794344238279 9) q(0 0 0 -1) r(10 10) U16
+      body:
+        type: json
+        data: |-
+          {
+            "value": [
+              {
+                "applicationId": "e4ab13ed-33cb-41b4-9140-6e264582cf85",
+                "roleDefinition": {
+                  "idAsGuid": "ec3ddc95-44dc-47a2-9926-5e9f5ffd44ec",
+                  "id": "ec3ddc9544dc47a299265e9f5ffd44ec",
+                  "name": "Sql PaaS Azure Backup Service Role",
+                  "isServiceRole": true,
+                  "permissions": [
+                    {
+                      "actions": [],
+                      "notActions": [
+                        "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/*",
+                        "Microsoft.Storage/storageAccounts/queueServices/queues/messages/*"
+                      ],
+                      "dataActions": [],
+                      "notDataActions": []
+                    }
+                  ],
+                  "scopes": [
+                    "/"
+                  ]
+                }
+              },
+              {
+                "applicationId": "0130cc9f-7ac5-4026-bd5f-80a08a54e6d9",
+                "roleDefinition": {
+                  "idAsGuid": "45e8abf8-0ec4-44f3-9c37-cff4f7779302",
+                  "id": "45e8abf80ec444f39c37cff4f7779302",
+                  "name": "Azure Data Warehouse Polybase Service Role",
+                  "isServiceRole": true,
+                  "permissions": [
+                    {
+                      "actions": [],
+                      "notActions": [],
+                      "dataActions": [],
+                      "notDataActions": []
+                    }
+                  ],
+                  "scopes": [
+                    "/"
+                  ]
+                }
+              },
+              {
+                "applicationId": "76cd24bf-a9fc-4344-b1dc-908275de6d6d",
+                "roleDefinition": {
+                  "idAsGuid": "c13b7b9c-2ed1-4901-b8a8-16f35468da29",
+                  "id": "c13b7b9c2ed14901b8a816f35468da29",
+                  "name": "Sql PaaS Azure Vnet Service Role",
+                  "isServiceRole": true,
+                  "permissions": [
+                    {
+                      "actions": [
+                        "Microsoft.Network/locations/batchNotifyPrivateEndpointsForResourceMove/action",
+                        "Microsoft.Network/locations/operationResults/read",
+                        "Microsoft.Network/locations/operations/read",
+                        "Microsoft.Network/virtualNetworks/taggedTrafficConsumers/read",
+                        "Microsoft.Network/virtualNetworks/taggedTrafficConsumers/write",
+                        "Microsoft.Network/virtualNetworks/taggedTrafficConsumers/validate/action",
+                        "Microsoft.Network/privateEndpoints/privateLinkServiceProxies/read",
+                        "Microsoft.Network/privateEndpoints/privateLinkServiceProxies/write",
+                        "Microsoft.Network/virtualNetworks/subnets/read",
+                        "Microsoft.Network/virtualNetworks/subnets/serviceAssociationLinks/read",
+                        "Microsoft.Network/virtualNetworks/subnets/serviceAssociationLinks/details/read",
+                        "Microsoft.Network/privateEndpointRedirectMaps/read",
+                        "Microsoft.Network/privateEndpointRedirectMaps/write",
+                        "Microsoft.Network/networkSecurityPerimeters/profiles/read",
+                        "Microsoft.Network/networkSecurityPerimeters/profiles/accessRules/read",
+                        "Microsoft.Network/networkSecurityPerimeters/resourceAssociationProxies/read",
+                        "Microsoft.Network/networkSecurityPerimeters/resourceAssociationProxies/write",
+                        "Microsoft.Network/networkSecurityPerimeters/resourceAssociationProxies/delete",
+                        "Microsoft.Network/networkSecurityPerimeters/profiles/diagnosticSettingsProxies/read"
+                      ],
+                      "notActions": [
+                        "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/*",
+                        "Microsoft.Storage/storageAccounts/queueServices/queues/messages/*"
+                      ],
+                      "dataActions": [],
+                      "notDataActions": []
+                    }
+                  ],
+                  "scopes": [
+                    "/"
+                  ]
+                }
+              },
+              {
+                "applicationId": "76c7f279-7959-468f-8943-3954880e0d8c",
+                "roleDefinition": {
+                  "idAsGuid": "7f7513a8-73f9-4c5f-97a2-c41f0ea783ef",
+                  "id": "7f7513a873f94c5f97a2c41f0ea783ef",
+                  "name": "Azure SQL Managed Instance to Microsoft.Network Service Role",
+                  "isServiceRole": true,
+                  "permissions": [
+                    {
+                      "actions": [
+                        "Microsoft.ClassicNetwork/virtualNetworks/checkIPAddressAvailability/action",
+                        "Microsoft.ClassicNetwork/virtualNetworks/read",
+                        "Microsoft.Network/networkIntentPolicies/*",
+                        "Microsoft.Network/virtualNetworks/subnets/prepareNetworkPolicies/action",
+                        "Microsoft.Network/virtualNetworks/subnets/unprepareNetworkPolicies/action",
+                        "Microsoft.Network/loadBalancers/delete",
+                        "Microsoft.Network/loadBalancers/read",
+                        "Microsoft.Network/loadBalancers/write",
+                        "Microsoft.Network/networkInterfaces/effectiveRouteTable/action",
+                        "Microsoft.Network/networkInterfaces/read",
+                        "Microsoft.Network/networkSecurityGroups/read",
+                        "Microsoft.Network/routeTables/read",
+                        "Microsoft.Network/virtualNetworks/joinLoadBalancer/action",
+                        "Microsoft.Network/virtualNetworks/read",
+                        "Microsoft.Network/virtualNetworks/subnets/joinLoadBalancer/action",
+                        "Microsoft.Network/virtualNetworks/subnets/read",
+                        "Microsoft.Network/virtualNetworks/subnets/resourceNavigationLinks/delete",
+                        "Microsoft.Network/virtualNetworks/subnets/resourceNavigationLinks/read",
+                        "Microsoft.Network/virtualNetworks/subnets/resourceNavigationLinks/write",
+                        "Microsoft.Network/virtualNetworks/subnets/write",
+                        "Microsoft.Network/virtualNetworks/virtualNetworkPeerings/read",
+                        "Microsoft.Network/routeTables/join/action",
+                        "Microsoft.Network/networkSecurityGroups/join/action",
+                        "Microsoft.Network/serviceEndpointPolicies/join/action",
+                        "Microsoft.Network/virtualNetworks/subnets/join/action",
+                        "Microsoft.Network/virtualNetworks/subnets/serviceAssociationLinks/*",
+                        "Microsoft.Network/networkProfiles/read",
+                        "Microsoft.Network/networkProfiles/setContainers/action",
+                        "Microsoft.Network/networkProfiles/removeContainers/action",
+                        "Microsoft.Network/locations/validateResourceOwnership/action",
+                        "Microsoft.Network/locations/setResourceOwnership/action",
+                        "Microsoft.Network/locations/effectiveResourceOwnership/action",
+                        "Microsoft.Network/locations/operations/read",
+                        "Microsoft.Network/locations/operationResults/read",
+                        "Microsoft.Network/serviceEndpointPolicies/read",
+                        "Microsoft.Network/serviceEndpointPolicies/write",
+                        "Microsoft.Network/serviceEndpointPolicies/delete",
+                        "Microsoft.Network/virtualNetworks/subnets/contextualServiceEndpointPolicies/read",
+                        "Microsoft.Network/virtualNetworks/subnets/contextualServiceEndpointPolicies/write",
+                        "Microsoft.Network/virtualNetworks/subnets/contextualServiceEndpointPolicies/delete",
+                        "Microsoft.Network/virtualNetworks/listNetworkManagerEffectiveSecurityAdminRules/action",
+                        "Microsoft.Network/serviceEndpointPolicies/serviceEndpointPolicyDefinitions/read",
+                        "Microsoft.Network/serviceEndpointPolicies/serviceEndpointPolicyDefinitions/write",
+                        "Microsoft.Network/serviceEndpointPolicies/serviceEndpointPolicyDefinitions/delete",
+                        "Microsoft.Network/privateEndpoints/privateLinkServiceProxies/read",
+                        "Microsoft.Network/privateEndpoints/privateLinkServiceProxies/write",
+                        "Microsoft.Network/virtualNetworks/checkIpAddressAvailability/read",
+                        "Microsoft.Resources/subscriptions/resourcegroups/read",
+                        "Microsoft.Resources/subscriptions/resourcegroups/write"
+                      ],
+                      "notActions": [
+                        "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/*",
+                        "Microsoft.Storage/storageAccounts/queueServices/queues/messages/*"
+                      ],
+                      "dataActions": [],
+                      "notDataActions": []
+                    }
+                  ],
+                  "scopes": [
+                    "/"
+                  ]
+                },
+                "managedByRoleDefinition": {
+                  "idAsGuid": "f2f79976-90be-4501-89c6-7caf12474683",
+                  "id": "f2f7997690be450189c67caf12474683",
+                  "name": "Azure Data Cloud Lifter Management",
+                  "isServiceRole": true,
+                  "permissions": [
+                    {
+                      "actions": [
+                        "Microsoft.Network/publicIPAddresses/read",
+                        "Microsoft.Network/publicIPAddresses/write",
+                        "Microsoft.Network/publicIPAddresses/delete",
+                        "Microsoft.Network/publicIPAddresses/join/action",
+                        "Microsoft.Resources/*"
+                      ],
+                      "notActions": [],
+                      "dataActions": [],
+                      "notDataActions": []
+                    }
+                  ],
+                  "scopes": [
+                    "/"
+                  ]
+                }
+              },
+              {
+                "applicationId": "022907d3-0f1b-48f7-badc-1ba6abab6d66",
+                "roleDefinition": {
+                  "idAsGuid": "d36943fc-992a-4ad8-8520-23b73b2754ee",
+                  "id": "d36943fc992a4ad8852023b73b2754ee",
+                  "name": "SQL IAM Data Fetch Service Role",
+                  "isServiceRole": true,
+                  "permissions": [
+                    {
+                      "actions": [
+                        "Microsoft.Authorization/dataFetch/policies/read"
+                      ],
+                      "notActions": [],
+                      "dataActions": [],
+                      "notDataActions": []
+                    }
+                  ],
+                  "scopes": [
+                    "/"
+                  ]
+                }
+              },
+              {
+                "applicationId": "9c8b80bc-6887-42d0-b1af-d0c40f9bf1fa"
+              },
+              {
+                "applicationId": "ceecbdd6-288c-4be9-8445-74f139e5db19",
+                "roleDefinition": {
+                  "idAsGuid": "fc2bd133-800a-4a15-b4aa-3c8b28179efe",
+                  "id": "fc2bd133800a4a15b4aa3c8b28179efe",
+                  "name": "SQLDBControlPlaneFirstPartyApp Service Role",
+                  "isServiceRole": true,
+                  "permissions": [
+                    {
+                      "actions": [
+                        "Microsoft.Sql/servers/read",
+                        "Microsoft.Sql/servers/write",
+                        "Microsoft.Sql/servers/delete",
+                        "Microsoft.Sql/servers/databases/read",
+                        "Microsoft.Sql/servers/databases/write",
+                        "Microsoft.Sql/servers/databases/delete",
+                        "Microsoft.Sql/managedInstances/databases/read",
+                        "Microsoft.Sql/managedInstances/databases/write",
+                        "Microsoft.Sql/managedInstances/databases/delete",
+                        "Microsoft.Sql/virtualClusters/read",
+                        "Microsoft.Sql/virtualClusters/write",
+                        "Microsoft.Sql/virtualClusters/delete"
+                      ],
+                      "notActions": [],
+                      "dataActions": [],
+                      "notDataActions": []
+                    }
+                  ],
+                  "scopes": [
+                    "/"
+                  ]
+                }
+              },
+              {
+                "applicationId": "9324e81a-10cf-4694-a355-4dae0905638c",
+                "roleDefinition": {
+                  "idAsGuid": "acc415fe-dc90-4bcd-8c46-05726fc691b4",
+                  "id": "acc415fedc904bcd8c4605726fc691b4",
+                  "name": "SQL ADX Proxy User service role",
+                  "isServiceRole": true,
+                  "permissions": [
+                    {
+                      "actions": [
+                        "Microsoft.Resources/subscriptions/read",
+                        "Microsoft.Resources/subscriptions/resourceGroups/read",
+                        "Microsoft.Authorization/checkAccess/action",
+                        "Microsoft.Authorization/checkAccess/read"
+                      ],
+                      "notActions": [],
+                      "dataActions": [],
+                      "notDataActions": []
+                    }
+                  ],
+                  "scopes": [
+                    "/"
+                  ]
+                }
+              }
+            ]
+          }
+
+docs: |-
+  **OID 348 - OAP_SOLV_002_AM_getResourceProviderPermissions**
+
+  [Providers - Provider Permissions](https://learn.microsoft.com/en-us/rest/api/resources/providers/provider-permissions?view=rest-resources-2021-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for XXXX**

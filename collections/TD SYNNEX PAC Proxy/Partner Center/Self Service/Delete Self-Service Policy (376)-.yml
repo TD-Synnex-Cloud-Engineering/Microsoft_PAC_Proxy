@@ -1,0 +1,34 @@
+info:
+  name: Delete Self-Service Policy (376)*
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{partnerCenterBaseURI}}/:version/SelfServePolicy/:selfServicePolicy Id"
+  params:
+    - name: version
+      value: v1
+      type: path
+    - name: selfServicePolicy Id
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  **OID 376 - OAP_SOLV_002_PC_deleteSelfservepolicy**
+
+  [Manage customer accounts - Delete self serve policy - REST API (Partner Center Rest) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/partner-center/manage-customer-accounts/delete-self-serve-policy)
+
+  ---
+
+  **TD SYNNEX Only - Not supported for resellers or end users**
+
+  ---

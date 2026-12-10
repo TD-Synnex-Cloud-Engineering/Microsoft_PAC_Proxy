@@ -1,0 +1,175 @@
+info:
+  name: List Private Offers (191)
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{graphBaseURI}}/rp/product-ingestion/private-offer/query?$version=2023-07-15"
+  headers:
+    - name: ConsistencyLevel
+      value: eventual
+      disabled: true
+  params:
+    - name: $version
+      value: 2023-07-15
+      type: query
+      description: The API version to use for this operation.
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.value).to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Private Offers (191)
+    request:
+      url: "{{graphBaseURI}}/rp/product-ingestion/private-offer/query?$version=2023-07-15"
+      method: GET
+      headers:
+        - name: ConsistencyLevel
+          value: eventual
+          disabled: true
+      params:
+        - name: $version
+          value: 2023-07-15
+          type: query
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Thu, 27 Aug 2026 19:33:47 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_Graph_rp_listPrivateOffers
+        - name: x-request-id
+          value: 8c34002bcd01a8ffa39189177310b92b
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_Graph_rp_listPrivateOffers
+        - name: x-proxy-tenant-id
+          value: ff1b2576-d461-4916-97dc-7ada1cd798dc
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: accept-ranges
+          value: bytes
+        - name: client-request-id
+          value: a63e04fe-9fc5-4936-bf66-c59e70e04807
+        - name: request-context
+          value: appId=cid-v1:fd1de0eb-f097-42ed-87a9-b16242b18e59
+        - name: request-id
+          value: a63e04fe-9fc5-4936-bf66-c59e70e04807
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: x-azure-ref
+          value: 20260827T193347Z-r1cd7b978cct5wdzhC1IAD63q40000001w5g000000000754
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-ms-ags-diagnostic
+          value: '{"ServerInfo":{"DataCenter":"East US","Slice":"E","Ring":"5","ScaleUnit":"006","RoleInstance":"BL6PEPF0001B987"}}'
+        - name: x-gw-log-id
+          value: 01m12bdmmrwy7pb76p3eamg5g1
+        - name: x-snx-h2c
+          value: "0"
+        - name: set-cookie
+          value: NSC_ESNS=018bd648-9111-1a90-9678-00505689683f_0719145265_2770039787_00000000000025200387; Path=/; Expires=Thu, 27-Aug-2026 19:34:02 GMT
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 6-16982801-16956068 pNYy RT(1787859227260 12) q(0 0 0 -1) r(5 5) U16
+      body:
+        type: json
+        data: |-
+          {
+              "privateOffers": [
+                  {
+                      "id": "private-offer/f7cfc1a9-aaaa-4838-bbdb-6ad210c4c4ff",
+                      "name": "NAME OF OFFE",
+                      "privateOfferType": "multipartyPromotionChannelPartner",
+                      "variableStartDate": true,
+                      "end": "2026-06-30",
+                      "acceptBy": "2023-07-01",
+                      "state": "live",
+                      "subState": "accepted",
+                      "lastModified": "2023-06-24",
+                      "acceptanceLinks": [
+                          {
+                              "beneficiaryId": "52222220",
+                              "link": "https://proposal.microsoft.com/v1/my-org/commercial/getindex?QuoteID=2e8fffff37d7"
+                          }
+                      ],
+                      "$schema": "https://schema.mp.microsoft.com/schema/private-offer/2023-07-15"
+                  },
+                  {
+                      DELETED THE REMAINDER
+                  }
+              ],
+              "@nextLink": "https://graph.microsoft.com/rp/product-ingestion/private-offer?%24version=2023-07-15&continuationToken=xxxxxx"
+          }
+
+docs: |-
+  OID 191 - _OAP_SOLV_002_Graph_rp_listPrivateOffers
+
+  [Create a multiparty private offer for a customer in Microsoft Partner Center - Marketplace publisher | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/marketplace-offers/create-multiparty-private-offer-for-a-customer-api)
+
+  ---
+
+  **NOT Supported for resellers and end users**
+
+  ---

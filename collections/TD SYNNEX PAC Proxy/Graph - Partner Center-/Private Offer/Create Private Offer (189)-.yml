@@ -1,0 +1,148 @@
+info:
+  name: Create Private Offer (189)*
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{graphBaseURI}}/rp/product-ingestion/configure?$version=2022-07-01"
+  headers:
+    - name: ConsistencyLevel
+      value: eventual
+      disabled: true
+  params:
+    - name: $version
+      value: 2022-07-01
+      type: query
+      description: The API version to use for this operation.
+  body:
+    type: json
+    data: "{\r
+
+      \ \"$schema\": \"https://schema.mp.microsoft.com/schema/configure/2022-07-01\",\r
+
+      \  \"resources\": [ \r
+
+      \    {\r
+
+      \       \"$schema\": \"https://schema.mp.microsoft.com/schema/private-offer/2024-09-30\", \r
+
+      \"resourceName\": \"privateOffer\",\r
+
+      \       \"name\": \"privateOffercustomer1705\",\r
+
+      \       \"state\": \"live\",\r
+
+      \       \"privateOfferType\": \"multipartyPromotionOriginator\",\r
+
+      \       \"offerPricingType\": \"editExistingOfferPricingOnly\",\r
+
+      \       \"customerContractRenewal\": false,\r
+
+      \       \"variableStartDate\": true,\r
+
+      \       \"end\": \"2022-01-31\",\r
+
+      \       \"acceptBy\": \"2022-02-28\",\r
+
+      \"termsAndConditionsDocs\": [\r
+
+      \                {\r
+
+      \                    \"sasUrl\": \"https://promotionpmeprod.blob.core.windows.net/promotionsblobdata/44c2b38a-fa64-4861-806c-6c486ec19b6d-769f3960-45af-42db-ab3b-6391841683d6\",\r
+
+      \                    \"fileName\": \"Test1.pdf\",\r
+
+      \                    \"customerFacingDocumentName\": \"Test1 T&C\"\r
+
+      \                }            ],\r
+
+      \       \"notificationContacts\": [ \"amy@contoso.com\" ],\r
+
+      \       \"beneficiaries\": [ \r
+
+      \          { \"id\": \"xxxxxx-2163-5eea-ae4e-d6e88627c26b:6ea018a9-da9d-4eae-8610-22b51ebe260b_2019-05-31\", \"description\": \"Top First Customer\"}\r
+
+      \       ], \r
+
+      \"partners\": [\r
+
+      \                {\r
+
+      \                    \"id\": \"12345678\",\r
+
+      \                    \"partnerName\": \"Market Place Test\",\r
+
+      \                    \"location\": \"United States\"\r
+
+      \                }\r
+
+      \            ],\r
+
+      \       \"pricing\": [ \r
+
+      \          { \"product\": \"product/34771906-9711-4196-9f60-4af380fd5042\", \"plan\":\"plan/123456\",\"discountType\": \"percentage\", \"discountPercentage\": 5 }\r
+
+      \       ],\r
+
+      \"notes\": \"ISV 123\"\r
+
+      \    }\r
+
+      \  ]\r
+
+      }"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.value).to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 189 - _OAP_SOLV_002_Graph__rp_createPrivateOffer
+
+  [Create a multiparty private offer for a customer in Microsoft Partner Center - Marketplace publisher | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/marketplace-offers/create-multiparty-private-offer-for-a-customer-api)
+
+  ---
+
+  **NOT Supported for resellers and end users**
+
+  ---

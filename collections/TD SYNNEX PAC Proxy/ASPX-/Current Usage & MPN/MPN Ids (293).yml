@@ -1,0 +1,324 @@
+info:
+  name: MPN Ids (293)
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/admin/mpnids"
+  params:
+    - name: version
+      value: v1.3
+      type: path
+      description: Current API version number
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: MPN Ids (293)
+    request:
+      url: "{{aspxBaseURL}}/abss/:version/api/admin/mpnids"
+      method: GET
+      params:
+        - name: version
+          value: v1.3
+          type: path
+          description: Current API version number
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Thu, 03 Sep 2026 14:24:13 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_M365_listAdminMpnids
+        - name: x-request-id
+          value: ffaddc7abbf0205eb4e19c2f224d1cff
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_M365_listAdminMpnids
+        - name: x-proxy-tenant-id
+          value: ff1b2576-d461-4916-97dc-7ada1cd798dc
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: api-supported-versions
+          value: 1.0,1.1,1.2,1.3,1.5
+        - name: request-context
+          value: appId=cid-v1:36c66925-d330-4de0-b00d-492ef89028e3
+        - name: x-azure-ref
+          value: 20260903T142413Z-1576c784b9dmpsq2hC1IADmng80000000emg0000000057b0
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-gw-log-id
+          value: 01m1ktftq8e9hab344v8ggaa4d
+        - name: x-snx-h2c
+          value: "0"
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: set-cookie
+          value: ARRAffinitySameSite=f6a3cb3e865d91440999d305ae2af290c2234081c6b28eebac4ff335ba3d8b7a;Path=/;HttpOnly;SameSite=None;Secure;Domain=fat-prod-app-neu-01.azurewebsites.net
+        - name: set-cookie
+          value: NSC_ESNS=0368aa98-830d-1a99-9678-00505689683f_0394728214_2554420727_00000000000057144997; Path=/; Expires=Thu, 03-Sep-2026 14:24:28 GMT
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 54-14073022-14137418 pNYN RT(1788444990525 462479) q(0 0 0 -1) r(5 5) U16
+      body:
+        type: json
+        data: |-
+          [
+              "1003345",
+              "1026394",
+              "1054913",
+              "1058670",
+              "1098791",
+              "1113200",
+              "1133585",
+              "1167450",
+              "1202533",
+              "1255521",
+              "1268264",
+              "1408571",
+              "1487576",
+              "1487577",
+              "1540400",
+              "1540401",
+              "1540550",
+              "1540551",
+              "1570826",
+              "1570827",
+              "1597860",
+              "1597861",
+              "1631546",
+              "1631547",
+              "1663989",
+              "1663990",
+              "1813726",
+              "1813727",
+              "1843792",
+              "1843793",
+              "1939941",
+              "1948473",
+              "2122706",
+              "2145823",
+              "2145824",
+              "2279240",
+              "2279241",
+              "2316707",
+              "2316708",
+              "2483894",
+              "2483895",
+              "2501535",
+              "2501536",
+              "2557523",
+              "2584432",
+              "2612731",
+              "2612732",
+              "2856818",
+              "2856819",
+              "2978045",
+              "3168550",
+              "3168551",
+              "3190337",
+              "3190338",
+              "3285860",
+              "3285861",
+              "3440150",
+              "3440151",
+              "4326159",
+              "4326160",
+              "4365603",
+              "4378426",
+              "4412418",
+              "4518310",
+              "4518311",
+              "4531273",
+              "4543397",
+              "4553769",
+              "4563882",
+              "4563883",
+              "4567621",
+              "4643074",
+              "4643075",
+              "4713728",
+              "4757001",
+              "4757002",
+              "4786886",
+              "4835352",
+              "4841918",
+              "4841919",
+              "4853676",
+              "4853677",
+              "4901170",
+              "4932804",
+              "4932805",
+              "4933545",
+              "4933546",
+              "4947725",
+              "4947726",
+              "4973969",
+              "4973970",
+              "4987751",
+              "4992080",
+              "4993596",
+              "5006301",
+              "5006302",
+              "5010403",
+              "5015135",
+              "5020787",
+              "5020797",
+              "5023407",
+              "5023408",
+              "5023409",
+              "5023412",
+              "5023413",
+              "5023424",
+              "5023439",
+              "5023902",
+              "5024031",
+              "5024036",
+              "5024037",
+              "5024040",
+              "5043063",
+              "5043241",
+              "5043246",
+              "5043247",
+              "5045046",
+              "5045051",
+              "506193",
+              "5073609",
+              "518339",
+              "5219281",
+              "524536",
+              "5248523",
+              "5248524",
+              "5292570",
+              "5292571",
+              "5303451",
+              "5303452",
+              "5308017",
+              "5308018",
+              "5312550",
+              "5332649",
+              "5332650",
+              "5348929",
+              "5348930",
+              "5357059",
+              "5357060",
+              "595023",
+              "6003665",
+              "6009733",
+              "6009734",
+              "6009854",
+              "6009855",
+              "6011047",
+              "6011048",
+              "6014376",
+              "6031959",
+              "6031960",
+              "6046908",
+              "6046909",
+              "6066045",
+              "6066046",
+              "6068867",
+              "6068868",
+              "6072670",
+              "6077973",
+              "6095262",
+              "6121976",
+              "6121977",
+              "612357",
+              "6156727",
+              "6182554",
+              "6182556",
+              "6189448",
+              "6193094",
+              "6193121",
+              "6193289",
+              "6196731",
+              "6196732",
+              "6196739",
+              "6196740",
+              "6196758",
+              "6196759",
+              "6211167",
+              "6221561",
+              "6232462",
+              "6232463",
+              "6278752",
+              "627948",
+              "6281961",
+              "6281962",
+              "6287072",
+              "6346119",
+              "6360474",
+              "6362246",
+              "6362271",
+              "6373577",
+              "6374314",
+              "6374315",
+              "6380516",
+              "6380524",
+              "6381628",
+              "6381654",
+              "6403602",
+              "6412400",
+              "6412401",
+              "6434243",
+              "6452874",
+              "6452875",
+              "6456572",
+              "6486725",
+              "6486726",
+              "6488810",
+              "6488811",
+              "6565862",
+              "6621724",
+              "6621725",
+              "6652417",
+              "676268",
+              "760795",
+              "765496",
+              "779706",
+              "799809",
+              "976986",
+              "6696501",
+              "6707452",
+              "6815291",
+              "6832960"
+          ]
+
+docs: |-
+  OID 293 - OAP_SOLV_002_M365_listAdminMpnids  
+  [https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#current-usage-and-mpnids](https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#current-usage-and-mpnids)
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---
+
+  Returns the MPN IDs enrolled in the First Party Integration

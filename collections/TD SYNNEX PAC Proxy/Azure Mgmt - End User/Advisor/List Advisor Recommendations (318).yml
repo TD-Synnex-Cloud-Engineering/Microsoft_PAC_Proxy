@@ -1,0 +1,1492 @@
+info:
+  name: List Advisor Recommendations (318)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/providers/Microsoft.Advisor/recommendations?api-version=2025-01-01"
+  params:
+    - name: api-version
+      value: 2025-01-01
+      type: query
+      description: The version for this operation
+    - name: filter
+      value: ""
+      type: query
+      description: The filter to apply to the recommendations
+      disabled: true
+    - name: skipToken
+      value: ""
+      type: query
+      description: The page-continuation token to use with a paged version of this API
+      disabled: true
+    - name: top
+      value: ""
+      type: query
+      description: The number of recommendations per page if a paged version of this API is being used
+      disabled: true
+    - name: subscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The subscription ID
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Advisor Recommendations (318)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/providers/Microsoft.Advisor/recommendations?api-version=2025-01-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2025-01-01
+          type: query
+          description: The version for this operation
+        - name: filter
+          value: ""
+          type: query
+          description: The filter to apply to the recommendations
+          disabled: true
+        - name: skipToken
+          value: ""
+          type: query
+          description: The page-continuation token to use with a paged version of this API
+          disabled: true
+        - name: top
+          value: ""
+          type: query
+          description: The number of recommendations per page if a paged version of this API is being used
+          disabled: true
+        - name: subscriptionId
+          value: "{{resourceSubscriptionId}}"
+          type: path
+          description: The subscription ID
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 10 Sep 2026 18:02:17 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_List_Advisor_Recommendations
+        - name: x-request-id
+          value: aaca54db8edc359ae05df335cbfb68d3
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_List_Advisor_Recommendations
+        - name: x-proxy-tenant-id
+          value: e09fe7ba-2840-4126-b83e-6f8622172287
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: request-context
+          value: appId=cid-v1:5d092f74-e65a-4788-bbaf-0aaa7272488f
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 75bed80b-84ac-4ea3-90eb-88dc32fa84a3
+        - name: x-ms-operation-identifier
+          value: tenantId=e09fe7ba-2840-4126-b83e-6f8622172287,objectId=/eastus/6ebab44d-7e7b-4096-96c0-e3de923be46b
+        - name: x-ms-ratelimit-remaining-subscription-resource-requests
+          value: "1099"
+        - name: x-ms-request-id
+          value: 6e6596de-925a-4ed2-9455-2e694198a59a
+        - name: x-ms-routing-request-id
+          value: EASTUS:20260910T180217Z:75bed80b-84ac-4ea3-90eb-88dc32fa84a3
+        - name: x-msedge-ref
+          value: "Ref A: 35A24D56B806419C8AC4996B93D24F3D Ref B: BL2AA2011006040 Ref C: 2026-09-10T18:02:17Z"
+        - name: x-gw-log-id
+          value: 01m267r4r20pdzvd7pw383ybd8
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=97
+        - name: Connection
+          value: Keep-Alive
+        - name: Set-Cookie
+          value: NSC_ESNS=04a5c37e-f0a8-1aa2-9678-00505689720f_4186289101_1984160471_00000000000076993252; Path=/; Expires=Thu, 10-Sep-2026 18:02:32 GMT
+        - name: X-CDN
+          value: Imperva
+        - name: Content-Encoding
+          value: gzip
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Iinfo
+          value: 8-6699232-6699233 NNYY CT(36 77 0) RT(1789063336629 55) q(0 0 0 -1) r(11 11) U16
+      body:
+        type: json
+        data: |-
+          {
+              "nextLink": "https://management.azure.com/subscriptions/015c2a1c-aaaa-4179-bbf8-307e823fc5a3/providers/Microsoft.Advisor/recommendations?api-version=2025-01-01&$top=50&$skiptoken=H4sIAAAAAAACCk2SW3ObMBCF_ws8kplyMY7DjB8WCRFBMOYWqnb6YKdE4Gttkhg7k_72QuKC9KCZT6s952hHP9-ll_262EmWpMQUW38Z8wygyN8cas0oAxcAMhumUzlOLU1OY2SZqkyTR0uXqRNaY9O8u5MjRKyJTObIAl7Orz3XZUN4AkgbDkAgag9cwHmRxW8cHoG19cj5vIUbgBPkZX8PwSwxv9siF_UqFth9zdYi43x0dai-6knTSg5sK98-Y_1nSGwk1v0zxrxnBzyENw9PnSIwRLsd0v3kXCmK5ww-FO7PxImfOQQ5EFHPLd5cMc-9snYHfRce9IsxCoDbdTcBTnk3B7TkaYW9SMhBHKWV3Q45KPxgk6PI4bJ-GTiC2f4Ex2TU6yJAdXlJSMNshWMQ_OBpleeLYPALISjsiB1O5TzMecQD8HI6AyGP72e_TXYr-i3HK7dKVfEdaXnxaSy-w9fBOHih2BeyFauzSd_XDiM8EhBZ35FAYDTi0fCvbI6bzZ_Ds87YVLqRjosdLyTrXdpW3ZdWTaQhDUxkardjta1vF01_jLSJMSaaKn18_PoHSV763wcDAAA",
+              "value": [
+                  {
+                      "properties": {
+                          "category": "HighAvailability",
+                          "impact": "High",
+                          "impactedField": "Microsoft.Subscriptions/subscriptions",
+                          "impactedValue": "015c2a1c-aaaa-4179-bbf8-307e823fc5a3",
+                          "lastUpdated": "2026-05-19T16:41:54.5891041Z",
+                          "recommendationTypeId": "242639fd-cd73-4be2-8f55-70478db8d1a5",
+                          "shortDescription": {
+                              "problem": "Create an Azure Service Health alert",
+                              "solution": "Create an Azure Service Health alert"
+                          },
+                          "extendedProperties": {
+                              "recommendationSubCategory": "MonitoringAndAlerting",
+                              "maturityLevel": "GA",
+                              "recommendationOfferingId": "ed05f3b7-8949-4698-9b38-49ab8abb5ee0"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/Microsoft.Advisor/recommendations/731977e1ab1b80080cd580d5db6004f12b35ac2d79e954661ed4bc744c271be9",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "731977e1ab1b80080cd580d5db6004f12b35ac2d79e954661ed4bc744c271be9"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "Medium",
+                          "impactedField": "Microsoft.Storage/storageAccounts",
+                          "impactedValue": "startstopv2teugmr",
+                          "lastUpdated": "2026-04-16T20:10:14.8054646Z",
+                          "recommendationTypeId": "cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a",
+                          "shortDescription": {
+                              "problem": "Storage account should use a private link connection",
+                              "solution": "Storage account should use a private link connection"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/startstopv2/providers/microsoft.storage/storageaccounts/startstopv2teugmr"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/startstopv2/providers/microsoft.storage/storageaccounts/startstopv2teugmr/providers/Microsoft.Advisor/recommendations/446177b980da53fd00bbf4261f981956fb2e42ecdcfae9c0d0a104eb76d7f266",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "446177b980da53fd00bbf4261f981956fb2e42ecdcfae9c0d0a104eb76d7f266"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "Medium",
+                          "impactedField": "Microsoft.Storage/storageAccounts",
+                          "impactedValue": "entraidonly",
+                          "lastUpdated": "2026-04-16T20:10:46.1841422Z",
+                          "recommendationTypeId": "cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a",
+                          "shortDescription": {
+                              "problem": "Storage account should use a private link connection",
+                              "solution": "Storage account should use a private link connection"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/dump/providers/microsoft.storage/storageaccounts/entraidonly"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/dump/providers/microsoft.storage/storageaccounts/entraidonly/providers/Microsoft.Advisor/recommendations/b4b26e6474db2fcf4bf04106345e56efa50e41231f8c7e3da0cb6d17df7d23e0",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "b4b26e6474db2fcf4bf04106345e56efa50e41231f8c7e3da0cb6d17df7d23e0"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "Medium",
+                          "impactedField": "Microsoft.Storage/storageAccounts",
+                          "impactedValue": "cs210037ffea1372efa",
+                          "lastUpdated": "2026-05-11T06:56:47.3098992Z",
+                          "recommendationTypeId": "cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a",
+                          "shortDescription": {
+                              "problem": "Storage account should use a private link connection",
+                              "solution": "Storage account should use a private link connection"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/cloud-shell-storage-eastus/providers/microsoft.storage/storageaccounts/cs210037ffea1372efa"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/cloud-shell-storage-eastus/providers/microsoft.storage/storageaccounts/cs210037ffea1372efa/providers/Microsoft.Advisor/recommendations/9a9cb0bc831584a86ecd0b43ef88999ec8a1ff85dc45c6f0a259a2a284cbba80",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "9a9cb0bc831584a86ecd0b43ef88999ec8a1ff85dc45c6f0a259a2a284cbba80"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "Medium",
+                          "impactedField": "Microsoft.Storage/storageAccounts",
+                          "impactedValue": "cs2100320024263105c",
+                          "lastUpdated": "2026-05-31T09:29:40.7452662Z",
+                          "recommendationTypeId": "cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a",
+                          "shortDescription": {
+                              "problem": "Storage account should use a private link connection",
+                              "solution": "Storage account should use a private link connection"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/cloud-shell-storage-eastus/providers/microsoft.storage/storageaccounts/cs2100320024263105c"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/cloud-shell-storage-eastus/providers/microsoft.storage/storageaccounts/cs2100320024263105c/providers/Microsoft.Advisor/recommendations/c86d71fed072c8cbafde4a584c751ce83b4ec2f170193d4b0b2db702cad3e7ef",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "c86d71fed072c8cbafde4a584c751ce83b4ec2f170193d4b0b2db702cad3e7ef"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "Medium",
+                          "impactedField": "Microsoft.Storage/storageAccounts",
+                          "impactedValue": "cs71003200097c4b169",
+                          "lastUpdated": "2026-05-21T17:24:18.0859309Z",
+                          "recommendationTypeId": "cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a",
+                          "shortDescription": {
+                              "problem": "Storage account should use a private link connection",
+                              "solution": "Storage account should use a private link connection"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/cloud-shell-storage-southcentralus/providers/microsoft.storage/storageaccounts/cs71003200097c4b169"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/cloud-shell-storage-southcentralus/providers/microsoft.storage/storageaccounts/cs71003200097c4b169/providers/Microsoft.Advisor/recommendations/98369f621e2a4fb920331b5c4d8731f0eeb9536ad93ffc051a05c46a6126c476",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "98369f621e2a4fb920331b5c4d8731f0eeb9536ad93ffc051a05c46a6126c476"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "Medium",
+                          "impactedField": "Microsoft.Storage/storageAccounts",
+                          "impactedValue": "azuniversity",
+                          "lastUpdated": "2026-04-16T20:10:07.5386359Z",
+                          "recommendationTypeId": "cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a",
+                          "shortDescription": {
+                              "problem": "Storage account should use a private link connection",
+                              "solution": "Storage account should use a private link connection"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/acmexports/providers/microsoft.storage/storageaccounts/azuniversity"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/acmexports/providers/microsoft.storage/storageaccounts/azuniversity/providers/Microsoft.Advisor/recommendations/3d00e81a1b3a4972036c1010f3210a2c61c3a454f440177096cd1d02ef32a6e9",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "3d00e81a1b3a4972036c1010f3210a2c61c3a454f440177096cd1d02ef32a6e9"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "Medium",
+                          "impactedField": "Microsoft.Storage/storageAccounts",
+                          "impactedValue": "amylab6056",
+                          "lastUpdated": "2026-05-13T05:17:45.8328720Z",
+                          "recommendationTypeId": "cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a",
+                          "shortDescription": {
+                              "problem": "Storage account should use a private link connection",
+                              "solution": "Storage account should use a private link connection"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "cdc78c07-02b0-4af0-1cb2-cb7c672a8b0a",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/mydev/providers/microsoft.storage/storageaccounts/amylab6056"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/mydev/providers/microsoft.storage/storageaccounts/amylab6056/providers/Microsoft.Advisor/recommendations/c08db6bdc9257d0293a672af51fee0b3973825e11fbdc83795a8ec0455745f03",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "c08db6bdc9257d0293a672af51fee0b3973825e11fbdc83795a8ec0455745f03"
+                  },
+                  {
+                      "properties": {
+                          "category": "HighAvailability",
+                          "impact": "High",
+                          "impactedField": "MICROSOFT.STORAGE/STORAGEACCOUNTS",
+                          "impactedValue": "entraidonly",
+                          "lastUpdated": "2026-06-04T08:54:07.1926352Z",
+                          "recommendationTypeId": "4c10f447-fc3d-48b5-931d-23cea8486023",
+                          "shortDescription": {
+                              "problem": "Enable zone redundancy for storage accounts to improve high availability and resiliency",
+                              "solution": "Enable zone redundancy for storage accounts to improve high availability and resiliency"
+                          },
+                          "extendedProperties": {
+                              "Reasonzone": "N/A - no issue",
+                              "Currentzone": "N/A",
+                              "Reasonsku": "Current SKU is not configured for Zone Redundancy",
+                              "Currentsku": "Premium_LRS",
+                              "Reasonregion": "N/A - no issue",
+                              "Currentregion": "westus2",
+                              "recommendationSubCategory": "ZoneResiliency",
+                              "recommendationCostImplication": "Medium",
+                              "descriptionOfChanges": "[\"ZRS are priced higher than LRS due to the infrastructure needed for cross-zone replication.\",\"Manual migration may involve costs for data movement tools and temporary duplication of storage resources.\"]",
+                              "maturityLevel": "Preview",
+                              "recommendationOfferingId": "af1f3e3c-c276-446a-affc-78e683c6603d",
+                              "resiliencyExperience": "True"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/dump/providers/microsoft.storage/storageaccounts/entraidonly"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/dump/providers/microsoft.storage/storageaccounts/entraidonly/providers/Microsoft.Advisor/recommendations/6371d581071d5fbf9645f32b1443ba19d1052df430fdb860db31c216256e2400",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "6371d581071d5fbf9645f32b1443ba19d1052df430fdb860db31c216256e2400"
+                  },
+                  {
+                      "properties": {
+                          "category": "HighAvailability",
+                          "impact": "High",
+                          "impactedField": "MICROSOFT.STORAGE/STORAGEACCOUNTS",
+                          "impactedValue": "azuniversity",
+                          "lastUpdated": "2026-04-18T13:10:18.0831303Z",
+                          "recommendationTypeId": "ced5fa9f-b5bf-4982-9f25-8190fb36dfca",
+                          "shortDescription": {
+                              "problem": "Support for TLS 1.0 and TLS 1.1 in Azure storage accounts is ending",
+                              "solution": "Support for TLS 1.0 and TLS 1.1 in Azure storage accounts is ending"
+                          },
+                          "extendedProperties": {
+                              "recommendationSubCategory": "ServiceUpgradeAndRetirement",
+                              "maturityLevel": "Preview",
+                              "retirementDate": "2026-02-03",
+                              "retirementFeatureName": "Support for TLS 1.0 and 1.1",
+                              "recommendationOfferingId": "af1f3e3c-c276-446a-affc-78e683c6603d"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/acmexports/providers/microsoft.storage/storageaccounts/azuniversity"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/acmexports/providers/microsoft.storage/storageaccounts/azuniversity/providers/Microsoft.Advisor/recommendations/c162df106fa0d10e47d458a3c68d22b30d001b0e68bc6c1b870656ddade09d76",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "c162df106fa0d10e47d458a3c68d22b30d001b0e68bc6c1b870656ddade09d76"
+                  },
+                  {
+                      "properties": {
+                          "category": "HighAvailability",
+                          "impact": "High",
+                          "impactedField": "MICROSOFT.STORAGE/STORAGEACCOUNTS",
+                          "impactedValue": "amylab6056",
+                          "lastUpdated": "2026-04-18T13:09:45.7498893Z",
+                          "recommendationTypeId": "ced5fa9f-b5bf-4982-9f25-8190fb36dfca",
+                          "shortDescription": {
+                              "problem": "Support for TLS 1.0 and TLS 1.1 in Azure storage accounts is ending",
+                              "solution": "Support for TLS 1.0 and TLS 1.1 in Azure storage accounts is ending"
+                          },
+                          "extendedProperties": {
+                              "recommendationSubCategory": "ServiceUpgradeAndRetirement",
+                              "maturityLevel": "Preview",
+                              "retirementDate": "2026-02-03",
+                              "retirementFeatureName": "Support for TLS 1.0 and 1.1",
+                              "recommendationOfferingId": "af1f3e3c-c276-446a-affc-78e683c6603d"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/mydev/providers/microsoft.storage/storageaccounts/amylab6056"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/mydev/providers/microsoft.storage/storageaccounts/amylab6056/providers/Microsoft.Advisor/recommendations/ebe558c9cf923d221f9e9432114145d21ee88897ae1dd2e8e6d2f50bf95edcbf",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "ebe558c9cf923d221f9e9432114145d21ee88897ae1dd2e8e6d2f50bf95edcbf"
+                  },
+                  {
+                      "properties": {
+                          "category": "HighAvailability",
+                          "impact": "High",
+                          "impactedField": "MICROSOFT.STORAGE/STORAGEACCOUNTS",
+                          "impactedValue": "azuniversity",
+                          "lastUpdated": "2026-06-16T10:10:28.8448633Z",
+                          "recommendationTypeId": "4c10f447-fc3d-48b5-931d-23cea8486023",
+                          "shortDescription": {
+                              "problem": "Enable zone redundancy for storage accounts to improve high availability and resiliency",
+                              "solution": "Enable zone redundancy for storage accounts to improve high availability and resiliency"
+                          },
+                          "extendedProperties": {
+                              "Reasonzone": "N/A - no issue",
+                              "Currentzone": "N/A",
+                              "Reasonsku": "Current SKU is not configured for Zone Redundancy",
+                              "Currentsku": "Standard_LRS",
+                              "Reasonregion": "N/A - no issue",
+                              "Currentregion": "eastus",
+                              "recommendationSubCategory": "ZoneResiliency",
+                              "recommendationCostImplication": "Medium",
+                              "descriptionOfChanges": "[\"ZRS are priced higher than LRS due to the infrastructure needed for cross-zone replication.\",\"Manual migration may involve costs for data movement tools and temporary duplication of storage resources.\"]",
+                              "maturityLevel": "Preview",
+                              "recommendationOfferingId": "af1f3e3c-c276-446a-affc-78e683c6603d",
+                              "resiliencyExperience": "True"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/acmexports/providers/microsoft.storage/storageaccounts/azuniversity"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/acmexports/providers/microsoft.storage/storageaccounts/azuniversity/providers/Microsoft.Advisor/recommendations/87e3d999f2036208816895daa52dbd462a48de174287cf407db81fa0ae71aa47",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "87e3d999f2036208816895daa52dbd462a48de174287cf407db81fa0ae71aa47"
+                  },
+                  {
+                      "properties": {
+                          "category": "HighAvailability",
+                          "impact": "High",
+                          "impactedField": "Microsoft.Web/serverFarms",
+                          "impactedValue": "startstopv2snxteugmrtzyauku-plan",
+                          "lastUpdated": "2026-05-15T07:08:23.6357170Z",
+                          "recommendationTypeId": "fac3022a-eda5-44b9-b54d-cb500d1d01dd",
+                          "shortDescription": {
+                              "problem": "Use zone-supported App Service Plan",
+                              "solution": "Use zone-supported App Service Plan"
+                          },
+                          "extendedProperties": {
+                              "Reasonzone": "N/A - no issue",
+                              "Currentzone": "N/A",
+                              "Reasonsku": "Current SKU size does not support zone redundancy or the number of workers and zones is insufficient",
+                              "Currentsku": "Y1",
+                              "Reasonregion": "N/A - no issue",
+                              "Currentregion": "eastus",
+                              "recommendationSubCategory": "ZoneResiliency",
+                              "recommendationCostImplication": "Medium",
+                              "descriptionOfChanges": "[\"Unsupported SKUs may need redeployment to supported ones, which can incur costs due to SKU price differences, especially when moving from Basic/Standard to Premium. If already on Premium but unsupported due to infra limitations, only redeployment effort is needed.\",\"Supported SKUs have no cost impact for config updates if two or more instances exist. Zone Redundant requires at least two instances. If only one instance is present, enabling Zone Redundant adds the cost of a second instance.\"]",
+                              "maturityLevel": "Preview",
+                              "recommendationOfferingId": "af1f3e3c-c276-446a-affc-78e683c6603d",
+                              "resiliencyExperience": "True"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/startstopv2/providers/microsoft.web/serverfarms/startstopv2snxteugmrtzyauku-plan"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/startstopv2/providers/microsoft.web/serverfarms/startstopv2snxteugmrtzyauku-plan/providers/Microsoft.Advisor/recommendations/e6ec303f2e6c91ba3635c8296b8fbb7fb8dd667aea0d817fa40d62c24e41f3f1",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "e6ec303f2e6c91ba3635c8296b8fbb7fb8dd667aea0d817fa40d62c24e41f3f1"
+                  },
+                  {
+                      "properties": {
+                          "category": "HighAvailability",
+                          "impact": "High",
+                          "impactedField": "MICROSOFT.STORAGE/STORAGEACCOUNTS",
+                          "impactedValue": "cs210037ffea1372efa",
+                          "lastUpdated": "2026-06-16T10:29:42.1982461Z",
+                          "recommendationTypeId": "4c10f447-fc3d-48b5-931d-23cea8486023",
+                          "shortDescription": {
+                              "problem": "Enable zone redundancy for storage accounts to improve high availability and resiliency",
+                              "solution": "Enable zone redundancy for storage accounts to improve high availability and resiliency"
+                          },
+                          "extendedProperties": {
+                              "Reasonzone": "N/A - no issue",
+                              "Currentzone": "N/A",
+                              "Reasonsku": "Current SKU is not configured for Zone Redundancy",
+                              "Currentsku": "Standard_LRS",
+                              "Reasonregion": "N/A - no issue",
+                              "Currentregion": "eastus",
+                              "recommendationSubCategory": "ZoneResiliency",
+                              "recommendationCostImplication": "Medium",
+                              "descriptionOfChanges": "[\"ZRS are priced higher than LRS due to the infrastructure needed for cross-zone replication.\",\"Manual migration may involve costs for data movement tools and temporary duplication of storage resources.\"]",
+                              "maturityLevel": "Preview",
+                              "recommendationOfferingId": "af1f3e3c-c276-446a-affc-78e683c6603d",
+                              "resiliencyExperience": "True"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/cloud-shell-storage-eastus/providers/microsoft.storage/storageaccounts/cs210037ffea1372efa"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/cloud-shell-storage-eastus/providers/microsoft.storage/storageaccounts/cs210037ffea1372efa/providers/Microsoft.Advisor/recommendations/fad64204f6390259ee2e6025178c05a4c48d89ebc136148081efda489f25ae0e",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "fad64204f6390259ee2e6025178c05a4c48d89ebc136148081efda489f25ae0e"
+                  },
+                  {
+                      "properties": {
+                          "category": "HighAvailability",
+                          "impact": "High",
+                          "impactedField": "MICROSOFT.STORAGE/STORAGEACCOUNTS",
+                          "impactedValue": "startstopv2teugmr",
+                          "lastUpdated": "2026-06-03T16:09:31.1121208Z",
+                          "recommendationTypeId": "4c10f447-fc3d-48b5-931d-23cea8486023",
+                          "shortDescription": {
+                              "problem": "Enable zone redundancy for storage accounts to improve high availability and resiliency",
+                              "solution": "Enable zone redundancy for storage accounts to improve high availability and resiliency"
+                          },
+                          "extendedProperties": {
+                              "Reasonzone": "N/A - no issue",
+                              "Currentzone": "N/A",
+                              "Reasonsku": "Current SKU is not configured for Zone Redundancy",
+                              "Currentsku": "Standard_LRS",
+                              "Reasonregion": "N/A - no issue",
+                              "Currentregion": "eastus",
+                              "recommendationSubCategory": "ZoneResiliency",
+                              "recommendationCostImplication": "Medium",
+                              "descriptionOfChanges": "[\"ZRS are priced higher than LRS due to the infrastructure needed for cross-zone replication.\",\"Manual migration may involve costs for data movement tools and temporary duplication of storage resources.\"]",
+                              "maturityLevel": "Preview",
+                              "recommendationOfferingId": "af1f3e3c-c276-446a-affc-78e683c6603d",
+                              "resiliencyExperience": "True"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/startstopv2/providers/microsoft.storage/storageaccounts/startstopv2teugmr"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/startstopv2/providers/microsoft.storage/storageaccounts/startstopv2teugmr/providers/Microsoft.Advisor/recommendations/f8eeb1beed4aef2018036778a3701aff5d6b5d11334427156a5392111bb56a5c",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "f8eeb1beed4aef2018036778a3701aff5d6b5d11334427156a5392111bb56a5c"
+                  },
+                  {
+                      "properties": {
+                          "category": "HighAvailability",
+                          "impact": "High",
+                          "impactedField": "MICROSOFT.STORAGE/STORAGEACCOUNTS",
+                          "impactedValue": "cs71003200097c4b169",
+                          "lastUpdated": "2026-05-30T09:17:48.0027419Z",
+                          "recommendationTypeId": "4c10f447-fc3d-48b5-931d-23cea8486023",
+                          "shortDescription": {
+                              "problem": "Enable zone redundancy for storage accounts to improve high availability and resiliency",
+                              "solution": "Enable zone redundancy for storage accounts to improve high availability and resiliency"
+                          },
+                          "extendedProperties": {
+                              "Reasonzone": "N/A - no issue",
+                              "Currentzone": "N/A",
+                              "Reasonsku": "Current SKU is not configured for Zone Redundancy",
+                              "Currentsku": "Standard_LRS",
+                              "Reasonregion": "N/A - no issue",
+                              "Currentregion": "southcentralus",
+                              "recommendationSubCategory": "ZoneResiliency",
+                              "recommendationCostImplication": "Medium",
+                              "descriptionOfChanges": "[\"ZRS are priced higher than LRS due to the infrastructure needed for cross-zone replication.\",\"Manual migration may involve costs for data movement tools and temporary duplication of storage resources.\"]",
+                              "maturityLevel": "Preview",
+                              "recommendationOfferingId": "af1f3e3c-c276-446a-affc-78e683c6603d",
+                              "resiliencyExperience": "True"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/cloud-shell-storage-southcentralus/providers/microsoft.storage/storageaccounts/cs71003200097c4b169"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/cloud-shell-storage-southcentralus/providers/microsoft.storage/storageaccounts/cs71003200097c4b169/providers/Microsoft.Advisor/recommendations/d78eae3b27ff018ba29f840c7377e30e387b177641e48a3cc3b52091066213de",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "d78eae3b27ff018ba29f840c7377e30e387b177641e48a3cc3b52091066213de"
+                  },
+                  {
+                      "properties": {
+                          "category": "HighAvailability",
+                          "impact": "High",
+                          "impactedField": "MICROSOFT.STORAGE/STORAGEACCOUNTS",
+                          "impactedValue": "cs2100320024263105c",
+                          "lastUpdated": "2026-06-04T08:51:21.8479457Z",
+                          "recommendationTypeId": "4c10f447-fc3d-48b5-931d-23cea8486023",
+                          "shortDescription": {
+                              "problem": "Enable zone redundancy for storage accounts to improve high availability and resiliency",
+                              "solution": "Enable zone redundancy for storage accounts to improve high availability and resiliency"
+                          },
+                          "extendedProperties": {
+                              "Reasonzone": "N/A - no issue",
+                              "Currentzone": "N/A",
+                              "Reasonsku": "Current SKU is not configured for Zone Redundancy",
+                              "Currentsku": "Standard_LRS",
+                              "Reasonregion": "N/A - no issue",
+                              "Currentregion": "eastus",
+                              "recommendationSubCategory": "ZoneResiliency",
+                              "recommendationCostImplication": "Medium",
+                              "descriptionOfChanges": "[\"ZRS are priced higher than LRS due to the infrastructure needed for cross-zone replication.\",\"Manual migration may involve costs for data movement tools and temporary duplication of storage resources.\"]",
+                              "maturityLevel": "Preview",
+                              "recommendationOfferingId": "af1f3e3c-c276-446a-affc-78e683c6603d",
+                              "resiliencyExperience": "True"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/cloud-shell-storage-eastus/providers/microsoft.storage/storageaccounts/cs2100320024263105c"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/cloud-shell-storage-eastus/providers/microsoft.storage/storageaccounts/cs2100320024263105c/providers/Microsoft.Advisor/recommendations/4cc99fc17b03eb063eed3ded506ee9dc62d7f6c5b56b9be5d27d5306417a885a",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "4cc99fc17b03eb063eed3ded506ee9dc62d7f6c5b56b9be5d27d5306417a885a"
+                  },
+                  {
+                      "properties": {
+                          "category": "HighAvailability",
+                          "impact": "High",
+                          "impactedField": "MICROSOFT.STORAGE/STORAGEACCOUNTS",
+                          "impactedValue": "amylab6056",
+                          "lastUpdated": "2026-06-03T15:25:19.1448248Z",
+                          "recommendationTypeId": "4c10f447-fc3d-48b5-931d-23cea8486023",
+                          "shortDescription": {
+                              "problem": "Enable zone redundancy for storage accounts to improve high availability and resiliency",
+                              "solution": "Enable zone redundancy for storage accounts to improve high availability and resiliency"
+                          },
+                          "extendedProperties": {
+                              "Reasonzone": "N/A - no issue",
+                              "Currentzone": "N/A",
+                              "Reasonsku": "Current SKU is not configured for Zone Redundancy",
+                              "Currentsku": "Standard_LRS",
+                              "Reasonregion": "N/A - no issue",
+                              "Currentregion": "eastus",
+                              "recommendationSubCategory": "ZoneResiliency",
+                              "recommendationCostImplication": "Medium",
+                              "descriptionOfChanges": "[\"ZRS are priced higher than LRS due to the infrastructure needed for cross-zone replication.\",\"Manual migration may involve costs for data movement tools and temporary duplication of storage resources.\"]",
+                              "maturityLevel": "Preview",
+                              "recommendationOfferingId": "af1f3e3c-c276-446a-affc-78e683c6603d",
+                              "resiliencyExperience": "True"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/mydev/providers/microsoft.storage/storageaccounts/amylab6056"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/mydev/providers/microsoft.storage/storageaccounts/amylab6056/providers/Microsoft.Advisor/recommendations/8e2e1507487d00d3ec32238879a458a4a44da2ef1ca3794e6cb75da9fabd5d76",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "8e2e1507487d00d3ec32238879a458a4a44da2ef1ca3794e6cb75da9fabd5d76"
+                  },
+                  {
+                      "properties": {
+                          "category": "HighAvailability",
+                          "impact": "Medium",
+                          "impactedField": "Microsoft.Storage/storageAccounts",
+                          "impactedValue": "cs2100320024263105c",
+                          "lastUpdated": "2026-05-05T16:53:55.4639844Z",
+                          "recommendationTypeId": "42dbf883-9e4b-4f84-9da4-232b87c4b5e9",
+                          "shortDescription": {
+                              "problem": "Enable Soft Delete to protect your blob data",
+                              "solution": "Enable Soft Delete to protect your blob data"
+                          },
+                          "extendedProperties": {
+                              "recommendationSubCategory": "DataProtectionAndRecovery",
+                              "maturityLevel": "GA",
+                              "recommendationOfferingId": "c6b94711-f1f5-4e7e-9c89-c17ed4190969"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/cloud-shell-storage-eastus/providers/microsoft.storage/storageaccounts/cs2100320024263105c"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/cloud-shell-storage-eastus/providers/microsoft.storage/storageaccounts/cs2100320024263105c/providers/Microsoft.Advisor/recommendations/00c166392d0ad8761f0758d2b0ddcb35db09aeff3f8a32f848428f8afb91ca7b",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "00c166392d0ad8761f0758d2b0ddcb35db09aeff3f8a32f848428f8afb91ca7b"
+                  },
+                  {
+                      "properties": {
+                          "category": "HighAvailability",
+                          "impact": "Medium",
+                          "impactedField": "Microsoft.Storage/storageAccounts",
+                          "impactedValue": "cs210037ffea1372efa",
+                          "lastUpdated": "2026-05-07T09:30:59.0666498Z",
+                          "recommendationTypeId": "42dbf883-9e4b-4f84-9da4-232b87c4b5e9",
+                          "shortDescription": {
+                              "problem": "Enable Soft Delete to protect your blob data",
+                              "solution": "Enable Soft Delete to protect your blob data"
+                          },
+                          "extendedProperties": {
+                              "recommendationSubCategory": "DataProtectionAndRecovery",
+                              "maturityLevel": "GA",
+                              "recommendationOfferingId": "c6b94711-f1f5-4e7e-9c89-c17ed4190969"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/cloud-shell-storage-eastus/providers/microsoft.storage/storageaccounts/cs210037ffea1372efa"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/cloud-shell-storage-eastus/providers/microsoft.storage/storageaccounts/cs210037ffea1372efa/providers/Microsoft.Advisor/recommendations/42fcbe1030eafad2057b424ba55300cdf479ed9a6d77486217979134cadc2cc6",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "42fcbe1030eafad2057b424ba55300cdf479ed9a6d77486217979134cadc2cc6"
+                  },
+                  {
+                      "properties": {
+                          "category": "HighAvailability",
+                          "impact": "Medium",
+                          "impactedField": "Microsoft.Storage/storageAccounts",
+                          "impactedValue": "cs71003200097c4b169",
+                          "lastUpdated": "2026-05-03T06:00:16.8222622Z",
+                          "recommendationTypeId": "42dbf883-9e4b-4f84-9da4-232b87c4b5e9",
+                          "shortDescription": {
+                              "problem": "Enable Soft Delete to protect your blob data",
+                              "solution": "Enable Soft Delete to protect your blob data"
+                          },
+                          "extendedProperties": {
+                              "recommendationSubCategory": "DataProtectionAndRecovery",
+                              "maturityLevel": "GA",
+                              "recommendationOfferingId": "c6b94711-f1f5-4e7e-9c89-c17ed4190969"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/cloud-shell-storage-southcentralus/providers/microsoft.storage/storageaccounts/cs71003200097c4b169"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/cloud-shell-storage-southcentralus/providers/microsoft.storage/storageaccounts/cs71003200097c4b169/providers/Microsoft.Advisor/recommendations/f5f06752d2c36b2c2ea82920975aed037874442a3b8bbac362f25f82af9f26b5",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "f5f06752d2c36b2c2ea82920975aed037874442a3b8bbac362f25f82af9f26b5"
+                  },
+                  {
+                      "properties": {
+                          "category": "HighAvailability",
+                          "impact": "Medium",
+                          "impactedField": "Microsoft.Storage/storageAccounts",
+                          "impactedValue": "amylab6056",
+                          "lastUpdated": "2026-05-03T06:01:29.2936311Z",
+                          "recommendationTypeId": "42dbf883-9e4b-4f84-9da4-232b87c4b5e9",
+                          "shortDescription": {
+                              "problem": "Enable Soft Delete to protect your blob data",
+                              "solution": "Enable Soft Delete to protect your blob data"
+                          },
+                          "extendedProperties": {
+                              "recommendationSubCategory": "DataProtectionAndRecovery",
+                              "maturityLevel": "GA",
+                              "recommendationOfferingId": "c6b94711-f1f5-4e7e-9c89-c17ed4190969"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/mydev/providers/microsoft.storage/storageaccounts/amylab6056"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/mydev/providers/microsoft.storage/storageaccounts/amylab6056/providers/Microsoft.Advisor/recommendations/5093291d211066478b972e80a399a22e97500639c08e0a29366420d0a46ad5fe",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "5093291d211066478b972e80a399a22e97500639c08e0a29366420d0a46ad5fe"
+                  },
+                  {
+                      "properties": {
+                          "category": "HighAvailability",
+                          "impact": "Medium",
+                          "impactedField": "Microsoft.Storage/storageAccounts",
+                          "impactedValue": "startstopv2teugmr",
+                          "lastUpdated": "2026-05-03T06:29:28.7837150Z",
+                          "recommendationTypeId": "42dbf883-9e4b-4f84-9da4-232b87c4b5e9",
+                          "shortDescription": {
+                              "problem": "Enable Soft Delete to protect your blob data",
+                              "solution": "Enable Soft Delete to protect your blob data"
+                          },
+                          "extendedProperties": {
+                              "recommendationSubCategory": "DataProtectionAndRecovery",
+                              "maturityLevel": "GA",
+                              "recommendationOfferingId": "c6b94711-f1f5-4e7e-9c89-c17ed4190969"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/startstopv2/providers/microsoft.storage/storageaccounts/startstopv2teugmr"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/startstopv2/providers/microsoft.storage/storageaccounts/startstopv2teugmr/providers/Microsoft.Advisor/recommendations/091c6c672e7bfd50037a3e96fe502a6fd713a6dd3451cec4e9f6f7bcf12dcc60",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "091c6c672e7bfd50037a3e96fe502a6fd713a6dd3451cec4e9f6f7bcf12dcc60"
+                  },
+                  {
+                      "properties": {
+                          "category": "HighAvailability",
+                          "impact": "Medium",
+                          "impactedField": "Microsoft.Storage/storageAccounts",
+                          "impactedValue": "azuniversity",
+                          "lastUpdated": "2026-05-05T21:25:14.8568272Z",
+                          "recommendationTypeId": "42dbf883-9e4b-4f84-9da4-232b87c4b5e9",
+                          "shortDescription": {
+                              "problem": "Enable Soft Delete to protect your blob data",
+                              "solution": "Enable Soft Delete to protect your blob data"
+                          },
+                          "extendedProperties": {
+                              "recommendationSubCategory": "DataProtectionAndRecovery",
+                              "maturityLevel": "GA",
+                              "recommendationOfferingId": "c6b94711-f1f5-4e7e-9c89-c17ed4190969"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/acmexports/providers/microsoft.storage/storageaccounts/azuniversity"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourcegroups/acmexports/providers/microsoft.storage/storageaccounts/azuniversity/providers/Microsoft.Advisor/recommendations/536c7150008f53eda8ea4dac0167d3cdb9c3cb596aec2e5e15ca27e0eaa63fb6",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "536c7150008f53eda8ea4dac0167d3cdb9c3cb596aec2e5e15ca27e0eaa63fb6"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "High",
+                          "impactedField": "Microsoft.Subscriptions/subscriptions",
+                          "impactedValue": "165e67c7-a09c-4437-924d-b0b22e95c40c",
+                          "lastUpdated": "2026-06-04T02:34:14.5291570Z",
+                          "recommendationTypeId": "effc9a76-a5a6-40ac-b20d-59dc45bddf99",
+                          "shortDescription": {
+                              "problem": "Service Principals should not be assigned with administrative roles at the subscription and resource group level",
+                              "solution": "Service Principals should not be assigned with administrative roles at the subscription and resource group level"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "effc9a76-a5a6-40ac-b20d-59dc45bddf99",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/165e67c7-a09c-4437-924d-b0b22e95c40c"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/165e67c7-a09c-4437-924d-b0b22e95c40c/providers/Microsoft.Advisor/recommendations/915114a7cf1da03fc5dc24c367d431b14094322a20a9a35070458c0b9f5de36d",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "915114a7cf1da03fc5dc24c367d431b14094322a20a9a35070458c0b9f5de36d"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "High",
+                          "impactedField": "Microsoft.Subscriptions/subscriptions",
+                          "impactedValue": "5a887f88-fb1c-4c85-b5f0-7dee9026f825",
+                          "lastUpdated": "2026-06-04T02:34:16.2135698Z",
+                          "recommendationTypeId": "effc9a76-a5a6-40ac-b20d-59dc45bddf99",
+                          "shortDescription": {
+                              "problem": "Service Principals should not be assigned with administrative roles at the subscription and resource group level",
+                              "solution": "Service Principals should not be assigned with administrative roles at the subscription and resource group level"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "effc9a76-a5a6-40ac-b20d-59dc45bddf99",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/5a887f88-fb1c-4c85-b5f0-7dee9026f825"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/5a887f88-fb1c-4c85-b5f0-7dee9026f825/providers/Microsoft.Advisor/recommendations/c0bf131eda3210e4ba40141bb83f4150514e520a76d2eb7aa1283b2171283798",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "c0bf131eda3210e4ba40141bb83f4150514e520a76d2eb7aa1283b2171283798"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "High",
+                          "impactedField": "Microsoft.Subscriptions/subscriptions",
+                          "impactedValue": "db4a2e6f-05da-4236-ae61-7b8823ef416e",
+                          "lastUpdated": "2026-06-04T02:34:19.8173266Z",
+                          "recommendationTypeId": "effc9a76-a5a6-40ac-b20d-59dc45bddf99",
+                          "shortDescription": {
+                              "problem": "Service Principals should not be assigned with administrative roles at the subscription and resource group level",
+                              "solution": "Service Principals should not be assigned with administrative roles at the subscription and resource group level"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "effc9a76-a5a6-40ac-b20d-59dc45bddf99",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/db4a2e6f-05da-4236-ae61-7b8823ef416e"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/db4a2e6f-05da-4236-ae61-7b8823ef416e/providers/Microsoft.Advisor/recommendations/5a98e59c4dfad59dfd149f681e1a58d6fde8e3898a377f5828c9b3c6c03c391d",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "5a98e59c4dfad59dfd149f681e1a58d6fde8e3898a377f5828c9b3c6c03c391d"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "High",
+                          "impactedField": "Microsoft.Subscriptions/subscriptions",
+                          "impactedValue": "1bb73b40-b5c8-417d-8743-80991f72f7de",
+                          "lastUpdated": "2026-06-04T02:35:04.9959158Z",
+                          "recommendationTypeId": "effc9a76-a5a6-40ac-b20d-59dc45bddf99",
+                          "shortDescription": {
+                              "problem": "Service Principals should not be assigned with administrative roles at the subscription and resource group level",
+                              "solution": "Service Principals should not be assigned with administrative roles at the subscription and resource group level"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "effc9a76-a5a6-40ac-b20d-59dc45bddf99",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/1bb73b40-b5c8-417d-8743-80991f72f7de"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/1bb73b40-b5c8-417d-8743-80991f72f7de/providers/Microsoft.Advisor/recommendations/797c39603f0757869336a6539bef48c2902ffe8589f5243cfea20d1818176089",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "797c39603f0757869336a6539bef48c2902ffe8589f5243cfea20d1818176089"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "High",
+                          "impactedField": "Microsoft.Subscriptions/subscriptions",
+                          "impactedValue": "c9e93787-1396-4ad3-beff-a346214b2d14",
+                          "lastUpdated": "2026-06-04T02:35:04.9956907Z",
+                          "recommendationTypeId": "effc9a76-a5a6-40ac-b20d-59dc45bddf99",
+                          "shortDescription": {
+                              "problem": "Service Principals should not be assigned with administrative roles at the subscription and resource group level",
+                              "solution": "Service Principals should not be assigned with administrative roles at the subscription and resource group level"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "effc9a76-a5a6-40ac-b20d-59dc45bddf99",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/c9e93787-1396-4ad3-beff-a346214b2d14"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/c9e93787-1396-4ad3-beff-a346214b2d14/providers/Microsoft.Advisor/recommendations/ace478addd925f7437b8bebbde83e76e3351ea9902c2f3f47a9bc4aaa1868302",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "ace478addd925f7437b8bebbde83e76e3351ea9902c2f3f47a9bc4aaa1868302"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "High",
+                          "impactedField": "Microsoft.Subscriptions/subscriptions",
+                          "impactedValue": "c91e6cd4-99f4-4cca-99ce-7f1732682f10",
+                          "lastUpdated": "2026-06-04T02:34:24.7097436Z",
+                          "recommendationTypeId": "effc9a76-a5a6-40ac-b20d-59dc45bddf99",
+                          "shortDescription": {
+                              "problem": "Service Principals should not be assigned with administrative roles at the subscription and resource group level",
+                              "solution": "Service Principals should not be assigned with administrative roles at the subscription and resource group level"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "effc9a76-a5a6-40ac-b20d-59dc45bddf99",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/c91e6cd4-99f4-4cca-99ce-7f1732682f10"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/c91e6cd4-99f4-4cca-99ce-7f1732682f10/providers/Microsoft.Advisor/recommendations/a74ee740aeae4b3e038adf14a172dc186a968a09f7ee941927d4c79fb34321ac",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "a74ee740aeae4b3e038adf14a172dc186a968a09f7ee941927d4c79fb34321ac"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "High",
+                          "impactedField": "Microsoft.Subscriptions/subscriptions",
+                          "impactedValue": "fbd20b08-cafc-4eca-9ffa-ec98a68e1c0d",
+                          "lastUpdated": "2026-06-04T02:34:24.7097231Z",
+                          "recommendationTypeId": "effc9a76-a5a6-40ac-b20d-59dc45bddf99",
+                          "shortDescription": {
+                              "problem": "Service Principals should not be assigned with administrative roles at the subscription and resource group level",
+                              "solution": "Service Principals should not be assigned with administrative roles at the subscription and resource group level"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "effc9a76-a5a6-40ac-b20d-59dc45bddf99",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/fbd20b08-cafc-4eca-9ffa-ec98a68e1c0d"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/fbd20b08-cafc-4eca-9ffa-ec98a68e1c0d/providers/Microsoft.Advisor/recommendations/61235a5d84b2cea3203bd06e482eaed81e670077937dc0631117bc3944913345",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "61235a5d84b2cea3203bd06e482eaed81e670077937dc0631117bc3944913345"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "High",
+                          "impactedField": "Microsoft.Subscriptions/subscriptions",
+                          "impactedValue": "1f504e8b-501c-4885-bca1-a64f799432b1",
+                          "lastUpdated": "2026-06-04T02:44:45.0441194Z",
+                          "recommendationTypeId": "effc9a76-a5a6-40ac-b20d-59dc45bddf99",
+                          "shortDescription": {
+                              "problem": "Service Principals should not be assigned with administrative roles at the subscription and resource group level",
+                              "solution": "Service Principals should not be assigned with administrative roles at the subscription and resource group level"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "effc9a76-a5a6-40ac-b20d-59dc45bddf99",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/1f504e8b-501c-4885-bca1-a64f799432b1"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/1f504e8b-501c-4885-bca1-a64f799432b1/providers/Microsoft.Advisor/recommendations/71b837e3b6c6b90300a8703a0979cb164809765f349fa80c7ddc807bca666930",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "71b837e3b6c6b90300a8703a0979cb164809765f349fa80c7ddc807bca666930"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "High",
+                          "impactedField": "Microsoft.Subscriptions/subscriptions",
+                          "impactedValue": "b6efc368-2d1d-45a3-8cbe-b9f35a388aba",
+                          "lastUpdated": "2026-06-04T02:44:35.6136650Z",
+                          "recommendationTypeId": "effc9a76-a5a6-40ac-b20d-59dc45bddf99",
+                          "shortDescription": {
+                              "problem": "Service Principals should not be assigned with administrative roles at the subscription and resource group level",
+                              "solution": "Service Principals should not be assigned with administrative roles at the subscription and resource group level"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "effc9a76-a5a6-40ac-b20d-59dc45bddf99",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/b6efc368-2d1d-45a3-8cbe-b9f35a388aba"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/b6efc368-2d1d-45a3-8cbe-b9f35a388aba/providers/Microsoft.Advisor/recommendations/801a9edf8fb70a8998c03824f1ae8aeaba9f44773544468a4dc90cb80cbe6349",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "801a9edf8fb70a8998c03824f1ae8aeaba9f44773544468a4dc90cb80cbe6349"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "High",
+                          "impactedField": "Microsoft.Subscriptions/subscriptions",
+                          "impactedValue": "eb8b4a06-b1be-47a8-a312-51ab1e53cc13",
+                          "lastUpdated": "2026-06-04T09:40:08.9523929Z",
+                          "recommendationTypeId": "706b33f0-129e-4ed0-a179-f450b9ee4145",
+                          "shortDescription": {
+                              "problem": "Privileged roles should not have permanent access at the subscription and resource group level",
+                              "solution": "Privileged roles should not have permanent access at the subscription and resource group level"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "706b33f0-129e-4ed0-a179-f450b9ee4145",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/eb8b4a06-b1be-47a8-a312-51ab1e53cc13"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/eb8b4a06-b1be-47a8-a312-51ab1e53cc13/providers/Microsoft.Advisor/recommendations/14bbd8446abece97a4c59315edab828df34fe8ecb588eb338d424b10ab73c221",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "14bbd8446abece97a4c59315edab828df34fe8ecb588eb338d424b10ab73c221"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "High",
+                          "impactedField": "Microsoft.Subscriptions/subscriptions",
+                          "impactedValue": "0355bb77-2af7-402b-87b1-45774db29707",
+                          "lastUpdated": "2026-06-04T09:40:31.5151106Z",
+                          "recommendationTypeId": "706b33f0-129e-4ed0-a179-f450b9ee4145",
+                          "shortDescription": {
+                              "problem": "Privileged roles should not have permanent access at the subscription and resource group level",
+                              "solution": "Privileged roles should not have permanent access at the subscription and resource group level"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "706b33f0-129e-4ed0-a179-f450b9ee4145",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/0355bb77-2af7-402b-87b1-45774db29707"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/0355bb77-2af7-402b-87b1-45774db29707/providers/Microsoft.Advisor/recommendations/cacda535314ab8fbe77956c3fd8939cd3a5bb2e08eba5a8a2ee1141774e435b5",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "cacda535314ab8fbe77956c3fd8939cd3a5bb2e08eba5a8a2ee1141774e435b5"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "High",
+                          "impactedField": "Microsoft.Subscriptions/subscriptions",
+                          "impactedValue": "1f3a028a-857d-4847-841b-5ad76af0b83d",
+                          "lastUpdated": "2026-06-04T09:42:48.9834356Z",
+                          "recommendationTypeId": "706b33f0-129e-4ed0-a179-f450b9ee4145",
+                          "shortDescription": {
+                              "problem": "Privileged roles should not have permanent access at the subscription and resource group level",
+                              "solution": "Privileged roles should not have permanent access at the subscription and resource group level"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "706b33f0-129e-4ed0-a179-f450b9ee4145",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/1f3a028a-857d-4847-841b-5ad76af0b83d"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/1f3a028a-857d-4847-841b-5ad76af0b83d/providers/Microsoft.Advisor/recommendations/9b5bdb8908b6c99bdb3d61d0a04c9a7e2bd9bfe61206d12445d4764d87a313ca",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "9b5bdb8908b6c99bdb3d61d0a04c9a7e2bd9bfe61206d12445d4764d87a313ca"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "High",
+                          "impactedField": "Microsoft.Subscriptions/subscriptions",
+                          "impactedValue": "b2668ab4-2c79-4333-a418-6e9a2dea149f",
+                          "lastUpdated": "2026-06-30T09:31:25.5438322Z",
+                          "recommendationTypeId": "706b33f0-129e-4ed0-a179-f450b9ee4145",
+                          "shortDescription": {
+                              "problem": "Privileged roles should not have permanent access at the subscription and resource group level",
+                              "solution": "Privileged roles should not have permanent access at the subscription and resource group level"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "706b33f0-129e-4ed0-a179-f450b9ee4145",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/b2668ab4-2c79-4333-a418-6e9a2dea149f"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/b2668ab4-2c79-4333-a418-6e9a2dea149f/providers/Microsoft.Advisor/recommendations/e815602ec985dff4e227f8d59fe668b6dda219e948ca46e3fa8a9cd5624e62fb",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "e815602ec985dff4e227f8d59fe668b6dda219e948ca46e3fa8a9cd5624e62fb"
+                  },
+                  {
+                      "properties": {
+                          "category": "OperationalExcellence",
+                          "impact": "Medium",
+                          "impactedField": "",
+                          "impactedValue": "gdprblueprint",
+                          "lastUpdated": "2026-06-30T14:29:58.3159262Z",
+                          "recommendationTypeId": "5de787df-6f37-4425-bf23-820b2126517b",
+                          "shortDescription": {
+                              "problem": "Retirement notice: migrate from Azure Blueprints by January 31, 2027",
+                              "solution": "Retirement notice: migrate from Azure Blueprints by January 31, 2027"
+                          },
+                          "extendedProperties": {
+                              "recommendationSubCategory": "ServiceUpgradeAndRetirement",
+                              "recommendationCostImplication": "None",
+                              "retirementDate": "2027-01-31",
+                              "retirementFeatureName": "Azure Blueprints",
+                              "recommendationOfferingId": "67fa35d2-495a-4f32-aee6-9dac46f7ecce"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.blueprint/blueprints/gdprblueprint"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.blueprint/blueprints/gdprblueprint/providers/Microsoft.Advisor/recommendations/f3f15f28b4599b48dc3ab56df8c2f684dfa4c83067c80b2166bb4dcabfad30d9",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "f3f15f28b4599b48dc3ab56df8c2f684dfa4c83067c80b2166bb4dcabfad30d9"
+                  },
+                  {
+                      "properties": {
+                          "category": "OperationalExcellence",
+                          "impact": "Medium",
+                          "impactedField": "",
+                          "impactedValue": "v1",
+                          "lastUpdated": "2026-06-30T14:29:59.2740812Z",
+                          "recommendationTypeId": "5de787df-6f37-4425-bf23-820b2126517b",
+                          "shortDescription": {
+                              "problem": "Retirement notice: migrate from Azure Blueprints by January 31, 2027",
+                              "solution": "Retirement notice: migrate from Azure Blueprints by January 31, 2027"
+                          },
+                          "extendedProperties": {
+                              "recommendationSubCategory": "ServiceUpgradeAndRetirement",
+                              "recommendationCostImplication": "None",
+                              "retirementDate": "2027-01-31",
+                              "retirementFeatureName": "Azure Blueprints",
+                              "recommendationOfferingId": "67fa35d2-495a-4f32-aee6-9dac46f7ecce"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.blueprint/blueprints/myblueprint/versions/v1"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.blueprint/blueprints/myblueprint/versions/v1/providers/Microsoft.Advisor/recommendations/57b52842c355a6c290c5b93cd7b769600e332e3d6c03ccdc65b32963d14a4881",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "57b52842c355a6c290c5b93cd7b769600e332e3d6c03ccdc65b32963d14a4881"
+                  },
+                  {
+                      "properties": {
+                          "category": "OperationalExcellence",
+                          "impact": "Medium",
+                          "impactedField": "",
+                          "impactedValue": "myblueprint",
+                          "lastUpdated": "2026-06-30T14:29:59.0349592Z",
+                          "recommendationTypeId": "5de787df-6f37-4425-bf23-820b2126517b",
+                          "shortDescription": {
+                              "problem": "Retirement notice: migrate from Azure Blueprints by January 31, 2027",
+                              "solution": "Retirement notice: migrate from Azure Blueprints by January 31, 2027"
+                          },
+                          "extendedProperties": {
+                              "recommendationSubCategory": "ServiceUpgradeAndRetirement",
+                              "recommendationCostImplication": "None",
+                              "retirementDate": "2027-01-31",
+                              "retirementFeatureName": "Azure Blueprints",
+                              "recommendationOfferingId": "67fa35d2-495a-4f32-aee6-9dac46f7ecce"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.blueprint/blueprints/myblueprint"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.blueprint/blueprints/myblueprint/providers/Microsoft.Advisor/recommendations/9734e47dc8a9942d4e74c108304b95e3bd0829fa918218941a0b8c11c1aec0e5",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "9734e47dc8a9942d4e74c108304b95e3bd0829fa918218941a0b8c11c1aec0e5"
+                  },
+                  {
+                      "properties": {
+                          "category": "OperationalExcellence",
+                          "impact": "Medium",
+                          "impactedField": "",
+                          "impactedValue": "assignment-gdprblueprint",
+                          "lastUpdated": "2026-06-30T14:29:52.7205350Z",
+                          "recommendationTypeId": "5de787df-6f37-4425-bf23-820b2126517b",
+                          "shortDescription": {
+                              "problem": "Retirement notice: migrate from Azure Blueprints by January 31, 2027",
+                              "solution": "Retirement notice: migrate from Azure Blueprints by January 31, 2027"
+                          },
+                          "extendedProperties": {
+                              "recommendationSubCategory": "ServiceUpgradeAndRetirement",
+                              "recommendationCostImplication": "None",
+                              "retirementDate": "2027-01-31",
+                              "retirementFeatureName": "Azure Blueprints",
+                              "recommendationOfferingId": "67fa35d2-495a-4f32-aee6-9dac46f7ecce"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.blueprint/blueprintassignments/assignment-gdprblueprint"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.blueprint/blueprintassignments/assignment-gdprblueprint/providers/Microsoft.Advisor/recommendations/0ea688a65f92197f72e99915407cb6bb55de246dcc6856ec9f8aa689b5f9ffe6",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "0ea688a65f92197f72e99915407cb6bb55de246dcc6856ec9f8aa689b5f9ffe6"
+                  },
+                  {
+                      "properties": {
+                          "category": "OperationalExcellence",
+                          "impact": "Medium",
+                          "impactedField": "",
+                          "impactedValue": "v1",
+                          "lastUpdated": "2026-06-30T14:29:58.8478967Z",
+                          "recommendationTypeId": "5de787df-6f37-4425-bf23-820b2126517b",
+                          "shortDescription": {
+                              "problem": "Retirement notice: migrate from Azure Blueprints by January 31, 2027",
+                              "solution": "Retirement notice: migrate from Azure Blueprints by January 31, 2027"
+                          },
+                          "extendedProperties": {
+                              "recommendationSubCategory": "ServiceUpgradeAndRetirement",
+                              "recommendationCostImplication": "None",
+                              "retirementDate": "2027-01-31",
+                              "retirementFeatureName": "Azure Blueprints",
+                              "recommendationOfferingId": "67fa35d2-495a-4f32-aee6-9dac46f7ecce"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.blueprint/blueprints/gdprblueprint/versions/v1"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.blueprint/blueprints/gdprblueprint/versions/v1/providers/Microsoft.Advisor/recommendations/771d3ea6f0123dbba816dbb4944f4f22cb24dc902878410a6db35f4755d7dbad",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "771d3ea6f0123dbba816dbb4944f4f22cb24dc902878410a6db35f4755d7dbad"
+                  },
+                  {
+                      "properties": {
+                          "category": "OperationalExcellence",
+                          "impact": "Medium",
+                          "impactedField": "",
+                          "impactedValue": "assignment-myblueprint",
+                          "lastUpdated": "2026-06-30T14:29:53.1456519Z",
+                          "recommendationTypeId": "5de787df-6f37-4425-bf23-820b2126517b",
+                          "shortDescription": {
+                              "problem": "Retirement notice: migrate from Azure Blueprints by January 31, 2027",
+                              "solution": "Retirement notice: migrate from Azure Blueprints by January 31, 2027"
+                          },
+                          "extendedProperties": {
+                              "recommendationSubCategory": "ServiceUpgradeAndRetirement",
+                              "recommendationCostImplication": "None",
+                              "retirementDate": "2027-01-31",
+                              "retirementFeatureName": "Azure Blueprints",
+                              "recommendationOfferingId": "67fa35d2-495a-4f32-aee6-9dac46f7ecce"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.blueprint/blueprintassignments/assignment-myblueprint"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.blueprint/blueprintassignments/assignment-myblueprint/providers/Microsoft.Advisor/recommendations/d6681cfa03968d0c8b4d69c86d59428c9716ed2b4a155e6f9740c09b2d5d6b53",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "d6681cfa03968d0c8b4d69c86d59428c9716ed2b4a155e6f9740c09b2d5d6b53"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "High",
+                          "impactedField": "Microsoft.Subscriptions/subscriptions",
+                          "impactedValue": "907dc0ed-c836-4cdd-bbcd-81b9c7bccdbf",
+                          "lastUpdated": "2026-07-01T18:33:50.3550460Z",
+                          "recommendationTypeId": "a4899b81-b689-4e0d-aa29-45983ab8b7fc",
+                          "shortDescription": {
+                              "problem": "Disabled accounts with owner permissions on Azure resources should be removed",
+                              "solution": "Disabled accounts with owner permissions on Azure resources should be removed"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "a4899b81-b689-4e0d-aa29-45983ab8b7fc",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/907dc0ed-c836-4cdd-bbcd-81b9c7bccdbf"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/907dc0ed-c836-4cdd-bbcd-81b9c7bccdbf/providers/Microsoft.Advisor/recommendations/764d91c72e1f632780e6725c9b98f7b424b87518068512b6eff2837d0133d748",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "764d91c72e1f632780e6725c9b98f7b424b87518068512b6eff2837d0133d748"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "High",
+                          "impactedField": "Microsoft.Subscriptions/subscriptions",
+                          "impactedValue": "acf12855-a9ea-48fd-9008-13afdf53b1ba",
+                          "lastUpdated": "2026-07-01T18:33:50.3550060Z",
+                          "recommendationTypeId": "a4899b81-b689-4e0d-aa29-45983ab8b7fc",
+                          "shortDescription": {
+                              "problem": "Disabled accounts with owner permissions on Azure resources should be removed",
+                              "solution": "Disabled accounts with owner permissions on Azure resources should be removed"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "a4899b81-b689-4e0d-aa29-45983ab8b7fc",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/acf12855-a9ea-48fd-9008-13afdf53b1ba"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/acf12855-a9ea-48fd-9008-13afdf53b1ba/providers/Microsoft.Advisor/recommendations/d7b8fc9a5774c7026eeb2680d4501fd9a17026ed95b1882133813a470b2aa8ce",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "d7b8fc9a5774c7026eeb2680d4501fd9a17026ed95b1882133813a470b2aa8ce"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "High",
+                          "impactedField": "Microsoft.Subscriptions/subscriptions",
+                          "impactedValue": "d751358a-ed8a-4ae3-b866-957a82aea702",
+                          "lastUpdated": "2026-07-01T18:33:50.7053146Z",
+                          "recommendationTypeId": "a4899b81-b689-4e0d-aa29-45983ab8b7fc",
+                          "shortDescription": {
+                              "problem": "Disabled accounts with owner permissions on Azure resources should be removed",
+                              "solution": "Disabled accounts with owner permissions on Azure resources should be removed"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "a4899b81-b689-4e0d-aa29-45983ab8b7fc",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/d751358a-ed8a-4ae3-b866-957a82aea702"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/d751358a-ed8a-4ae3-b866-957a82aea702/providers/Microsoft.Advisor/recommendations/6f1c789c3025890dcd90f1693f0acea5f1f079101ca14344b7300edc0aa874d1",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "6f1c789c3025890dcd90f1693f0acea5f1f079101ca14344b7300edc0aa874d1"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "High",
+                          "impactedField": "Microsoft.Subscriptions/subscriptions",
+                          "impactedValue": "0355bb77-2af7-402b-87b1-45774db29707",
+                          "lastUpdated": "2026-07-01T18:33:50.3550399Z",
+                          "recommendationTypeId": "a4899b81-b689-4e0d-aa29-45983ab8b7fc",
+                          "shortDescription": {
+                              "problem": "Disabled accounts with owner permissions on Azure resources should be removed",
+                              "solution": "Disabled accounts with owner permissions on Azure resources should be removed"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "a4899b81-b689-4e0d-aa29-45983ab8b7fc",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/0355bb77-2af7-402b-87b1-45774db29707"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/0355bb77-2af7-402b-87b1-45774db29707/providers/Microsoft.Advisor/recommendations/155c0bbebd5e5c33a3b81128fbbce478a0297ac58a0b534cacad5766d7395370",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "155c0bbebd5e5c33a3b81128fbbce478a0297ac58a0b534cacad5766d7395370"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "High",
+                          "impactedField": "Microsoft.Subscriptions/subscriptions",
+                          "impactedValue": "114959fb-e120-482c-a218-c04a5804c65c",
+                          "lastUpdated": "2026-07-01T18:33:50.7061005Z",
+                          "recommendationTypeId": "a4899b81-b689-4e0d-aa29-45983ab8b7fc",
+                          "shortDescription": {
+                              "problem": "Disabled accounts with owner permissions on Azure resources should be removed",
+                              "solution": "Disabled accounts with owner permissions on Azure resources should be removed"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "a4899b81-b689-4e0d-aa29-45983ab8b7fc",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/114959fb-e120-482c-a218-c04a5804c65c"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/114959fb-e120-482c-a218-c04a5804c65c/providers/Microsoft.Advisor/recommendations/ebaf5e0cd2e797d30d0f37c6c5247579e44a083fa5f316625fcedabea6b38cc4",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "ebaf5e0cd2e797d30d0f37c6c5247579e44a083fa5f316625fcedabea6b38cc4"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "High",
+                          "impactedField": "Microsoft.Subscriptions/subscriptions",
+                          "impactedValue": "187110db-5f80-4839-a2ee-5fe6b4fdd1aa",
+                          "lastUpdated": "2026-07-01T18:33:50.3550280Z",
+                          "recommendationTypeId": "a4899b81-b689-4e0d-aa29-45983ab8b7fc",
+                          "shortDescription": {
+                              "problem": "Disabled accounts with owner permissions on Azure resources should be removed",
+                              "solution": "Disabled accounts with owner permissions on Azure resources should be removed"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "a4899b81-b689-4e0d-aa29-45983ab8b7fc",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/187110db-5f80-4839-a2ee-5fe6b4fdd1aa"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/187110db-5f80-4839-a2ee-5fe6b4fdd1aa/providers/Microsoft.Advisor/recommendations/b8535c0621c714241d95372333a9dd714aa476d6171c42bb3913edf5de239fd4",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "b8535c0621c714241d95372333a9dd714aa476d6171c42bb3913edf5de239fd4"
+                  },
+                  {
+                      "properties": {
+                          "category": "Security",
+                          "impact": "High",
+                          "impactedField": "Microsoft.Subscriptions/subscriptions",
+                          "impactedValue": "2e08b681-2914-43be-b6e9-303ca224139c",
+                          "lastUpdated": "2026-07-01T18:33:50.7052551Z",
+                          "recommendationTypeId": "a4899b81-b689-4e0d-aa29-45983ab8b7fc",
+                          "shortDescription": {
+                              "problem": "Disabled accounts with owner permissions on Azure resources should be removed",
+                              "solution": "Disabled accounts with owner permissions on Azure resources should be removed"
+                          },
+                          "extendedProperties": {
+                              "assessmentKey": "a4899b81-b689-4e0d-aa29-45983ab8b7fc",
+                              "score": "0",
+                              "recommendationOfferingId": "e11311d7-dcf7-4ed0-a4e8-718288227231"
+                          },
+                          "resourceMetadata": {
+                              "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/2e08b681-2914-43be-b6e9-303ca224139c"
+                          }
+                      },
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/microsoft.security/pricings/cloudposture/securityentitydata/2e08b681-2914-43be-b6e9-303ca224139c/providers/Microsoft.Advisor/recommendations/cc7530ea0eb01ccb55bd2b7481f351a6ed12f22aa67285afb4d68f3c069160fe",
+                      "type": "Microsoft.Advisor/recommendations",
+                      "name": "cc7530ea0eb01ccb55bd2b7481f351a6ed12f22aa67285afb4d68f3c069160fe"
+                  }
+              ]
+          }
+
+docs: |-
+  **OAP_SOLV_002_AM_List_Advisor_Recommendations**  
+  [https://learn.microsoft.com/en-us/rest/api/advisor/recommendations/list?view=rest-advisor-2025-01-01&amp;tabs=HTTP](https://learn.microsoft.com/en-us/rest/api/advisor/recommendations/list?view=rest-advisor-2025-01-01&tabs=HTTP)

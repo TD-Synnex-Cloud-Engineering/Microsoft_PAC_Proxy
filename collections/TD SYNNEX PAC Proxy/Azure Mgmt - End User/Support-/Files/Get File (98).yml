@@ -1,0 +1,63 @@
+info:
+  name: Get File (98)
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/Microsoft.Support/fileWorkspaces/:workspaceName/files/:fileName?api-version=2024-04-01"
+  params:
+    - name: api-version
+      value: 2024-04-01
+      type: query
+      description: The API version to use for this operation.
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The ID off the resource subscription
+    - name: workspaceName
+      value: ""
+      type: path
+      description: The name of the workspace
+    - name: fileName
+      value: ""
+      type: path
+      description: The name of the file to retrieve
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Oid 98 - OAP_SOLV_002_AM_Files_getFile
+
+  [Files - Get - REST API (Azure Support) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/support/files/get?view=rest-support-2024-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

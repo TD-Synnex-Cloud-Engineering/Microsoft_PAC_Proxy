@@ -1,0 +1,169 @@
+info:
+  name: Get Reservation Order (184)
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Capacity/reservationOrders/:reservationOrderId?api-version=2022-11-01"
+  params:
+    - name: api-version
+      value: 2022-11-01
+      type: query
+      description: Supported version.
+    - name: $expand
+      value: schedule
+      type: query
+      description: May be used to expand the plan Information.
+      disabled: true
+    - name: reservationOrderId
+      value: "{{reservationOrderId}}"
+      type: path
+      description: The order id of the reservation order
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Reservation Order (184)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Capacity/reservationOrders/{{reservationOrderId}}?api-version=2022-11-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2022-11-01
+          type: query
+          description: Supported version.
+        - name: $expand
+          value: schedule
+          type: query
+          description: May be used to expand the plan Information.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 18:07:39 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_getReservationOrder
+        - name: x-request-id
+          value: c2ee538a32b090421873058f104edb88
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 4e6e3364-446f-4619-ae81-5b9e9ab57a49
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 25fe1f92-39e8-490f-a8eb-3c7f9f2f4e61
+        - name: x-ms-routing-request-id
+          value: WESTCENTRALUS:20251204T180739Z:4e6e3364-446f-4619-ae81-5b9e9ab57a49
+        - name: x-ms-version
+          value: 1.0.3243.1669
+        - name: x-msedge-ref
+          value: "Ref A: A1B8A6BA295B40B29C382501208F9F33 Ref B: BY1AA1072319025 Ref C: 2025-12-04T18:07:39Z"
+        - name: x-gw-log-id
+          value: 01kbn8rqcd5bzj8rm98k0bfre0
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 4-19661746-19661748 NNNN CT(90 151 0) RT(1764871658560 15) q(0 0 3 -1) r(9 9) U16
+      body:
+        type: json
+        data: |-
+          {
+              "id": "/providers/microsoft.capacity/reservationOrders/fc26c72c-a2d1-aaaa-a7df-8a737ca847d2",
+              "name": "fc26c72c-a2d1-bbbb-a7df-8a737ca847d2",
+              "type": "microsoft.capacity/reservationOrders",
+              "etag": 14,
+              "properties": {
+                  "originalQuantity": 1,
+                  "requestDateTime": "2024-08-15T17:44:00.426618Z",
+                  "billingPlan": "Monthly",
+                  "reservations": [
+                      {
+                          "id": "/providers/Microsoft.Capacity/reservationOrders/fc26c72c-a2d1-cccc-a7df-8a737ca847d2/reservations/87dff414-7901-dddd-bae0-72b7cfa39187"
+                      }
+                  ],
+                  "term": "P1Y",
+                  "displayName": "Testing_PS_July24",
+                  "createdDateTime": "2024-08-15T17:46:28.8476577Z",
+                  "benefitStartTime": "2024-08-15T17:46:27.7069544Z",
+                  "provisioningState": "Cancelled",
+                  "billingProfileId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-eeee-9dcc-e91f75551bb0:4fb93974-a809-4f13-ffff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-aaaa-afd7-3b8628313cf2",
+                  "billingAccountId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-bbbb-9dcc-e91f75551bb0:4fb93974-a809-cccc-ffff-2cafed7ff63d_2018-09-30",
+                  "customerId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-4f24-9dcc-e91f75551bb0:4fb93974-a809-4f13-ffff-2cafed7ff63d_2018-09-30/customers/e09fe7ba-2840-eeee-b83e-6f8622172287",
+                  "expiryDate": "2025-08-15",
+                  "expiryDateTime": "2025-08-15T17:46:27.7069544Z"
+              }
+          }
+
+docs: |-
+  OID 184 - _OAP_SOLV_002_AM_getReservationOrder_
+
+  [Reservation Order - Get - REST API (Azure Reserved VM Instances) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/reserved-vm-instances/reservation-order/get?view=rest-reserved-vm-instances-2022-11-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

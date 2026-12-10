@@ -1,0 +1,67 @@
+info:
+  name: Update GDAP Relationships (381) *
+  type: http
+  seq: 4
+
+http:
+  method: PATCH
+  url: "{{graphBaseURI}}/:version/tenantRelationships/delegatedAdminRelationships/:gdapRelationshipId"
+  params:
+    - name: version
+      value: v1.0
+      type: path
+    - name: gdapRelationshipId
+      value: ""
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \  \"displayName\": \"PPTestRelationship\",\r
+
+      \  \"duration\": \"P730D\",\r
+
+      \  \"customer\": {\r
+
+      \    \"tenantId\": \"{{graphCustomerId}}\"\r
+
+      \  },\r
+
+      \  \"accessDetails\": {\r
+
+      \    \"unifiedRoles\": [\r
+
+      \      {\r
+
+      \        \"roleDefinitionId\": \"29232cdf-9323-42fd-ade2-1d097af3e4de\"\r
+
+      \      },\r
+
+      \      {\r
+
+      \        \"roleDefinitionId\": \"3a2c62db-5318-420d-8d74-23affee5d9d5\"\r
+
+      \      }\r
+
+      \    ]\r
+
+      \  },\r
+
+      \  \"autoExtendDuration\": \"P180D\"\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 381 - OAP_SOLV_002_Graph_updateGdapRelationship
+
+  [Update delegatedAdminRelationship - Microsoft Graph v1.0 | Microsoft Learn](https://learn.microsoft.com/en-us/graph/api/delegatedadminrelationship-update?view=graph-rest-1.0&tabs=http)
+
+  **Not supported for resellers or end users**

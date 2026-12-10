@@ -1,0 +1,120 @@
+info:
+  name: Incentives Statements
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/incentives/Statements"
+  params:
+    - name: PaymentPeriodIds
+      value: ""
+      type: query
+      disabled: true
+    - name: Tenants
+      value: ""
+      type: query
+      disabled: true
+    - name: ProgramIds
+      value: ""
+      type: query
+      disabled: true
+    - name: version
+      value: v1.3
+      type: path
+      description: Current API version number
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Incentives Statements
+    request:
+      url: "{{aspxBaseURL}}/abss/:version/api/incentives/Statements"
+      method: GET
+      params:
+        - name: PaymentPeriodIds
+          value: ""
+          type: query
+          disabled: true
+        - name: Tenants
+          value: ""
+          type: query
+          disabled: true
+        - name: ProgramIds
+          value: ""
+          type: query
+          disabled: true
+        - name: version
+          value: v1.3
+          type: path
+          description: Current API version number
+    response:
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Thu, 12 Nov 2026 14:59:46 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_M365_listIncentiveStatements
+        - name: x-request-id
+          value: c9b7aa2dee6ca178cd4e351df7975909
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_M365_listIncentiveStatements
+        - name: x-proxy-tenant-id
+          value: ff1b2576-d461-4916-97dc-7ada1cd798dc
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: api-supported-versions
+          value: 1.0,1.1,1.2,1.3,1.5
+        - name: request-context
+          value: appId=cid-v1:36c66925-d330-4de0-b00d-492ef89028e3
+        - name: x-azure-ref
+          value: 20261112T145946Z-15b4dd9f446k22pshC1TEBsmgs0000001ua000000000d1g4
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-gw-log-id
+          value: 01m784b7nb6mmsbbzdzqbcx7jt
+        - name: x-snx-h2c
+          value: "0"
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: set-cookie
+          value: ARRAffinitySameSite=c43f2c042d854441e93fefb9a1b07f93c548e737ca3b8d5ecd38317b2c6e192c;Path=/;HttpOnly;SameSite=None;Secure;Domain=fat-prod-app-eastus2-01.azurewebsites.net,NSC_ESNS=01d960ce-d462-1af5-9678-00505689683f_1721349771_3915355146_00000000000030943953; Path=/; Expires=Thu, 12-Nov-2026 15:00:01 GMT
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 29-49690349-49719218 PNYy RT(1794495370742 215210) q(0 0 0 -1) r(9 9) U16
+      body:
+        type: json
+        data: "[]"
+
+docs: |-
+  OID 266 - OAP_SOLV_002_M365_listIncentiveStatements
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---

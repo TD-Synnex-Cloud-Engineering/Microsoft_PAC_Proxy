@@ -1,0 +1,169 @@
+info:
+  name: grantCustomerAppConsent (16)*
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{partnerCenterBaseURI}}/:version/customers/:customerId/applicationconsents?client_id=&redirect_uri=&scope=/.default"
+  params:
+    - name: client_id
+      value: ""
+      type: query
+      description: The application (client) id to register
+    - name: redirect_uri
+      value: ""
+      type: query
+      description: The redirect URL that is registered in the Entra ID app registtation
+    - name: scope
+      value: /.default
+      type: query
+      description: The permissions requested
+    - name: scope
+      value: 797f4846-ba00-4fd7-ba43-dac1f8f63013/user_impersonation
+      type: query
+      disabled: true
+    - name: state
+      value: J3fder*f^32fd
+      type: query
+      description: Optional text relateto the request
+      disabled: true
+    - name: version
+      value: v1
+      type: path
+      description: The version of the endpoint to use
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant Id
+  body:
+    type: json
+    data: "{\r
+
+      \    \"displayName\":\"Partner Center Proxy Service\",\r
+
+      \    \"applicationId\":\"22fc3927-1d79-4792-8bb5-ac39ff70ca83\",\r
+
+      \    \"applicationGrants\": [\r
+
+      \        {\r
+
+      \            \"enterpriseApplicationId\" :\"797f4846-ba00-4fd7-ba43-dac1f8f63013\",\r
+
+      \            \"scope\": \"user_impersonation\"\r
+
+      \        },\r
+
+      \        {\r
+
+      \            \"enterpriseApplicationId\" :\"00000003-0000-0000-c000-000000000000\",\r
+
+      \            \"scope\": \"email,openid,profile,Directory.Read.All,Directory.ReadWrite.All,Group.Read.All,Group.ReadWrite.All,User.Read.All,User.ReadBasic.All,User.ReadWrite.All,Application.Read.All,Application.ReadWrite.All,Directory.AccessAsUser.All,GroupMember.Read.All,GroupMember.ReadWrite.All,RoleManagement.Read.Directory,RoleManagement.ReadWrite.Directory,User.ManageIdentities.All,User.Read,User.ReadWrite\"\r
+
+      \        }\r
+
+      \    ]\r
+
+      }"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        test(\"Id, companyProfile, relationshipToPartner, links, and attributes must exist and have the correct data types\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \r
+
+        \    responseData.items.forEach(function(item) {\r
+
+        \        expect(item.id).to.be.a('string');\r
+
+        \        expect(item.companyProfile).to.be.an('object');\r
+
+        \        expect(item.relationshipToPartner).to.exist;\r
+
+        \        expect(item.links).to.be.an('object');\r
+
+        \        expect(item.attributes).to.be.an('object');\r
+
+        \    });\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Total count is a non-negative integer\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.totalCount).to.be.a('number').and.to.satisfy((totalCount) => totalCount >= 0, \"Total count must be a non-negative integer\");\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Items array is present and contains at least one element\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.items).to.exist.and.to.be.an('array').that.is.not.empty;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 16 - _OAP_SOLV_002_PC_grantCustomerAppConsent_
+
+  [](https://learn.microsoft.com/en-us/rest/api/partner-center/manage-customer-accounts/get-customers)[Microsoft identity platform admin consent protocols - Microsoft identity platform | Microsoft Learn](https://learn.microsoft.com/en-us/entra/identity-platform/v2-admin-consent)
+
+  ---
+
+  **TD SYNNEX Only - Not supported for use by customers or resellers**
+
+  ---
+
+  Consents to an enterprise application.
+
+  The application (client) Id and the redirect URL are from the ISV's applicaiton registration.

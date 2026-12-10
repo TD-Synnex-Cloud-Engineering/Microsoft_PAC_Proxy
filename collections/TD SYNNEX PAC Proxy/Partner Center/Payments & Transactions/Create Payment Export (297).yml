@@ -1,0 +1,183 @@
+info:
+  name: Create Payment Export (297)
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{partnerCenterBaseURI}}/:version/payouts/payments"
+  params:
+    - name: $filter
+      value: ""
+      type: query
+      description: An optional parameter for creating a export operation
+      disabled: true
+    - name: $filter
+      value: enrollmentParticipantId={{mpnId}}
+      type: query
+      description: Enrolled MPN Id filter for a export request
+      disabled: true
+    - name: $filter
+      value: paymentAmount ge 2000 and paymentAmount le 5000
+      type: query
+      description: Payment amount to filter the payments for a export request
+      disabled: true
+    - name: $filter
+      value: paymentId={{payment_Id}}
+      type: query
+      description: PaymentId filter for a export request
+      disabled: true
+    - name: $filter
+      value: payoutOrderType='REBATE'
+      type: query
+      description: Payout order type (Rebate, coop, Fee, Sell) to filter the payments for a export request
+      disabled: true
+    - name: $filter
+      value: payoutStatusUpdateTS ge 2023-03-01 and payoutStatusUpdateTS le 2023-04-12
+      type: query
+      description: Payout status date to filter the payments for a export request
+      disabled: true
+    - name: version
+      value: v1.0
+      type: path
+      description: The version for this request
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Create Payment Export (297)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/payouts/payments?enrollmentParticipantId=6851353"
+      method: POST
+      params:
+        - name: filter
+          value: ""
+          type: query
+          disabled: true
+        - name: enrollmentParticipantId
+          value: "6851353"
+          type: query
+          description: Enrolled MPN Id filter for a export request
+        - name: paymentAmount
+          value: ""
+          type: query
+          description: Payment amount to filter the payments for a export request
+          disabled: true
+        - name: paymentId
+          value: ""
+          type: query
+          description: PaymentId filter for a export request
+          disabled: true
+        - name: payoutOrderType
+          value: ""
+          type: query
+          description: Payout order type (Rebate, coop, Fee, Sell) to filter the payments for a export request
+          disabled: true
+        - name: payoutStatusUpdateTS
+          value: ""
+          type: query
+          description: Payout status date to filter the payments for a export request
+          disabled: true
+        - name: version
+          value: v1.0
+          type: path
+          description: The version for this request
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Wed, 30 Sep 2026 14:49:48 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_POST_PT_Create_Payment_Export
+        - name: x-request-id
+          value: a5e0747c334c79135ae14907ecb7910e
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_PT_Create_Payment_Export
+        - name: x-proxy-tenant-id
+          value: common
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: ms-cv
+          value: 7HkQpnfZcESE6gHj.0
+        - name: request-context
+          value: appId=cid-v1:74eb61e5-e926-46f2-a45e-0d219c205abb
+        - name: request-id
+          value: 0c8a5e4f-5154-4583-abbb-27eede9674bb
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-assemblyversion
+          value: 1.0.0.0
+        - name: x-azure-ref
+          value: 20260930T144941Z-1758885f9d7vqdqvhC1IADqztg0000001cpg000000005uqr
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-server
+          value: PROD-wn1mdwk000A90
+        - name: x-gw-log-id
+          value: 01m3scnvwaqz0a25b3zjywn3tp
+        - name: x-snx-h2c
+          value: "0"
+        - name: Set-Cookie
+          value: x-ms-routing-name=self; path=/; HttpOnly; Domain=appservice-exreportsvc-prod-scus.azurewebsites.net; Max-Age=3600; Secure; SameSite=None
+        - name: Keep-Alive
+          value: timeout=5, max=87
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: Content-Encoding
+          value: gzip
+        - name: X-Iinfo
+          value: 1044-98545589-98467248 pNYN RT(1790779780844 122) q(0 0 0 -1) r(72 72) U6
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "requestId": "126d8144-d0d0-494d-a508-168ef98751f0",
+                      "requestDateTime": "2026-09-30T14:49:47.7246358Z",
+                      "processingStartDateTime": null,
+                      "requestPath": "/api/v1.0/export/payments/saverequest",
+                      "requestQueryString": "",
+                      "blobLocation": null,
+                      "status": "Queued",
+                      "fileFormat": "csv",
+                      "templateName": "Payments"
+                  }
+              ],
+              "nextLink": null,
+              "totalCount": 1
+          }
+
+docs: |-
+  **OAP_SOLV_002_PT_Create_Payment_Export**
+
+  [https://learn.microsoft.com/en-us/rest/api/partner-center/partner-payouts/creates-a-new-payments-export-request](https://learn.microsoft.com/en-us/rest/api/partner-center/partner-payouts/creates-a-new-payments-export-request)
+
+  ---

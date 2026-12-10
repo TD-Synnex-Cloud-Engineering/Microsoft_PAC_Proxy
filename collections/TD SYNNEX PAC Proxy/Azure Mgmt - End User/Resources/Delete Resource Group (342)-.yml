@@ -1,0 +1,135 @@
+info:
+  name: Delete Resource Group (342)*
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/resourcegroups/:resourceGroupName?api-version=2021-04-01"
+  params:
+    - name: api-version
+      value: 2021-04-01
+      type: query
+      description: The API version for this operation
+    - name: forceDeletionTypes
+      value: ""
+      type: query
+      description: The resource types you want to force delete
+      disabled: true
+    - name: subscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The subscription ID
+    - name: resourceGroupName
+      value: "{{resourceGroupName}}"
+      type: path
+      description: The resource group name
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Delete Resource Group (342)*
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/resourcegroups/:resourceGroupName?api-version=2021-04-01"
+      method: DELETE
+      params:
+        - name: api-version
+          value: 2021-04-01
+          type: query
+          description: The API version for this operation
+        - name: forceDeletionTypes
+          value: ""
+          type: query
+          description: The resource types you want to force delete
+          disabled: true
+        - name: subscriptionId
+          value: "{{resourceSubscriptionId}}"
+          type: path
+          description: The subscription ID
+        - name: resourceGroupName
+          value: "{{resourceGroupName}}"
+          type: path
+          description: The resource group name
+    response:
+      status: 202
+      statusText: Accepted
+      headers:
+        - name: Date
+          value: Thu, 10 Sep 2026 19:52:32 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "0"
+        - name: Vary
+          value: Origin,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_DELETE_AM_Delete_resource_group
+        - name: x-request-id
+          value: 0e9a68d8ad5dd3155310238b3bf199c0
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_Delete_resource_group
+        - name: x-proxy-tenant-id
+          value: b81f2fc7-eed4-46e9-a319-b0688174ac27
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: Expires
+          value: "-1"
+        - name: Location
+          value: https://managementazure.msapi.tdsynnex.com/subscriptions/1eb11d16-53e8-4522-96d4-99bfee854f92/operationresults/eyJqb2JJZCI6IlJFU09VUkNFR1JPVVBERUxFVElPTkpPQi1SRzoyRFBBQ1BST1hZVEVTVC1FQVNUVVMyIiwiam9iTG9jYXRpb24iOiJlYXN0dXMyIiwiam9iU3RvcmFnZUFjY291bnQiOiIvY3NtL3N0b3JhZ2VhY2NvdW50cy9nbG9iYWwvcnBmZGxqb2IwMHByb2RibjA0In0?api-version=2021-04-01&t=639246667523439395&c=MIIHlDCCBnygAwIBAgIQfT1i8kvhfoEiJowKzJPkqjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBFVVMyIENBIDAxMB4XDTI2MDgxMTE2MDkzMFoXDTI3MDIwNjIyMDkzMFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCxd12mc8IQQmAFdTvFzsb5ZWMRl3GqNfiZohC1r_3u2BjZbyYlQLsy-6EDN6Omve3virp1Fy-Q42KrIz5VNhPu7SQyVKnPhXmluUUAiYzxY0G6k-pqoH0kng2xeLvCmz1mcwGGDzGQF_34NaJ83kUQFJUhJhQQ-hlXeALVUYJNLJ1UqxKUdTo_w5vxH1TxfprKs669Ykx_EPQSMHHutYEeJDBiW5d9PH8P_axXmkEHWcVLCoMEk8OYn3gzFhRP0eExTIH_S7Kyi_V8gbeBMwchl5PgS3EdlOdG296Omg5gZFpEtF_ja1yfWzGri7P_dZYTyU3soCb1aOGG0VDWoTuxAgMBAAGjggSSMIIEjjCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRxntewVQ24gx9RQn28Ocnz1BSdGTAfBgNVHSMEGDAWgBT87D7bqnwfgh4FuKEG-UPnArMKuTCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvZWFzdHVzMi9jcmxzL2NjbWVlYXN0dXMycGtpL2NjbWVlYXN0dXMyaWNhMDEvMTgvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L2Vhc3R1czIvY3Jscy9jY21lZWFzdHVzMnBraS9jY21lZWFzdHVzMmljYTAxLzE4L2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vZWFzdHVzMi9jcmxzL2NjbWVlYXN0dXMycGtpL2NjbWVlYXN0dXMyaWNhMDEvMTgvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21lZWFzdHVzMnBraS5lYXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZWVhc3R1czJpY2EwMS8xOC9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC9lYXN0dXMyL2NhY2VydHMvY2NtZWVhc3R1czJwa2kvY2NtZWVhc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvZWFzdHVzMi9jYWNlcnRzL2NjbWVlYXN0dXMycGtpL2NjbWVlYXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS9lYXN0dXMyL2NhY2VydHMvY2NtZWVhc3R1czJwa2kvY2NtZWVhc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWVlYXN0dXMycGtpLmVhc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21lZWFzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA1qcO5loUY-uNe5bLwqVdOyEGCAkkDfD3nrjc7Qobnrr7NQug06nRSQUmsiN7CvJBULrJpt--kbOeDmJ0-le5CzhJ5iHa78XpMs0nK4eD6acpJFy4jI9e_MBVYztdXAyGdDrHt8s5qFTP07UM0F36ScqAKaEna9wlBk0QbdZaISlBD6mGrTHiGtV3WK0KcwAsXSJ8mM7riRsqK3ajqDA7SoSDg27fpFv4uWoX3OZFlf1w_66y20DsfbDWvcdXrZGWDtqwBjIrTzlIBVDI3Q_bgm9rVczhu1AqohQCtPq6cNDL5LS4IhHkA-RVQK0xu5Qol3dQkSSYh14i_vmf8czre&s=fepiSM1aSTwQYfW3pXoV18yacDbDUmTs1bLMYynkCL9SDIq_mpy-9V1kYj1KkpeMU1IqzWs-n8TetUAGIfk5M0RILRu4-ajgPFA5dNF-sE5cDM2pSj0ihaapLkUMaQUiS0sb-l4o25Mlq-eiOokASlkyOHkjjntFA3XrPg3Q1qXs2cYc3UD8h0veLjnXVi5nqWGGguZ8azcRTYiYt5NMuMmIR5KRsbWcVqX8c48encvk21S780Kw1lyfJHYelbMD5gJPHCv7Auz8Uf1-O-9hE_OxeDqk9_BQR_MMVforJVtI5mF7405KwsVW_0Np0469fWMJ0F2P71F_a8dmtBBGyg&h=ha2bFwKIZ4n4O4DyN10Vm8rrlnNj7rcceSkLpjHH9ZM
+        - name: Pragma
+          value: no-cache
+        - name: Retry-After
+          value: "15"
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 1b10f3bb-e7a0-4b23-9c42-26252945306c
+        - name: x-ms-ratelimit-remaining-subscription-deletes
+          value: "199"
+        - name: x-ms-ratelimit-remaining-subscription-global-deletes
+          value: "2999"
+        - name: x-ms-request-id
+          value: 1b10f3bb-e7a0-4b23-9c42-26252945306c
+        - name: x-ms-routing-request-id
+          value: EASTUS2:20260910T195232Z:1b10f3bb-e7a0-4b23-9c42-26252945306c
+        - name: x-msedge-ref
+          value: "Ref A: 667E7505D9094DD9BFB68E7BDF4ECF46 Ref B: BL2AA2010204011 Ref C: 2026-09-10T19:52:32Z"
+        - name: x-gw-log-id
+          value: 01m26e210zvp1xn5bc0r1mdkq4
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 10-17630943-17586095 pNNy RT(1789069951937 56) q(0 0 0 -1) r(4 4) U6
+      body:
+        type: json
+        data: ""
+
+docs: |-
+  **OAP_SOLV_002_AM_Delete_resource_group**  
+  [https://learn.microsoft.com/en-us/rest/api/resources/resource-groups/delete?view=rest-resources-2021-04-01&amp;tabs=HTTP](https://learn.microsoft.com/en-us/rest/api/resources/resource-groups/delete?view=rest-resources-2021-04-01&tabs=HTTP)

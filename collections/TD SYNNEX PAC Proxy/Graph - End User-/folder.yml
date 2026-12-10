@@ -1,0 +1,29 @@
+info:
+  name: Graph - End User*
+  type: folder
+  seq: 2
+
+request:
+  auth:
+    type: bearer
+    token: "{{graph_access_token}}"
+
+docs:
+  content: |-
+    Graph requests require that TD SYNNEX's service principal has admin consent by the end user.
+
+    ---
+
+    **TD SYNNEX Internal use only.** TD SYNNEX does not support accessing end user Graph using our GDAP / enterprise application permissions.
+
+    ---
+
+    See: [Use the Microsoft Graph API - Microsoft Graph | Microsoft Learn](https://learn.microsoft.com/en-us/graph/use-the-api)
+
+    ---
+
+    | Item | Value |
+    | --- | --- |
+    | Base URL | [https://graph.msapi.tdsynnex.com](https://graph.msapi.tdsynnex.com) |
+    | Login Format | [https://login.msapi.tdsynnex.com/{{EUtenantId}}/oauth2/token](https://login.msapi.tdsynnex.com/**%7B%7BtenantId%7D%7D**/oauth2/token) |
+  type: text/markdown

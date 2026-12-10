@@ -1,0 +1,167 @@
+info:
+  name: Get User (107)
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{graphBaseURI}}/:version/users/:userId"
+  headers:
+    - name: ConsistencyLevel
+      value: eventual
+      disabled: true
+  params:
+    - name: $select
+      value: displayName,givenName,postalCode
+      type: query
+      disabled: true
+    - name: version
+      value: v1.0
+      type: path
+      description: The API version to use for this operation.
+    - name: userId
+      value: "{{userId}}"
+      type: path
+      description: The object id or UPN  of the user to reteieve
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.value).to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get User (107)
+    request:
+      url: "{{graphBaseURI}}/:version/users/{{userId}}"
+      method: GET
+      headers:
+        - name: ConsistencyLevel
+          value: eventual
+          disabled: true
+      params:
+        - name: $select
+          value: displayName,givenName,postalCode
+          type: query
+          disabled: true
+        - name: version
+          value: v1.0
+          type: path
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Wed, 03 Dec 2025 18:44:05 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_Graph_getUser
+        - name: x-request-id
+          value: 86039ba2ecbd0244e11f5af358c1d65a
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: client-request-id
+          value: e8eebd87-e474-46ea-8f49-41b1cb9ee55b
+        - name: odata-version
+          value: "4.0"
+        - name: request-id
+          value: e8eebd87-e474-46ea-8f49-41b1cb9ee55b
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-ms-ags-diagnostic
+          value: '{"ServerInfo":{"DataCenter":"West US","Slice":"E","Ring":"4","ScaleUnit":"006","RoleInstance":"BY1PEPF0001DDDC"}}'
+        - name: x-ms-resource-unit
+          value: "1"
+        - name: x-gw-log-id
+          value: 01kbjreq20pbq92sd4df1fyt5v
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 16-81012062-81012064 NNNN CT(69 365 0) RT(1764787444238 10) q(0 0 5 -1) r(12 12) U16
+      body:
+        type: json
+        data: |-
+          {
+              "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users/$entity",
+              "businessPhones": ["8964-555-1212","202-555-1212"],
+              "displayName": "John Doe",
+              "givenName": "John",
+              "jobTitle": "Azure Engineer",
+              "mail": "noreply@tds.onmicrosoft.com",
+              "mobilePhone": "864-555-1212",
+              "officeLocation": "Greenville",
+              "preferredLanguage": null,
+              "surname": "Doe",
+              "userPrincipalName": "noreply@tds.onmicrosoft.com",
+              "id": "191d8ce1-d491-aaaa-ba92-0609b25d4e24"
+          }
+
+docs: |-
+  OID 107 - _OAP_SOLV_002_Graph_getUser_
+
+  [Get user - Microsoft Graph v1.0 | Microsoft Learn](https://learn.microsoft.com/en-us/graph/api/user-get?view=graph-rest-1.0&tabs=http)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

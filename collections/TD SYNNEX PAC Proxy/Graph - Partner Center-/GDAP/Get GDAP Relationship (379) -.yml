@@ -1,0 +1,159 @@
+info:
+  name: Get GDAP Relationship (379) *
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{graphBaseURI}}/:version/tenantRelationships/delegatedAdminRelationships/:gdapRelationshipId"
+  params:
+    - name: version
+      value: v1.0
+      type: path
+    - name: gdapRelationshipId
+      value: 00000b6a-9f31-4df9-88b6-2fb1129089dd-ff1b2576-d461-4916-97dc-7ada1cd798dc
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get GDAP Relationship (379) *
+    request:
+      url: "{{graphBaseURI}}/:version/tenantRelationships/delegatedAdminRelationships/:gdapRelationshipId"
+      method: GET
+      params:
+        - name: version
+          value: v1.0
+          type: path
+        - name: gdapRelationshipId
+          value: 00000b6a-9f31-cccc-88b6-2fb1129089dd-ff1b2576-d461-4916-97dc-7ada1cd798dc
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Wed, 28 Oct 2026 17:15:28 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_Graph_getGdapRelationshipById
+        - name: x-request-id
+          value: 7d061ab89ef6ba5bc702cffef31f70bb
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_Graph_getGdapRelationshipById
+        - name: x-proxy-tenant-id
+          value: ff1b2576-d461-4916-97dc-7ada1cd798dc
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: client-request-id
+          value: bc5d8d28-f1d1-429c-be76-7489a1834430
+        - name: etag
+          value: W/"JyIzYzAwZGQ5ZS0wMDAwLTE4MDAtMDAwMC02YTYwNDk1NTAwMDAiJw=="
+        - name: odata-version
+          value: "4.0"
+        - name: request-id
+          value: bc5d8d28-f1d1-429c-be76-7489a1834430
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: x-ms-ags-diagnostic
+          value: '{"ServerInfo":{"DataCenter":"East US","Slice":"E","Ring":"5","ScaleUnit":"006","RoleInstance":"BL6PEPF0006DAA8"}}'
+        - name: x-gw-log-id
+          value: 01m61r4y5hr20mys8sqfaw4swr
+        - name: x-snx-h2c
+          value: "0"
+        - name: set-cookie
+          value: NSC_ESNS=196638d1-2db0-1ae2-9678-00505689683f_3507600426_1591209117_00000000000426102984; Path=/; Expires=Wed, 28-Oct-2026 17:15:43 GMT
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 1-4259326-4260460 NNYY CT(3 2 0) RT(1793207696604 31681) q(0 0 0 -1) r(2 2) U16
+      body:
+        type: json
+        data: |-
+          {
+            "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#tenantRelationships/delegatedAdminRelationships/$entity",
+            "@odata.etag": "W/\"JyIzYzAwZabcdwMDAwLTE4MDAtMDAwMC02YTYwNDk1NTAwMDAiJw==\"",
+            "id": "00000b6a-9f31-cccc-88b6-2fb1129089dd-ff1b2576-d461-4916-97dc-7ada1cd798dc",
+            "displayName": "DMT-e75b4847-aaaa-4854-8df3-3885b5a05fbe",
+            "duration": "P1450D",
+            "status": "active",
+            "createdDateTime": "2023-01-28T21:58:57.1377365Z",
+            "activatedDateTime": "2023-01-28T21:59:00.0913299Z",
+            "lastModifiedDateTime": "2026-07-22T04:38:45.5418653Z",
+            "endDateTime": "2027-01-17T21:59:00.0913299Z",
+            "autoExtendDuration": "P180D",
+            "customer": {
+              "tenantId": "e75b4847-aaaa-4854-8df3-3885b5a05fbe",
+              "displayName": "END USER CUSTOMER"
+            },
+            "accessDetails": {
+              "unifiedRoles": [
+                {
+                  "roleDefinitionId": "194ae4cb-b126-40b2-bd5b-6091b380977d"
+                },
+                {
+                  "roleDefinitionId": "3a2c62db-5318-420d-8d74-23affee5d9d5"
+                },
+                {
+                  "roleDefinitionId": "4d6ac14f-3453-41d0-bef9-a3e0c569773a"
+                },
+                {
+                  "roleDefinitionId": "729827e3-9c14-49f7-bb1b-9608f156bbb8"
+                },
+                {
+                  "roleDefinitionId": "7be44c8a-adaf-4e2a-84d6-ab2649e08a13"
+                },
+                {
+                  "roleDefinitionId": "88d8e3e3-8f55-4a1e-953a-9b9898b8876b"
+                },
+                {
+                  "roleDefinitionId": "966707d0-3269-4727-9be2-8c3a10f19b9d"
+                },
+                {
+                  "roleDefinitionId": "b0f54661-2d74-4c50-afa3-1ec803f12efe"
+                },
+                {
+                  "roleDefinitionId": "f023fd81-a637-4b56-95fd-791ac0226033"
+                },
+                {
+                  "roleDefinitionId": "f2ef992c-3afb-46b9-b7cf-a126ee74c451"
+                },
+                {
+                  "roleDefinitionId": "fe930be7-5e62-47db-91af-98c3a49a38b1"
+                },
+                {
+                  "roleDefinitionId": "158c047a-c907-4556-b7ef-446551a6b5f7"
+                }
+              ]
+            }
+          }
+
+docs: |-
+  OID 3798 - OAP_SOLV_002_Graph_getGdapRelationshipById
+
+  [Get delegatedAdminRelationship - Microsoft Graph v1.0 | Microsoft Learn](https://learn.microsoft.com/en-us/graph/api/delegatedadminrelationship-get?view=graph-rest-1.0&tabs=http)
+
+  **Not supported for resellers or end users**

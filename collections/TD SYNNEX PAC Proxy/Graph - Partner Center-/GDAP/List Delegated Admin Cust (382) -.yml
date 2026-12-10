@@ -1,0 +1,71 @@
+info:
+  name: List Delegated Admin Cust (382) *
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{graphBaseURI}}/:version/tenantRelationships/delegatedAdminCustomers?$top=5"
+  params:
+    - name: $top
+      value: "5"
+      type: query
+    - name: $skiptoken
+      value: ""
+      type: query
+      disabled: true
+    - name: version
+      value: v1.0
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \  \"displayName\": \"PPTestRelationship\",\r
+
+      \  \"duration\": \"P730D\",\r
+
+      \  \"customer\": {\r
+
+      \    \"tenantId\": \"{{graphCustomerId}}\"\r
+
+      \  },\r
+
+      \  \"accessDetails\": {\r
+
+      \    \"unifiedRoles\": [\r
+
+      \      {\r
+
+      \        \"roleDefinitionId\": \"29232cdf-9323-42fd-ade2-1d097af3e4de\"\r
+
+      \      },\r
+
+      \      {\r
+
+      \        \"roleDefinitionId\": \"3a2c62db-5318-420d-8d74-23affee5d9d5\"\r
+
+      \      }\r
+
+      \    ]\r
+
+      \  },\r
+
+      \  \"autoExtendDuration\": \"P180D\"\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 382 - OAP_SOLV_002_Graph_getDelegatedadmincustomer
+
+  [List delegatedAdminCustomers - Microsoft Graph v1.0 | Microsoft Learn](https://learn.microsoft.com/en-us/graph/api/tenantrelationship-list-delegatedadmincustomers?view=graph-rest-1.0&tabs=http)
+
+  **Not supported for resellers or end users**

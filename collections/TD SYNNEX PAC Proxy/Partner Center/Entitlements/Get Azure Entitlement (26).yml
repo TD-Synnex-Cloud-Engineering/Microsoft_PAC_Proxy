@@ -1,0 +1,172 @@
+info:
+  name: Get Azure Entitlement (26)
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/customers/:customerId/subscriptions/:azurePlanSubscriptionId/azureEntitlements/:resourceSubscriptonId"
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+    - name: azurePlanSubscriptionId
+      value: "{{azurePlanSubscriptionId}}"
+      type: path
+      description: The Azure Plan ID, not a resource subsciption
+    - name: resourceSubscriptonId
+      value: "{{entitlementId}}"
+      type: path
+      description: A resource subscription ID under the Azure Plan
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.id,\"Id is missing\").to.exist;\r
+
+        \    expect(responseData.friendlyName,\"Name is missing\").to.exist;\r
+
+        \    expect(responseData.status,\"Status is missing\").to.exist;\r
+
+        \    expect(responseData.subscriptionId,\"Subscription Id is missing\").to.exist;\r
+
+        \    expect(responseData.subscriptionId).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i);\r
+
+        });\r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Azure Entitlement (26)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/customers/{{azureManagementCustomerId}}/subscriptions/{{azurePlanSubscriptionId}}/azureEntitlements/{{entitlementId}}"
+      method: GET
+      params:
+        - name: version
+          value: v1
+          type: path
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Wed, 03 Dec 2025 18:24:21 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_PC_getAzureEntitlement
+        - name: x-request-id
+          value: f8b1aeca6a56cdaa232046725a9bf033
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: mise-correlation-id
+          value: a1bca2e9-576f-40b7-b1c0-21ade72ca471
+        - name: ms-correlationid
+          value: ef8e89d9-6d7f-479c-86a1-f8ac79448dc6
+        - name: ms-requestid
+          value: 7907386b-e126-4da4-bcb5-db3bce7c3271
+        - name: request-context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: x-azure-ref
+          value: 20251203T182420Z-168b684ff598vgrphC1SJC25200000001hxg000000001hw1
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-locale
+          value: en-US
+        - name: x-servicefabricrequestid
+          value: 871e089a-e0e5-450f-8a0e-cbdc2d1fe391
+        - name: x-gw-log-id
+          value: 01kbjqajm5cwxsczcn0v6q4vyy
+        - name: x-snx-h2c
+          value: "0"
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 14-86840530-86840531 NNNN CT(71 384 0) RT(1764786260048 10) q(0 0 5 -1) r(13 13) U16
+      body:
+        type: json
+        data: |-
+          {
+              "id": "09ce43b5-8bd8-aaaa-8f06-59d4876bbe2d",
+              "friendlyName": "Production",
+              "status": "active",
+              "subscriptionId": "4cfa966e-3f49-bbbb-df5c-255b5ac2a57c",
+              "links": {
+                  "self": {
+                      "uri": "/customers/e09fe7ba-2840-cccc-b83e-6f8622172287/subscriptions/4cfa966e-3f49-aaaa-df5c-255b5ac2a57c/azureEntitlements/09ce43b5-8bd8-bbbb-8f06-59d4876bbe2d",
+                      "method": "GET",
+                      "headers": []
+                  }
+              }
+          }
+
+docs: |-
+  OID 26 - _OAP_SOLV_002_PC_getAzureEntitlement_
+
+  [Get an Azure entitlement for a subscription - Partner app developer | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/developer/get-an-azure-entitlement-for-a-subscription)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---
+
+  Used to get a specific entitlement that belongs to a subscription.

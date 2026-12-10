@@ -1,0 +1,81 @@
+info:
+  name: Get Azure Meter Usage (27)
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/customers/:customerId/subscriptions/:azurePlanSubscriptionId/meterusagerecords"
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+    - name: azurePlanSubscriptionId
+      value: "{{azurePlanSubscriptionId}}"
+      type: path
+      description: The Azure Plan subscription ID, not a resource subscription
+  auth:
+    type: bearer
+    token: "{{pc_access_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.totalCount,\"No item count\").is.gte(0);\r
+
+        \    expect(responseData.items,\"Items is missing\").to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 27 - OAP_SOLV_002_PC_getAzureMeterUsageRecords
+
+  [Get all subscription usage records for a customer - Partner app developer | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/developer/get-a-customer-subscription-s-usage-records)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---
+
+  **Note:** This request can be long running and may time out.

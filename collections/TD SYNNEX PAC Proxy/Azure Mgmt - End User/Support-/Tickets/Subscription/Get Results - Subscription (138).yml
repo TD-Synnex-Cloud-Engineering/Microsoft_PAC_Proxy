@@ -1,0 +1,73 @@
+info:
+  name: Get Results - Subscription (138)
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/Microsoft.Support/opertionResult/:operationId?api-version=2024-04-01"
+  params:
+    - name: api-version
+      value: 2024-04-01
+      type: query
+      description: The API version to use for this operation.
+    - name: t
+      value: ""
+      type: query
+      disabled: true
+    - name: c
+      value: ""
+      type: query
+      disabled: true
+    - name: s
+      value: ""
+      type: query
+      disabled: true
+    - name: h
+      value: ""
+      type: query
+      disabled: true
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The ID off the resource subscription
+    - name: operationId
+      value: ""
+      type: path
+      description: The ID of the operation to retrieve
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Oid 138 - OAP_SOLV_002_AM_SupportTickets_getOperationResults
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

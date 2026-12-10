@@ -1,0 +1,276 @@
+info:
+  name: Create cart (114)
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{partnerCenterBaseURI}}/:version/customers/:customerId/carts"
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: "{{azureManagementCustomerId}}"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"PartnerOnRecordAttestationAccepted\":\"true\",  \r
+
+      \  \"lineItems\": [\r
+
+      \    {\r
+
+      \    /* Microsoft Azure Subscription */\r
+
+      \      \"id\": 0,\r
+
+      \      \"catalogItemId\": \"CFQ7TTC0LCHC:0002:CFQ7TTC0T0KQ\",\r
+
+      \      \"quantity\": 1,\r
+
+      \      \"billingCycle\": \"monthly\",\r
+
+      \      \"termDuration\": \"P1Y\"\r
+
+      \    },\r
+
+      \    {\r
+
+      \    /* Microsoft Azure Savings Plan */\r
+
+      \      \"id\": 0,\r
+
+      \      \"catalogItemId\": \"DZH318Z09V6F:0001:DZH318Z0BMTT\",\r
+
+      \      \"quantity\": 1,\r
+
+      \      \"billingCycle\": \"one_time\",\r
+
+      \      \"termDuration\": \"P1Y\",\r
+
+      \      \"provisioningContext\":{\r
+
+      \          \"subscriptionId\": \"{{azurePlanSubscriptionId}}\",\r
+
+      \          \"scope\":\"shared\"\r
+
+      \      },\r
+
+      \      \"purchaseCommitment\":{\r
+
+      \          \"amount\": 0.001,\r
+
+      \          \"grain\": \"hourly\",\r
+
+      \          \"currency\":\"usd\"\r
+
+      \      }\r
+
+      \    }\r
+
+      \  ]\r
+
+      }"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.id).to.exist;\r
+
+        \    expect(responseData.companyName, \"Missing companyName\").to.exist;\r
+
+        \    expect(responseData.defaultAddress, \"Missing address\").to.be.an('object');\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Create cart (114)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/customers/{{azureManagementCustomerId}}/carts"
+      method: POST
+      params:
+        - name: version
+          value: v1
+          type: path
+          description: The API version to use for this operation.
+      body:
+        type: json
+        data: "{\r
+
+          \  \"PartnerOnRecordAttestationAccepted\":\"true\",  \r
+
+          \  \"lineItems\": [\r
+
+          \    {\r
+
+          \    /* Microsoft Azure Subscription */\r
+
+          \      \"id\": 0,\r
+
+          \      \"catalogItemId\": \"CFQ7TTC0LCHC:0002:CFQ7TTC0T0KQ\",\r
+
+          \      \"quantity\": 1,\r
+
+          \      \"billingCycle\": \"monthly\",\r
+
+          \      \"termDuration\": \"P1Y\"\r
+
+          \    }\r
+
+          \  ]\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Date
+          value: Thu, 11 Dec 2025 18:51:16 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_POST_PC_createCart
+        - name: x-request-id
+          value: 7a5d3b75d943866d49ab97464af602b0
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Location
+          value: http://10.0.0.10:20002/v1/customers/e09fe7ba-2840-4126-b83e-6f8622172287/carts/459c957f-365f-4616-90b0-2421c847f731
+        - name: mise-correlation-id
+          value: 9f2bc6a6-86c5-47b2-9b20-06e23a8f89bf
+        - name: ms-correlationid
+          value: 9aef18ae-ef50-4b37-916d-473894983b08
+        - name: ms-requestid
+          value: 54c47acb-9f6b-498f-98bc-de724c552c3d
+        - name: request-context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: x-azure-ref
+          value: 20251211T185114Z-154f7c946654pndchC1PHX5mtc000000081g0000000025kt
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-locale
+          value: en-US
+        - name: x-servicefabricrequestid
+          value: b1f14351-feb6-4ac4-bc78-e0bf061930f3
+        - name: x-gw-log-id
+          value: 01kc7c1ja31zgb22hh04edsqbm
+        - name: x-snx-h2c
+          value: "0"
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: Content-Encoding
+          value: gzip
+        - name: Content-Length
+          value: "462"
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 10-56705020-56705021 NNNN CT(74 147 0) RT(1765479073755 20) q(0 0 2 -1) r(31 31) U6
+      body:
+        type: json
+        data: |-
+          {
+              "id": "459c957f-365f-aaaa-90b0-2421c847f731",
+              "creationTimestamp": "2025-12-11T18:51:15.1563394Z",
+              "lastModifiedTimestamp": "2025-12-11T18:51:15.1563396Z",
+              "expirationTimestamp": "2025-12-18T18:51:16.6841305Z",
+              "lastModifiedUser": "a87b96dc-05da-aaaa-afa7-52f0e2975cf3",
+              "status": "Active",
+              "lineItems": [
+                  {
+                      "id": 0,
+                      "catalogItemId": "CFQ7TTC0LCHC:0002:CFQ7TTC0T0KQ",
+                      "quantity": 1,
+                      "currencyCode": "USD",
+                      "billingCycle": "monthly",
+                      "termDuration": "P1Y",
+                      "provisioningContext": {},
+                      "orderGroup": "0",
+                      "pricing": {
+                          "listPrice": 18.48,
+                          "discountedPrice": 18.48,
+                          "proratedPrice": 18.48,
+                          "price": 18.48,
+                          "extendedPrice": 221.76
+                      }
+                  }
+              ],
+              "links": {
+                  "self": {
+                      "uri": "/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287/carts/459c957f-365f-aaaa-90b0-2421c847f731",
+                      "method": "GET",
+                      "headers": []
+                  }
+              },
+              "attributes": {
+                  "objectType": "Cart"
+              }
+          }
+
+docs: |-
+  Oid 114 - OAP_SOLV_002_PC_createCart
+
+  [Create a cart - Partner app developer | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/developer/create-a-cart#rest-request)
+
+  [Manage orders - Create a new cart - REST API (Partner Center Rest) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/partner-center/manage-orders/create-a-new-cart)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

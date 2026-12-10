@@ -1,0 +1,177 @@
+info:
+  name: List Reservation Summaries (153)
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Capacity/reservationorders/:reservationOrderId/reservations/:reservationId/providers/Microsoft.Consumption/reservationSummaries?api-version=2026-06-01&grain=daily"
+  params:
+    - name: api-version
+      value: 2026-06-01
+      type: query
+      description: The API version to use for this operation.
+    - name: grain
+      value: daily
+      type: query
+      description: Can be daily or monthly
+    - name: $filter
+      value: properties/UsageDate ge 2026-08-01 AND properties/UsageDate le 2026-10-1
+      type: query
+      description: Required for daily grain
+      disabled: true
+    - name: reservationOrderId
+      value: "{{reservationOrderId}}"
+      type: path
+      description: The order id of the reservation order
+    - name: reservationId
+      value: "{{reservationId}}"
+      type: path
+      description: The ID of the reservation
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Reservation Summaries (153)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Capacity/reservationorders/:reservationOrderId/reservations/:reservationId/providers/Microsoft.Consumption/reservationSummaries?api-version=2024-08-01&grain=daily&$filter=properties/UsageDate ge 2026-08-01 AND properties/UsageDate le 2026-10-1"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-08-01
+          type: query
+          description: The API version to use for this operation.
+        - name: grain
+          value: daily
+          type: query
+          description: Can be daily or monthly
+        - name: $filter
+          value: properties/UsageDate ge 2026-08-01 AND properties/UsageDate le 2026-10-1
+          type: query
+          description: Required for daily grain
+        - name: reservationOrderId
+          value: "{{reservationOrderId}}"
+          type: path
+          description: The order id of the reservation order
+        - name: reservationId
+          value: "{{reservationId}}"
+          type: path
+          description: The ID of the reservation
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Date
+          value: Fri, 02 Oct 2026 15:36:16 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_listReservationsSummariesByReservation
+        - name: x-request-id
+          value: d0c8d255cf40ea2a0102b8b2133a4ac1
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_listReservationsSummariesByReservation
+        - name: x-proxy-tenant-id
+          value: b81f2fc7-eed4-46e9-a319-b0688174ac27
+        - name: x-proxy-client-id
+          value: bad3955a-511c-4fcf-81b0-ab5689e531b7
+        - name: session-id
+          value: 64beed71-dd60-4132-8cda-302abb3360fc
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-client-request-id
+          value: a04d5e26-e32d-401e-ba6f-1449397b45b9
+        - name: x-ms-correlation-id
+          value: 74f3b259-f363-44c8-9cee-779b13ecf22e
+        - name: x-ms-correlation-request-id
+          value: 6e2ae066-a1a7-4251-ba91-d54f04e0a8bc
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-microsoft.consumption-retry-after
+          value: "30"
+        - name: x-ms-ratelimit-remaining-microsoft.consumption-requests
+          value: "0"
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: a9be0374-47d3-48c0-bfc0-23dbc348fb5d
+        - name: x-ms-routing-request-id
+          value: EASTUS2:20261002T153616Z:6e2ae066-a1a7-4251-ba91-d54f04e0a8bc
+        - name: x-msedge-ref
+          value: "Ref A: 9BEA4266FFA94489A1C8A57C656B347C Ref B: BL2AA2010205037 Ref C: 2026-10-02T15:36:16Z"
+        - name: x-gw-log-id
+          value: 01m3ym4m4c70eb4astty9zbwz5
+        - name: x-snx-h2c
+          value: "0"
+        - name: Connection
+          value: close
+        - name: Set-Cookie
+          value: NSC_ESNS=0332622b-cf70-1abf-9678-00505689683f_2754131851_0737081902_00000000000052655737; Path=/; Expires=Fri, 02-Oct-2026 15:36:31 GMT
+        - name: X-CDN
+          value: Imperva
+        - name: Content-Encoding
+          value: gzip
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Iinfo
+          value: 49-149669860-149597133 pNYy RT(1790955376706 46) q(0 0 0 -1) r(3 3) U16
+      body:
+        type: json
+        data: |-
+          {
+              //Microsoft does not support the Microsoft.Consumption API for CSP.
+              //
+              //See: https://learn.microsoft.com/en-us/rest/api/consumption/?view=rest-consumption-2026-06-01&utm_source=postman-app#list-of-unsupported-subscription-types 
+          }
+
+docs: |-
+  OID 153 - _OAP_SOLV_002_AM_listReservationsSummariesByReservation_
+
+  [Reservations Summaries - List By Reservation Order And Reservation - REST API (Azure Consumption) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/consumption/reservations-summaries/list-by-reservation-order-and-reservation?view=rest-consumption-2024-08-01&tabs=HTTP)
+
+  ---
+
+  **Not Supported in CSP**
+
+  See: [Azure Consumption REST APIs | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/consumption/?view=rest-consumption-2026-06-01&utm_source=postman-app#list-of-unsupported-subscription-types)

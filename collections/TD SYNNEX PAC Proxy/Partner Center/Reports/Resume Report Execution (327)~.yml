@@ -1,0 +1,33 @@
+info:
+  name: Resume Report Execution (327)~
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{partnerCenterBaseURI}}/insights/:version/mpn/ScheduledReport/resume/:reportId"
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The version for this request
+    - name: reportId
+      value: ""
+      type: path
+      description: ID of the report being modified
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  **OAP_SOLV_002_PT_Resume_report_execution**  
+  [https://learn.microsoft.com/en-us/partner-center/insights/insights-programmatic-analytics-api-resume-report-executions](https://learn.microsoft.com/en-us/partner-center/insights/insights-programmatic-analytics-api-resume-report-executions)
+
+  ---
+
+  **CURENTLY NOT WORKING**

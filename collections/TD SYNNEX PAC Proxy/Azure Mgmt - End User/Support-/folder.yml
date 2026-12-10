@@ -1,0 +1,14 @@
+info:
+  name: Support*
+  type: folder
+  seq: 12
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    Allows a customer to open a support case directly with Microsoft.
+
+    **TD SYNNEX does not support resellers and end users creating support cases directly with MIcrosoft.**
+  type: text/markdown

@@ -1,0 +1,167 @@
+info:
+  name: Update Resource Group (340)
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/resourcegroups/:resourceGroupName?api-version=2021-04-01"
+  params:
+    - name: api-version
+      value: 2021-04-01
+      type: query
+      description: The API version for this operation
+    - name: subscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The subscription ID
+    - name: resourceGroupName
+      value: "{{resourceGroupName}}"
+      type: path
+      description: The name of the resource group to update
+  body:
+    type: json
+    data: "{\r
+
+      \  \"location\": \"eastus2\", //Required - The location of the resource group\r
+
+      //  \"managedBy\": \"string\", //Not required - The ID of the resource that manages this resource group.\r
+
+      //  \"properties\": \"ResourceGroupProperties\", //Not required - The resource group properties\r
+
+      \    \"tags\": { //Not required - The tags attached to the resource group\r
+
+      \        \"Purpose\": \"PAC Proxy Test\"\r
+
+      \    },\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Update Resource Group (340)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/resourcegroups/:resourceGroupName?api-version=2021-04-01"
+      method: PUT
+      params:
+        - name: api-version
+          value: 2021-04-01
+          type: query
+          description: The API version for this operation
+        - name: subscriptionId
+          value: "{{resourceSubscriptionId}}"
+          type: path
+          description: The subscription ID
+        - name: resourceGroupName
+          value: "{{resourceGroupName}}"
+          type: path
+          description: The name of the resource group to update
+      body:
+        type: json
+        data: "{\r
+
+          \  \"location\": \"eastus2\", //Required - The location of the resource group\r
+
+          //  \"managedBy\": \"string\", //Not required - The ID of the resource that manages this resource group.\r
+
+          //  \"properties\": \"ResourceGroupProperties\", //Not required - The resource group properties\r
+
+          \    \"tags\": { //Not required - The tags attached to the resource group\r
+
+          \        \"Purpose\": \"PAC Proxy Test\"\r
+
+          \    },\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 10 Sep 2026 19:32:05 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Content-Length
+          value: "264"
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_PUT_AM_Create_resource_group
+        - name: x-request-id
+          value: 8adba4c81106911169516fad0d54c207
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_Create_resource_group
+        - name: x-proxy-tenant-id
+          value: b81f2fc7-eed4-46e9-a319-b0688174ac27
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 54adc8a5-208e-4b30-8d0d-2afb980b5fd9
+        - name: x-ms-ratelimit-remaining-subscription-global-writes
+          value: "2999"
+        - name: x-ms-ratelimit-remaining-subscription-writes
+          value: "199"
+        - name: x-ms-request-id
+          value: 54adc8a5-208e-4b30-8d0d-2afb980b5fd9
+        - name: x-ms-routing-request-id
+          value: EASTUS2:20260910T193205Z:54adc8a5-208e-4b30-8d0d-2afb980b5fd9
+        - name: x-msedge-ref
+          value: "Ref A: D77AFE178DDD4D8E83CC8E562195079E Ref B: MNZ221060619053 Ref C: 2026-09-10T19:32:04Z"
+        - name: x-gw-log-id
+          value: 01m26cwjmkzn9c2kgcp1sxcke4
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=60
+        - name: Connection
+          value: Keep-Alive
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 11-22059655-22049916 pNNy RT(1789068724750 99) q(0 0 0 -1) r(11 11) U6
+      body:
+        type: json
+        data: |-
+          {
+              "id": "/subscriptions/1eb11d16-aaaa-4522-96d4-99bfee854f92/resourceGroups/rg-PacProxyTest",
+              "name": "rg-PacProxyTest",
+              "type": "Microsoft.Resources/resourceGroups",
+              "location": "eastus2",
+              "tags": {
+                  "Purpose": "PAC Proxy Test"
+              },
+              "properties": {
+                  "provisioningState": "Succeeded"
+              }
+          }
+
+docs: |-
+  **OAP_SOLV_002_AM_Update_resource_group**  
+  [https://learn.microsoft.com/en-us/rest/api/resources/resource-groups/update?view=rest-resources-2021-04-01](https://learn.microsoft.com/en-us/rest/api/resources/resource-groups/update?view=rest-resources-2021-04-01)

@@ -1,0 +1,154 @@
+info:
+  name: Check Name (81)
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/Microsoft.Support/checkNameAvailability?api-version=2024-04-01"
+  params:
+    - name: api-version
+      value: 2024-04-01
+      type: query
+      description: The API version to use for this operation.
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The ID off the resource subscription
+  body:
+    type: json
+    data: "{\r
+
+      \  \"name\": \"{{supportTicketName}}\",\r
+
+      \  \"type\": \"Microsoft.Support/supportTickets\"\r
+
+      }"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Check Name (81)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/{{resourceSubscriptionId}}/providers/Microsoft.Support/checkNameAvailability?api-version=2024-04-01"
+      method: POST
+      params:
+        - name: api-version
+          value: 2024-04-01
+          type: query
+          description: The API version to use for this operation.
+      body:
+        type: json
+        data: "{\r
+
+          \  \"name\": \"{{supportTicketName}}\",\r
+
+          \  \"type\": \"Microsoft.Support/supportTickets\"\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 11 Dec 2025 20:05:21 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_POST_AM_SupportTickets_checkNameAvailability
+        - name: x-request-id
+          value: c59217725eb98c202d127304db9164a2
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 32a2742b-4c80-4999-aaf4-0bee314216fa
+        - name: x-ms-operation-identifier
+          value: tenantId=e09fe7ba-2840-4126-b83e-6f8622172287,objectId=/southcentralus/cfb254ef-8fd8-4891-a283-ba7cb122b803
+        - name: x-ms-ratelimit-remaining-subscription-global-writes
+          value: "2999"
+        - name: x-ms-ratelimit-remaining-subscription-writes
+          value: "199"
+        - name: x-ms-request-id
+          value: 32a2742b-4c80-4999-aaf4-0bee314216fa
+        - name: x-ms-routing-request-id
+          value: SOUTHCENTRALUS:20251211T200521Z:32a2742b-4c80-4999-aaf4-0bee314216fa
+        - name: x-msedge-ref
+          value: "Ref A: 0B183D2F11984C6F8114CD529BE1E68F Ref B: SJC211051204017 Ref C: 2025-12-11T20:05:20Z"
+        - name: x-gw-log-id
+          value: 01kc7g97ddcrmyk9pjmw8cb152
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 11-61975543-61975545 NNNN CT(68 69 0) RT(1765483519167 10) q(0 0 1 -1) r(25 25) U6
+      body:
+        type: json
+        data: |-
+          {
+              "nameAvailable": true
+          }
+
+docs: |-
+  Oid 81 - OAP_SOLV_002_AM_SupportTickets_checkNameAvailability
+
+  [Support Tickets - Check Name Availability - REST API (Azure Support) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/support/support-tickets/check-name-availability?view=rest-support-2024-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

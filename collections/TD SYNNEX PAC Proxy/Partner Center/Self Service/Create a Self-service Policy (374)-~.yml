@@ -1,0 +1,69 @@
+info:
+  name: Create a Self-service Policy (374)*~
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{partnerCenterBaseURI}}/:version/SelfServePolicy"
+  params:
+    - name: entity_
+      value: ""
+      type: query
+      disabled: true
+    - name: version
+      value: v1
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \  \"grantor\": {\r
+
+      \    \"grantorType\": \"Partner\",\r
+
+      \    \"tenantID\": \"{{partnerCenterTenantId}}\"\r
+
+      \  },\r
+
+      \  \"selfServeEntity\": {\r
+
+      \    \"selfServeEntityType\": \"Customer\",\r
+
+      \    \"tenantID\": \"{{azureManagementCustomerId}}\"\r
+
+      \  },\r
+
+      \  \"permissions\": [\r
+
+      \    {\r
+
+      \      \"action\": \"Purchase\",\r
+
+      \      \"resource\": \"Azure\"\r
+
+      \    }\r
+
+      \  ]\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  **OID 374 - OAP_SOLV_002_PC_createSelfservepolicy**
+
+  [](https://learn.microsoft.com/en-us/partner-center/developer/get-a-list-of-self-serve-policies)[Manage customer accounts - Create self serve policy - REST API (Partner Center Rest) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/partner-center/manage-customer-accounts/create-self-serve-policy)
+
+  ---  
+    
+
+  **TD SYNNEX Only - Not supported for resellers or end users**
+
+  ---

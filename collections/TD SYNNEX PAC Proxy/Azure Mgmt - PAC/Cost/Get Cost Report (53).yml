@@ -1,0 +1,202 @@
+info:
+  name: Get Cost Report (53)
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:partnerCenterBillAcctId/customers/:customerId/providers/Microsoft.CostManagement/costDetailsOperationResults/:operationId?api-version=2024-08-01"
+  params:
+    - name: api-version
+      value: 2024-08-01
+      type: query
+      description: The API version to use for this operation.
+    - name: partnerCenterBillAcctId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+      description: The TD SYNNEX billing account ID for the PAC
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+    - name: operationId
+      value: "{{asyncOperationId}}"
+      type: path
+      description: The operation ID of the report to retrieve
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });\r
+
+        \r
+
+        //asyncOperatationBlobLink\r
+
+        \r
+
+        const response = res.getBody();\r
+
+        const blobLink = response.manifest?.blobs?.[0]?.blobLink || \"\";\r
+
+        bru.setCollectionVar(\"asyncOperatationBlobLink\", blobLink);\r
+
+        \r
+
+        test(`Blob URL: ${blobLink}`, function () {\r
+
+        \    expect(blobLink).to.not.be.empty;\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Cost Report (53)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/{{partnerCenterBillAcctId}}/customers/{{azureManagementCustomerId}}/providers/Microsoft.CostManagement/costDetailsOperationResults/{{operationId}}?api-version=2024-08-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-08-01
+          type: query
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 08 Dec 2025 18:27:11 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_getCostDetailsReportWithBillAcctId
+        - name: x-request-id
+          value: 3c5700332bff88d33b10ec8f41647451
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: session-id
+          value: 3d4de5a5-574f-4ebe-8edb-c126726f05c5
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-client-request-id
+          value: c76666cb-c054-42e4-ab06-a6ed1594118d
+        - name: x-ms-correlation-id
+          value: 92332714-686b-44df-9194-faf0be8075d4
+        - name: x-ms-correlation-request-id
+          value: 564f2f8f-69b8-4c2e-b28d-d95fe35e2572
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 270795e7-e1ec-40a9-9a47-f209ef531cfb
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251208T182711Z:564f2f8f-69b8-4c2e-b28d-d95fe35e2572
+        - name: x-msedge-ref
+          value: "Ref A: 13A8F10766684AD0A8C9DFCE9D36346B Ref B: SJC211051203023 Ref C: 2025-12-08T18:27:08Z"
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-gw-log-id
+          value: 01kbzkf9nep2xgyqcg8krvcynm
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 12-61886721-61886724 NNNN CT(80 157 0) RT(1765218428139 23) q(0 1 3 -1) r(36 36) U16
+      body:
+        type: json
+        data: |-
+          {
+              "id": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287/providers/Microsoft.CostManagement/costDetailsOperationResults/edec0770-fbb6-aaaa-ab50-c501c2570ecf",
+              "name": "edec0770-fbb6-aaaa-ab50-c501c2570ecf",
+              "status": "Completed",
+              "manifest": {
+                  "manifestVersion": "2022-05-01",
+                  "dataFormat": "Csv",
+                  "byteCount": 17759621,
+                  "blobCount": 1,
+                  "compressData": false,
+                  "requestContext": {
+                      "requestScope": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287/",
+                      "requestBody": {
+                          "metric": "ActualCost",
+                          "timePeriod": {
+                              "start": "2025-04-01T00:00:00",
+                              "end": "2025-04-30T00:00:00"
+                          },
+                          "invoiceId": null,
+                          "billingPeriod": null
+                      }
+                  },
+                  "blobs": [
+                      {
+                          "blobLink": "https://ccmreportstoragewestus3.blob.core.windows.net/armmusagedetailsreportdownloadcontainer/20251208/edec0770-fbb6-aaaa-ab50-c501c2570ecf?skoid=1ab3b529-ecc9-482e-8402-4e573c84300d&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2025-12-08T18%3A14%3A53Z&ske=2025-12-09T18%3A13%3A53Z&sks=b&skv=2021-12-02&sv=2021-12-02&spr=https&st=2025-12-08T18%3A2233A11Z&se=2025-12-09T06%3B27%3A11Z&sr=b&sp=r&sig=d7qQkceLDXwadShKsBk5SOG8gIsoIoBEpM%2FKuh8NedY%3D",
+                          "byteCount": 17759621
+                      }
+                  ]
+              },
+              "validTill": "2025-12-09T06:27:11.5841607Z"
+          }
+
+docs: |-
+  Oid 53 - OAP_SOLV_002_AM_getCostDetailsReportwithBillAcct
+
+  [Generate Cost Details Report - Get Operation Results - REST API (Azure Cost Management) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/cost-management/generate-cost-details-report/get-operation-results?view=rest-cost-management-2024-08-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---
+
+  Use the operation id from the 'Location' response header in the generate request. It is at the end of the path before the query parmeters.
+
+  <img src="https://content.pstmn.io/a1413c61-5136-40d2-a961-c638fb3dc8c7/aW1hZ2UucG5n" width="999" height="163">
+
+  The responsse will include a blob location where the report may be retrieved.

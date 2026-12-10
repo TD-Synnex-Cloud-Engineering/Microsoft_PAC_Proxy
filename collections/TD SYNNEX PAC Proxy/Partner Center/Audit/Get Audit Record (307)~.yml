@@ -1,0 +1,33 @@
+info:
+  name: Get Audit Record (307)~
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/auditactivity/:version/auditrecords/:id"
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The version for this request
+    - name: id
+      value: ""
+      type: path
+      description: Id of the record to be retrieved
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  **OAP_SOLV_002_PT_Get_Audit_Record**  
+  [https://learn.microsoft.com/en-us/rest/api/partner-center/audit-operations/gets-audit-record-by-id](https://learn.microsoft.com/en-us/rest/api/partner-center/audit-operations/gets-audit-record-by-id)
+
+  ---
+
+  **CURENTLY NOT WORKING**

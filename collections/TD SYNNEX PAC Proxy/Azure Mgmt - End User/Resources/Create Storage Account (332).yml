@@ -1,0 +1,165 @@
+info:
+  name: Create Storage Account (332)
+  type: http
+  seq: 12
+
+http:
+  method: PUT
+  url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/resourceGroups/:resourceGroupName/providers/Microsoft.Storage/storageAccounts/:accountName?api-version=2026-04-01"
+  params:
+    - name: api-version
+      value: 2026-04-01
+      type: query
+      description: The API version to use for this operation
+    - name: subscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The resource subscription ID
+    - name: resourceGroupName
+      value: "{{resourceGroupName}}"
+      type: path
+      description: The name of the resource group for the storage account
+    - name: accountName
+      value: stpacproxy09102026
+      type: path
+      description: The name of the storage account
+  body:
+    type: json
+    data: "{\r
+
+      \  \"kind\": \"Storage\", //Required - Indicates the type of storage account\r
+
+      \  \"location\": \"eastus2\", //Required - Gets or sets the location of the resource\r
+
+      \  \"sku\": {      // Required - Gets or sets the SKU name\r
+
+      \    \"name\": \"Standard_LRS\"\r
+
+      \  }\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Create Storage Account (332)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/resourceGroups/:resourceGroupName/providers/Microsoft.Storage/storageAccounts/:accountName?api-version=2026-04-01"
+      method: PUT
+      params:
+        - name: api-version
+          value: 2026-04-01
+          type: query
+          description: The API version to use for this operation
+        - name: subscriptionId
+          value: "{{resourceSubscriptionId}}"
+          type: path
+          description: The resource subscription ID
+        - name: resourceGroupName
+          value: "{{resourceGroupName}}"
+          type: path
+          description: The name of the resource group for the storage account
+        - name: accountName
+          value: stpacproxy09102026
+          type: path
+          description: The name of the storage account
+      body:
+        type: json
+        data: "{\r
+
+          \  \"kind\": \"Storage\", //Required - Indicates the type of storage account\r
+
+          \  \"location\": \"eastus2\", //Required - Gets or sets the location of the resource\r
+
+          \  \"sku\": {      // Required - Gets or sets the SKU name\r
+
+          \    \"name\": \"Standard_LRS\"\r
+
+          \  }\r
+
+          }"
+    response:
+      status: 202
+      statusText: Accepted
+      headers:
+        - name: Date
+          value: Thu, 10 Sep 2026 19:43:01 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Content-Length
+          value: "0"
+        - name: Vary
+          value: Origin,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_PUT_AM_Create_storage_account
+        - name: x-request-id
+          value: b31a479a71472021df73c760037c57b5
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_Create_storage_account
+        - name: x-proxy-tenant-id
+          value: b81f2fc7-eed4-46e9-a319-b0688174ac27
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: Expires
+          value: "-1"
+        - name: Location
+          value: https://managementazure.msapi.tdsynnex.com/subscriptions/1eb11d16-53e8-4522-96d4-99bfee854f92/providers/Microsoft.Storage/locations/eastus2/asyncoperations/732a4e63-d536-49b0-af53-acc184082844?monitor=true&api-version=2026-04-01&t=639246661815203434&c=MIIHlDCCBnygAwIBAgIQfT1i8kvhfoEiJowKzJPkqjANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBFVVMyIENBIDAxMB4XDTI2MDgxMTE2MDkzMFoXDTI3MDIwNjIyMDkzMFowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCxd12mc8IQQmAFdTvFzsb5ZWMRl3GqNfiZohC1r_3u2BjZbyYlQLsy-6EDN6Omve3virp1Fy-Q42KrIz5VNhPu7SQyVKnPhXmluUUAiYzxY0G6k-pqoH0kng2xeLvCmz1mcwGGDzGQF_34NaJ83kUQFJUhJhQQ-hlXeALVUYJNLJ1UqxKUdTo_w5vxH1TxfprKs669Ykx_EPQSMHHutYEeJDBiW5d9PH8P_axXmkEHWcVLCoMEk8OYn3gzFhRP0eExTIH_S7Kyi_V8gbeBMwchl5PgS3EdlOdG296Omg5gZFpEtF_ja1yfWzGri7P_dZYTyU3soCb1aOGG0VDWoTuxAgMBAAGjggSSMIIEjjCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBRxntewVQ24gx9RQn28Ocnz1BSdGTAfBgNVHSMEGDAWgBT87D7bqnwfgh4FuKEG-UPnArMKuTCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvZWFzdHVzMi9jcmxzL2NjbWVlYXN0dXMycGtpL2NjbWVlYXN0dXMyaWNhMDEvMTgvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L2Vhc3R1czIvY3Jscy9jY21lZWFzdHVzMnBraS9jY21lZWFzdHVzMmljYTAxLzE4L2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vZWFzdHVzMi9jcmxzL2NjbWVlYXN0dXMycGtpL2NjbWVlYXN0dXMyaWNhMDEvMTgvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21lZWFzdHVzMnBraS5lYXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZWVhc3R1czJpY2EwMS8xOC9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC9lYXN0dXMyL2NhY2VydHMvY2NtZWVhc3R1czJwa2kvY2NtZWVhc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvZWFzdHVzMi9jYWNlcnRzL2NjbWVlYXN0dXMycGtpL2NjbWVlYXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS9lYXN0dXMyL2NhY2VydHMvY2NtZWVhc3R1czJwa2kvY2NtZWVhc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWVlYXN0dXMycGtpLmVhc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21lZWFzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQA1qcO5loUY-uNe5bLwqVdOyEGCAkkDfD3nrjc7Qobnrr7NQug06nRSQUmsiN7CvJBULrJpt--kbOeDmJ0-le5CzhJ5iHa78XpMs0nK4eD6acpJFy4jI9e_MBVYztdXAyGdDrHt8s5qFTP07UM0F36ScqAKaEna9wlBk0QbdZaISlBD6mGrTHiGtV3WK0KcwAsXSJ8mM7riRsqK3ajqDA7SoSDg27fpFv4uWoX3OZFlf1w_66y20DsfbDWvcdXrZGWDtqwBjIrTzlIBVDI3Q_bgm9rVczhu1AqohQCtPq6cNDL5LS4IhHkA-RVQK0xu5Qol3dQkSSYh14i_vmf8czre&s=G3l6QlxREnLdesBYdGQdP2_hGrsirS3dNKu5aCZxcWMr1vENh6vxyDmQUWZ4bdEQsU4hqVRVyBVOKko7eR4QrbddTn0Pf36Ow1sM2ktqsRTkAk4mfAvqSYf6TzF1V-KPXIOAsJcbCZJBaEFBsm1ogo9WFpsMWlzviVpZOuCCU3_cab8avMAGfMzlvuLBmeBhHuIKkp89A0tlqypvPwYzrP0Cqh_KHoCfaxglehQ6fM5VyTYqU5m47T_qW0wOx-iQaR_z_Z-0ixJFE3ws0O1bdG1pZV2FEoIX5J8XdXedbb1EBljYRIWOb9mOyr02VxqSc-puFtrN_9xaKkx8ISWyfA&h=wJFUg5rsLnRfJUr9ygktuATjqUHM564rgA5-m3a9F8c
+        - name: Pragma
+          value: no-cache
+        - name: Retry-After
+          value: "17"
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: a782b26e-4b30-4831-9f37-4e40721e5d7d
+        - name: x-ms-operation-identifier
+          value: tenantId=b81f2fc7-eed4-46e9-a319-b0688174ac27,objectId=/eastus2/fb2791c2-2887-4001-8eb0-7e9ab08ef5d1
+        - name: x-ms-ratelimit-remaining-subscription-global-writes
+          value: "2999"
+        - name: x-ms-ratelimit-remaining-subscription-writes
+          value: "199"
+        - name: x-ms-request-id
+          value: 732a4e63-d536-49b0-af53-acc184082844
+        - name: x-ms-routing-request-id
+          value: EASTUS2:20260910T194301Z:a782b26e-4b30-4831-9f37-4e40721e5d7d
+        - name: x-msedge-ref
+          value: "Ref A: 880CB650C9CA4F6994BEAA9D95B8B53B Ref B: BL2AA2010204019 Ref C: 2026-09-10T19:42:59Z"
+        - name: x-gw-log-id
+          value: 01m26dghn8wqgst2dspaprbhfq
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=98
+        - name: Connection
+          value: Keep-Alive
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 11-22136968-22136973 NNNY CT(37 77 0) RT(1789069379028 173) q(0 0 0 -1) r(24 24) U6
+      body:
+        type: json
+        data: ""
+
+docs: |-
+  **OAP_SOLV_002_AM_Create_storage_account**  
+  [https://learn.microsoft.com/en-us/rest/api/storagerp/storage-accounts/create?view=rest-storagerp-2026-04-01&amp;tabs=HTTP](https://learn.microsoft.com/en-us/rest/api/storagerp/storage-accounts/create?view=rest-storagerp-2026-04-01&tabs=HTTP)

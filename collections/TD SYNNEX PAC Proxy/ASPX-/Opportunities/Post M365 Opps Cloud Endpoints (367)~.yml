@@ -1,0 +1,20 @@
+info:
+  name: Post M365 Opps Cloud Endpoints (367)~
+  type: http
+  seq: 19
+
+http:
+  method: POST
+  url: "{{aspxBaseURL}}/abss/:version/api/opportunities/cloudEndpoints"
+  params:
+    - name: version
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

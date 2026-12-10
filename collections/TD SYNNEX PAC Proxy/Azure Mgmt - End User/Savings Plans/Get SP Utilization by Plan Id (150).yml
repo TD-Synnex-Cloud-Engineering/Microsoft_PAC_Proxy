@@ -1,0 +1,1621 @@
+info:
+  name: Get SP Utilization by Plan Id (150)
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.BillingBenefits/savingsPlanOrders/:savingsPlanOrderId/savingsPlans/:savingsPlanId/providers/Microsoft.CostManagement/benefitUtilizationSummaries?api-version=2025-03-01"
+  params:
+    - name: api-version
+      value: 2025-03-01
+      type: query
+      description: The api-version to be used by the service
+    - name: $filter
+      value: properties/usageDate ge 2025-01-01
+      type: query
+      description: Supports filtering by properties/usageDate
+      disabled: true
+    - name: grainParameter
+      value: Daily
+      type: query
+      description: Data grain
+      disabled: true
+    - name: savingsPlanOrderId
+      value: "{{savingsPlanOrderId}}"
+      type: path
+      description: The order ID of the savings plan order
+    - name: savingsPlanId
+      value: b1601f56-1b19-aaaa-a1d7-bce2b153a55c
+      type: path
+      description: The ID of the savings plan
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get SP Utilization by Plan Id (150)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.BillingBenefits/savingsPlanOrders/{{savingsPlanOrderId}}/savingsPlans/{{savingsPlanId}}/providers/Microsoft.CostManagement/benefitUtilizationSummaries?api-version=2025-03-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2025-03-01
+          type: query
+          description: The api-version to be used by the service
+        - name: $filter
+          value: properties/usageDate ge 2025-01-01
+          type: query
+          description: Supports filtering by properties/usageDate
+          disabled: true
+        - name: grainParameter
+          value: Daily
+          type: query
+          description: Data grain
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 05 Dec 2025 17:27:44 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_SavingsPlan_listSummariesBySavingsPlanId
+        - name: x-request-id
+          value: dd467343b743444848127f259aea3f96
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: session-id
+          value: 0a00209b-cf61-4442-b214-396d7c9511c8
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-client-request-id
+          value: e78bb299-d78a-479e-bfe8-8e98180a4101
+        - name: x-ms-correlation-id
+          value: e6676444-8917-4684-98ce-9701e43813e2
+        - name: x-ms-correlation-request-id
+          value: da93f39b-8b66-44be-9643-e19e15f97843
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-microsoft.consumption-retry-after
+          value: "30"
+        - name: x-ms-ratelimit-remaining-microsoft.consumption-requests
+          value: "1"
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: bde80009-ed19-4663-8a5f-1602905d8ded
+        - name: x-ms-routing-request-id
+          value: SOUTHCENTRALUS:20251205T172744Z:da93f39b-8b66-44be-9643-e19e15f97843
+        - name: x-msedge-ref
+          value: "Ref A: 12B524D92EE246A6A9F0EA7C02FFFBD4 Ref B: BY1AA1072320040 Ref C: 2025-12-05T17:27:44Z"
+        - name: x-gw-log-id
+          value: 01kbqrwbbbeq2c1kwmgbpzzr8z
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 6-14919471-14919472 NNNN CT(77 161 0) RT(1764955663377 14) q(0 0 2 -1) r(16 16) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251028",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251028",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-28T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251010",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251010",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-10T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251020",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251020",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 99.99999999999997,
+                          "usageDate": "2025-10-20T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251012",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251012",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-12T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251022",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251022",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-22T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251008",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251008",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-08T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251015",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251015",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-15T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251021",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251021",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-21T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251018",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251018",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-18T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251019",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251019",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-19T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251007",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251007",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-07T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251026",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251026",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-26T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251013",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251013",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-13T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251001",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251001",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-01T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251002",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251002",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-02T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251005",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251005",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000004,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-05T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251031",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251031",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-31T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251027",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251027",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-27T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251006",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251006",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-06T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251029",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251029",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-29T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251017",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251017",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000004,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-17T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251030",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251030",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-30T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251011",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251011",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-11T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251016",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251016",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-16T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251004",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251004",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-04T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251014",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251014",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-14T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251023",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251023",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-23T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251025",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251025",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-25T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251003",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251003",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-03T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251024",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251024",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000004,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-24T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251009",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251009",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-10-09T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250912",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250912",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-12T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250920",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250920",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-20T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250927",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250927",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-27T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250909",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250909",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-09T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250922",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250922",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-22T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250924",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250924",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-24T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250913",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250913",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000004,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-13T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250916",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250916",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-16T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250928",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250928",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000004,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-28T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250908",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250908",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-08T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250923",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250923",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-23T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250925",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250925",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-25T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250919",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250919",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-19T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250906",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250906",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-06T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250914",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250914",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-14T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250929",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250929",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-29T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250917",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250917",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-17T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250921",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250921",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000004,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-21T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250910",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250910",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-10T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250918",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250918",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-18T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250907",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250907",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-07T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250930",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250930",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-30T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250911",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250911",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-11T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250926",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250926",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-26T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20250915",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20250915",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000003,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-09-15T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251101",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251101",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-01T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251118",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251118",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000004,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-18T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251104",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251104",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-04T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251130",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251130",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-30T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251105",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251105",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-05T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251109",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251109",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000003,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-09T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251125",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251125",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-25T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251113",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251113",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-13T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251124",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251124",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-24T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251112",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251112",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-12T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251107",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251107",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000004,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-07T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251106",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251106",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-06T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251117",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251117",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-17T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251111",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251111",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-11T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251116",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251116",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-16T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251114",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251114",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-14T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251122",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251122",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-22T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251123",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251123",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-23T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251126",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251126",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000003,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-26T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251115",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251115",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-15T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251108",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251108",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-08T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251128",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251128",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-28T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251129",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251129",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-29T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251121",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251121",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-21T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251119",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251119",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-19T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251102",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251102",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-02T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251110",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251110",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-10T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251120",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251120",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-20T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251103",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251103",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000003,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-03T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251127",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251127",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-11-27T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251205",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251205",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 92.85714285714286,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 0,
+                          "usageDate": "2025-12-05T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251203",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251203",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000004,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-12-03T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251204",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251204",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 95.8333333333334,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 0,
+                          "usageDate": "2025-12-04T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251201",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251201",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-12-01T00:00:00Z"
+                      }
+                  },
+                  {
+                      "kind": "SavingsPlan",
+                      "id": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c/providers/Microsoft.CostManagement/benefitUtilizationSummaries/20251202",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e_b1601f56-1b19-aaaa-a1d7-bce2b153a55c_20251202",
+                      "type": "Microsoft.CostManagement/benefitUtilizationSummaries",
+                      "properties": {
+                          "armSkuName": "Compute_Savings_Plan",
+                          "avgUtilizationPercentage": 100.00000000000007,
+                          "benefitOrderId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                          "benefitId": "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-aaaa-a1d7-bce2b153a55c",
+                          "benefitType": "SavingsPlan",
+                          "maxUtilizationPercentage": 100,
+                          "minUtilizationPercentage": 100,
+                          "usageDate": "2025-12-02T00:00:00Z"
+                      }
+                  }
+              ]
+          }
+
+docs: |-
+  OID 150 - _OAP_SOLV_002_AM_SavingsPlan_listSummariesBySavingsPlanId_
+
+  [Benefit Utilization Summaries - List By Savings Plan Id - REST API (Azure Cost Management) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/cost-management/benefit-utilization-summaries/list-by-savings-plan-id?view=rest-cost-management-2025-03-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

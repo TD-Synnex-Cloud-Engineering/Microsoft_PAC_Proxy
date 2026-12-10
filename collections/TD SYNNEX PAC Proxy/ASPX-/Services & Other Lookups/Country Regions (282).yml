@@ -1,0 +1,33 @@
+info:
+  name: Country Regions (282)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/countryRegions"
+  params:
+    - name: version
+      value: v1.3
+      type: path
+      description: Current API version number
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 282 - OAP_SOLV_002_M365_listCountryRegions  
+  [https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#services--other-lookups](https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#services--other-lookups)
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---
+
+  Countries/regions and IDs

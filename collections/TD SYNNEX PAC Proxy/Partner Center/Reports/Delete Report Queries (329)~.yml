@@ -1,0 +1,32 @@
+info:
+  name: Delete Report Queries (329)~
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{partnerCenterBaseURI}}/insights/:version/mpn/ScheduledQueries/:queryId"
+  params:
+    - name: version
+      value: v1
+      type: path
+    - name: queryId
+      value: ""
+      type: path
+      description: Filter to get details of only queries with the ID given in the argument
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  **OAP_SOLV_002_PT_Delete_report_queries**  
+  [https://learn.microsoft.com/en-us/partner-center/insights/insights-programmatic-analytics-api-delete-report-queries](https://learn.microsoft.com/en-us/partner-center/insights/insights-programmatic-analytics-api-delete-report-queries)
+
+  ---
+
+  **CURENTLY NOT WORKING**

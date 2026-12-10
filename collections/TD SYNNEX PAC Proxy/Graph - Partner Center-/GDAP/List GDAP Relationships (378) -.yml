@@ -1,0 +1,133 @@
+info:
+  name: List GDAP Relationships (378) *
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{graphBaseURI}}/:version/tenantRelationships/delegatedAdminRelationships?$top=5"
+  params:
+    - name: $top
+      value: "5"
+      type: query
+    - name: $orderby
+      value: ""
+      type: query
+      disabled: true
+    - name: $count
+      value: "true"
+      type: query
+      disabled: true
+    - name: $skipToken
+      value: ""
+      type: query
+      disabled: true
+    - name: version
+      value: v1.0
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List GDAP Relationships (378)
+    request:
+      url: "{{graphBaseURI}}/:version/tenantRelationships/delegatedAdminRelationships?$top=5"
+      method: GET
+      params:
+        - name: $top
+          value: "5"
+          type: query
+        - name: $orderby
+          value: ""
+          type: query
+          disabled: true
+        - name: $count
+          value: "true"
+          type: query
+          disabled: true
+        - name: $skipToken
+          value: ""
+          type: query
+          disabled: true
+        - name: version
+          value: v1.0
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Wed, 28 Oct 2026 16:59:15 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_Graph_listGdapRelationships
+        - name: x-request-id
+          value: 1a646924dd30e08bec911c6ae52541dd
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_Graph_listGdapRelationships
+        - name: x-proxy-tenant-id
+          value: ff1b2576-d461-4916-97dc-7ada1cd798dc
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: client-request-id
+          value: 659569db-de5b-407f-87a9-e2d4214a9b26
+        - name: odata-version
+          value: "4.0"
+        - name: request-id
+          value: 659569db-de5b-407f-87a9-e2d4214a9b26
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: x-ms-ags-diagnostic
+          value: '{"ServerInfo":{"DataCenter":"East US 2","Slice":"E","Ring":"5","ScaleUnit":"001","RoleInstance":"BN1PEPF0001654D"}}'
+        - name: x-gw-log-id
+          value: 01m61q77mw0dp6ytbayasn1dkw
+        - name: x-snx-h2c
+          value: "0"
+        - name: set-cookie
+          value: NSC_ESNS=196ab5f2-29e2-1ae2-9678-00505689683f_0661417789_2829735563_00000000000425671992; Path=/; Expires=Wed, 28-Oct-2026 16:59:30 GMT
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 53-167799753-167799773 NNYY CT(2 8 0) RT(1793206754887 73) q(0 0 0 -1) r(2 2) U16
+      body:
+        type: json
+        data: |-
+          {
+            "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#tenantRelationships/delegatedAdminRelationships",
+            "@odata.nextLink": "https://graph.microsoft.com/v1.0/tenantRelationships/delegatedAdminRelationships?$top=5&$skiptoken=id-%2700018035-ff83-4e1e-9143-4e6f6cc029b1-ff1b2576-d461-4916-97dc-7ada1cd798dc%27",
+            "value": [
+              {
+                  //CONFIDENTIAL - REDACTED
+              }
+            ]
+          }
+
+docs: |-
+  OID 378 - OAP_SOLV_002_Graph_listGdapRelationships
+
+  [List delegatedAdminRelationships - Microsoft Graph v1.0 | Microsoft Learn](https://learn.microsoft.com/en-us/graph/api/tenantrelationship-list-delegatedadminrelationships?view=graph-rest-1.0&tabs=http)
+
+  **Not supported for resellers or end users**

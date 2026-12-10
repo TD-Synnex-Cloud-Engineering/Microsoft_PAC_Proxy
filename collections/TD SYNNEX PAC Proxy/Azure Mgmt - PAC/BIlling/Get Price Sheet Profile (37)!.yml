@@ -1,0 +1,33 @@
+info:
+  name: Get Price Sheet Profile (37)!
+  type: http
+  seq: 6
+
+http:
+  method: DEPRECATED
+  url: REPLACED BY OID 296
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  DEPRECATED - Oid 37 - OAP_SOLV_002_AM_downloadPriceSheetByProfile
+
+  use
+
+  OID 296 - OAP_SOLV_002_AM_PriceSheet_downloadByBillingProfile (duplicates OID 37)
+
+  ---
+
+  Pr[ice Sheet - Download By Billing Profile - REST API (Azure Cost Management) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/cost-management/price-sheet/download-by-billing-profile?view=rest-cost-management-2024-08-01&tabs=HTTP)
+
+  ---
+
+  A 202 will be returned if accepted. Check the location field for the operation id used to retrieve the file.
+
+  ---

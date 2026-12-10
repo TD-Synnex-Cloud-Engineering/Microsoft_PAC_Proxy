@@ -1,0 +1,86 @@
+info:
+  name: MCI Solution Performance (254)
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/mci/partnerPerformance/solutions/:mciSolution"
+  params:
+    - name: engagementNameFilters
+      value: ""
+      type: query
+      description: Filters for Engagement Names
+      disabled: true
+    - name: partnerAreaFilters
+      value: ""
+      type: query
+      description: Filters for Partner Areas
+      disabled: true
+    - name: milestoneFilters
+      value: ""
+      type: query
+      description: Filters for Milestones
+      disabled: true
+    - name: stageFilter
+      value: ""
+      type: query
+      description: Filters for Stage
+      disabled: true
+    - name: consentFlag
+      value: ""
+      type: query
+      description: Filter for the Consent Flag
+      disabled: true
+    - name: page
+      value: ""
+      type: query
+      description: Page number
+      disabled: true
+    - name: pageSize
+      value: ""
+      type: query
+      description: Page size
+      disabled: true
+    - name: searchTerm
+      value: ""
+      type: query
+      description: Search term
+      disabled: true
+    - name: sortColumn
+      value: ""
+      type: query
+      description: Sort by a particular column
+      disabled: true
+    - name: sortDirection
+      value: ""
+      type: query
+      description: Sort direction
+      disabled: true
+    - name: version
+      value: v1.3
+      type: path
+      description: Current API version number
+    - name: mciSolution
+      value: "1"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 254 - OAP_SOLV_002_M365_getMciPartnerPerformanceSolution  
+  [https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#mci-performance](https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#mci-performance)
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---
+
+  MCI Partner Performance data for a specific solution

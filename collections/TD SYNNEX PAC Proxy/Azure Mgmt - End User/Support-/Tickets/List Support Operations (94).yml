@@ -1,0 +1,221 @@
+info:
+  name: List Support Operations (94)
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Support/operations?api-version=2024-04-01"
+  params:
+    - name: api-version
+      value: 2024-04-01
+      type: query
+      description: The API version to use for this operation.
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Support Operations (94)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Support/operations?api-version=2024-04-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-04-01
+          type: query
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 11 Dec 2025 20:07:58 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_listSupportOperations
+        - name: x-request-id
+          value: a4c49b3e9af334665b1710ab206a3b02
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 530771a9-66df-4230-9ae7-48254b124474
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 530771a9-66df-4230-9ae7-48254b124474
+        - name: x-ms-routing-request-id
+          value: WESTCENTRALUS:20251211T200758Z:530771a9-66df-4230-9ae7-48254b124474
+        - name: x-msedge-ref
+          value: "Ref A: F0CCFC3F68114746A45824DF58001DF5 Ref B: CO1EDGE2611 Ref C: 2025-12-11T20:07:58Z"
+        - name: x-gw-log-id
+          value: 01kc7ge22bejz573rgpk87eevb
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 12-79809094-79809097 NNNN CT(73 151 0) RT(1765483677454 18) q(0 0 2 -1) r(6 6) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "name": "Microsoft.Support/register/action",
+                      "display": {
+                          "description": "Registers Support Resource Provider",
+                          "operation": "Registers Support Resource Provider",
+                          "provider": "Registers Support Resource Provider",
+                          "resource": "Support Registration"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Support/lookUpResourceId/action",
+                      "display": {
+                          "description": "Looks up resource Id for resource type",
+                          "operation": "Look Up Resource Id",
+                          "provider": "Microsoft Support",
+                          "resource": "Look Up Resource Id"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Support/checkNameAvailability/action",
+                      "display": {
+                          "description": "Checks that name is valid and not in use for resource type",
+                          "operation": "Check Name Availability",
+                          "provider": "Microsoft Support",
+                          "resource": "Name Availability"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Support/services/read",
+                      "display": {
+                          "description": "Lists one or all Azure services available for support",
+                          "operation": "Reads Services",
+                          "provider": "Microsoft Support",
+                          "resource": "Service"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Support/services/problemClassifications/read",
+                      "display": {
+                          "description": "Lists one or all problem classifications for an Azure service",
+                          "operation": "Reads Problem Classifications",
+                          "provider": "Microsoft Support",
+                          "resource": "Problem Classification"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Support/supportTickets/read",
+                      "display": {
+                          "description": "Lists one or all support tickets",
+                          "operation": "Reads Support Ticket",
+                          "provider": "Microsoft Support",
+                          "resource": "Support Ticket"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Support/supportTickets/write",
+                      "display": {
+                          "description": "Allows creating and updating a support ticket",
+                          "operation": "Writes Support Ticket",
+                          "provider": "Microsoft Support",
+                          "resource": "Support Ticket"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Support/operationresults/read",
+                      "display": {
+                          "description": "Gets the result of the asynchronous operation",
+                          "operation": "Get Operation Result",
+                          "provider": "Microsoft Support",
+                          "resource": "Operation Results"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Support/operationsstatus/read",
+                      "display": {
+                          "description": "Gets the status of the asynchronous operation",
+                          "operation": "Get Operation Status",
+                          "provider": "Microsoft Support",
+                          "resource": "Operation Status"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Support/operations/read",
+                      "display": {
+                          "description": "Lists all operations available on Microsoft.Support resource provider",
+                          "operation": "Lists operations",
+                          "provider": "Microsoft Support",
+                          "resource": "Operations"
+                      }
+                  }
+              ]
+          }
+
+docs: |-
+  Oid 94 - OAP_SOLV_002_AM_listSupportOperations
+
+  [Operations - List - REST API (Azure Support) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/support/operations/list?view=rest-support-2024-04-01&tabs=HTTP#code-try-0)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

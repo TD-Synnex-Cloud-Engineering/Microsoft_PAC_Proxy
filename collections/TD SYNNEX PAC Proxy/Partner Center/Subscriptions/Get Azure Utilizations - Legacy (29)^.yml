@@ -1,0 +1,82 @@
+info:
+  name: Get Azure Utilizations - Legacy (29)^
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/customers/:customerId/subscriptions/:resourceSubscriptionId/utilizations/azure?start_time=2024-12-01&end_time=2024-12-31&granularity=hourly&show_details=true"
+  params:
+    - name: start_time
+      value: 2024-12-01
+      type: query
+      description: Required - start time when record was reported
+    - name: end_time
+      value: 2024-12-31
+      type: query
+      description: Required - end time when the record was reported
+    - name: granularity
+      value: hourly
+      type: query
+      description: Daily or Hourly
+    - name: show_details
+      value: "true"
+      type: query
+      description: Get instance-level usage
+    - name: size
+      value: "1000"
+      type: query
+      description: The number of records to return.
+      disabled: true
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: A resouce subscription ID
+  auth:
+    type: bearer
+    token: "{{pc_access_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 29 - OAP_SOLV_002_PC_getAzureUtilizations
+
+  [Get a customer's utilization records for Azure - Partner app developer | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/developer/get-a-customer-s-utilization-record-for-azure)
+
+  ---
+
+  **Only applies to LEGACY subscriptions - not supported for AZURE PLAN subscriptions.**
+
+  ---

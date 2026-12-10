@@ -1,0 +1,147 @@
+info:
+  name: Get AM Token - End User
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: "{{loginBaseURI}}/:customerId/oauth2/token"
+  params:
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+  body:
+    type: form-urlencoded
+    data:
+      - name: client_id
+        value: "{{pacProxyClientId}}"
+        description: The application (client) id provided by TD SYNNEX
+      - name: client_secret
+        value: "{{pacProxyClientSecret}}"
+        description: The client secret provided by TD SYNNEX
+      - name: grant_type
+        value: client_credentials
+        description: What type of grant is being requested
+      - name: resource
+        value: https://management.azure.com
+        description: The API to be accessed
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Ok, access token written to environment variable\", function () {\r
+
+        \    var jsonData = res.getBody();\r
+
+        \    bru.deleteCollectionVar(\"am_access_token\");\r
+
+        \    bru.setCollectionVar(\"am_access_token\", jsonData.access_token);\r
+
+        });\r
+
+        test(\"Status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        test(\"Token type is Bearer\", function () {\r
+
+        \    var jsonData = res.getBody();\r
+
+        \    expect(jsonData.token_type).to.eql(\"Bearer\")\r
+
+        });\r
+
+        test(\"Access token property exists\", function () {\r
+
+        \    var jsonData = res.getBody();\r
+
+        \    expect(jsonData).to.have.property(\"access_token\")\r
+
+        });\r
+
+        test(\"Access token is not null\", function () {\r
+
+        \    var jsonData = res.getBody();\r
+
+        \    expect(jsonData.access_token).not.eq(undefined)\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get AM Token - End User
+    request:
+      url: "{{loginBaseURI}}/{{azureManagementCustomerId}}/oauth2/token"
+      method: POST
+      body:
+        type: form-urlencoded
+        data:
+          - name: client_id
+            value: "{{pacProxyClientId}}"
+            description: The application (client) id provided by TD SYNNEX
+          - name: client_secret
+            value: "{{pacProxyClientSecret}}"
+            description: The client secret provided by TD SYNNEX
+          - name: grant_type
+            value: client_credentials
+            description: What type of grant is being requested
+          - name: resource
+            value: https://management.azure.com
+            description: The API to be accessed
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 16:21:33 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-snx-aloha-id
+          value: 8d08c7a1415096845c08b2d5d5f99060
+        - name: x-request-id
+          value: 8d08c7a1415096845c08b2d5d5f99060
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Set-Cookie
+          value: incap_ses_274_3143981=ftOwI39rJRuOe1Is/HHNAw21MWkAAAAA1jM16QIPudQj3HWY3piaBA==; path=/; Domain=.msapi.tdsynnex.com; Secure; SameSite=None
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 9-32967656-32967660 NNNN CT(68 139 0) RT(1764865292929 17) q(0 0 2 1) r(7 7) U6
+      body:
+        type: json
+        data: |-
+          {
+              "access_token": "eyJraWQiOiJCTmRrV...............VKFkyxM2NUyRPFCfg",
+              "token_type": "Bearer",
+              "expires_in": 7139
+          }
+
+docs: When sending the request to TD SYNNEX ensure the body content type is z-www-form-urlencoded.

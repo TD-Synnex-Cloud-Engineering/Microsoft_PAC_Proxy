@@ -1,0 +1,51 @@
+info:
+  name: Get Service Costs Items (24)
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/customers/:customerId/servicecosts/:serviceCostBillingPeriod/lineitems"
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+    - name: serviceCostBillingPeriod
+      value: mostrecent
+      type: path
+      description: The billing period to retrieve
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OAP_SOLV_002_PC_listCustomerServiceCostItems
+
+  [Get a customer's service costs line items - Partner app developer | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/developer/get-a-customer-s-service-costs-line-items)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---
+
+  **This request can take a long time to run which may result in a gateway timeout. Try again at a later time.**

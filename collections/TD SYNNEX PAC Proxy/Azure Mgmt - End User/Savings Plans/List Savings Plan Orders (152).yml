@@ -1,0 +1,150 @@
+info:
+  name: List Savings Plan Orders (152)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.BillingBenefits/savingsPlanOrders?api-version=2022-11-01"
+  params:
+    - name: api-version
+      value: 2022-11-01
+      type: query
+      description: The version of the API to be used with the client request.
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Savings Plan Orders (152)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.BillingBenefits/savingsPlanOrders?api-version=2022-11-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2022-11-01
+          type: query
+          description: The version of the API to be used with the client request.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 05 Dec 2025 14:01:05 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_SavingsPlan_listSavingsPlanOrder
+        - name: x-request-id
+          value: dfe66505f7d600fe89aa18f1c947781e
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 8736dde0-2b6e-4e53-ac27-f94637743a8e
+        - name: x-ms-request-id
+          value: 8736dde0-2b6e-4e53-ac27-f94637743a8e
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251205T140105Z:8736dde0-2b6e-4e53-ac27-f94637743a8e
+        - name: x-msedge-ref
+          value: "Ref A: B7A4957BC9B445F68D0E0DB07D61E60B Ref B: BY1AA1072319060 Ref C: 2025-12-05T14:01:04Z"
+        - name: x-gw-log-id
+          value: 01kbqd1xtwpya23jja1vf1eh2x
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 14-106078987-106078989 NNNN CT(78 76 0) RT(1764943263358 11) q(0 0 2 -1) r(20 20) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "id": "/providers/microsoft.billingbenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                      "name": "023442d2-78c3-aaaa-ba5b-7ffb0223043e",
+                      "type": "microsoft.billingbenefits/savingsPlanOrders",
+                      "properties": {
+                          "billingScopeId": "a19ec555-1836-aaaa-83bc-82f505d54f68",
+                          "customerId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/customers/e09fe7ba-2840-4126-b83e-6f8622172287",
+                          "savingsPlans": [
+                              "/providers/Microsoft.BillingBenefits/savingsPlanOrders/023442d2-78c3-aaaa-ba5b-7ffb0223043e/savingsPlans/b1601f56-1b19-4f06-a1d7-bce2b153a55c"
+                          ],
+                          "billingPlan": "P1M",
+                          "term": "P1Y",
+                          "displayName": "David_04-09-2025",
+                          "benefitStartTime": "2025-04-09T14:46:55.6428866Z",
+                          "provisioningState": "Succeeded",
+                          "billingProfileId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-433e-afd7-3b8628313cf2",
+                          "billingAccountId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30",
+                          "expiryDateTime": "2026-04-09T14:46:55.6428866Z"
+                      },
+                      "sku": {
+                          "name": "Compute_Savings_Plan"
+                      }
+                  }
+              ]
+          }
+
+docs: |-
+  OID 152 - _OAP_SOLV_002_AM_SavingsPlan_listSavingsPlanOrder_
+
+  [Savings Plan Order - List - REST API (Azure Billing Benefits) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/billingbenefits/savings-plan-order/list?view=rest-billingbenefits-2022-11-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

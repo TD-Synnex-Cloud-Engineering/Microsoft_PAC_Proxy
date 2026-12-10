@@ -1,0 +1,158 @@
+info:
+  name: Get Detailed Cost Report (60)
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:partnerCenterBillAcctId/customers/:customerId/providers/Microsoft.CostManagement/operationResults/:operationId?api-version=2024-08-01"
+  params:
+    - name: api-version
+      value: 2024-08-01
+      type: query
+      description: The API version to use for this operation.
+    - name: partnerCenterBillAcctId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+      description: The TD SYNNEX billing account ID for the PAC
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+    - name: operationId
+      value: "{{asyncOperationId}}"
+      type: path
+      description: The ID of the report to retrieve
+  auth:
+    type: bearer
+    token: "{{pac_am_access_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Detailed Cost Report (60)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/{{partnerCenterBillAcctId}}/customers/{{azureManagementCustomerId}}/providers/Microsoft.CostManagement/operationResults/{{operationId}}?api-version=2024-08-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-08-01
+          type: query
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 08 Dec 2025 18:32:05 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_getGenerateDetailedCostReportResult
+        - name: x-request-id
+          value: 324bcaa4610b4fd2285988cf85e23f79
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: session-id
+          value: 17000a56-af6d-4965-90ce-a60e365c4a44
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-client-request-id
+          value: df02ee1f-2ee6-4b54-9b7e-33bc25558f76
+        - name: x-ms-correlation-id
+          value: b684427b-2f21-424c-b3bf-eb9a38e05013
+        - name: x-ms-correlation-request-id
+          value: b351bc3d-9547-4f02-8c24-d1145359368c
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 670b71f4-646e-4ab5-9c20-b4cae54a063f
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251208T183205Z:b351bc3d-9547-4f02-8c24-d1145359368c
+        - name: x-msedge-ref
+          value: "Ref A: 2B9ADEB1A72A4DEDBED63F6B24D8BC67 Ref B: BY1AA1072320031 Ref C: 2025-12-08T18:32:02Z"
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-gw-log-id
+          value: 01kbzkr90g5mshfpj2adk61h18
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 18-169767519-169772954 NNNN CT(74 151 0) RT(1765218692349 30182) q(0 0 2 -1) r(32 32) U16
+      body:
+        type: json
+        data: |-
+          {
+              "id": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287/providers/Microsoft.CostManagement/operationResults/17971a3b-7069-aaaa-9f43-0d2026885afa",
+              "name": "17971a3b-7069-aaaa-9f43-0d2026885afa",
+              "type": "Microsoft.Consumption/operationResults",
+              "properties": {
+                  "downloadUrl": "https://ccmreportstoragenortheu.blob.core.windows.net/armmusagedetailsreportdownloadcontainer/20251208/17971a3b-7069-aaaa-9f43-0d2026885afa?skoid=1ab3b529-ecc9-aaaa-8402-4e573c84300d&sktid=975f013f-7f24-aaaa-a7d3-abc4752bf346&skt=2025-12-08T18%3A26%3A11Z&ske=2025-12-09T18%3A26%3A11Z&sks=b&skv=2021-12-02&sv=2021-12-02&spr=https&st=2025-12-08T18%3A27%3A05Z&se=2025-12-09T06%3A32%3A05Z&sr=b&sp=r&sig=XGcAnv68rKSPjsniUJfd23YSPS5c6Ni%2Fp%2FW14JnWccg%3D",
+                  "validTill": "2025-12-09T06:32:05.5136031Z"
+              }
+          }
+
+docs: |-
+  Oid 60 - OAP_SOLV_002_AM_getDetailedCostReportResult
+
+  [](https://learn.microsoft.com/en-us/rest/api/cost-management/generate-detailed-cost-report-operation-results/get?view=rest-cost-management-2024-08-01&tabs=HTTP)[Generate Detailed Cost Report Operation Results - Get - REST API (Azure Cost Management) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/cost-management/generate-detailed-cost-report-operation-results/get?view=rest-cost-management-2024-08-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---
+
+  This endpoint is used to get a Price Sheet and Detailed Cost report, so it exists twice in the collection.
+
+  ---

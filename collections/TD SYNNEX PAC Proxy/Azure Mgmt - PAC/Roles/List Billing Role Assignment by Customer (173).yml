@@ -1,0 +1,193 @@
+info:
+  name: List Billing Role Assignment by Customer (173)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:partnerCenterBillAcctId/billingProfiles/:partnerCenterBillProfileId/customers/:customerId/billingRoleAssignments?api-version=2024-04-01"
+  params:
+    - name: api-version
+      value: 2024-04-01
+      type: query
+      description: The version of the API to be used with the client request
+    - name: filter
+      value: ""
+      type: query
+      description: The filter query option allows clients to filter a collection of resources that are addressed by a request URL.
+      disabled: true
+    - name: skip
+      value: ""
+      type: query
+      description: The skip query option requests the number of items in the queried collection that are to be skipped and not included in the result.
+      disabled: true
+    - name: top
+      value: "5"
+      type: query
+      description: The top query option requests the number of items in the queried collection to be included in the result.
+      disabled: true
+    - name: partnerCenterBillAcctId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+      description: The TD SYNNEX billing account ID for the PAC
+    - name: partnerCenterBillProfileId
+      value: "{{partnerCenterBillProfileId}}"
+      type: path
+      description: The TD SYNNEX billing profile ID for the PAC
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Billing Role Assignment by Customer(173)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/{{partnerCenterBillAcctId}}/billingProfiles/{{partnerCenterBillProfileId}}/customers/{{azureManagementCustomerId}}/billingRoleAssignments?api-version=2024-04-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-04-01
+          type: query
+          description: The version of the API to be used with the client request
+        - name: filter
+          value: ""
+          type: query
+          description: The filter query option allows clients to filter a collection of resources that are addressed by a request URL.
+          disabled: true
+        - name: skip
+          value: ""
+          type: query
+          description: The skip query option requests the number of items in the queried collection that are to be skipped and not included in the result.
+          disabled: true
+        - name: top
+          value: "5"
+          type: query
+          description: The top query option requests the number of items in the queried collection to be included in the result.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 08 Dec 2025 18:06:53 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_Billing_listBillingRoleAssignmentByCustomer
+        - name: x-request-id
+          value: 836b0eba9c1c0c00735343f1e74fce53
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: DENY
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: api-supported-versions
+          value: 2019-10-01-preview, 2020-05-01, 2020-12-15-privatepreview, 2022-10-01-privatepreview, 2024-04-01, 2024-08-01-preview
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 9b7c338d-776b-40f1-b123-f2fa19ffd167
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 9b7c338d-776b-40f1-b123-f2fa19ffd167
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251208T180653Z:9b7c338d-776b-40f1-b123-f2fa19ffd167
+        - name: x-ms-service-version
+          value: 10.6.3259.1333
+        - name: x-msedge-ref
+          value: "Ref A: 0E7748C37D484A2DBD21CD42FA1F33A7 Ref B: BY1AA1072315054 Ref C: 2025-12-08T18:06:53Z"
+        - name: x-gw-log-id
+          value: 01kbzja6hkqj74z48rk22mz7hp
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 15-111902173-111911735 NNNN CT(70 144 0) RT(1765217145614 66865) q(0 0 2 -1) r(16 16) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "id": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-aaaa-afd7-3b8628313cf2/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287/billingRoleAssignments/30000000-aaaa-bbbb-cccc-100000000000_b13ae2dd-2d47-aaaa-89de-5142f8368588",
+                      "name": "30000000-aaaa-bbbb-cccc-100000000000_b13ae2dd-2d47-aaaa-89de-5142f8368588",
+                      "properties": {
+                          "createdOn": "2019-10-30T18:51:45.0000000Z",
+                          "createdByPrincipalTenantId": "",
+                          "createdByPrincipalId": "",
+                          "modifiedOn": "0001-01-01T00:00:00.0000000Z",
+                          "principalId": "b13ae2dd-2d47-aaaa-89de-5142f8368588",
+                          "principalTenantId": "ff1b2576-d461-aaaa-97dc-7ada1cd798dc",
+                          "roleDefinitionId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-aaaa-afd7-3b8628313cf2/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287/billingRoleDefinitions/30000000-aaaa-bbbb-cccc-100000000000",
+                          "scope": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-aaaa-afd7-3b8628313cf2/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287",
+                          "principalType": "Group"
+                      },
+                      "type": "Microsoft.Billing/billingAccounts/billingProfiles/customers/billingRoleAssignments"
+                  }
+              ]
+          }
+
+docs: |-
+  Oid 173 - OAP_SOLV_002_AM_Billing_listBillingRoleAssignmentByCustomer
+
+  [Billing Role Assignments - List By Customer - REST API (Azure Billing) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/billing/billing-role-assignments/list-by-customer?view=rest-billing-2024-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

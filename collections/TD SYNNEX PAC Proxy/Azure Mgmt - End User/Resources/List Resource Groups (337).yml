@@ -1,0 +1,376 @@
+info:
+  name: List Resource Groups (337)
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/resourcegroups?api-version=2021-04-01"
+  params:
+    - name: api-version
+      value: 2021-04-01
+      type: query
+      description: The API version for this operation
+    - name: filter
+      value: ""
+      type: query
+      description: The filter to apply on the operation
+      disabled: true
+    - name: top
+      value: ""
+      type: query
+      description: The number of results to return. If null is passed, returns all resource groups.
+      disabled: true
+    - name: subscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The subscription ID
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Resource Groups (337)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/resourcegroups?api-version=2021-04-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2021-04-01
+          type: query
+          description: The API version for this operation
+        - name: filter
+          value: ""
+          type: query
+          description: The filter to apply on the operation
+          disabled: true
+        - name: top
+          value: ""
+          type: query
+          description: The number of results to return. If null is passed, returns all resource groups.
+          disabled: true
+        - name: subscriptionId
+          value: "{{resourceSubscriptionId}}"
+          type: path
+          description: The subscription ID
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 10 Sep 2026 18:16:42 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_List_resource_groups
+        - name: x-request-id
+          value: 175ec4c0ac3595b22faa34dbba42b6e5
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_List_resource_groups
+        - name: x-proxy-tenant-id
+          value: e09fe7ba-2840-4126-b83e-6f8622172287
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 5a71ecab-02f0-4c4c-9a3d-f3f46b600e88
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 5a71ecab-02f0-4c4c-9a3d-f3f46b600e88
+        - name: x-ms-routing-request-id
+          value: EASTUS2:20260910T181642Z:5a71ecab-02f0-4c4c-9a3d-f3f46b600e88
+        - name: x-msedge-ref
+          value: "Ref A: 256ACA61E6694C0AA0AE069C4EA1F233 Ref B: IAD011092219062 Ref C: 2026-09-10T18:16:42Z"
+        - name: x-gw-log-id
+          value: 01m268jj40m8wacvfk94c060ww
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=89
+        - name: Connection
+          value: Keep-Alive
+        - name: Set-Cookie
+          value: NSC_ESNS=04aa81b6-f40a-1aa2-9678-00505689720f_1321285080_3238468207_00000000000077330310; Path=/; Expires=Thu, 10-Sep-2026 18:16:57 GMT
+        - name: X-CDN
+          value: Imperva
+        - name: Content-Encoding
+          value: gzip
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Iinfo
+          value: 12-26778047-26768921 pNYy RT(1789064131108 71229) q(0 0 0 -1) r(7 7) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/rg-JohnM-0860",
+                      "name": "rg-JohnM-0860",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "eastus2",
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/hhdfhg_group",
+                      "name": "hhdfhg_group",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "centralus",
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/NetworkWatcherRG",
+                      "name": "NetworkWatcherRG",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "canadacentral",
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/DefaultResourceGroup-CCA",
+                      "name": "DefaultResourceGroup-CCA",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "canadacentral",
+                      "tags": {},
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/Fabmoved",
+                      "name": "Fabmoved",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "canadacentral",
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/cloud-shell-storage-eastus",
+                      "name": "cloud-shell-storage-eastus",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "eastus",
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/DefaultResourceGroup-EUS",
+                      "name": "DefaultResourceGroup-EUS",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "eastus",
+                      "tags": {},
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/PubLB",
+                      "name": "PubLB",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "eastus",
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/OpenAI",
+                      "name": "OpenAI",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "eastus",
+                      "tags": {},
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/MYDEV",
+                      "name": "MYDEV",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "eastus",
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/VeeamSSHKeys",
+                      "name": "VeeamSSHKeys",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "eastus",
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/ACMexports",
+                      "name": "ACMexports",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "eastus",
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/mylab2149759780000",
+                      "name": "mylab2149759780000",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "eastus",
+                      "tags": {
+                          "hidden-DevTestLabs-LabUId": "de848f69-968c-40e0-ba72-acc22839110b"
+                      },
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/mylab2543805594001",
+                      "name": "mylab2543805594001",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "eastus",
+                      "tags": {
+                          "hidden-DevTestLabs-LabUId": "de848f69-968c-40e0-ba72-acc22839110b"
+                      },
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/ELTjob",
+                      "name": "ELTjob",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "eastus",
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/jmoe-docintel-RG1",
+                      "name": "jmoe-docintel-RG1",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "eastus",
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/C2C",
+                      "name": "C2C",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "eastus",
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/mylab1173082642002",
+                      "name": "mylab1173082642002",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "eastus",
+                      "tags": {
+                          "hidden-DevTestLabs-LabUId": "de848f69-968c-40e0-ba72-acc22839110b"
+                      },
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/EntraExID",
+                      "name": "EntraExID",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "eastus",
+                      "tags": {},
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/StartStopV2",
+                      "name": "StartStopV2",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "eastus",
+                      "tags": {
+                          "SolutionName": "StartStopV2"
+                      },
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/VMware",
+                      "name": "VMware",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "northcentralus",
+                      "tags": {
+                          "CreatedBy": "Rich Hartman"
+                      },
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/ExampleGroup",
+                      "name": "ExampleGroup",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "southcentralus",
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/cloud-shell-storage-southcentralus",
+                      "name": "cloud-shell-storage-southcentralus",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "southcentralus",
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/dump",
+                      "name": "dump",
+                      "type": "Microsoft.Resources/resourceGroups",
+                      "location": "westus2",
+                      "properties": {
+                          "provisioningState": "Succeeded"
+                      }
+                  }
+              ]
+          }
+
+docs: |-
+  **OAP_SOLV_002_AM_List_resource_groups**  
+  [https://learn.microsoft.com/en-us/rest/api/resources/resource-groups/list?view=rest-resources-2021-04-01](https://learn.microsoft.com/en-us/rest/api/resources/resource-groups/list?view=rest-resources-2021-04-01)

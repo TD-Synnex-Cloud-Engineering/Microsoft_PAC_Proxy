@@ -1,0 +1,258 @@
+info:
+  name: List Budgets by Sub Id (59)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/Microsoft.CostManagement/budgets?api-version=2024-08-01"
+  params:
+    - name: api-version
+      value: 2024-08-01
+      type: query
+      description: The API version to use for this operation.
+    - name: filter
+      value: properties/category eq 'ReservationUtilization'
+      type: query
+      description: The filter option for the reques
+      disabled: true
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The resource subscription ID
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Budgets by Sub Id (59)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/{{resourceSubscriptionId}}/providers/Microsoft.CostManagement/budgets?api-version=2024-08-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-08-01
+          type: query
+          description: The API version to use for this operation.
+        - name: filter
+          value: properties/category eq 'ReservationUtilization'
+          type: query
+          description: The filter option for the reques
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 16:31:20 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_listBudgetBySubId
+        - name: x-request-id
+          value: be9131c70c73f20850abe937c00f8b2e
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: session-id
+          value: df0ea0aa-161d-4212-a923-5918963cfeb3
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-client-request-id
+          value: 48591eb9-5c12-4790-96db-f7027439c8ea
+        - name: x-ms-correlation-id
+          value: ad94da2c-1f88-42f7-888c-b03bccf1c897
+        - name: x-ms-correlation-request-id
+          value: 5dcda0b7-b823-4694-8bef-3bfe03208eb7
+        - name: x-ms-operation-identifier
+          value: tenantId=e09fe7ba-2840-4126-b83e-6f8622172287,objectId=/westus2/ae2ad427-f051-4215-a627-825585d3a9f4
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: ffa1483e-f0bc-4d86-9a65-1cd87e783597
+        - name: x-ms-routing-request-id
+          value: WESTUS2:20251204T163120Z:5dcda0b7-b823-4694-8bef-3bfe03208eb7
+        - name: x-msedge-ref
+          value: "Ref A: ABBA7D7D566241ADA9EBBD42F49AA675 Ref B: SJC211051205037 Ref C: 2025-12-04T16:31:18Z"
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-gw-log-id
+          value: 01kbn38asg1zqx25qztqrknj9c
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 13-55260002-55260005 NNNN CT(71 73 0) RT(1764865877879 11) q(0 0 1 -1) r(27 27) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "id": "/subscriptions/a19ec555-aaaa-470f-83bc-82f505d54f68/providers/Microsoft.CostManagement/budgets/David_Subscription",
+                      "name": "David_Subscription",
+                      "type": "Microsoft.CostManagement/budgets",
+                      "eTag": "\"1d884ced0609bc6\"",
+                      "properties": {
+                          "timePeriod": {
+                              "startDate": "2022-06-01T00:00:00Z",
+                              "endDate": "2032-01-01T00:00:00Z"
+                          },
+                          "timeGrain": "Monthly",
+                          "amount": 200,
+                          "currentSpend": {
+                              "amount": 0,
+                              "unit": "USD"
+                          },
+                          "forecastSpend": {
+                              "amount": 0,
+                              "unit": null
+                          },
+                          "category": "Cost",
+                          "notifications": {
+                              "actual_GreaterThan_100_Percent": {
+                                  "enabled": true,
+                                  "operator": "GreaterThan",
+                                  "threshold": 100,
+                                  "contactEmails": [
+                                      "noreply@tdsynnex.com"
+                                  ],
+                                  "contactRoles": [],
+                                  "contactGroups": [],
+                                  "thresholdType": "Actual"
+                              },
+                              "forecasted_GreaterThan_100_Percent": {
+                                  "enabled": true,
+                                  "operator": "GreaterThan",
+                                  "threshold": 100,
+                                  "contactEmails": [
+                                      "noreply@tdsynnex.com"
+                                  ],
+                                  "contactRoles": [],
+                                  "contactGroups": [],
+                                  "thresholdType": "Forecasted"
+                              }
+                          },
+                          "filter": {}
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/a19ec555-aaaa-470f-83bc-82f505d54f68/providers/Microsoft.CostManagement/budgets/Another_Test",
+                      "name": "Another_Test",
+                      "type": "Microsoft.CostManagement/budgets",
+                      "eTag": "\"1db8ed319ae4047\"",
+                      "properties": {
+                          "timePeriod": {
+                              "startDate": "2025-03-01T00:00:00Z",
+                              "endDate": "2027-02-28T00:00:00Z"
+                          },
+                          "timeGrain": "Monthly",
+                          "amount": 5000,
+                          "currentSpend": {
+                              "amount": 0,
+                              "unit": "USD"
+                          },
+                          "category": "Cost",
+                          "notifications": {
+                              "actual_GreaterThan_50_Percent": {
+                                  "enabled": true,
+                                  "operator": "GreaterThan",
+                                  "threshold": 50,
+                                  "contactEmails": [
+                                      "noreply@tdsynnex.com"
+                                  ],
+                                  "contactRoles": [],
+                                  "contactGroups": [],
+                                  "thresholdType": "Actual"
+                              },
+                              "actual_GreaterThan_75_Percent": {
+                                  "enabled": true,
+                                  "operator": "GreaterThan",
+                                  "threshold": 75,
+                                  "contactEmails": [
+                                      "noreply@tdsynnex.com"
+                                  ],
+                                  "contactRoles": [],
+                                  "contactGroups": [],
+                                  "thresholdType": "Actual"
+                              },
+                              "actual_GreaterThan_100_Percent": {
+                                  "enabled": true,
+                                  "operator": "GreaterThan",
+                                  "threshold": 100,
+                                  "contactEmails": [
+                                      "david@myemail.com"
+                                  ],
+                                  "contactRoles": [],
+                                  "contactGroups": [],
+                                  "thresholdType": "Actual"
+                              }
+                          },
+                          "filter": {}
+                      }
+                  }
+              ]
+          }
+
+docs: |-
+  OID 59 - _OAP_SOLV_002_AM_listBudgetBySubId_
+
+  [Budgets - List - REST API (Azure Cost Management) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/cost-management/budgets/list?view=rest-cost-management-2024-08-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

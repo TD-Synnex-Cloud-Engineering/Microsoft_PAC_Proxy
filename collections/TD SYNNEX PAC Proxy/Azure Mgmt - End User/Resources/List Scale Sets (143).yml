@@ -1,0 +1,272 @@
+info:
+  name: List Scale Sets (143)
+  type: http
+  seq: 18
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/Microsoft.Compute/virtualMachineScaleSets?api-version=2024-11-01"
+  params:
+    - name: api-version
+      value: 2024-11-01
+      type: query
+      description: The API version to use for this operation.
+    - name: resourceSubscriptionId
+      value: "{{vmSubscriptionId}}"
+      type: path
+      description: The ID of the resource subscription
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Scale Sets (143)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/{{vmSubscriptionId}}/providers/Microsoft.Compute/virtualMachineScaleSets?api-version=2024-11-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-11-01
+          type: query
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 20:34:02 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_VM_listAllScaleSets
+        - name: x-request-id
+          value: 0374ea168a96757efc611f5f71785404
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 4ef8cdf0-fbca-4f70-bd13-36530d4adee1
+        - name: x-ms-need-to-refresh-epl-cache
+          value: "False"
+        - name: x-ms-original-request-ids
+          value: d026d839-912b-4e69-9b15-c7c86fb8f7c3
+        - name: x-ms-ratelimit-remaining-resource
+          value: Microsoft.Compute/HighCostGetVMScaleSetSubscriptionMaximum;1079
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 4ef8cdf0-fbca-4f70-bd13-36530d4adee1
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251204T203402Z:4ef8cdf0-fbca-4f70-bd13-36530d4adee1
+        - name: x-msedge-ref
+          value: "Ref A: 4B6FE60D56684DBFBB697834ADF51E5D Ref B: SJC211051201037 Ref C: 2025-12-04T20:34:02Z"
+        - name: x-gw-log-id
+          value: 01kbnh4r8qgep000e7fe3y39gk
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Set-Cookie
+          value: incap_ses_220_3143981=cZptJP7olCiJX3heU5kNAznwMWkAAAAAUfYEEOW39s4L8rYid4CwlQ==; path=/; Domain=.msapi.tdsynnex.com; Secure; SameSite=None
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 10-34659363-34659365 NNNN CT(81 168 0) RT(1764880441243 14) q(0 0 3 1) r(12 12) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "name": "sspactproxytest",
+                      "id": "/subscriptions/afd37ab3-b021-aaaa-92c8-36a537a4e8f8/resourceGroups/TJ-TEST-RG/providers/Microsoft.Compute/virtualMachineScaleSets/sspactproxytest",
+                      "type": "Microsoft.Compute/virtualMachineScaleSets",
+                      "location": "eastus2",
+                      "sku": {
+                          "name": "Standard_B2ms",
+                          "tier": "Standard",
+                          "capacity": 0
+                      },
+                      "etag": "\"1\"",
+                      "properties": {
+                          "singlePlacementGroup": false,
+                          "highSpeedInterconnectPlacement": "None",
+                          "orchestrationMode": "Flexible",
+                          "upgradePolicy": {
+                              "mode": "Manual"
+                          },
+                          "scaleInPolicy": {
+                              "rules": [
+                                  "Default"
+                              ],
+                              "forceDeletion": false
+                          },
+                          "virtualMachineProfile": {
+                              "osProfile": {
+                                  "computerNamePrefix": "sspactpro",
+                                  "adminUsername": "john.doe",
+                                  "windowsConfiguration": {
+                                      "provisionVMAgent": true,
+                                      "enableAutomaticUpdates": true,
+                                      "patchSettings": {
+                                          "patchMode": "AutomaticByOS",
+                                          "assessmentMode": "ImageDefault",
+                                          "enableHotpatching": false
+                                      }
+                                  },
+                                  "secrets": [],
+                                  "allowExtensionOperations": true,
+                                  "requireGuestProvisionSignal": true
+                              },
+                              "storageProfile": {
+                                  "osDisk": {
+                                      "osType": "Windows",
+                                      "createOption": "FromImage",
+                                      "caching": "ReadWrite",
+                                      "managedDisk": {
+                                          "storageAccountType": "Premium_LRS"
+                                      },
+                                      "deleteOption": "Delete",
+                                      "diskSizeGB": 127
+                                  },
+                                  "imageReference": {
+                                      "publisher": "MicrosoftWindowsServer",
+                                      "offer": "WindowsServer",
+                                      "sku": "2022-datacenter-azure-edition",
+                                      "version": "latest"
+                                  },
+                                  "diskControllerType": "SCSI"
+                              },
+                              "networkProfile": {
+                                  "networkApiVersion": "2020-11-01",
+                                  "networkInterfaceConfigurations": [
+                                      {
+                                          "name": "vnet-eastus2-nic01",
+                                          "properties": {
+                                              "primary": true,
+                                              "enableAcceleratedNetworking": false,
+                                              "disableTcpStateTracking": false,
+                                              "effectiveEnableAcceleratedNetworking": false,
+                                              "enableIPForwarding": false,
+                                              "auxiliaryMode": "None",
+                                              "auxiliarySku": "None",
+                                              "nicAuxiliarySkuBillingNotificationType": "NoOp",
+                                              "deleteOption": "Delete",
+                                              "ipConfigurations": [
+                                                  {
+                                                      "name": "vnet-eastus2-nic01-defaultIpConfiguration",
+                                                      "properties": {
+                                                          "privateIPAddressVersion": "IPv4",
+                                                          "subnet": {
+                                                              "id": "/subscriptions/afd37ab3-b021-aaaa-92c8-36a537a4e8f8/resourceGroups/TJ-Test-RG/providers/Microsoft.Network/virtualNetworks/vnet-eastus2/subnets/snet-eastus2-1"
+                                                          },
+                                                          "primary": true,
+                                                          "publicIPAddressConfiguration": {
+                                                              "name": "publicIp-vnet-eastus2-nic01",
+                                                              "properties": {
+                                                                  "idleTimeoutInMinutes": 15,
+                                                                  "ipTags": [],
+                                                                  "publicIPAddressVersion": "IPv4"
+                                                              }
+                                                          },
+                                                          "applicationSecurityGroups": [],
+                                                          "loadBalancerBackendAddressPools": [],
+                                                          "applicationGatewayBackendAddressPools": []
+                                                      }
+                                                  }
+                                              ],
+                                              "networkSecurityGroup": {
+                                                  "id": "/subscriptions/afd37ab3-b021-aaaa-92c8-36a537a4e8f8/resourceGroups/TJ-Test-RG/providers/Microsoft.Network/networkSecurityGroups/basicNsgvnet-eastus2-nic01"
+                                              },
+                                              "dnsSettings": {
+                                                  "dnsServers": []
+                                              }
+                                          }
+                                      }
+                                  ]
+                              },
+                              "diagnosticsProfile": {
+                                  "bootDiagnostics": {
+                                      "enabled": true
+                                  }
+                              },
+                              "extensionProfile": {
+                                  "extensions": []
+                              },
+                              "licenseType": "Windows_Server",
+                              "timeCreated": "2025-10-07T15:34:28.2577035+00:00"
+                          },
+                          "additionalCapabilities": {
+                              "hibernationEnabled": false
+                          },
+                          "provisioningState": "Succeeded",
+                          "uniqueId": "ed88aa8c-8311-aaaa-8bd3-1593a62a1312",
+                          "platformFaultDomainCount": 1,
+                          "constrainedMaximumCapacity": false,
+                          "timeCreated": "2025-10-07T15:34:28.2420316+00:00"
+                      }
+                  }
+              ]
+          }
+
+docs: |-
+  OID 143 - _OAP_SOLV_002_AM_VM_listAllScaleSets_
+
+  [Virtual Machine Scale Sets - List All - REST API (Azure Compute) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/compute/virtual-machine-scale-sets/list-all?view=rest-compute-2025-02-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

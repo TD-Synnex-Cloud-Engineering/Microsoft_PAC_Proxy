@@ -1,0 +1,33 @@
+info:
+  name: Get Invoice Statement (314)~
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/invoices/:invoice_id/documents/statement"
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The version for this request
+    - name: invoice_id
+      value: G188703118
+      type: path
+      description: The invoice ID
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  **OAP_SOLV_002_PT_Get_invoice_Statement**  
+  [https://learn.microsoft.com/en-us/rest/api/partner-center/manage-billing/get-invoice-statement](https://learn.microsoft.com/en-us/rest/api/partner-center/manage-billing/get-invoice-statement)
+
+  ---
+
+  **CURENTLY NOT WORKING**

@@ -1,0 +1,166 @@
+info:
+  name: List Subscriptions (42)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions?api-version=2024-11-01"
+  params:
+    - name: api-version
+      value: 2024-11-01
+      type: query
+      description: The API version to use for this operation.
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Subscriptions (42)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions?api-version=2024-11-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-11-01
+          type: query
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 05 Dec 2025 17:29:34 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_listSubscriptions
+        - name: x-request-id
+          value: 3426a519fa51447d02c1a70171f67878
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: eb7c4d8f-3be0-4f41-988a-5acd3d0c673e
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: eb7c4d8f-3be0-4f41-988a-5acd3d0c673e
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251205T172934Z:eb7c4d8f-3be0-4f41-988a-5acd3d0c673e
+        - name: x-msedge-ref
+          value: "Ref A: EFF33CE92D0E4281AC549C9DF94E2B1F Ref B: SJC211051203027 Ref C: 2025-12-05T17:29:34Z"
+        - name: x-gw-log-id
+          value: 01kbqrzq0wkmdsysqzrq4xyg2r
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 1015-88190350-88190365 NNNN CT(76 81 0) RT(1764955773599 73) q(0 0 1 -1) r(8 8) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "id": "/subscriptions/a168db76-b67a-aaaa-979f-7ca2a7999f35",
+                      "authorizationSource": "RoleBased",
+                      "managedByTenants": [],
+                      "subscriptionId": "a168db76-b67a-aaaa-979f-7ca2a7999f35",
+                      "tenantId": "e09fe7ba-2840-4126-b83e-6f8622172287",
+                      "displayName": "Production",
+                      "state": "Enabled",
+                      "subscriptionPolicies": {
+                          "locationPlacementId": "Public_2014-09-01",
+                          "quotaId": "CSP_2015-05-01",
+                          "spendingLimit": "Off"
+                      }
+                  },
+                  {
+                      "id": "/subscriptions/077a6e93-77dd-aaaa-b5bc-e9a44e48ddf8",
+                      "authorizationSource": "RoleBased",
+                      "managedByTenants": [],
+                      "subscriptionId": "077a6e93-77dd-aaaa-b5bc-e9a44e48ddf8",
+                      "tenantId": "e09fe7ba-2840-4126-b83e-6f8622172287",
+                      "displayName": "UAT",
+                      "state": "Enabled",
+                      "subscriptionPolicies": {
+                          "locationPlacementId": "Public_2014-09-01",
+                          "quotaId": "CSP_2015-05-01",
+                          "spendingLimit": "Off"
+                      }
+                  },
+                  {
+                    .
+                    .
+                    . 
+                  }
+              ],
+              "count": {
+                  "type": "Total",
+                  "value": 25
+              }
+          }
+
+docs: |-
+  OID 42 - _OAP_SOLV_002_AM_listSubscriptions_
+
+  [Subscriptions - List - REST API (Azure Resource Management) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/resources/subscriptions/list?view=rest-resources-2022-12-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

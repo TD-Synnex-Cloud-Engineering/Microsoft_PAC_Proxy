@@ -1,0 +1,118 @@
+info:
+  name: Copilot Summary (226)
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/opportunities/copilot/summary"
+  params:
+    - name: version
+      value: v1.3
+      type: path
+      description: Current API version number
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Copilot Summary (226)
+    request:
+      url: "{{aspxBaseURL}}/abss/:version/api/opportunities/copilot/summary"
+      method: GET
+      params:
+        - name: version
+          value: v1.3
+          type: path
+          description: Current API version number
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Thu, 03 Sep 2026 14:22:05 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_M365_getCopilotSummary
+        - name: x-request-id
+          value: 7ebcf6568553e68526204af38582e925
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_M365_getCopilotSummary
+        - name: x-proxy-tenant-id
+          value: ff1b2576-d461-4916-97dc-7ada1cd798dc
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: api-supported-versions
+          value: 1.3,1.4
+        - name: request-context
+          value: appId=cid-v1:36c66925-d330-4de0-b00d-492ef89028e3
+        - name: x-azure-ref
+          value: 20260903T142202Z-185cd67555cq4jn6hC1IAD228g0000001md000000000gnfs
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-gw-log-id
+          value: 01m1ktbvew6dc6qn4hge5957hr
+        - name: x-snx-h2c
+          value: "0"
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: set-cookie
+          value: ARRAffinitySameSite=6c93468e1f8e8e10b2e9949a0051b58b0158c0bc554bdeec175337574f491c73;Path=/;HttpOnly;SameSite=None;Secure;Domain=fat-prod-app-eastus2-01.azurewebsites.net
+        - name: set-cookie
+          value: NSC_ESNS=0370d75c-828c-1a99-9678-00505689683f_1011683262_3012239382_00000000000057092787; Path=/; Expires=Thu, 03-Sep-2026 14:22:20 GMT
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 54-14073022-14127250 pNYy RT(1788444990525 332162) q(0 0 0 -1) r(24 24) U16
+      body:
+        type: json
+        data: |-
+          {
+              "copilotPipelineCount": 81455,
+              "penetrationPercent": 0,
+              "utilizationPercent": 81.937,
+              "expansionReadyCount": 0,
+              "adoptionReadyCount": 0,
+              "atRiskCount": 0,
+              "blockedCount": 0,
+              "incentiveEligibleCount": 2092,
+              "potentialEarnings": 11119000,
+              "acquireCount": 1758,
+              "monetizeCount": 4575,
+              "growCount": 5168,
+              "m365Penetration": 0.04922,
+              "e7TargetingScenario": 1465
+          }
+
+docs: |-
+  OID 226 - OAP_SOLV_002_M365_getCopilotSummary
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---
+
+  Pipeline, penetration, utilization, earnings

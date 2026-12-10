@@ -1,0 +1,126 @@
+info:
+  name: Remove Sub from Management Group (394)
+  type: http
+  seq: 7
+
+http:
+  method: DELETE
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Management/managementGroups/:managementGroupId/subscriptions/:resourceSubscriptionId?api-version=2020-05-01"
+  params:
+    - name: api-version
+      value: 2020-05-01
+      type: query
+    - name: managementGroupId
+      value: "{{managementGroupId}}"
+      type: path
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Remove Sub from Management Group (394)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Management/managementGroups/:managementGroupId/subscriptions/:resourceSubscriptionId?api-version=2020-05-01"
+      method: DELETE
+      params:
+        - name: api-version
+          value: 2020-05-01
+          type: query
+        - name: managementGroupId
+          value: "{{managementGroupId}}"
+          type: path
+        - name: resourceSubscriptionId
+          value: "{{resourceSubscriptionId}}"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Tue, 17 Nov 2026 19:13:23 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "0"
+        - name: Vary
+          value: Origin,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_DELETE_AM_removeSubscriptionFromManagementGroup
+        - name: x-request-id
+          value: 33d5b8c7c1a1815f97f7eb430466ecf9
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_removeSubscriptionFromManagementGroup
+        - name: x-proxy-tenant-id
+          value: b81f2fc7-eed4-46e9-a319-b0688174ac27
+        - name: x-proxy-client-id
+          value: bad3955a-511c-4fcf-81b0-ab5689e531b7
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: request-id
+          value: 6a1fae72-bedd-4774-b5c7-bc3a753a6254
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-ba-restapi
+          value: 3.2026.1104.2
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: a5a00f27-5617-4cb8-a9d2-9f20c7958862
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-managementgroups-requests
+          value: "9"
+        - name: x-ms-ratelimit-remaining-tenant-deletes
+          value: "199"
+        - name: x-ms-request-id
+          value: eastus2:6a1fae72-bedd-4774-b5c7-bc3a753a6254
+        - name: x-ms-routing-request-id
+          value: EASTUS2:20261117T191323Z:a5a00f27-5617-4cb8-a9d2-9f20c7958862
+        - name: x-msedge-ref
+          value: "Ref A: A909BA86562C49FB81051B4E536706BB Ref B: BL2AA2010204005 Ref C: 2026-11-17T19:13:17Z"
+        - name: x-gw-log-id
+          value: 01m7nev1jct7fg5rr97k8w3e0w
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=89
+        - name: Connection
+          value: Keep-Alive
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 52-32581304-32550741 pNNy RT(1794942796963 24) q(0 0 0 -1) r(63 63) U6
+      body:
+        type: json
+        data: ""
+
+docs: |-
+  **OID 394 - OAP_SOLV_002_AM_removeSubscriptionFromManagementGroup**
+
+  [Management Group Subscriptions - Delete - REST API (Azure Management Groups) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/managementgroups/management-group-subscriptions/delete?view=rest-managementgroups-2020-05-01&tabs=HTTP)
+
+  ---
+
+  **Supported for XXXX**

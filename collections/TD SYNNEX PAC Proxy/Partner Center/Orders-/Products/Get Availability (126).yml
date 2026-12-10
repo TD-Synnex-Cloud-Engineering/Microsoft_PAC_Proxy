@@ -1,0 +1,432 @@
+info:
+  name: Get Availability (126)
+  type: http
+  seq: 10
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/products/:productId/skus/:skuId/availabilities/:availabilityId?country=US"
+  params:
+    - name: country
+      value: US
+      type: query
+      description: 2-digit country code
+    - name: reservationScope
+      value: AzurePlan
+      type: query
+      description: Exclude for CSP subscriptions
+      disabled: true
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+    - name: productId
+      value: "{{productId}}"
+      type: path
+      description: The Product ID of the SKU
+    - name: skuId
+      value: "{{skuId}}"
+      type: path
+      description: The SKU to be retreived
+    - name: availabilityId
+      value: "{{availabilityId}}"
+      type: path
+      description: The availability ID
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.id).to.exist;\r
+
+        \    expect(responseData.companyName, \"Missing companyName\").to.exist;\r
+
+        \    expect(responseData.defaultAddress, \"Missing address\").to.be.an('object');\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Availability (126)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/products/{{productId}}/skus/{{skuId}}/availabilities/{{availabilityId}}?country=US"
+      method: GET
+      params:
+        - name: country
+          value: US
+          type: query
+          description: 2-digit country code
+        - name: reservationScope
+          value: AzurePlan
+          type: query
+          description: Exclude for CSP subscriptions
+          disabled: true
+        - name: version
+          value: v1
+          type: path
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Wed, 10 Dec 2025 17:49:40 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_PC_getAvailability
+        - name: x-request-id
+          value: 4b3e071cf244a6467fd539cb6f57a157
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: mise-correlation-id
+          value: d7560a8c-efc7-4568-96c4-9c7fecc0be68
+        - name: ms-correlationid
+          value: da0ee764-7316-4b96-8951-9964951a1ba6
+        - name: ms-requestid
+          value: 4684adc4-0d32-4bf2-903a-13ac964a796f
+        - name: request-context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: x-azure-ref
+          value: 20251210T174939Z-154f7c946656xjjhhC1PHXk4tc0000000s800000000076rr
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-gw-log-id
+          value: 01kc4p42w44e3ge9yz65q78abt
+        - name: x-snx-h2c
+          value: "0"
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 5-45190392-45190394 NNNN CT(81 166 0) RT(1765388978750 13) q(0 0 3 -1) r(21 21) U16
+      body:
+        type: json
+        data: |-
+          {
+              "id": "DZH318Z0BQR3",
+              "productId": "DZH318Z0F7GX",
+              "skuId": "000H",
+              "catalogItemId": "DZH318Z0F7GX:000H:DZH318Z0BQR3",
+              "defaultCurrency": {
+                  "code": "USD",
+                  "symbol": "US$"
+              },
+              "segment": "commercial",
+              "country": "US",
+              "isPurchasable": true,
+              "isRenewable": false,
+              "renewalInstructions": [],
+              "terms": [
+                  {
+                      "id": "edu4wffuk57o",
+                      "duration": "P5Y",
+                      "description": "5 Years Reservation",
+                      "billingCycle": "OneTime",
+                      "cancellationPolicies": [
+                          {}
+                      ]
+                  }
+              ],
+              "links": {
+                  "self": {
+                      "uri": "/products/DZH318Z0F7GX/skus/000H/availabilities/DZH318Z0BQR3?country=US",
+                      "method": "GET",
+                      "headers": []
+                  }
+              },
+              "product": {
+                  "id": "DZH318Z0F7GX",
+                  "title": "Virtual Machines NDsrf H100 v5 Series",
+                  "description": "Virtual Machines NDsrf H100 v5 Series",
+                  "productType": {
+                      "id": "Azure",
+                      "displayName": "Azure",
+                      "subType": {
+                          "id": "VirtualMachines",
+                          "displayName": "VirtualMachines"
+                      }
+                  },
+                  "isMicrosoftProduct": true,
+                  "publisherName": "Microsoft",
+                  "links": {
+                      "skus": {
+                          "uri": "/products/DZH318Z0F7GX/skus?country=US",
+                          "method": "GET",
+                          "headers": []
+                      },
+                      "self": {
+                          "uri": "/products/DZH318Z0F7GX?country=US",
+                          "method": "GET",
+                          "headers": []
+                      }
+                  },
+                  "localizedAttributes": [
+                      {
+                          "key": "1Year",
+                          "value": "1 Year"
+                      },
+                      {
+                          "key": "3Years",
+                          "value": "3 Years"
+                      },
+                      {
+                          "key": "51314ac4-8e19-5bf1-afde-04475af23644",
+                          "value": "51314ac4-8e19-5bf1-afde-04475af23644"
+                      },
+                      {
+                          "key": "5Years",
+                          "value": "5 Years"
+                      },
+                      {
+                          "key": "AU East",
+                          "value": "AU East"
+                      },
+                      {
+                          "key": "Compute",
+                          "value": "Compute"
+                      },
+                      {
+                          "key": "ES Central",
+                          "value": "ES Central"
+                      },
+                      {
+                          "key": "General purpose",
+                          "value": "General purpose"
+                      },
+                      {
+                          "key": "Global",
+                          "value": "Global"
+                      },
+                      {
+                          "key": "ND96isfH100v5",
+                          "value": "ND96isfH100v5"
+                      },
+                      {
+                          "key": "ND96isrfH100v5",
+                          "value": "ND96isrfH100v5"
+                      },
+                      {
+                          "key": "NDsrfH100v5",
+                          "value": "NDsrfH100v5"
+                      },
+                      {
+                          "key": "PL Central",
+                          "value": "PL Central"
+                      },
+                      {
+                          "key": "SE Central",
+                          "value": "SE Central"
+                      },
+                      {
+                          "key": "US Central",
+                          "value": "US Central"
+                      },
+                      {
+                          "key": "US East",
+                          "value": "US East"
+                      },
+                      {
+                          "key": "US East 2",
+                          "value": "US East 2"
+                      },
+                      {
+                          "key": "US Nat",
+                          "value": "US Nat"
+                      },
+                      {
+                          "key": "US Nat East",
+                          "value": "US Nat East"
+                      },
+                      {
+                          "key": "US Nat West",
+                          "value": "US Nat West"
+                      },
+                      {
+                          "key": "US Nat Zone 1",
+                          "value": "US Nat Zone 1"
+                      },
+                      {
+                          "key": "US North Central",
+                          "value": "US North Central"
+                      },
+                      {
+                          "key": "US Sec",
+                          "value": "US Sec"
+                      },
+                      {
+                          "key": "US Sec East",
+                          "value": "US Sec East"
+                      },
+                      {
+                          "key": "US Sec West",
+                          "value": "US Sec West"
+                      },
+                      {
+                          "key": "US Sec West Central",
+                          "value": "US Sec West Central"
+                      },
+                      {
+                          "key": "US Sec Zone 1",
+                          "value": "US Sec Zone 1"
+                      },
+                      {
+                          "key": "US South Central 2",
+                          "value": "US South Central 2"
+                      },
+                      {
+                          "key": "US Southeast",
+                          "value": "US Southeast"
+                      },
+                      {
+                          "key": "US Southeast 5",
+                          "value": "US Southeast 5"
+                      },
+                      {
+                          "key": "US Southwest",
+                          "value": "US Southwest"
+                      },
+                      {
+                          "key": "US West Central",
+                          "value": "US West Central"
+                      },
+                      {
+                          "key": "Virtual Machines",
+                          "value": "Virtual Machines"
+                      },
+                      {
+                          "key": "Zone 1",
+                          "value": "Zone 1"
+                      },
+                      {
+                          "key": "Zone 2",
+                          "value": "Zone 2"
+                      }
+                  ]
+              },
+              "sku": {
+                  "id": "000H",
+                  "productId": "DZH318Z0F7GX",
+                  "title": "Reserved VM Instance, Standard_ND96isf_H100_v5, SE Central, 5 Years",
+                  "description": "Reserved VM Instance, Standard_ND96isf_H100_v5, SE Central, 5 Years",
+                  "minimumQuantity": 1,
+                  "maximumQuantity": 2147483647,
+                  "isTrial": false,
+                  "supportedBillingCycles": [
+                      "one_time",
+                      "monthly"
+                  ],
+                  "purchasePrerequisites": [
+                      "AzureSubscriptionRegistration",
+                      "InventoryCheck",
+                      "MicrosoftCloudAgreement"
+                  ],
+                  "inventoryVariables": [
+                      "CustomerId",
+                      "AzureSubscriptionId",
+                      "ArmRegionName"
+                  ],
+                  "provisioningVariables": [
+                      "Scope",
+                      "SubscriptionId",
+                      "Duration"
+                  ],
+                  "actions": [
+                      "Refund"
+                  ],
+                  "dynamicAttributes": {
+                      "isMicrosoftProduct": true,
+                      "armSkuName": "Standard_ND96isf_H100_v5",
+                      "armRegionName": "swedencentral",
+                      "region": "SE Central",
+                      "acu": "",
+                      "category": "General purpose",
+                      "cores": "96",
+                      "diskSize": "28000 Gb",
+                      "duration": "5Years",
+                      "feature": "Default",
+                      "groupName": "Virtual Machines Ndsrf H100 V5-Series Linux",
+                      "ram": "1900",
+                      "reservationsAutofitGroup": "Virtual Machines Ndsrf H100 V5-Series Linux",
+                      "reservationsAutofitRatio": "96",
+                      "skuDisplayName": "ND96isfH100v5",
+                      "vCpu": "96"
+                  },
+                  "links": {
+                      "availabilities": {
+                          "uri": "/products/DZH318Z0F7GX/skus/000H/availabilities?country=US",
+                          "method": "GET",
+                          "headers": []
+                      },
+                      "self": {
+                          "uri": "/products/DZH318Z0F7GX/skus/000H?country=US",
+                          "method": "GET",
+                          "headers": []
+                      }
+                  }
+              }
+          }
+
+docs: |-
+  Oid 126 - OAP_SOLV_002_PC_getAvailability
+
+  [Manage orders - Get a availability by ID (by country) - REST API (Partner Center Rest) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/partner-center/manage-orders/get-a-availability-by-id(by-country))
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

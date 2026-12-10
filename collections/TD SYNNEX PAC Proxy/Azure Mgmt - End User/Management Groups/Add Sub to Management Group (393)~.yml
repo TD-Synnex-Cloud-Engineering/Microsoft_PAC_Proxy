@@ -1,0 +1,41 @@
+info:
+  name: Add Sub to Management Group (393)~
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Management/managementGroups/:managementGroupId/subscriptions/:resourceSubscriptionId?api-version=2020-05-01"
+  headers:
+    - name: Content-Type
+      value: application/json
+  params:
+    - name: api-version
+      value: 2020-05-01
+      type: query
+    - name: managementGroupId
+      value: "{{managementGroupId}}"
+      type: path
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+  body:
+    type: json
+    data: "{}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  **OID 393 - OAP_SOLV_002_AM_addSubscriptionToManagementGroup**
+
+  [Management Group Subscriptions - Create - REST API (Azure Management Groups) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/managementgroups/management-group-subscriptions/create?view=rest-managementgroups-2020-05-01&tabs=HTTP)
+
+  ---
+
+  **Supported for XXXX**

@@ -1,0 +1,59 @@
+info:
+  name: Get Subscription Operation (76)
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Subscription/subscriptionOperations/:operationId?api-version=2024-11-01"
+  params:
+    - name: api-version
+      value: 2024-11-01
+      type: query
+      description: The API version to use for this operation.
+    - name: operationId
+      value: ""
+      type: path
+      description: The ID of the operation to retrieve
+  auth:
+    type: bearer
+    token: "{{am_access_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Oid 76 - OAP_SOLV_002_AM_Subscriptions_getOperation
+
+  [Subscription Operation - Get - REST API (Azure Subscription) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/subscription/subscription-operation/get?view=rest-subscription-2021-10-01&tabs=HTTP)
+
+  ---
+
+  **Not supported for resellers and end users**
+
+  ---
+
+  The format of the operation name is not supported in PAC Proxy.

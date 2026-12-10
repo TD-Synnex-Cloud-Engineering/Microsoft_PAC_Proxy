@@ -1,0 +1,262 @@
+info:
+  name: Create or Update Role Definition (350)
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId:/providers/Microsoft.Authorization/roleDefinitions/:roleDefinitionId?api-version=2022-04-01"
+  params:
+    - name: api-version
+      value: 2022-04-01
+      type: query
+    - name: "resourceSubscriptionId:"
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The subscription ID
+    - name: roleDefinitionId
+      value: 10984c6c-345a-4157-b1ed-7860f178a437
+      type: path
+      description: The role definition ID
+  body:
+    type: json
+    data: "{\r
+
+      \  \"properties\": {\r
+
+      \    \"roleName\": \"Test VM Operator\",\r
+
+      \    \"description\": \"Can view, start and restart virtual machines and read blob data. Created for API testing.\",\r
+
+      \    \"type\": \"CustomRole\",\r
+
+      \    \"permissions\": [\r
+
+      \      {\r
+
+      \        \"actions\": [\r
+
+      \          \"Microsoft.Compute/virtualMachines/read\",\r
+
+      \          \"Microsoft.Compute/virtualMachines/start/action\",\r
+
+      \          \"Microsoft.Compute/virtualMachines/restart/action\",\r
+
+      \          \"Microsoft.Resources/subscriptions/resourceGroups/read\"\r
+
+      \        ],\r
+
+      \        \"notActions\": [],\r
+
+      \        \"dataActions\": [\r
+
+      \          \"Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read\"\r
+
+      \        ],\r
+
+      \        \"notDataActions\": []\r
+
+      \      }\r
+
+      \    ],\r
+
+      \    \"assignableScopes\": [\r
+
+      \      \"/subscriptions/{{resourceSubscriptionId}}\"\r
+
+      \    ]\r
+
+      \  }\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Create or Update Role Definition (350)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId:/providers/Microsoft.Authorization/roleDefinitions/:roleDefinitionId?api-version=2022-04-01"
+      method: PUT
+      params:
+        - name: api-version
+          value: 2022-04-01
+          type: query
+        - name: "resourceSubscriptionId:"
+          value: "{{resourceSubscriptionId}}"
+          type: path
+          description: The subscription ID
+        - name: roleDefinitionId
+          value: 10984c6c-345a-4157-b1ed-7860f178a437
+          type: path
+          description: The role definition ID
+      body:
+        type: json
+        data: "{\r
+
+          \  \"properties\": {\r
+
+          \    \"roleName\": \"Test VM Operator\",\r
+
+          \    \"description\": \"Can view, start and restart virtual machines and read blob data. Created for API testing.\",\r
+
+          \    \"type\": \"CustomRole\",\r
+
+          \    \"permissions\": [\r
+
+          \      {\r
+
+          \        \"actions\": [\r
+
+          \          \"Microsoft.Compute/virtualMachines/read\",\r
+
+          \          \"Microsoft.Compute/virtualMachines/start/action\",\r
+
+          \          \"Microsoft.Compute/virtualMachines/restart/action\",\r
+
+          \          \"Microsoft.Resources/subscriptions/resourceGroups/read\"\r
+
+          \        ],\r
+
+          \        \"notActions\": [],\r
+
+          \        \"dataActions\": [\r
+
+          \          \"Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read\"\r
+
+          \        ],\r
+
+          \        \"notDataActions\": []\r
+
+          \      }\r
+
+          \    ],\r
+
+          \    \"assignableScopes\": [\r
+
+          \      \"/subscriptions/{{resourceSubscriptionId}}\"\r
+
+          \    ]\r
+
+          \  }\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Date
+          value: Tue, 17 Nov 2026 15:51:02 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Content-Length
+          value: "956"
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_PUT_AM_createRoleDefinition
+        - name: x-request-id
+          value: dd78fea00d1d2a7071abc3c0052dda01
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_createRoleDefinition
+        - name: x-proxy-tenant-id
+          value: b81f2fc7-eed4-46e9-a319-b0688174ac27
+        - name: x-proxy-client-id
+          value: bad3955a-511c-4fcf-81b0-ab5689e531b7
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 55ec25fa-e73d-46d7-860b-8e7b73f8852d
+        - name: x-ms-operation-identifier
+          value: tenantId=b81f2fc7-eed4-46e9-a319-b0688174ac27,objectId=/eastus/1b69066d-260a-4169-b1c9-3b141c975a6f
+        - name: x-ms-ratelimit-remaining-subscription-global-writes
+          value: "2999"
+        - name: x-ms-ratelimit-remaining-subscription-writes
+          value: "199"
+        - name: x-ms-request-id
+          value: 40f5c6ae-8b55-4776-b942-2cf896defdbd
+        - name: x-ms-routing-request-id
+          value: EASTUS:20261117T155102Z:55ec25fa-e73d-46d7-860b-8e7b73f8852d
+        - name: x-msedge-ref
+          value: "Ref A: 0D064C19B5ED45EA867D0165CE0C5264 Ref B: BL2AA2030101031 Ref C: 2026-11-17T15:50:59Z"
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-gw-log-id
+          value: 01m7n38m8ztc0ccczsf25e9anb
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=66
+        - name: Connection
+          value: Keep-Alive
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 22-3370593-3370596 NNNY CT(35 77 0) RT(1794930659528 10) q(0 0 0 -1) r(25 25) U6
+      body:
+        type: json
+        data: |-
+          {
+            "properties": {
+              "roleName": "Test VM Operator",
+              "type": "CustomRole",
+              "description": "Can view, start and restart virtual machines and read blob data. Created for API testing.",
+              "assignableScopes": [
+                "/subscriptions/1eb11d16-aaaa-4522-96d4-99bfee854f92"
+              ],
+              "permissions": [
+                {
+                  "actions": [
+                    "Microsoft.Compute/virtualMachines/read",
+                    "Microsoft.Compute/virtualMachines/start/action",
+                    "Microsoft.Compute/virtualMachines/restart/action",
+                    "Microsoft.Resources/subscriptions/resourceGroups/read"
+                  ],
+                  "notActions": [],
+                  "dataActions": [
+                    "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
+                  ],
+                  "notDataActions": []
+                }
+              ],
+              "createdOn": "2026-11-17T15:51:00.0753086Z",
+              "updatedOn": "2026-11-17T15:51:00.0753086Z",
+              "createdBy": null,
+              "updatedBy": ""
+            },
+            "id": "/subscriptions/1eb11d16-53e8-4522-96d4-99bfee854f92/providers/Microsoft.Authorization/roleDefinitions/10984c6c-345a-4157-b1ed-7860f178a437",
+            "type": "Microsoft.Authorization/roleDefinitions",
+            "name": "10984c6c-345a-4157-b1ed-7860f178a437"
+          }
+
+docs: |-
+  **OID 350 - OAP_SOLV_002_AM_createRoleDefinition**
+
+  [Role Definitions - Create Or Update](https://learn.microsoft.com/en-us/rest/api/authorization/role-definitions/create-or-update?view=rest-authorization-2022-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for XXXX**

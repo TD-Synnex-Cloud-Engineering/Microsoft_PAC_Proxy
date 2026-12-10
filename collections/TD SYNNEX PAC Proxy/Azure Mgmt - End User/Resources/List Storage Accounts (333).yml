@@ -1,0 +1,557 @@
+info:
+  name: List Storage Accounts (333)
+  type: http
+  seq: 13
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/providers/Microsoft.Storage/storageAccounts?api-version=2026-04-01"
+  params:
+    - name: api-version
+      value: 2026-04-01
+      type: query
+    - name: subscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The ID of the target subscription.
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Storage Accounts (333)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/providers/Microsoft.Storage/storageAccounts?api-version=2026-04-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2026-04-01
+          type: query
+        - name: subscriptionId
+          value: "{{resourceSubscriptionId}}"
+          type: path
+          description: The ID of the target subscription.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 10 Sep 2026 18:11:51 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_List_storage_accounts
+        - name: x-request-id
+          value: 59749881539ef042b012f1c5d8ba5245
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_List_storage_accounts
+        - name: x-proxy-tenant-id
+          value: e09fe7ba-2840-4126-b83e-6f8622172287
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: b9cfc8f4-9e74-4620-a8e7-8b0a3591f570
+        - name: x-ms-original-request-ids
+          value: 93c158db-3036-41c3-a01c-ad56dafc364d
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: b9cfc8f4-9e74-4620-a8e7-8b0a3591f570
+        - name: x-ms-routing-request-id
+          value: EASTUS2:20260910T181151Z:b9cfc8f4-9e74-4620-a8e7-8b0a3591f570
+        - name: x-msedge-ref
+          value: "Ref A: 42DE44FE0D5B4E178E82F02B887C7EEF Ref B: BL2AA2011001034 Ref C: 2026-09-10T18:11:51Z"
+        - name: x-gw-log-id
+          value: 01m2689nwhngaahekek6anbe9m
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=95
+        - name: Connection
+          value: Keep-Alive
+        - name: Set-Cookie
+          value: NSC_ESNS=04a6b6fb-f2e7-1aa2-9678-00505689720f_1254741828_3306156030_00000000000077217902; Path=/; Expires=Thu, 10-Sep-2026 18:12:06 GMT
+        - name: X-CDN
+          value: Imperva
+        - name: Content-Encoding
+          value: gzip
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Iinfo
+          value: 12-26750157-26748044 pNYy RT(1789063911218 61) q(0 0 0 -1) r(5 5) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "sku": {
+                          "name": "Standard_LRS",
+                          "tier": "Standard"
+                      },
+                      "kind": "StorageV2",
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/MYDEV/providers/Microsoft.Storage/storageAccounts/amylab6056",
+                      "name": "amylab6056",
+                      "type": "Microsoft.Storage/storageAccounts",
+                      "location": "eastus",
+                      "tags": {
+                          "hidden-DevTestLabs-LabUId": "de848f69-968c-40e0-ba72-acc22839110b",
+                          "PO": "Azure_University"
+                      },
+                      "properties": {
+                          "keyCreationTime": {
+                              "key1": "2023-05-12T09:21:44.7152502Z",
+                              "key2": "2023-05-12T09:21:44.7152502Z"
+                          },
+                          "privateEndpointConnections": [],
+                          "minimumTlsVersion": "TLS1_0",
+                          "allowBlobPublicAccess": true,
+                          "networkAcls": {
+                              "ipv6Rules": [],
+                              "resourceAccessRules": [
+                                  {
+                                      "tenantId": "e09fe7ba-2840-4126-b83e-6f8622172287",
+                                      "resourceId": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/Microsoft.Security/datascanners/storageDataScanner"
+                                  }
+                              ],
+                              "bypass": "AzureServices",
+                              "virtualNetworkRules": [
+                                  {
+                                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/MYDEV/providers/Microsoft.Network/virtualNetworks/DtlMyLab/subnets/DtlMyLabSubnet",
+                                      "action": "Allow",
+                                      "state": "Succeeded"
+                                  }
+                              ],
+                              "ipRules": [],
+                              "defaultAction": "Deny"
+                          },
+                          "supportsHttpsTrafficOnly": true,
+                          "encryption": {
+                              "services": {
+                                  "file": {
+                                      "keyType": "Account",
+                                      "enabled": true,
+                                      "lastEnabledTime": "2023-05-12T09:21:44.7152502Z"
+                                  },
+                                  "blob": {
+                                      "keyType": "Account",
+                                      "enabled": true,
+                                      "lastEnabledTime": "2023-05-12T09:21:44.7152502Z"
+                                  }
+                              },
+                              "keySource": "Microsoft.Storage"
+                          },
+                          "accessTier": "Hot",
+                          "provisioningState": "Succeeded",
+                          "creationTime": "2023-05-12T09:21:44.5902536Z",
+                          "primaryEndpoints": {
+                              "dfs": "https://amylab6056.dfs.core.windows.net/",
+                              "web": "https://amylab6056.z13.web.core.windows.net/",
+                              "blob": "https://amylab6056.blob.core.windows.net/",
+                              "queue": "https://amylab6056.queue.core.windows.net/",
+                              "table": "https://amylab6056.table.core.windows.net/",
+                              "file": "https://amylab6056.file.core.windows.net/"
+                          },
+                          "primaryLocation": "eastus",
+                          "statusOfPrimary": "available"
+                      }
+                  },
+                  {
+                      "sku": {
+                          "name": "Standard_LRS",
+                          "tier": "Standard"
+                      },
+                      "kind": "StorageV2",
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/ACMexports/providers/Microsoft.Storage/storageAccounts/azuniversity",
+                      "name": "azuniversity",
+                      "type": "Microsoft.Storage/storageAccounts",
+                      "location": "eastus",
+                      "tags": {
+                          "PO": "Azure_University"
+                      },
+                      "properties": {
+                          "keyCreationTime": {
+                              "key1": "2024-04-26T13:30:16.5788636Z",
+                              "key2": "2024-04-26T13:30:16.5788636Z"
+                          },
+                          "allowCrossTenantReplication": false,
+                          "privateEndpointConnections": [],
+                          "minimumTlsVersion": "TLS1_0",
+                          "allowBlobPublicAccess": false,
+                          "networkAcls": {
+                              "ipv6Rules": [],
+                              "bypass": "None",
+                              "virtualNetworkRules": [],
+                              "ipRules": [],
+                              "defaultAction": "Allow"
+                          },
+                          "supportsHttpsTrafficOnly": true,
+                          "encryption": {
+                              "services": {
+                                  "file": {
+                                      "keyType": "Account",
+                                      "enabled": true,
+                                      "lastEnabledTime": "2024-04-26T13:30:16.8132317Z"
+                                  },
+                                  "blob": {
+                                      "keyType": "Account",
+                                      "enabled": true,
+                                      "lastEnabledTime": "2024-04-26T13:30:16.8132317Z"
+                                  }
+                              },
+                              "keySource": "Microsoft.Storage"
+                          },
+                          "accessTier": "Hot",
+                          "provisioningState": "Succeeded",
+                          "creationTime": "2024-04-26T13:30:16.3444886Z",
+                          "primaryEndpoints": {
+                              "dfs": "https://azuniversity.dfs.core.windows.net/",
+                              "web": "https://azuniversity.z13.web.core.windows.net/",
+                              "blob": "https://azuniversity.blob.core.windows.net/",
+                              "queue": "https://azuniversity.queue.core.windows.net/",
+                              "table": "https://azuniversity.table.core.windows.net/",
+                              "file": "https://azuniversity.file.core.windows.net/"
+                          },
+                          "primaryLocation": "eastus",
+                          "statusOfPrimary": "available"
+                      }
+                  },
+                  {
+                      "sku": {
+                          "name": "Standard_LRS",
+                          "tier": "Standard"
+                      },
+                      "kind": "StorageV2",
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/cloud-shell-storage-eastus/providers/Microsoft.Storage/storageAccounts/cs2100320024263105c",
+                      "name": "cs2100320024263105c",
+                      "type": "Microsoft.Storage/storageAccounts",
+                      "location": "eastus",
+                      "tags": {
+                          "ms-resource-usage": "azure-cloud-shell",
+                          "PO": "Azure_University"
+                      },
+                      "properties": {
+                          "keyCreationTime": {
+                              "key1": "2023-03-15T13:12:15.8039710Z",
+                              "key2": "2023-03-15T13:12:15.8039710Z"
+                          },
+                          "privateEndpointConnections": [],
+                          "minimumTlsVersion": "TLS1_2",
+                          "allowBlobPublicAccess": false,
+                          "networkAcls": {
+                              "ipv6Rules": [],
+                              "bypass": "None",
+                              "virtualNetworkRules": [],
+                              "ipRules": [],
+                              "defaultAction": "Allow"
+                          },
+                          "supportsHttpsTrafficOnly": true,
+                          "encryption": {
+                              "services": {
+                                  "file": {
+                                      "keyType": "Account",
+                                      "enabled": true,
+                                      "lastEnabledTime": "2023-03-15T13:12:15.8195795Z"
+                                  },
+                                  "blob": {
+                                      "keyType": "Account",
+                                      "enabled": true,
+                                      "lastEnabledTime": "2023-03-15T13:12:15.8195795Z"
+                                  }
+                              },
+                              "keySource": "Microsoft.Storage"
+                          },
+                          "accessTier": "Hot",
+                          "provisioningState": "Succeeded",
+                          "creationTime": "2023-03-15T13:12:15.6633683Z",
+                          "primaryEndpoints": {
+                              "dfs": "https://cs2100320024263105c.dfs.core.windows.net/",
+                              "web": "https://cs2100320024263105c.z13.web.core.windows.net/",
+                              "blob": "https://cs2100320024263105c.blob.core.windows.net/",
+                              "queue": "https://cs2100320024263105c.queue.core.windows.net/",
+                              "table": "https://cs2100320024263105c.table.core.windows.net/",
+                              "file": "https://cs2100320024263105c.file.core.windows.net/"
+                          },
+                          "primaryLocation": "eastus",
+                          "statusOfPrimary": "available"
+                      }
+                  },
+                  {
+                      "sku": {
+                          "name": "Standard_LRS",
+                          "tier": "Standard"
+                      },
+                      "kind": "StorageV2",
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/cloud-shell-storage-eastus/providers/Microsoft.Storage/storageAccounts/cs210037ffea1372efa",
+                      "name": "cs210037ffea1372efa",
+                      "type": "Microsoft.Storage/storageAccounts",
+                      "location": "eastus",
+                      "tags": {
+                          "ms-resource-usage": "azure-cloud-shell",
+                          "PO": "Azure_University"
+                      },
+                      "properties": {
+                          "keyCreationTime": {
+                              "key1": "2022-12-05T16:46:27.2705815Z",
+                              "key2": "2022-12-05T16:46:27.2705815Z"
+                          },
+                          "privateEndpointConnections": [],
+                          "minimumTlsVersion": "TLS1_2",
+                          "allowBlobPublicAccess": false,
+                          "networkAcls": {
+                              "ipv6Rules": [],
+                              "bypass": "None",
+                              "virtualNetworkRules": [],
+                              "ipRules": [],
+                              "defaultAction": "Allow"
+                          },
+                          "supportsHttpsTrafficOnly": true,
+                          "encryption": {
+                              "services": {
+                                  "file": {
+                                      "keyType": "Account",
+                                      "enabled": true,
+                                      "lastEnabledTime": "2022-12-05T16:46:27.2705815Z"
+                                  },
+                                  "blob": {
+                                      "keyType": "Account",
+                                      "enabled": true,
+                                      "lastEnabledTime": "2022-12-05T16:46:27.2705815Z"
+                                  }
+                              },
+                              "keySource": "Microsoft.Storage"
+                          },
+                          "accessTier": "Hot",
+                          "provisioningState": "Succeeded",
+                          "creationTime": "2022-12-05T16:46:27.1455790Z",
+                          "primaryEndpoints": {
+                              "dfs": "https://cs210037ffea1372efa.dfs.core.windows.net/",
+                              "web": "https://cs210037ffea1372efa.z13.web.core.windows.net/",
+                              "blob": "https://cs210037ffea1372efa.blob.core.windows.net/",
+                              "queue": "https://cs210037ffea1372efa.queue.core.windows.net/",
+                              "table": "https://cs210037ffea1372efa.table.core.windows.net/",
+                              "file": "https://cs210037ffea1372efa.file.core.windows.net/"
+                          },
+                          "primaryLocation": "eastus",
+                          "statusOfPrimary": "available"
+                      }
+                  },
+                  {
+                      "sku": {
+                          "name": "Standard_LRS",
+                          "tier": "Standard"
+                      },
+                      "kind": "Storage",
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/StartStopV2/providers/Microsoft.Storage/storageAccounts/startstopv2teugmr",
+                      "name": "startstopv2teugmr",
+                      "type": "Microsoft.Storage/storageAccounts",
+                      "location": "eastus",
+                      "tags": {
+                          "SolutionName": "StartStopV2",
+                          "PO": "Azure_University"
+                      },
+                      "properties": {
+                          "allowCrossTenantDelegationSas": false,
+                          "keyCreationTime": {
+                              "key1": "2025-12-17T00:21:32.1886922Z",
+                              "key2": "2025-12-17T00:21:32.1886922Z"
+                          },
+                          "allowCrossTenantReplication": false,
+                          "privateEndpointConnections": [],
+                          "minimumTlsVersion": "TLS1_2",
+                          "allowBlobPublicAccess": false,
+                          "networkAcls": {
+                              "ipv6Rules": [],
+                              "bypass": "None",
+                              "virtualNetworkRules": [],
+                              "ipRules": [],
+                              "defaultAction": "Allow"
+                          },
+                          "supportsHttpsTrafficOnly": true,
+                          "encryption": {
+                              "services": {
+                                  "file": {
+                                      "keyType": "Account",
+                                      "enabled": true,
+                                      "lastEnabledTime": "2025-12-17T00:21:32.2043172Z"
+                                  },
+                                  "blob": {
+                                      "keyType": "Account",
+                                      "enabled": true,
+                                      "lastEnabledTime": "2025-12-17T00:21:32.2043172Z"
+                                  }
+                              },
+                              "keySource": "Microsoft.Storage"
+                          },
+                          "provisioningState": "Succeeded",
+                          "creationTime": "2025-12-17T00:21:31.8761989Z",
+                          "primaryEndpoints": {
+                              "blob": "https://startstopv2teugmr.blob.core.windows.net/",
+                              "queue": "https://startstopv2teugmr.queue.core.windows.net/",
+                              "table": "https://startstopv2teugmr.table.core.windows.net/",
+                              "file": "https://startstopv2teugmr.file.core.windows.net/"
+                          },
+                          "primaryLocation": "eastus",
+                          "statusOfPrimary": "available"
+                      }
+                  },
+                  {
+                      "sku": {
+                          "name": "Standard_LRS",
+                          "tier": "Standard"
+                      },
+                      "kind": "StorageV2",
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/cloud-shell-storage-southcentralus/providers/Microsoft.Storage/storageAccounts/cs71003200097c4b169",
+                      "name": "cs71003200097c4b169",
+                      "type": "Microsoft.Storage/storageAccounts",
+                      "location": "southcentralus",
+                      "tags": {
+                          "ms-resource-usage": "azure-cloud-shell",
+                          "PO": "Azure_University"
+                      },
+                      "properties": {
+                          "keyCreationTime": {
+                              "key1": "2024-01-05T21:07:49.9812388Z",
+                              "key2": "2024-01-05T21:07:49.9812388Z"
+                          },
+                          "allowCrossTenantReplication": false,
+                          "privateEndpointConnections": [],
+                          "minimumTlsVersion": "TLS1_2",
+                          "allowBlobPublicAccess": false,
+                          "networkAcls": {
+                              "ipv6Rules": [],
+                              "bypass": "None",
+                              "virtualNetworkRules": [],
+                              "ipRules": [],
+                              "defaultAction": "Allow"
+                          },
+                          "supportsHttpsTrafficOnly": true,
+                          "encryption": {
+                              "services": {
+                                  "file": {
+                                      "keyType": "Account",
+                                      "enabled": true,
+                                      "lastEnabledTime": "2024-01-05T21:07:50.2312396Z"
+                                  },
+                                  "blob": {
+                                      "keyType": "Account",
+                                      "enabled": true,
+                                      "lastEnabledTime": "2024-01-05T21:07:50.2312396Z"
+                                  }
+                              },
+                              "keySource": "Microsoft.Storage"
+                          },
+                          "accessTier": "Hot",
+                          "provisioningState": "Succeeded",
+                          "creationTime": "2024-01-05T21:07:49.8720445Z",
+                          "primaryEndpoints": {
+                              "dfs": "https://cs71003200097c4b169.dfs.core.windows.net/",
+                              "web": "https://cs71003200097c4b169.z21.web.core.windows.net/",
+                              "blob": "https://cs71003200097c4b169.blob.core.windows.net/",
+                              "queue": "https://cs71003200097c4b169.queue.core.windows.net/",
+                              "table": "https://cs71003200097c4b169.table.core.windows.net/",
+                              "file": "https://cs71003200097c4b169.file.core.windows.net/"
+                          },
+                          "primaryLocation": "southcentralus",
+                          "statusOfPrimary": "available"
+                      }
+                  },
+                  {
+                      "sku": {
+                          "name": "Premium_LRS",
+                          "tier": "Premium"
+                      },
+                      "kind": "FileStorage",
+                      "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/resourceGroups/dump/providers/Microsoft.Storage/storageAccounts/entraidonly",
+                      "name": "entraidonly",
+                      "type": "Microsoft.Storage/storageAccounts",
+                      "location": "westus2",
+                      "tags": {
+                          "PO": "Azure_University"
+                      },
+                      "properties": {
+                          "dnsEndpointType": "Standard",
+                          "defaultToOAuthAuthentication": false,
+                          "publicNetworkAccess": "Enabled",
+                          "keyCreationTime": {
+                              "key1": "2024-01-23T03:07:29.1400965Z",
+                              "key2": "2024-01-23T03:07:29.1400965Z"
+                          },
+                          "allowCrossTenantReplication": false,
+                          "privateEndpointConnections": [],
+                          "azureFilesIdentityBasedAuthentication": {
+                              "directoryServiceOptions": "AADKERB",
+                              "defaultSharePermission": "StorageFileDataSmbShareElevatedContributor"
+                          },
+                          "minimumTlsVersion": "TLS1_2",
+                          "allowBlobPublicAccess": false,
+                          "allowSharedKeyAccess": true,
+                          "largeFileSharesState": "Enabled",
+                          "networkAcls": {
+                              "ipv6Rules": [],
+                              "bypass": "AzureServices",
+                              "virtualNetworkRules": [],
+                              "ipRules": [],
+                              "defaultAction": "Allow"
+                          },
+                          "supportsHttpsTrafficOnly": false,
+                          "encryption": {
+                              "requireInfrastructureEncryption": false,
+                              "services": {
+                                  "file": {
+                                      "keyType": "Account",
+                                      "enabled": true,
+                                      "lastEnabledTime": "2024-01-23T03:07:29.4682355Z"
+                                  },
+                                  "blob": {
+                                      "keyType": "Account",
+                                      "enabled": true,
+                                      "lastEnabledTime": "2024-01-23T03:07:29.4682355Z"
+                                  }
+                              },
+                              "keySource": "Microsoft.Storage"
+                          },
+                          "provisioningState": "Succeeded",
+                          "creationTime": "2024-01-23T03:07:29.0463394Z",
+                          "primaryEndpoints": {
+                              "file": "https://entraidonly.file.core.windows.net/"
+                          },
+                          "primaryLocation": "westus2",
+                          "statusOfPrimary": "available"
+                      }
+                  }
+              ]
+          }
+
+docs: |-
+  **OAP_SOLV_002_AM_List_storage_accounts**  
+  [https://learn.microsoft.com/en-us/rest/api/storagerp/storage-accounts/list?view=rest-storagerp-2026-04-01&amp;tabs=HTTP](https://learn.microsoft.com/en-us/rest/api/storagerp/storage-accounts/list?view=rest-storagerp-2026-04-01&tabs=HTTP)

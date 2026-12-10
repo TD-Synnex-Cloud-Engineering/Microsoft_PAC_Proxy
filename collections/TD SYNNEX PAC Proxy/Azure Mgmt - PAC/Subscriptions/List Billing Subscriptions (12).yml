@@ -1,0 +1,267 @@
+info:
+  name: List Billing Subscriptions (12)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:partnerCenterBillAcctId/customers/:customerId/billingSubscriptions?api-version=2020-05-01"
+  params:
+    - name: api-version
+      value: 2020-05-01
+      type: query
+      description: The version of the API to be used with the client request.
+    - name: count
+      value: "true"
+      type: query
+      description: Include a count of the matching resources
+      disabled: true
+    - name: expand
+      value: LastMonthCharges
+      type: query
+      description: Expand certain returned data
+      disabled: true
+    - name: filter
+      value: properties.billingProfileDisplayName eq 'TD SYNNEX (Stellr US)'
+      type: query
+      description: Filter a collection of resources
+      disabled: true
+    - name: includeDeleted
+      value: "false"
+      type: query
+      description: Can be used to get deleted billing subscriptions.
+      disabled: true
+    - name: orderBy
+      value: name
+      type: query
+      description: Request resources in a particular order.
+      disabled: true
+    - name: search
+      value: ""
+      type: query
+      description: Request items within a collection matching a free-text search expression.
+      disabled: true
+    - name: top
+      value: "10"
+      type: query
+      description: "The number of items in the queried collection to be included in the result. "
+      disabled: true
+    - name: partnerCenterBillAcctId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+      description: The TD SYNNEX billing account ID for the PAC
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.value, \"Missing data\").to.exist;\r
+
+        \    expect(responseData.totalCount).to.be.gte(0)\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Billing Subscriptions (12)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/{{partnerCenterBillAcctId}}/customers/{{azureManagementCustomerId}}/billingSubscriptions?api-version=2020-05-01&count=true"
+      method: GET
+      params:
+        - name: api-version
+          value: 2020-05-01
+          type: query
+          description: The version of the API to be used with the client request.
+        - name: count
+          value: "true"
+          type: query
+          description: Include a count of the matching resources
+        - name: expand
+          value: LastMonthCharges
+          type: query
+          description: Expand certain returned data
+          disabled: true
+        - name: filter
+          value: properties.billingProfileDisplayName eq 'TD SYNNEX (Stellr US)'
+          type: query
+          description: Filter a collection of resources
+          disabled: true
+        - name: includeDeleted
+          value: "false"
+          type: query
+          description: Can be used to get deleted billing subscriptions.
+          disabled: true
+        - name: orderBy
+          value: name
+          type: query
+          description: Request resources in a particular order.
+          disabled: true
+        - name: search
+          value: ""
+          type: query
+          description: Request items within a collection matching a free-text search expression.
+          disabled: true
+        - name: top
+          value: "10"
+          type: query
+          description: "The number of items in the queried collection to be included in the result. "
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 05 Dec 2025 17:54:43 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_listBillingSubscriptions
+        - name: x-request-id
+          value: 0d2b13aab2d02301b51ef783d55f43f6
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: DENY
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: api-supported-versions
+          value: 2018-11-01-preview, 2019-10-01-preview, 2020-05-01, 2020-12-15-privatepreview, 2021-10-01, 2022-10-01-privatepreview, 2024-04-01, 2024-08-01-preview
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: cf00ffb8-595e-4a71-9cb7-1a9b72dcfd06
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-resource-requests
+          value: "2199"
+        - name: x-ms-request-id
+          value: cf00ffb8-595e-4a71-9cb7-1a9b72dcfd06
+        - name: x-ms-routing-request-id
+          value: WESTUS3:20251205T175443Z:cf00ffb8-595e-4a71-9cb7-1a9b72dcfd06
+        - name: x-ms-service-version
+          value: 10.6.3242.1322
+        - name: x-msedge-ref
+          value: "Ref A: 89E0787D3B7B4C68AA0347E2E99697FE Ref B: BY1AA1072317052 Ref C: 2025-12-05T17:54:41Z"
+        - name: x-rate-limit-limit
+          value: "600"
+        - name: x-rate-limit-remaining
+          value: "599"
+        - name: x-rate-limit-reset
+          value: 2025-12-05T18:54:42.0452227Z
+        - name: x-gw-log-id
+          value: 01kbqtdqjh371ysb2v42snmp1g
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 18-131963878-131974784 NNNY CT(154 77 0) RT(1764957217305 64509) q(0 0 0 -1) r(19 19) U16
+      body:
+        type: json
+        data: |-
+          {
+              "totalCount": 28,
+              "value": [
+                  {
+                      "id": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-bbbb-b0ff-2cafed7ff63d_2018-09-30/billingSubscriptions/cec8dc40-d554-cccc-a31a-6f1d39890ab5",
+                      "name": "cec8dc40-d554-cccc-a31a-6f1d39890ab5",
+                      "properties": {
+                          "billingProfileId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-bbbb-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-433e-afd7-3b8628313cf2",
+                          "billingProfileDisplayName": "TD SYNNEX (Stellr US)",
+                          "customerId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-bbbb-b0ff-2cafed7ff63d_2018-09-30/customers/e09fe7ba-2840-4126-b83e-6f8622172287",
+                          "customerDisplayName": "TD SYNNEX Cloud Engineering",
+                          "displayName": "Core Resources",
+                          "lastMonthCharges": {
+                              "currency": "USD",
+                              "value": 126.1868238982274472799075
+                          },
+                          "monthToDateCharges": {
+                              "currency": "USD",
+                              "value": 18.4518660148009820375189
+                          },
+                          "skuId": "0001",
+                          "skuDescription": "Microsoft Azure Plan",
+                          "subscriptionBillingStatus": "Active",
+                          "subscriptionId": "cec8dc40-d554-cccc-a31a-6f1d39890ab5"
+                      },
+                      "type": "Microsoft.Billing/billingAccounts/billingSubscriptions"
+                  },
+                  {
+                    .
+                    .
+                    .
+                    .
+                  }
+              ]
+          }
+
+docs: |-
+  OID 12 - OAP_SOLV_002_AM_listBillingSubscriptions
+
+  [Billing Subscriptions - List By Customer - REST API (Azure Billing) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/billing/billing-subscriptions/list-by-customer?view=rest-billing-2024-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

@@ -1,0 +1,218 @@
+info:
+  name: List RBAC Role Defs for Sub (4)
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/Microsoft.Authorization/roleDefinitions?api-version=2022-04-01"
+  params:
+    - name: api-version
+      value: 2022-04-01
+      type: query
+      description: The API version to use for this operation.
+    - name: filter
+      value: properties.type eq 'roleType'
+      type: query
+      description: The filter to apply on the operation.
+      disabled: true
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The ID off the resource subscription
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List RBAC Role Defs (4)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/{{resourceSubscriptionId}}/providers/Microsoft.Authorization/roleDefinitions?api-version=2022-04-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2022-04-01
+          type: query
+          description: The API version to use for this operation.
+        - name: filter
+          value: properties.type eq 'roleType'
+          type: query
+          description: The filter to apply on the operation.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 05 Dec 2025 17:37:48 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_listRoleDefinitions
+        - name: x-request-id
+          value: 416199e50a18afe3d8e84b532c629025
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 88bfc5b3-273e-404c-9086-a7f8bb2d2578
+        - name: x-ms-operation-identifier
+          value: tenantId=e09fe7ba-2840-4126-b83e-6f8622172287,objectId=/westus/35b8ed26-0db5-47ec-8b98-78792315772a
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: bca4f14f-578d-477e-8c75-0c5f13fec968
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251205T173748Z:88bfc5b3-273e-404c-9086-a7f8bb2d2578
+        - name: x-msedge-ref
+          value: "Ref A: F933EA8F849F47749FC2147E6A270450 Ref B: SJC211051203051 Ref C: 2025-12-05T17:37:47Z"
+        - name: x-gw-log-id
+          value: 01kbqsertvdbe8jdgtnfhvce60
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 1001-7907881-7907882 NNNN CT(74 151 0) RT(1764956266997 60) q(0 0 2 -1) r(12 12) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "properties": {
+                          "roleName": "Owner wo ACM",
+                          "type": "CustomRole",
+                          "description": "All the permissions of Owner except for Cost Management",
+                          "assignableScopes": [
+                              "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68",
+                              "/subscriptions/015c2a1c-f09e-aaaa-bbf8-307e823fc5a3"
+                          ],
+                          "permissions": [
+                              {
+                                  "actions": [
+                                      "*"
+                                  ],
+                                  "notActions": [
+                                      "Microsoft.CostManagement/query/action",
+                                      "Microsoft.CostManagement/reports/action",
+                                      "Microsoft.CostManagement/exports/action",
+                                      "Microsoft.CostManagement/register/action",
+                                      "Microsoft.CostManagement/views/action",
+                                      "Microsoft.CostManagement/forecast/action",
+                                      "Microsoft.CostManagement/alerts/write",
+                                      "Microsoft.CostManagement/alerts/read",
+                                      "Microsoft.CostManagement/budgets/read",
+                                      "Microsoft.CostManagement/cloudConnectors/read",
+                                      "Microsoft.CostManagement/cloudConnectors/write",
+                                      "Microsoft.CostManagement/cloudConnectors/delete",
+                                      "Microsoft.CostManagement/dimensions/read",
+                                      "Microsoft.CostManagement/exports/read",
+                                      "Microsoft.CostManagement/exports/write",
+                                      "Microsoft.CostManagement/exports/delete",
+                                      "Microsoft.CostManagement/exports/run/action",
+                                      "Microsoft.CostManagement/externalBillingAccounts/read",
+                                      "Microsoft.CostManagement/externalBillingAccounts/query/action",
+                                      "Microsoft.CostManagement/externalBillingAccounts/forecast/action",
+                                      "Microsoft.CostManagement/externalBillingAccounts/dimensions/read",
+                                      "Microsoft.CostManagement/externalBillingAccounts/query/read",
+                                      "Microsoft.CostManagement/externalBillingAccounts/externalSubscriptions/read",
+                                      "Microsoft.CostManagement/externalBillingAccounts/forecast/read",
+                                      "Microsoft.CostManagement/externalSubscriptions/read",
+                                      "Microsoft.CostManagement/externalSubscriptions/write",
+                                      "Microsoft.CostManagement/externalSubscriptions/query/action",
+                                      "Microsoft.CostManagement/externalSubscriptions/forecast/action",
+                                      "Microsoft.CostManagement/externalSubscriptions/dimensions/read",
+                                      "Microsoft.CostManagement/externalSubscriptions/query/read",
+                                      "Microsoft.CostManagement/externalSubscriptions/forecast/read",
+                                      "Microsoft.CostManagement/forecast/read",
+                                      "Microsoft.CostManagement/operations/read",
+                                      "Microsoft.CostManagement/query/read",
+                                      "Microsoft.CostManagement/reports/read",
+                                      "Microsoft.CostManagement/views/read",
+                                      "Microsoft.CostManagement/views/delete",
+                                      "Microsoft.CostManagement/views/write"
+                                  ],
+                                  "dataActions": [],
+                                  "notDataActions": []
+                              }
+                          ],
+                          "createdOn": "2023-02-20T17:51:45.2063989Z",
+                          "updatedOn": "2023-02-20T17:51:45.2063989Z",
+                          "createdBy": "0682da67-0d9e-486b-a44b-4ca4c6b472a5",
+                          "updatedBy": "0682da67-0d9e-486b-a44b-4ca4c6b472a5"
+                      },
+                      "id": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/providers/Microsoft.Authorization/roleDefinitions/2b6b77e6-8753-40fd-ae6b-d0fc61873490",
+                      "type": "Microsoft.Authorization/roleDefinitions",
+                      "name": "2b6b77e6-8753-40fd-ae6b-d0fc61873490"
+                  },
+                  {
+                      .
+                      .
+                      .   
+                  }
+          }
+
+docs: |-
+  OID 4 - _OAP_SOLV_002_AM_listRoleDefinitions_
+
+  [Role Definitions - List - REST API (Azure Authorization) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/authorization/role-definitions/list?view=rest-authorization-2022-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

@@ -1,0 +1,97 @@
+info:
+  name: Purchase Reservation (208)*~
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Capacity/reservationOrders/:reservationOrderId?api-version=2022-11-01"
+  params:
+    - name: api-version
+      value: 2022-11-01
+      type: query
+    - name: reservationOrderId
+      value: 88235903-0806-46fc-908e-29d4968bfb40
+      type: path
+      description: Order id of reservation
+  body:
+    type: json
+    data: "{\r
+
+      \  \"location\": \"eastus2\",\r
+
+      \  \"properties\": {\r
+
+      \    \"appliedScopeType\": \"Shared\",\r
+
+      \    \"appliedScopes\": null,\r
+
+      \    \"billingPlan\": \"Monthly\",\r
+
+      \    \"billingScopeId\": \"/subscriptions/{{resourceSubscriptionId}}\",\r
+
+      \    \"displayName\": \"TestReservationOrder1\",\r
+
+      \    \"renew\": false,\r
+
+      \    \"quantity\": 1,\r
+
+      \    \"reservedResourceProperties\": {\r
+
+      \      \"instanceFlexibility\": \"On\"\r
+
+      \    },\r
+
+      \    \"reservedResourceType\": \"VirtualMachines\",\r
+
+      \    \"term\": \"P1Y\"\r
+
+      \  },\r
+
+      \  \"sku\": {\r
+
+      \    \"name\": \"standard_b2as_v2\"\r
+
+      \  }\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{am_access_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 208 - _OAP_SOLV_002_AM_RO_purchaseReservation_
+
+  [https://learn.microsoft.com/en-us/rest/api/reserved-vm-instances/reservation-order/purchase?view=rest-reserved-vm-instances-2022-11-01&amp;tabs=HTTP](https://learn.microsoft.com/en-us/rest/api/reserved-vm-instances/reservation-order/purchase?view=rest-reserved-vm-instances-2022-11-01&tabs=HTTP)
+
+  ---
+
+  **Supported for ISVs**
+
+  **Currently not working; being investigated by TD SYNNEX Dev**

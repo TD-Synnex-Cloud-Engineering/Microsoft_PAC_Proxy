@@ -1,0 +1,131 @@
+info:
+  name: Get Subscription Registration Status (200)
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/customers/:customerId/subscriptions/:azurePlanSubscriptionId/registrationstatus"
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+    - name: azurePlanSubscriptionId
+      value: "{{azurePlanSubscriptionId}}"
+      type: path
+      description: The end user resource subscription ID
+  body:
+    type: json
+    data: "{\r\n  \"EmptyBody\":\"true\"\r\n}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Subscription Registration Status (200)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/customers/:customerId/subscriptions/:azurePlanSubscriptionId/registrationstatus"
+      method: GET
+      params:
+        - name: version
+          value: v1
+          type: path
+          description: The API version to use for this operation.
+        - name: customerId
+          value: "{{azureManagementCustomerId}}"
+          type: path
+          description: The end user tenant ID
+        - name: azurePlanSubscriptionId
+          value: "{{azurePlanSubscriptionId}}"
+          type: path
+          description: The end user resource subscription ID
+      body:
+        type: json
+        data: "{\r\n  \"EmptyBody\":\"true\"\r\n}"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Tue, 24 Mar 2026 16:02:13 GMT
+        - name: server
+          value: nginx/1.17.10
+        - name: content-type
+          value: application/json
+        - name: vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_PC_getSubscriptionRegistrationStatus
+        - name: x-request-id
+          value: 811c8c94520aa46c955e9504ec6e3562
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: cache-control
+          value: no-store
+        - name: mise-correlation-id
+          value: 7d270eb7-1242-4bf2-9603-0421c1994bc9
+        - name: ms-correlationid
+          value: 7f308ce1-9941-44d2-b385-e8b19dd29ef2
+        - name: ms-requestid
+          value: f4d63f14-6326-49e5-86ea-4be3031bac1d
+        - name: request-context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: x-azure-ref
+          value: 20260324T160204Z-167c9c4d89cjf7djhC1LAS6e440000000hk0000000009swe
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-locale
+          value: en-US
+        - name: x-servicefabricrequestid
+          value: 8ca39e1a-49a6-4a34-b4d9-63dc5bb1fd31
+        - name: x-gw-log-id
+          value: 01kmg99sp6kw3ajfrhpn7czqcx
+        - name: x-snx-h2c
+          value: "0"
+        - name: strict-transport-security
+          value: max-age=15724800; includeSubDomains
+        - name: content-encoding
+          value: gzip
+        - name: x-cdn
+          value: Imperva
+        - name: x-iinfo
+          value: 12-11725437-11725466 NNNN CT(75 73 0) RT(1774368121679 350) q(0 0 2 -1) r(112 112) U16
+      body:
+        type: json
+        data: |-
+          {
+              "subscriptionId": "0730abac-aaaa-7aeb-5848-6ca4ed62a76d",
+              "status": "Registered",
+              "attributes": {
+                  "objectType": "SubscriptionRegistrationStatus"
+              }
+          }
+
+docs: |-
+  Oid 200- OAP_SOLV_002_PC_getSubscriptionRegistrationStatus
+
+  [https://learn.microsoft.com/en-us/partner-center/developer/get-subscription-registration-status](https://learn.microsoft.com/en-us/partner-center/developer/get-subscription-registration-status)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---
+
+  Gets the registration status for a custome subscription that has been enabled to purchase Azure Reserved VM instances.

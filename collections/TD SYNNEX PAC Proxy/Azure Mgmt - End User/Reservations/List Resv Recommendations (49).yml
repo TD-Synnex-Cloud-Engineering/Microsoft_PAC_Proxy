@@ -1,0 +1,164 @@
+info:
+  name: List Resv Recommendations (49)
+  type: http
+  seq: 14
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/Microsoft.Consumption/reservationRecommendations?api-version=2024-08-01"
+  params:
+    - name: api-version
+      value: 2024-08-01
+      type: query
+      description: The API version to use for this operation.
+    - name: filter
+      value: properties/scope eq 'Single'
+      type: query
+      description: May be used to filter reservationRecommendation
+      disabled: true
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The ID of the resoruce subscription
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Resv Recommendations (49)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/Microsoft.Consumption/reservationRecommendations?api-version=2024-08-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-08-01
+          type: query
+          description: The API version to use for this operation.
+        - name: filter
+          value: properties/scope eq 'Single'
+          type: query
+          description: May be used to filter reservationRecommendation
+          disabled: true
+        - name: resourceSubscriptionId
+          value: "{{resourceSubscriptionId}}"
+          type: path
+          description: The ID of the resoruce subscription
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 02 Oct 2026 15:45:55 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Vary
+          value: Origin,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers,Accept-Encoding
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_listReservationRecommendationsBySubId
+        - name: x-request-id
+          value: 7a5234960f6ff20cfba641e8eab983ab
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_listReservationRecommendationsBySubId
+        - name: x-proxy-tenant-id
+          value: b81f2fc7-eed4-46e9-a319-b0688174ac27
+        - name: x-proxy-client-id
+          value: bad3955a-511c-4fcf-81b0-ab5689e531b7
+        - name: session-id
+          value: 99d66773-697b-4f82-a3b0-a56932db1a4f
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-client-request-id
+          value: 3511e895-e58a-4dd7-87c1-fe694dcf7ed8
+        - name: x-ms-correlation-id
+          value: 26d69c5b-f891-431b-806c-3d8631e1bf87
+        - name: x-ms-correlation-request-id
+          value: 772c55e1-c2c6-4b0c-a9ff-ced08d889d7f
+        - name: x-ms-operation-identifier
+          value: tenantId=b81f2fc7-eed4-46e9-a319-b0688174ac27,objectId=/eastus/76749957-a802-44a4-b2e3-ebab1cdba091
+        - name: x-ms-ratelimit-microsoft.consumption-retry-after
+          value: "30"
+        - name: x-ms-ratelimit-remaining-microsoft.consumption-requests
+          value: "1"
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: cd182835-827d-43eb-bdac-dcb8f22ed881
+        - name: x-ms-routing-request-id
+          value: EASTUS:20261002T154555Z:772c55e1-c2c6-4b0c-a9ff-ced08d889d7f
+        - name: x-msedge-ref
+          value: "Ref A: 9C6DF6C1C08149208FCBCA16CE65072A Ref B: MNZ221060609049 Ref C: 2026-10-02T15:45:55Z"
+        - name: x-gw-log-id
+          value: 01m3ymp8vmrr0rjmrprjkydgh6
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=93
+        - name: Connection
+          value: Keep-Alive
+        - name: Set-Cookie
+          value: NSC_ESNS=0330ccd8-d1b3-1abf-9678-00505689683f_2729986973_2660591406_00000000000052859273; Path=/; Expires=Fri, 02-Oct-2026 15:46:10 GMT
+        - name: X-CDN
+          value: Imperva
+        - name: Content-Encoding
+          value: gzip
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Iinfo
+          value: 32-52378744-52391430 NNYN CT(46 695 0) RT(1790955830421 123870) q(0 0 7 -1) r(14 14) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": []
+          }
+
+docs: |-
+  OID 49 - _OAP_SOLV_002_AM_listReservationRecommendationsBySubId_
+
+  [Reservation Recommendations - List - REST API (Azure Consumption) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/consumption/reservation-recommendations/list?view=rest-consumption-2024-08-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

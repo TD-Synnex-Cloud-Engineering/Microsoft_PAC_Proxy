@@ -1,0 +1,187 @@
+info:
+  name: Get Reservation (188)
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Capacity/reservationOrders/:reservationOrderId/reservations/:reservationId?api-version=2022-11-01"
+  params:
+    - name: api-version
+      value: 2022-11-01
+      type: query
+      description: |
+        The API version to use for this operation.
+    - name: $expand
+      value: renewProperties
+      type: query
+      description: Supported value of this query is renewProperties
+      disabled: true
+    - name: reservationOrderId
+      value: "{{reservationOrderId}}"
+      type: path
+      description: The order id of the reservation order
+    - name: reservationId
+      value: "{{reservationId}}"
+      type: path
+      description: The ID of the reservation
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Reservation (188)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Capacity/reservationOrders/{{reservationOrderId}}/reservations/{{reservationId}}?api-version=2022-11-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2022-11-01
+          type: query
+          description: |+
+            Supported version.
+
+        - name: $expand
+          value: renewProperties
+          type: query
+          description: Supported value of this query is renewProperties
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 18:10:01 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_Reservation_getReservation
+        - name: x-request-id
+          value: 9bf16320fa3f5f24d0773f0e4479ac4b
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 5a528c7c-9a77-49b5-9d6a-4063ffc04323
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: f844c225-785b-436c-a446-659240d9c3f3
+        - name: x-ms-routing-request-id
+          value: SOUTHCENTRALUS:20251204T181001Z:5a528c7c-9a77-49b5-9d6a-4063ffc04323
+        - name: x-ms-version
+          value: 1.0.3243.1669
+        - name: x-msedge-ref
+          value: "Ref A: 5D6624ACDCD243B08178B5009B99036D Ref B: BY1AA1072317023 Ref C: 2025-12-04T18:10:01Z"
+        - name: x-gw-log-id
+          value: 01kbn8x1a98p2gfqz7fxkbdrsh
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 13-82190783-82190788 NNNN CT(94 84 0) RT(1764871799846 20) q(0 0 2 -1) r(14 14) U16
+      body:
+        type: json
+        data: |-
+          {
+              "id": "/providers/microsoft.capacity/reservationOrders/fc26c72c-a2d1-aaaa-a7df-8a737ca847d2/reservations/87dff414-7901-bbbb-bae0-72b7cfa39187",
+              "name": "87dff414-7901-cccc-bae0-72b7cfa39187",
+              "type": "microsoft.capacity/reservationOrders/reservations",
+              "location": "eastus",
+              "etag": 12,
+              "sku": {
+                  "name": "Standard_B1ms"
+              },
+              "properties": {
+                  "reservedResourceType": "VirtualMachines",
+                  "userFriendlyRenewState": "NotApplicable",
+                  "skuDescription": "Reserved VM Instance, Standard_B1ms, US East, 1 Year",
+                  "renew": false,
+                  "archived": false,
+                  "quantity": 1,
+                  "appliedScopeType": "Shared",
+                  "displayName": "Testing_PS_July24",
+                  "provisioningState": "Cancelled",
+                  "term": "P1Y",
+                  "displayProvisioningState": "Cancelled",
+                  "userFriendlyAppliedScopeType": "Shared",
+                  "expiryDateTime": "2025-08-15T17:46:27.7069544Z",
+                  "purchaseDateTime": "2024-08-15T17:44:00.4266180Z",
+                  "benefitStartTime": "2024-08-15T17:46:27.7069544Z",
+                  "lastUpdatedDateTime": "2024-08-15T18:14:45.7352646Z",
+                  "expiryDate": "2025-08-15",
+                  "purchaseDate": "2024-08-15",
+                  "effectiveDateTime": "2024-08-15T18:14:45.7352646Z",
+                  "instanceFlexibility": "On",
+                  "utilization": {
+                      "aggregates": []
+                  },
+                  "billingPlan": "Monthly",
+                  "billingScopeId": "/subscriptions/a19ec555-1836-eeee-83bc-82f505d54f68"
+              }
+          }
+
+docs: |-
+  OID 188 - _OAP_SOLV_002_AM_Reservation_getReservation_
+
+  [Reservation - Get - REST API (Azure Reserved VM Instances) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/reserved-vm-instances/reservation/get?view=rest-reserved-vm-instances-2022-11-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

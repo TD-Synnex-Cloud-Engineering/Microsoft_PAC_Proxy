@@ -1,0 +1,200 @@
+info:
+  name: List Management Groups (155)*
+  type: http
+  seq: 10
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Management/managementGroups?api-version=2020-05-01"
+  params:
+    - name: api-version
+      value: 2020-05-01
+      type: query
+      description: The API version to use for this operation.
+    - name: $skiptoken
+      value: ""
+      type: query
+      description: "Page continuation token is only used if a previous operation returned a partial result. "
+      disabled: true
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Management Groups - Success*
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Management/managementGroups?api-version=2020-05-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2020-05-01
+          type: query
+          description: The API version to use for this operation.
+        - name: $skiptoken
+          value: ""
+          type: query
+          description: "Page continuation token is only used if a previous operation returned a partial result. "
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 04 Sep 2026 15:38:50 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_ManagementGroups_listManagementGroups
+        - name: x-request-id
+          value: b2f49035289b702b90d5fef7c355e029
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_ManagementGroups_listManagementGroups
+        - name: x-proxy-tenant-id
+          value: e09fe7ba-2840-4126-b83e-6f8622172287
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: Expires
+          value: "-1"
+        - name: mise-correlation-id
+          value: 03b87e50-8064-480b-99e6-35a712761f7e
+        - name: Pragma
+          value: no-cache
+        - name: request-id
+          value: b8e2f0ac-8f4f-48f1-bc48-44abf3aa62a8
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-ba-restapi
+          value: 3.2026.0811.1
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: a3942cae-905e-4b6f-b852-37a134f94d10
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: eastus2:b8e2f0ac-8f4f-48f1-bc48-44abf3aa62a8
+        - name: x-ms-routing-request-id
+          value: EASTUS2:20260904T153850Z:a3942cae-905e-4b6f-b852-37a134f94d10
+        - name: x-msedge-ref
+          value: "Ref A: 8BC18EE835F540C7A91E5F1D22AC83C6 Ref B: BL2AA2010205053 Ref C: 2026-09-04T15:38:49Z"
+        - name: x-gw-log-id
+          value: 01m1ph55j158y4zx3g7fytgs99
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=82
+        - name: Connection
+          value: Keep-Alive
+        - name: Set-Cookie
+          value: NSC_ESNS=049b3baa-e60a-1a9a-9678-00505689683f_4284958547_1889625561_00000000000076630060; Path=/; Expires=Fri, 04-Sep-2026 15:39:05 GMT
+        - name: Set-Cookie
+          value: incap_ses_1007_3143981=jorSX1xcC2VAswB2QZX5DQnmmmoAAAAAVT3egQ+2FpWL82d+2ViNCA==; path=/; Domain=.msapi.tdsynnex.com; Secure; SameSite=None
+        - name: X-CDN
+          value: Imperva
+        - name: Content-Encoding
+          value: gzip
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Iinfo
+          value: 35-4472588-4472589 NNYY CT(0 4 0) RT(1788536329782 3) q(0 0 0 0) r(9 9) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "id": "/providers/Microsoft.Management/managementGroups/e09fe7ba-aaaa-4126-b83e-6f8622172287",
+                      "type": "Microsoft.Management/managementGroups",
+                      "name": "e09fe7ba-aaaa-4126-b83e-6f8622172287",
+                      "properties": {
+                          "tenantId": "e09fe7ba-aaaa-4126-b83e-6f8622172287",
+                          "displayName": "STELLR DSE Team"
+                      }
+                  },
+                  {
+                      "id": "/providers/Microsoft.Management/managementGroups/mg-CloudTeam",
+                      "type": "Microsoft.Management/managementGroups",
+                      "name": "mg-CloudTeam",
+                      "properties": {
+                          "tenantId": "e09fe7ba-aaaa-4126-b83e-6f8622172287",
+                          "displayName": "STELLR Cloud"
+                      }
+                  },
+                  {
+                      "id": "/providers/Microsoft.Management/managementGroups/mg-ReadHat",
+                      "type": "Microsoft.Management/managementGroups",
+                      "name": "mg-ReadHat",
+                      "properties": {
+                          "tenantId": "e09fe7ba-aaaa-4126-b83e-6f8622172287",
+                          "displayName": "Red Hat "
+                      }
+                  },
+                  {
+                      "id": "/providers/Microsoft.Management/managementGroups/mg-Training",
+                      "type": "Microsoft.Management/managementGroups",
+                      "name": "mg-Training",
+                      "properties": {
+                          "tenantId": "e09fe7ba-aaaa-4126-b83e-6f8622172287",
+                          "displayName": "STELLR University"
+                      }
+                  },
+                  {
+                      "id": "/providers/Microsoft.Management/managementGroups/MoveValidation",
+                      "type": "Microsoft.Management/managementGroups",
+                      "name": "MoveValidation",
+                      "properties": {
+                          "tenantId": "e09fe7ba-aaaa-4126-b83e-6f8622172287",
+                          "displayName": "Move Validation"
+                      }
+                  }
+              ]
+          }
+
+docs: |-
+  OID 155 - _OAP_SOLV_002_AM_ManagementGroups_listManagementGroups_
+
+  [Management Groups - List - REST API (Azure Management Groups) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/managementgroups/management-groups/list?view=rest-managementgroups-2020-05-01&tabs=HTTP)
+
+  ---
+
+  **Note:** The foreign principal used by TD SYNNEX does not have access to management groups in the end user tenants. This endpoint will not work.

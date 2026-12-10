@@ -1,0 +1,23 @@
+info:
+  name: Partner Center
+  type: folder
+  seq: 1
+
+request:
+  auth:
+    type: bearer
+    token: "{{pc_access_token}}"
+
+docs:
+  content: |-
+    This folder contains requests using the Partner Center API.
+
+    See: [https://learn.microsoft.com/en-us/partner-center/developer/partner-center-rest-api-reference](https://learn.microsoft.com/en-us/partner-center/developer/partner-center-rest-api-reference)
+
+    | Item | Value |
+    | --- | --- |
+    | Base URL | [https://apipartnercenter.msapi.tdsynnex.com](https://apipartnercenter.msapi.tdsynnex.com) |
+    | Login Format | [https://login.msapi.tdsynnex.com/common/oauth2/token](https://login.msapi.tdsynnex.com/common/oauth2/token) |
+
+    Note: \* by the request means not supported for resellers/end users and ^ by the request means not supported in CSP.
+  type: text/markdown

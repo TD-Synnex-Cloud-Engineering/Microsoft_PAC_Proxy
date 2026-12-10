@@ -1,0 +1,68 @@
+info:
+  name: Partner Referrals (246)^
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/partnerReferrals"
+  params:
+    - name: page
+      value: "1"
+      type: query
+      disabled: true
+    - name: pageSize
+      value: "10"
+      type: query
+      disabled: true
+    - name: showDeclinedReferrals
+      value: ""
+      type: query
+      disabled: true
+    - name: partnerReferralSourceIds
+      value: ""
+      type: query
+      disabled: true
+    - name: searchTerm
+      value: ""
+      type: query
+      disabled: true
+    - name: sortColumn
+      value: ""
+      type: query
+      disabled: true
+    - name: sortDirection
+      value: ""
+      type: query
+      description: Sort direction for results
+      disabled: true
+    - name: version
+      value: v1.3
+      type: path
+      description: Current API version number
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 246 - OAP_SOLV_002_M365_listPartnerReferrals  
+  [https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#partner-referrals](https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#partner-referrals)
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---
+
+  Paged list of partner referrals (filters/sort)
+
+  ---
+
+  As of 6/22/2026, TD SYNNEX was not onboarded to the program. From Partner Center:
+
+  <img src="https://content.pstmn.io/b3e57bcf-ca46-4f34-9ae4-4122022f9c2b/aW1hZ2UucG5n" width="801" height="191">

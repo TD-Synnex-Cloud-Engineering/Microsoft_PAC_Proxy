@@ -1,0 +1,327 @@
+info:
+  name: Calculate Price (206)*
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Capacity/calculatePrice?api-version=2022-11-01"
+  params:
+    - name: api-version
+      value: 2022-11-01
+      type: query
+      description: The API version to use for this operation.
+  body:
+    type: json
+    data: "{\r
+
+      \  \"location\": \"eastus2\",\r
+
+      \  \"properties\": {\r
+
+      \    \"appliedScopeType\": \"Shared\",\r
+
+      \    \"appliedScopes\": null,\r
+
+      \    \"billingPlan\": \"Monthly\",\r
+
+      \    \"billingScopeId\": \"/subscriptions/{{resourceSubscriptionId}}\",\r
+
+      \    \"displayName\": \"TestReservationOrder\",\r
+
+      \    \"renew\": false,\r
+
+      \    \"quantity\": 1,\r
+
+      \    \"reservedResourceProperties\": {\r
+
+      \      \"instanceFlexibility\": \"On\"\r
+
+      \    },\r
+
+      \    \"reservedResourceType\": \"VirtualMachines\",\r
+
+      \    \"term\": \"P1Y\"\r
+
+      \  },\r
+
+      \  \"sku\": {\r
+
+      \    \"name\": \"standard_B2as_v2\"\r
+
+      \  }\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{am_access_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Calculate Price (206)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Capacity/calculatePrice?api-version=2022-11-01"
+      method: POST
+      params:
+        - name: api-version
+          value: 2022-11-01
+          type: query
+      body:
+        type: json
+        data: "{\r
+
+          \  \"location\": \"westus\",\r
+
+          \  \"properties\": {\r
+
+          \    \"appliedScopeType\": \"Shared\",\r
+
+          \    \"appliedScopes\": null,\r
+
+          \    \"billingPlan\": \"Monthly\",\r
+
+          \    \"billingScopeId\": \"/subscriptions/{{resourceSubscriptionId}}\",\r
+
+          \    \"displayName\": \"TestReservationOrder\",\r
+
+          \    \"quantity\": 1,\r
+
+          \    \"reservedResourceProperties\": {\r
+
+          \      \"instanceFlexibility\": \"On\"\r
+
+          \    },\r
+
+          \    \"reservedResourceType\": \"VirtualMachines\",\r
+
+          \    \"term\": \"P1Y\"\r
+
+          \  },\r
+
+          \  \"sku\": {\r
+
+          \    \"name\": \"standard_D1\"\r
+
+          \  }\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Thu, 28 May 2026 17:01:06 GMT
+        - name: server
+          value: nginx/1.17.10
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_POST_AM_RO_calculatePrice
+        - name: x-request-id
+          value: 4f1c769f6e2eba7ad507334769fa35cd
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: expires
+          value: "-1"
+        - name: pragma
+          value: no-cache
+        - name: strict-transport-security
+          value: max-age=15724800; includeSubDomains
+        - name: x-aspnet-version
+          value: 4.0.30319
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: f50ffaa2-88da-46a9-a3dd-99dac8bb6bfd
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-writes
+          value: "199"
+        - name: x-ms-request-id
+          value: westus:1d284cff-3dab-4e7e-b01b-ee7f00b9d848
+        - name: x-ms-routing-request-id
+          value: WESTUS:20260528T170106Z:f50ffaa2-88da-46a9-a3dd-99dac8bb6bfd
+        - name: x-msedge-ref
+          value: "Ref A: 5BED609A163943CBA7B97083BBBD1535 Ref B: BY1AA1072318060 Ref C: 2026-05-28T17:00:58Z"
+        - name: x-gw-log-id
+          value: 01ksqrgdv80f13zz8ydbqe7pdd
+        - name: x-snx-h2c
+          value: "0"
+        - name: content-encoding
+          value: gzip
+        - name: set-cookie
+          value: incap_ses_1353_3143981=lV5zJI2mXAumP7Di8NLGEtF0GGoAAAAA9MOWFFfG8CT88II8HWbgJQ==; path=/; Domain=.msapi.tdsynnex.com; Secure; SameSite=None
+        - name: x-cdn
+          value: Imperva
+        - name: x-iinfo
+          value: 13-66181275-66181281 NNNN CT(77 103 0) RT(1779987658338 22) q(0 0 2 0) r(80 80) U6
+      body:
+        type: json
+        data: |-
+          {
+              "properties": {
+                  "billingCurrencyTotal": {
+                      "currencyCode": "USD",
+                      "amount": 465.96
+                  },
+                  "netTotal": 0,
+                  "taxTotal": 0,
+                  "grandTotal": 0,
+                  "paymentSchedule": [
+                      {
+                          "dueDate": "2026-05-28",
+                          "pricingCurrencyTotal": {
+                              "currencyCode": "USD",
+                              "amount": 38.83
+                          },
+                          "billingCurrencyTotal": {
+                              "currencyCode": "USD",
+                              "amount": 38.83
+                          },
+                          "status": "Scheduled"
+                      },
+                      {
+                          "dueDate": "2026-06-28",
+                          "pricingCurrencyTotal": {
+                              "currencyCode": "USD",
+                              "amount": 38.83
+                          },
+                          "status": "Scheduled"
+                      },
+                      {
+                          "dueDate": "2026-07-28",
+                          "pricingCurrencyTotal": {
+                              "currencyCode": "USD",
+                              "amount": 38.83
+                          },
+                          "status": "Scheduled"
+                      },
+                      {
+                          "dueDate": "2026-08-28",
+                          "pricingCurrencyTotal": {
+                              "currencyCode": "USD",
+                              "amount": 38.83
+                          },
+                          "status": "Scheduled"
+                      },
+                      {
+                          "dueDate": "2026-09-28",
+                          "pricingCurrencyTotal": {
+                              "currencyCode": "USD",
+                              "amount": 38.83
+                          },
+                          "status": "Scheduled"
+                      },
+                      {
+                          "dueDate": "2026-10-28",
+                          "pricingCurrencyTotal": {
+                              "currencyCode": "USD",
+                              "amount": 38.83
+                          },
+                          "status": "Scheduled"
+                      },
+                      {
+                          "dueDate": "2026-11-28",
+                          "pricingCurrencyTotal": {
+                              "currencyCode": "USD",
+                              "amount": 38.83
+                          },
+                          "status": "Scheduled"
+                      },
+                      {
+                          "dueDate": "2026-12-28",
+                          "pricingCurrencyTotal": {
+                              "currencyCode": "USD",
+                              "amount": 38.83
+                          },
+                          "status": "Scheduled"
+                      },
+                      {
+                          "dueDate": "2027-01-28",
+                          "pricingCurrencyTotal": {
+                              "currencyCode": "USD",
+                              "amount": 38.83
+                          },
+                          "status": "Scheduled"
+                      },
+                      {
+                          "dueDate": "2027-02-28",
+                          "pricingCurrencyTotal": {
+                              "currencyCode": "USD",
+                              "amount": 38.83
+                          },
+                          "status": "Scheduled"
+                      },
+                      {
+                          "dueDate": "2027-03-28",
+                          "pricingCurrencyTotal": {
+                              "currencyCode": "USD",
+                              "amount": 38.83
+                          },
+                          "status": "Scheduled"
+                      },
+                      {
+                          "dueDate": "2027-04-28",
+                          "pricingCurrencyTotal": {
+                              "currencyCode": "USD",
+                              "amount": 38.83
+                          },
+                          "status": "Scheduled"
+                      }
+                  ],
+                  "isBillingPartnerManaged": false,
+                  "reservationOrderId": "61a259f2-aaaa-486b-9afc-ba0cef58bbaa",
+                  "skuTitle": "Reserved VM Instance, Standard_D1, US West, 1 Year",
+                  "skuDescription": "standard_D1",
+                  "pricingCurrencyTotal": {
+                      "currencyCode": "USD",
+                      "amount": 465.96
+                  }
+              }
+          }
+
+docs: |-
+  OID 206 - _OAP_SOLV_002_AM_RO_calculatePrice_
+
+  [https://learn.microsoft.com/en-us/rest/api/reserved-vm-instances/reservation-order/calculate?view=rest-reserved-vm-instances-2022-11-01&amp;tabs=HTTP](https://learn.microsoft.com/en-us/rest/api/reserved-vm-instances/reservation-order/calculate?view=rest-reserved-vm-instances-2022-11-01&tabs=HTTP)
+
+  ---
+
+  **Supported for ISVs**
+
+  ---

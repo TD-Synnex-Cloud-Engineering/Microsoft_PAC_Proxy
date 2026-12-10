@@ -1,0 +1,157 @@
+info:
+  name: List Services (90)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Support/services?api-version=2024-04-01"
+  params:
+    - name: api-version
+      value: 2024-04-01
+      type: query
+      description: The API version to use for this operation.
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Services (90)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Support/services?api-version=2024-04-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-04-01
+          type: query
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 11 Dec 2025 19:29:54 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_Services_listServices
+        - name: x-request-id
+          value: 7867ecf1e66b67561a83e7df4cab9151
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 4fe9503e-3e35-4c2f-8082-6b29aa7cf783
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 4fe9503e-3e35-4c2f-8082-6b29aa7cf783
+        - name: x-ms-routing-request-id
+          value: SOUTHCENTRALUS:20251211T192954Z:4fe9503e-3e35-4c2f-8082-6b29aa7cf783
+        - name: x-msedge-ref
+          value: "Ref A: FB77B63A9F2946049EE814764F4FEF9D Ref B: BY1AA1072319023 Ref C: 2025-12-11T19:29:54Z"
+        - name: x-gw-log-id
+          value: 01kc7e89pf1aptf4ehtmp6wxa8
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Set-Cookie
+          value: incap_ses_274_3143981=vbBgSsgBPzqfqxc1/HHNA7IbO2kAAAAAGU/jmeFFGBYGp7OObM9Jiw==; path=/; Domain=.msapi.tdsynnex.com; Secure; SameSite=None
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 1015-141054629-141054634 NNNN CT(86 175 0) RT(1765481391450 40) q(0 0 2 4) r(34 34) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "id": "/providers/Microsoft.Support/services/484e2236-bc6d-b1bb-76d2-7d09278cf9ea",
+                      "name": "484e2236-bc6d-b1bb-76d2-7d09278cf9ea",
+                      "type": "Microsoft.Support/services",
+                      "properties": {
+                          "displayName": "Activity Logs",
+                          "resourceTypes": []
+                      }
+                  },
+                  {
+                      "id": "/providers/Microsoft.Support/services/26d8424b-0a41-4443-cbc6-0309ea8708d0",
+                      "name": "26d8424b-0a41-4443-cbc6-0309ea8708d0",
+                      "type": "Microsoft.Support/services",
+                      "properties": {
+                          "displayName": "Advisor",
+                          "resourceTypes": []
+                      }
+                  },
+                  {
+                      .
+                      .
+                      .
+                      
+                  }
+              ]
+          }
+
+docs: |-
+  Oid 90 - OAP_SOLV_002_AM_Services_listServices
+
+  [Services - List - REST API (Azure Support) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/support/services/list?view=rest-support-2024-04-01&tabs=HTTP#code-try-0)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

@@ -1,0 +1,212 @@
+info:
+  name: Get Usage Records (30)
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/customers/:customerId/subscriptions/usagerecords"
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.totalCount,\"No item count\").is.gte(0);\r
+
+        \    expect(responseData.items,\"Items is missing\").to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Usage Records (30)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/customers/{{azureManagementCustomerId}}/subscriptions/usagerecords"
+      method: GET
+      params:
+        - name: version
+          value: v1
+          type: path
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 08 Dec 2025 16:26:46 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_PC_getCustomerUsageRecords
+        - name: x-request-id
+          value: ff64fb55d4eed63eb03376a44ca372d9
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: mise-correlation-id
+          value: 373ec4b8-9765-4554-ae48-b9c770e59ca9
+        - name: ms-correlationid
+          value: 825df1f9-73a5-4b16-a0e2-a5daaf881788
+        - name: ms-requestid
+          value: 455d8080-26bf-4838-b7ac-9782cc53d9ce
+        - name: request-context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-azure-ref
+          value: 20251208T162635Z-154f7c94665xbd75hC1PHXbgvw0000000fxg00000000b360
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-locale
+          value: en-US
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-gw-log-id
+          value: 01kbzcjj62g06nss0gqh197d4n
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Set-Cookie
+          value: incap_ses_274_3143981=ipCmH4pSkGE/Xcww/HHNA0b8NmkAAAAAj2JjBSJUcV0YjUN/S1P0SA==; path=/; Domain=.msapi.tdsynnex.com; Secure; SameSite=None
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 11-46667042-46667044 NNNN CT(72 147 0) RT(1765211195292 11) q(0 0 2 0) r(110 110) U16
+      body:
+        type: json
+        data: |-
+          {
+              "totalCount": 3,
+              "items": [
+                  {
+                      "status": "active",
+                      "partnerOnRecord": "1540400",
+                      "offerId": "DZH318Z0BPS6:0001:DZH318Z0BLM0",
+                      "id": "4cfa966e-3f49-aaaa-df5c-255b5ac2a57c",
+                      "name": "Azure Plan- MWP",
+                      "resourceId": "4cfa966e-3f49-aaaa-df5c-255b5ac2a57c",
+                      "resourceName": "Azure Plan- MWP",
+                      "totalCost": 87.6767938046675835831,
+                      "currencyCode": "USD",
+                      "usdTotalCost": 87.6767938046675835831,
+                      "lastModifiedDate": "2025-12-08T01:55:45.43+00:00",
+                      "attributes": {
+                          "objectType": "SubscriptionMonthlyUsageRecord"
+                      }
+                  },
+                  {
+                      "status": "active",
+                      "partnerOnRecord": "676268",
+                      "offerId": "DZH318Z0BPS6:0001:DZH318Z0BMGV",
+                      "id": "407d3cea-a8c6-aaaa-4f88-1b3014e7c681",
+                      "name": "Azure plan - Special",
+                      "resourceId": "407d3cea-a8c6-aaaa-4f88-1b3014e7c681",
+                      "resourceName": "Azure plan - Special",
+                      "totalCost": 109.68123047547542270992,
+                      "currencyCode": "USD",
+                      "usdTotalCost": 109.68123047547542270992,
+                      "lastModifiedDate": "2025-12-08T01:55:45.43+00:00",
+                      "attributes": {
+                          "objectType": "SubscriptionMonthlyUsageRecord"
+                      }
+                  },
+                  {
+                      "status": "active",
+                      "partnerOnRecord": "6851353",
+                      "offerId": "DZH318Z0BPS6:0001:DZH318Z0BMGV",
+                      "id": "0730abac-9d20-7aeb-aaaa-6ca4ed62a76d",
+                      "name": "Azure plan - Azure",
+                      "resourceId": "0730abac-9d20-7aeb-aaaa-6ca4ed62a76d",
+                      "resourceName": "Azure plan - Azure",
+                      "totalCost": 311.95915060562490021207,
+                      "currencyCode": "USD",
+                      "usdTotalCost": 311.95915060562490021207,
+                      "lastModifiedDate": "2025-12-08T01:55:45.43+00:00",
+                      "attributes": {
+                          "objectType": "SubscriptionMonthlyUsageRecord"
+                      }
+                  }
+              ],
+              "links": {
+                  "self": {
+                      "uri": "/customers/e09fe7ba-2840-4126-b83e-6f8622172287/subscriptions/usagerecords",
+                      "method": "GET",
+                      "headers": []
+                  }
+              },
+              "attributes": {
+                  "objectType": "Collection"
+              }
+          }
+
+docs: |-
+  OID 30 - OAP_SOLV_002_PC_getCustomerUsageRecords
+
+  [https://learn.microsoft.com/en-us/partner-center/developer/get-a-customer-subscription-s-usage-records](https://learn.microsoft.com/en-us/partner-center/developer/get-a-customer-subscription-s-usage-records)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

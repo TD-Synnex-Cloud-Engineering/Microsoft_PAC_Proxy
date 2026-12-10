@@ -1,0 +1,83 @@
+info:
+  name: Get ASPX Token - End User
+  type: http
+  seq: 16
+
+http:
+  method: POST
+  url: "{{loginBaseURI}}/:endUserTenantId/oauth2/token"
+  params:
+    - name: endUserTenantId
+      value: "{{graphCustomerId}}"
+      type: path
+  body:
+    type: form-urlencoded
+    data:
+      - name: client_id
+        value: "{{pacProxyClientId}}"
+        description: The application (client) id provided by TD SYNNEX
+      - name: client_secret
+        value: "{{pacProxyClientSecret}}"
+        description: The client secret provided by TD SYNNEX
+      - name: grant_type
+        value: client_credentials
+        description: What type of grant is being requested
+      - name: resource
+        value: https://management.azure.com
+        description: The API to be accessed
+        disabled: true
+      - name: resource
+        value: "{{partnerCenterBaseURI}}"
+        disabled: true
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Ok, access token written to environment variable\", function () {\r
+
+        \    var jsonData = res.getBody();\r
+
+        \    bru.deleteCollectionVar(\"aspx_access__token\");\r
+
+        \    bru.setCollectionVar(\"aspx_access_token\", jsonData.access_token);\r
+
+        });\r
+
+        test(\"Status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        test(\"Token type is Bearer\", function () {\r
+
+        \    var jsonData = res.getBody();\r
+
+        \    expect(jsonData.token_type).to.eql(\"Bearer\")\r
+
+        });\r
+
+        test(\"Access token property exists\", function () {\r
+
+        \    var jsonData = res.getBody();\r
+
+        \    expect(jsonData).to.have.property(\"access_token\")\r
+
+        });\r
+
+        test(\"Access token is not null\", function () {\r
+
+        \    var jsonData = res.getBody();\r
+
+        \    expect(jsonData.access_token).not.eq(undefined)\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: When sending the request to TD SYNNEX ensure the body content type is z-www-form-urlencoded.

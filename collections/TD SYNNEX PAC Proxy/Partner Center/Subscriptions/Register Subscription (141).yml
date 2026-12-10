@@ -1,0 +1,126 @@
+info:
+  name: Register Subscription (141)
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{partnerCenterBaseURI}}/:version/customers/:customerId/subscriptions/:azurePlanSubscriptionId/registrations"
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+    - name: azurePlanSubscriptionId
+      value: "{{azurePlanSubscriptionId}}"
+      type: path
+      description: The Azure Plan subscription ID, not a resource subscription
+  body:
+    type: json
+    data: "{\r\n  \"EmptyBody\":\"true\"\r\n}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Register Subscription (141)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/customers/{{azureManagementCustomerId}}/subscriptions/{{azurePlanSubscriptionId}}/registrations"
+      method: POST
+      params:
+        - name: version
+          value: v1
+          type: path
+          description: The API version to use for this operation.
+      body:
+        type: json
+        data: "{\r\n  \"EmptyBody\":\"true\"\r\n}"
+    response:
+      status: 202
+      statusText: Accepted
+      headers:
+        - name: Date
+          value: Mon, 08 Dec 2025 19:29:37 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_POST_PC_registerAzureSubscription
+        - name: x-request-id
+          value: ab56da326fcc50fa1064170cf47c0e05
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Location
+          value: /customers/e09fe7ba-2840-4126-b83e-6f8622172287/subscriptions/0730abac-9d20-7aeb-5848-6ca4ed62a76d/registrationstatus
+        - name: mise-correlation-id
+          value: 803c4891-6679-457c-a6a1-2565c0d86d58
+        - name: ms-correlationid
+          value: 5f2e4f00-6ff7-41bc-8e5d-656a3a56e974
+        - name: ms-requestid
+          value: 03bf0ac0-1850-4c77-bf71-2e2627be7c82
+        - name: request-context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: x-azure-ref
+          value: 20251208T192931Z-154f7c94665xbd75hC1PHXbgvw0000000gf0000000005xgu
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-locale
+          value: en-US
+        - name: x-servicefabricrequestid
+          value: 99f9cd47-f9e8-4de0-bf77-485247c4a230
+        - name: x-gw-log-id
+          value: 01kbzq1g8hj8p4vsyse3sx6zj3
+        - name: x-snx-h2c
+          value: "0"
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: Content-Encoding
+          value: gzip
+        - name: Content-Length
+          value: "24"
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 14-129239621-129239622 NNNN CT(76 71 0) RT(1765222170652 12) q(0 0 2 -1) r(70 70) U6
+      body:
+        type: json
+        data: "null\r
+
+          \r
+
+          //Request returns an empty body with a 202 Accepted status."
+
+docs: |-
+  Oid 141 - OAP_SOLV_002_PC_registerAzureSubscription
+
+  [Register a subscription - Partner app developer | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/developer/register-a-subscription)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---
+
+  Register an existing Subscription so that it is enabled for ordering Azure reservations.

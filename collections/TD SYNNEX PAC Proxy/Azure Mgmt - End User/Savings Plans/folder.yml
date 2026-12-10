@@ -1,0 +1,15 @@
+info:
+  name: Savings Plans
+  type: folder
+  seq: 10
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    **IMPORTANT:** If a Savings Plan has never been purchased for this end user customer, an error similar to below will be displayed. After a Saving Plan has been fully provisioned, data will be provided.
+
+    "The client 'TD SYNNEX US (Stellr) Technician' with object id '' does not have authorization to perform action  
+    'Microsoft.BillingBenefits/savingsPlanOrders/read' over scope '/providers/Microsoft.BillingBenefits' or the scope is invalid."
+  type: text/markdown

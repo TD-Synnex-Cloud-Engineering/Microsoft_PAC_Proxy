@@ -1,0 +1,300 @@
+info:
+  name: Create Management Group (388)
+  type: http
+  seq: 1
+
+http:
+  method: PUT
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Management/managementGroups/:managementGroupId?api-version=2020-05-01"
+  params:
+    - name: api-version
+      value: 2020-05-01
+      type: query
+    - name: managementGroupId
+      value: TestChild
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \  \"properties\": {\r
+
+      \    \"displayName\": \"MG - Test 01\",\r
+
+      \    \"details\": {\r
+
+      \      \"parent\": {\r
+
+      \        \"id\": \"/providers/Microsoft.Management/managementGroups/{{azureManagementCustomerId}}\"\r
+
+      \      }\r
+
+      \    }\r
+
+      \  }\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Create Management Group (388) - 202 ACCEPTED
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Management/managementGroups/:managementGroupId?api-version=2020-05-01"
+      method: PUT
+      params:
+        - name: api-version
+          value: 2020-05-01
+          type: query
+        - name: managementGroupId
+          value: TestChild
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \  \"properties\": {\r
+
+          \    \"displayName\": \"MG - Test 01\",\r
+
+          \    \"details\": {\r
+
+          \      \"parent\": {\r
+
+          \        \"id\": \"/providers/Microsoft.Management/managementGroups/{{azureManagementCustomerId}}\"\r
+
+          \      }\r
+
+          \    }\r
+
+          \  }\r
+
+          }"
+    response:
+      status: 202
+      statusText: Accepted
+      headers:
+        - name: Date
+          value: Tue, 17 Nov 2026 18:03:16 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Content-Length
+          value: "155"
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_PUT_AM_createUpdateManagementGroup
+        - name: x-request-id
+          value: d7f74f72a091095aa83ce73acd2f5ef7
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_createUpdateManagementGroup
+        - name: x-proxy-tenant-id
+          value: b81f2fc7-eed4-46e9-a319-b0688174ac27
+        - name: x-proxy-client-id
+          value: bad3955a-511c-4fcf-81b0-ab5689e531b7
+        - name: azure-asyncoperation
+          value: https://managementazure.msapi.tdsynnex.com/providers/Microsoft.Management/operationResults/create/asyncOperation/status/managementGroups/TestChild?api-version=2020-05-01&t=639305353961206350&c=MIIHxDCCBqygAwIBAgIRAOgKAtAarWn0hRMfuWiMdV8wDQYJKoZIhvcNAQELBQAwNTEzMDEGA1UEAxMqQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgQ1VTIENBIDAxMB4XDTI2MTAyOTE1NTgwNloXDTI3MDEyNDIxNTgwNlowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDPsncSu96bMq_jC4DLkPbjNOdAbKjz4j8QajCLBCmHsJOBay_9KtDtycyd_SLwTBTPMPbGTJ8T_7vfrgv0j9JJF0GcgyPReCPUPEEWYfAA6UOgaKqh2V8Z9tCI2iYw3TXSnMGhEE-kSfURKModVQXtIg2AF134ZLYTPUqaM_Fpq8ADfkRKr8bsOgYkCdoQbkQtHOFqkK6ng4YbbZqVH1Q89ol1S9D3joMlEzarIgIW7rpKxAn8BpVHZwITy_Vjw-C__o_OwxyZzdHEIPL802OrtAz1GjdYOJR96J7s8g0iXNzfCOmv9CJl4m4xGgyIS6OV7_e9LnJhNOMI33tPGz_VAgMBAAGjggTCMIIEvjCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBT0j6RFtwWhLpzIckIHa5LI9lqdpDAfBgNVHSMEGDAWgBT85FoKL4UO50S5B3N44NREB6IZETCCAcoGA1UdHwSCAcEwggG9MG-gbaBrhmlodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvY2VudHJhbHVzL2NybHMvY2NtZWNlbnRyYWx1c3BraS9jY21lY2VudHJhbHVzaWNhMDEvMTAvY3VycmVudC5jcmwwcaBvoG2Ga2h0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L2NlbnRyYWx1cy9jcmxzL2NjbWVjZW50cmFsdXNwa2kvY2NtZWNlbnRyYWx1c2ljYTAxLzEwL2N1cnJlbnQuY3JsMGCgXqBchlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vY2VudHJhbHVzL2NybHMvY2NtZWNlbnRyYWx1c3BraS9jY21lY2VudHJhbHVzaWNhMDEvMTAvY3VycmVudC5jcmwwdaBzoHGGb2h0dHA6Ly9jY21lY2VudHJhbHVzcGtpLmNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWVjZW50cmFsdXNpY2EwMS8xMC9jdXJyZW50LmNybDCCAc8GCCsGAQUFBwEBBIIBwTCCAb0wcgYIKwYBBQUHMAKGZmh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZW50cmFsdXMvY2FjZXJ0cy9jY21lY2VudHJhbHVzcGtpL2NjbWVjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjB0BggrBgEFBQcwAoZoaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvY2VudHJhbHVzL2NhY2VydHMvY2NtZWNlbnRyYWx1c3BraS9jY21lY2VudHJhbHVzaWNhMDEvY2VydC5jZXIwYwYIKwYBBQUHMAKGV2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS9jZW50cmFsdXMvY2FjZXJ0cy9jY21lY2VudHJhbHVzcGtpL2NjbWVjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjBsBggrBgEFBQcwAoZgaHR0cDovL2NjbWVjZW50cmFsdXNwa2kuY2VudHJhbHVzLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZWNlbnRyYWx1c2ljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBP607MX5QUesA0mfBtgchEjmOYrhTgzXiSaxQoXJJNhPPq3c65ujljtffM8QqSpFMeu2pOKYqNEi620kuh3xiubaaXmOllNdqBZc66KMpTtKs1jLO3IS7ROLPjgTslb0-TVBgBWYR2voYUDgNqcUVO8ievayxn6mSuVWRF0nhLAqFN8X7QFGi12XhaAYPVqXH_5Ppw5zQWehu_QATv4Vn6Kh-mfRmdO4xPbmckwr03gTpWQ4tZ7uWoXz1ygEjpRNPSd1wS_kOm9w8gyLbzDQtlC9gTDz_lUdJIBLWJPoJbylJNu9rkcw8LVX71wWxqLskpLU4KRUZy2ly1oP4Ynt4Z&s=uC9UaK_XATxmOqF5tH8SqrA3r4iEHPjAe6DhRDWts7GmSBr1fNtU2tySxN23LkpMSzKMTSIKMZSWI4LdteFUkD_rac-EettVaVjaY08j9jrU6FyyeGL00QpYLd3I58zQNMiCGAA2Gan-xe7ZOElQ7xJUGl5okNZPY2pmHM3ibmO4XZ26NLaSJZQTmoIZjLEPN7Tc63xB_yWCOWdtTZ4QMNZLC3kuRmcmwdfIZyos-Oo_SM7xQPCL5IgJsHS7_abPpEHwzQyg_Ophco_dKML9n3jdn4wnLvm8Emu0T4sasFZvrObp3CA1YWWdWwS9eePuD79pJAewrR_VhojQPprKgg&h=gWSZbaNSM8Dbs4K1tCfRcwT7SUppPGwK-t7ankrseeU
+        - name: Expires
+          value: "-1"
+        - name: Location
+          value: https://managementazure.msapi.tdsynnex.com/providers/Microsoft.Management/operationResults/create/managementGroups/TestChild?api-version=2020-05-01&t=639305353961206350&c=MIIHxDCCBqygAwIBAgIRAOgKAtAarWn0hRMfuWiMdV8wDQYJKoZIhvcNAQELBQAwNTEzMDEGA1UEAxMqQ0NNRSBHMSBUTFMgUlNBIDIwNDggU0hBMjU2IDIwNDkgQ1VTIENBIDAxMB4XDTI2MTAyOTE1NTgwNloXDTI3MDEyNDIxNTgwNlowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDPsncSu96bMq_jC4DLkPbjNOdAbKjz4j8QajCLBCmHsJOBay_9KtDtycyd_SLwTBTPMPbGTJ8T_7vfrgv0j9JJF0GcgyPReCPUPEEWYfAA6UOgaKqh2V8Z9tCI2iYw3TXSnMGhEE-kSfURKModVQXtIg2AF134ZLYTPUqaM_Fpq8ADfkRKr8bsOgYkCdoQbkQtHOFqkK6ng4YbbZqVH1Q89ol1S9D3joMlEzarIgIW7rpKxAn8BpVHZwITy_Vjw-C__o_OwxyZzdHEIPL802OrtAz1GjdYOJR96J7s8g0iXNzfCOmv9CJl4m4xGgyIS6OV7_e9LnJhNOMI33tPGz_VAgMBAAGjggTCMIIEvjCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBT0j6RFtwWhLpzIckIHa5LI9lqdpDAfBgNVHSMEGDAWgBT85FoKL4UO50S5B3N44NREB6IZETCCAcoGA1UdHwSCAcEwggG9MG-gbaBrhmlodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvY2VudHJhbHVzL2NybHMvY2NtZWNlbnRyYWx1c3BraS9jY21lY2VudHJhbHVzaWNhMDEvMTAvY3VycmVudC5jcmwwcaBvoG2Ga2h0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L2NlbnRyYWx1cy9jcmxzL2NjbWVjZW50cmFsdXNwa2kvY2NtZWNlbnRyYWx1c2ljYTAxLzEwL2N1cnJlbnQuY3JsMGCgXqBchlpodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vY2VudHJhbHVzL2NybHMvY2NtZWNlbnRyYWx1c3BraS9jY21lY2VudHJhbHVzaWNhMDEvMTAvY3VycmVudC5jcmwwdaBzoHGGb2h0dHA6Ly9jY21lY2VudHJhbHVzcGtpLmNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWVjZW50cmFsdXNpY2EwMS8xMC9jdXJyZW50LmNybDCCAc8GCCsGAQUFBwEBBIIBwTCCAb0wcgYIKwYBBQUHMAKGZmh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC9jZW50cmFsdXMvY2FjZXJ0cy9jY21lY2VudHJhbHVzcGtpL2NjbWVjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjB0BggrBgEFBQcwAoZoaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvY2VudHJhbHVzL2NhY2VydHMvY2NtZWNlbnRyYWx1c3BraS9jY21lY2VudHJhbHVzaWNhMDEvY2VydC5jZXIwYwYIKwYBBQUHMAKGV2h0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS9jZW50cmFsdXMvY2FjZXJ0cy9jY21lY2VudHJhbHVzcGtpL2NjbWVjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjBsBggrBgEFBQcwAoZgaHR0cDovL2NjbWVjZW50cmFsdXNwa2kuY2VudHJhbHVzLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZWNlbnRyYWx1c2ljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBP607MX5QUesA0mfBtgchEjmOYrhTgzXiSaxQoXJJNhPPq3c65ujljtffM8QqSpFMeu2pOKYqNEi620kuh3xiubaaXmOllNdqBZc66KMpTtKs1jLO3IS7ROLPjgTslb0-TVBgBWYR2voYUDgNqcUVO8ievayxn6mSuVWRF0nhLAqFN8X7QFGi12XhaAYPVqXH_5Ppw5zQWehu_QATv4Vn6Kh-mfRmdO4xPbmckwr03gTpWQ4tZ7uWoXz1ygEjpRNPSd1wS_kOm9w8gyLbzDQtlC9gTDz_lUdJIBLWJPoJbylJNu9rkcw8LVX71wWxqLskpLU4KRUZy2ly1oP4Ynt4Z&s=aPqDi7to6entmZxjwj2YW2EQrkXo6xYUa8iMJaxgSfYnY75vxXBPnVTrXaw7_2ZL4bazv1kMsUNJdXIGI3xO_xxp-PzSi0xDUFvVMoq22Sm15wt6EohL172Hm18xRQ_OSrjHdaozbZDkSzUvMx6YqEYFF6J5Z4eXx1BWyxJoaXtCFEdIN56wJe-bLYEIsKJNrdyRFYdurH4u_xO6NCrX1kzAutLGKHOsGU86SEOYCF8Ryj6C7O89ux-PgiUPz6pWHCwJTAZEVQWWR5Rpj23NhnN8PUWD_L7W4ZGZWdOIy99Z7DSRgSFtHkfbJWdc6xajM4HfN6SAroCotl50eaRacA&h=Ir9Jp0nX9hUfx9IEfpLpjn7R6FCt9bMDLuCTikTxL68
+        - name: Pragma
+          value: no-cache
+        - name: request-id
+          value: 6ef6ce5f-e3b2-4ea8-8eb9-090660e7d209
+        - name: Retry-After
+          value: "10"
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-ba-restapi
+          value: 3.2026.1023.2
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: df86b4d7-6318-4433-b921-684dd0b1e14a
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-managementgroups-requests
+          value: "9"
+        - name: x-ms-ratelimit-remaining-tenant-writes
+          value: "199"
+        - name: x-ms-request-id
+          value: eastus2:6ef6ce5f-e3b2-4ea8-8eb9-090660e7d209
+        - name: x-ms-routing-request-id
+          value: EASTUS2:20261117T180316Z:df86b4d7-6318-4433-b921-684dd0b1e14a
+        - name: x-msedge-ref
+          value: "Ref A: B7B453ACF6434685A1753608369976D7 Ref B: BL2AA2010205033 Ref C: 2026-11-17T18:03:14Z"
+        - name: x-gw-log-id
+          value: 01m7nats1nncdcvabtk0rnzq23
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=77
+        - name: Connection
+          value: Keep-Alive
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 48-23493413-23459383 pNNy RT(1794938578527 15795) q(0 0 0 -1) r(19 19) U6
+      body:
+        type: json
+        data: |-
+          {
+            "id": "/providers/Microsoft.Management/managementGroups/TestChild",
+            "type": "Microsoft.Management/managementGroups",
+            "name": "TestChild",
+            "status": "NotStarted"
+          }
+  - name: Create Management Group (388) - 200 OK
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Management/managementGroups/:managementGroupId?api-version=2020-05-01"
+      method: PUT
+      params:
+        - name: api-version
+          value: 2020-05-01
+          type: query
+        - name: managementGroupId
+          value: TestChild
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \  \"properties\": {\r
+
+          \    \"displayName\": \"MG - Test 01\",\r
+
+          \    \"details\": {\r
+
+          \      \"parent\": {\r
+
+          \        \"id\": \"/providers/Microsoft.Management/managementGroups/{{azureManagementCustomerId}}\"\r
+
+          \      }\r
+
+          \    }\r
+
+          \  }\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Tue, 17 Nov 2026 18:04:31 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Content-Length
+          value: "530"
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_PUT_AM_createUpdateManagementGroup
+        - name: x-request-id
+          value: e38bc6dac00e49e8c1efd86525b39546
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_createUpdateManagementGroup
+        - name: x-proxy-tenant-id
+          value: b81f2fc7-eed4-46e9-a319-b0688174ac27
+        - name: x-proxy-client-id
+          value: bad3955a-511c-4fcf-81b0-ab5689e531b7
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: request-id
+          value: ee10262e-eed5-46d0-b1fb-e0389b440d96
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-ba-restapi
+          value: 3.2026.1104.2
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: ec748ab4-a123-4b62-82d0-0da1892e52b2
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-managementgroups-requests
+          value: "9"
+        - name: x-ms-ratelimit-remaining-tenant-writes
+          value: "199"
+        - name: x-ms-request-id
+          value: eastus:ee10262e-eed5-46d0-b1fb-e0389b440d96
+        - name: x-ms-routing-request-id
+          value: EASTUS:20261117T180431Z:ec748ab4-a123-4b62-82d0-0da1892e52b2
+        - name: x-msedge-ref
+          value: "Ref A: 271C3F4EF1144486A288B1A987F207EB Ref B: IAD011092219062 Ref C: 2026-11-17T18:04:28Z"
+        - name: x-gw-log-id
+          value: 01m7nax11eenpwe65qbb39m00m
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=84
+        - name: Connection
+          value: Keep-Alive
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 48-23493413-23424541 pNNy RT(1794938578527 89204) q(0 0 0 -1) r(36 36) U6
+      body:
+        type: json
+        data: |-
+          {
+            "id": "/providers/Microsoft.Management/managementGroups/TestChild",
+            "type": "Microsoft.Management/managementGroups",
+            "name": "TestChild",
+            "properties": {
+              "tenantId": "b81f2fc7-aaaa-bbbb-a319-b0688174ac27",
+              "displayName": "MG - Test 01",
+              "details": {
+                "version": 1,
+                "updatedTime": "2026-11-17T18:03:17.931721Z",
+                "updatedBy": "b13ae2dd-aaaa-bbbb-89de-5142f8368588",
+                "parent": {
+                  "id": "/providers/Microsoft.Management/managementGroups/b81f2fc7-aaaa-bbbb-a319-b0688174ac27",
+                  "name": "b81f2fc7-aaaa-bbbb-a319-b0688174ac27",
+                  "displayName": "Tenant Root Group"
+                }
+              }
+            }
+          }
+
+docs: |-
+  OID 388 - OAP_SOLV_002_AM_createUpdateManagementGroup
+
+  [Management Groups - Create Or Update - REST API (Azure Management Groups) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/managementgroups/management-groups/create-or-update?view=rest-managementgroups-2020-05-01&tabs=HTTP)
+
+  ---
+
+  **Supported for XXXX**

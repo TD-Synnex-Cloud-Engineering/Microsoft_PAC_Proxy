@@ -1,0 +1,133 @@
+info:
+  name: Get Resource Group (338)
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/resourcegroups/:resourceGroupName?api-version=2021-04-01"
+  params:
+    - name: api-version
+      value: 2021-04-01
+      type: query
+      description: The API version for this operation
+    - name: subscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The subscription ID
+    - name: resourceGroupName
+      value: "{{resourceGroupName}}"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Resource Group (338)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/resourcegroups/:resourceGroupName?api-version=2021-04-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2021-04-01
+          type: query
+          description: The API version for this operation
+        - name: subscriptionId
+          value: "{{resourceSubscriptionId}}"
+          type: path
+          description: The subscription ID
+        - name: resourceGroupName
+          value: "{{resourceGroupName}}"
+          type: path
+          description: The resource group name
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 10 Sep 2026 18:17:47 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_Get_resource_group
+        - name: x-request-id
+          value: 7a4be5e8d6a7052508924e9ecbd31af3
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_Get_resource_group
+        - name: x-proxy-tenant-id
+          value: e09fe7ba-2840-4126-b83e-6f8622172287
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 85713abb-3682-47c9-bcc4-7004ea3ba426
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 85713abb-3682-47c9-bcc4-7004ea3ba426
+        - name: x-ms-routing-request-id
+          value: EASTUS:20260910T181747Z:85713abb-3682-47c9-bcc4-7004ea3ba426
+        - name: x-msedge-ref
+          value: "Ref A: 81EC4F3BFDBA4652ACAAAF4BEE8E1C8E Ref B: BL2AA2010205027 Ref C: 2026-09-10T18:17:47Z"
+        - name: x-gw-log-id
+          value: 01m268mh9sywrkftwbkn67nkch
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=65
+        - name: Connection
+          value: Keep-Alive
+        - name: Set-Cookie
+          value: NSC_ESNS=04a1514a-f44b-1aa2-9678-00505689720f_3375541226_1190429789_00000000000077358110; Path=/; Expires=Thu, 10-Sep-2026 18:18:02 GMT
+        - name: X-CDN
+          value: Imperva
+        - name: Content-Encoding
+          value: gzip
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Iinfo
+          value: 12-26778047-26748082 pNYy RT(1789064131108 135915) q(0 0 0 -1) r(4 4) U16
+      body:
+        type: json
+        data: |-
+          {
+              "id": "/subscriptions/015c2a1c-aaaa-4179-bbf8-307e823fc5a3/resourceGroups/MYDEV",
+              "name": "MYDEV",
+              "type": "Microsoft.Resources/resourceGroups",
+              "location": "eastus",
+              "properties": {
+                  "provisioningState": "Succeeded"
+              }
+          }
+
+docs: |-
+  **OAP_SOLV_002_AM_Get_resource_group**  
+  [https://learn.microsoft.com/en-us/rest/api/resources/resource-groups/get?view=rest-resources-2021-04-01](https://learn.microsoft.com/en-us/rest/api/resources/resource-groups/get?view=rest-resources-2021-04-01)

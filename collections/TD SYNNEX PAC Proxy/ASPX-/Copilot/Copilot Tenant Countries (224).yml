@@ -1,0 +1,210 @@
+info:
+  name: Copilot Tenant Countries (224)
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/opportunities/copilot/filters/tenantCountries"
+  params:
+    - name: version
+      value: v1.3
+      type: path
+      description: Current API version number
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Copilot Tenant Countries (224)
+    request:
+      url: "{{aspxBaseURL}}/abss/:version/api/opportunities/copilot/filters/tenantCountries"
+      method: GET
+      params:
+        - name: version
+          value: v1.3
+          type: path
+          description: Current API version number
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Thu, 03 Sep 2026 14:20:51 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_M365_listCopilotTenantCountries
+        - name: x-request-id
+          value: e63e9d5a855c59cb613d60945e6ec8c0
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_M365_listCopilotTenantCountries
+        - name: x-proxy-tenant-id
+          value: ff1b2576-d461-4916-97dc-7ada1cd798dc
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: api-supported-versions
+          value: 1.3,1.4
+        - name: request-context
+          value: appId=cid-v1:36c66925-d330-4de0-b00d-492ef89028e3
+        - name: x-azure-ref
+          value: 20260903T142050Z-r166bfcb84f6lgzvhC1IADfvwn0000001m40000000005p2s
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-gw-log-id
+          value: 01m1kt9n4d95nzghsdqhsx4z1b
+        - name: x-snx-h2c
+          value: "0"
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: set-cookie
+          value: ARRAffinitySameSite=f6a3cb3e865d91440999d305ae2af290c2234081c6b28eebac4ff335ba3d8b7a;Path=/;HttpOnly;SameSite=None;Secure;Domain=fat-prod-app-neu-01.azurewebsites.net
+        - name: set-cookie
+          value: NSC_ESNS=03696564-8243-1a99-9678-00505689683f_2898612570_0587406468_00000000000057061882; Path=/; Expires=Thu, 03-Sep-2026 14:21:06 GMT
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 54-14073022-14125737 NNYN CT(56 90 0) RT(1788444990525 260004) q(0 0 2 -1) r(11 11) U16
+      body:
+        type: json
+        data: |-
+          [
+              "United Kingdom",
+              "Spain",
+              "Slovakia",
+              "Peru",
+              "Estonia",
+              "North Macedonia",
+              "Canada",
+              "Mexico",
+              "Slovenia",
+              "U.S. Outlying Islands",
+              "Timor-Leste",
+              "United States",
+              "Germany",
+              "Romania",
+              "Hungary",
+              "Thailand",
+              "St. Lucia",
+              "Macao SAR",
+              "Turks & Caicos Islands",
+              "Brazil",
+              "Norway",
+              "Bulgaria",
+              "Argentina",
+              "Brunei",
+              "Montenegro",
+              "Costa Rica",
+              "Sint Maarten",
+              "Portugal",
+              "Belgium",
+              "India",
+              "Ecuador",
+              "Antigua & Barbuda",
+              "Bolivia",
+              "Dominica",
+              "Laos",
+              "Australia",
+              "Sweden",
+              "Puerto Rico",
+              "Finland",
+              "Croatia",
+              "Jersey",
+              "Aruba",
+              "Cyprus",
+              "Guernsey",
+              "Guyana",
+              "El Salvador",
+              "Latvia",
+              "Czechia",
+              "Monaco",
+              "Denmark",
+              "Nepal",
+              "Grenada",
+              "Malta",
+              "South Africa",
+              "Paraguay",
+              "Suriname",
+              "Indonesia",
+              "Lithuania",
+              "Venezuela",
+              "Austria",
+              "Luxembourg",
+              "Panama",
+              "British Virgin Islands",
+              "Italy",
+              "Jamaica",
+              "Kosovo",
+              "Belize",
+              "Iceland",
+              "Montserrat",
+              "San Marino",
+              "Hong Kong SAR",
+              "Liechtenstein",
+              "Andorra",
+              "Switzerland",
+              "Cayman Islands",
+              "Barbados",
+              "Uruguay",
+              "Fiji",
+              "Poland",
+              "Serbia",
+              "Gibraltar",
+              "Honduras",
+              "St. Vincent & Grenadines",
+              "St. Kitts & Nevis",
+              "Vatican City",
+              "Netherlands",
+              "Colombia",
+              "Malaysia",
+              "Chile",
+              "Dominican Republic",
+              "Bermuda",
+              "Ireland",
+              "Trinidad & Tobago",
+              "Bosnia & Herzegovina",
+              "France",
+              "Singapore",
+              "Japan",
+              "Vietnam",
+              "Philippines",
+              "Curaçao",
+              "Bahamas",
+              "Cambodia",
+              "Bonaire, Sint Eustatius and Saba",
+              "Albania",
+              "Nicaragua",
+              "Guatemala"
+          ]
+
+docs: |-
+  OID 224 - OAP_SOLV_002_M365_listCopilotTenantCountries
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---
+
+  Tenants countries/regions (Copilot)

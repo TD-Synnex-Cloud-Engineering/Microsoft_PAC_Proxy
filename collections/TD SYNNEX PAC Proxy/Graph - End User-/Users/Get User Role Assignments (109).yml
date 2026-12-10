@@ -1,0 +1,161 @@
+info:
+  name: Get User Role Assignments (109)
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{graphBaseURI}}/:version/users/:userId/appRoleAssignments"
+  headers:
+    - name: ConsistencyLevel
+      value: eventual
+      disabled: true
+  params:
+    - name: version
+      value: v1.0
+      type: path
+      description: The API version to use for this operation.
+    - name: userId
+      value: "{{userId}}"
+      type: path
+      description: The object id or UPN of the user
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.value).to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get User Role Assignments (109)
+    request:
+      url: "{{graphBaseURI}}/:version/users/{{userId}}/appRoleAssignments"
+      method: GET
+      headers:
+        - name: ConsistencyLevel
+          value: eventual
+          disabled: true
+      params:
+        - name: version
+          value: v1.0
+          type: path
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Wed, 03 Dec 2025 18:51:42 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_Graph_listUserRoleAssignments
+        - name: x-request-id
+          value: 903f1afc547a358a02a161c76418f1d6
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: client-request-id
+          value: ffffc793-39f5-4a94-a826-5a827c490119
+        - name: odata-version
+          value: "4.0"
+        - name: request-id
+          value: ffffc793-39f5-4a94-a826-5a827c490119
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-ms-ags-diagnostic
+          value: '{"ServerInfo":{"DataCenter":"West US","Slice":"E","Ring":"4","ScaleUnit":"001","RoleInstance":"BY1PEPF00022148"}}'
+        - name: x-ms-resource-unit
+          value: "2"
+        - name: x-gw-log-id
+          value: 01kbjrwnmg60djk0vb2j35acm3
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 17-88585171-88585176 NNNN CT(158 73 0) RT(1764787901780 11) q(0 0 2 -1) r(9 9) U16
+      body:
+        type: json
+        data: |-
+          {
+              "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#appRoleAssignments",
+              "value": [
+                  {
+                      "id": "4YwdGZHUoUy6kgYc7l1OJGglIAahXotKoj2Y7ptBrpY",
+                      "deletedDateTime": null,
+                      "appRoleId": "9bb3ad4d-4461-aaaa-a400-50d246aba854",
+                      "createdDateTime": "2024-03-07T17:31:50.1916023Z",
+                      "principalDisplayName": "John DOe",
+                      "principalId": "191d8ce1-d491-bbbb-ba92-0609b25d4e24",
+                      "principalType": "User",
+                      "resourceDisplayName": "MicrosoftAzureActiveAuthn",
+                      "resourceId": "1fbcf8b9-048c-dddd-a058-9127f868255d"
+                  }
+              ]
+          }
+
+docs: |-
+  OID 109 - _OAP_SOLV_002_Graph_listUserRoleAssignments_
+
+  [List appRoleAssignments granted to a user - Microsoft Graph v1.0 | Microsoft Learn](https://learn.microsoft.com/en-us/graph/api/user-list-approleassignments?view=graph-rest-1.0&tabs=http)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

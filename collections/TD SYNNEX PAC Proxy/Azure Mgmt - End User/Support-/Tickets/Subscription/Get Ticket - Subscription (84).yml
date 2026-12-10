@@ -1,0 +1,186 @@
+info:
+  name: Get Ticket - Subscription (84)
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/Microsoft.Support/supportTickets/:supportTicketName?api-version=2024-04-01"
+  params:
+    - name: api-version
+      value: 2024-04-01
+      type: query
+      description: The API version to use for this operation.
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The ID off the resource subscription
+    - name: supportTicketName
+      value: ""
+      type: path
+      description: The support case ticket number
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Ticket - Subscription (84)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/{{resourceSubscriptionId}}/providers/Microsoft.Support/supportTickets/{{supportTicketName}}?api-version=2024-04-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-04-01
+          type: query
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Wed, 11 Mar 2026 13:07:25 GMT
+        - name: server
+          value: nginx/1.17.10
+        - name: content-type
+          value: application/json
+        - name: vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_SupportTickets_getSupportTicket
+        - name: x-request-id
+          value: adc58b0095046da74a95e193291f9c10
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: cache-control
+          value: no-store
+        - name: expires
+          value: "-1"
+        - name: pragma
+          value: no-cache
+        - name: strict-transport-security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 83e21a8e-2fc9-4714-b747-e5f3ce76f807
+        - name: x-ms-operation-identifier
+          value: tenantId=e09fe7ba-2840-4126-b83e-6f8622172287,objectId=/southcentralus/c8248659-1550-4501-bec8-dbbbece63b67
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 83e21a8e-2fc9-4714-b747-e5f3ce76f807
+        - name: x-ms-routing-request-id
+          value: SOUTHCENTRALUS:20260311T130725Z:83e21a8e-2fc9-4714-b747-e5f3ce76f807
+        - name: x-msedge-ref
+          value: "Ref A: A85270DF5AAB4AF480EEF045DA6AF941 Ref B: BY1AA1072320060 Ref C: 2026-03-11T13:07:24Z"
+        - name: x-gw-log-id
+          value: 01kkeg4nspdf6hzy5eh1q282f1
+        - name: x-snx-h2c
+          value: "0"
+        - name: content-encoding
+          value: gzip
+        - name: x-cdn
+          value: Imperva
+        - name: x-iinfo
+          value: 10-3721108-3722090 NNNN CT(71 74 0) RT(1773234422511 21370) q(0 0 2 -1) r(19 19) U16
+      body:
+        type: json
+        data: |2-
+           {
+                      "id": "/subscriptions/0d114067-aaaa-4b12-afd0-85e5c0ddf7c4/providers/Microsoft.Support/supportTickets/cb6e8bde-bbbb-4aa0-9ced-633285228938",
+                      "name": "cb6e8bde-bbbb-4aa0-9ced-633285228938",
+                      "type": "Microsoft.Support/supportTickets",
+                      "properties": {
+                          "description": "Requesting 12 cores for VM Family - standardDSv2Family in eastus2 region.",
+                          "problemClassificationId": "/providers/Microsoft.Support/services/06bfd9d3-cccc-d5c6-5802-169c800dec89/problemClassifications/c8800fe7-23e4-8cca-0d90-2379734c0006",
+                          "problemClassificationDisplayName": "Machine Learning Service: Virtual Machine Quota",
+                          "severity": "Minimal",
+                          "require24X7Response": false,
+                          "enrollmentId": "",
+                          "contactDetails": {
+                              "firstName": "Johnd",
+                              "lastName": "Doe",
+                              "preferredContactMethod": "Email",
+                              "primaryEmailAddress": "me@example.com",
+                              "preferredTimeZone": "Pacific Standard Time",
+                              "country": "USA",
+                              "preferredSupportLanguage": "en-US"
+                          },
+                          "quotaTicketDetails": {
+                              "quotaChangeRequestVersion": "1.0",
+                              "quotaChangeRequestSubType": "BatchAml",
+                              "quotaChangeRequests": [
+                                  {
+                                      "region": "eastus2",
+                                      "payload": "{\"VMFamily\":\"standardDSv2Family\",\"NewLimit\":\"12\",\"Type\":\"Dedicated\"}"
+                                  }
+                              ]
+                          },
+                          "serviceLevelAgreement": {
+                              "startTime": "2025-04-29T14:52:08Z",
+                              "expirationTime": "2025-04-29T18:52:08Z",
+                              "slaMinutes": 240
+                          },
+                          "supportEngineer": {
+                              "emailAddress": "v-srthanneru@microsoft.com"
+                          },
+                          "supportPlanType": "Unified Enterprise",
+                          "supportPlanDisplayName": "Enterprise Azure PRH As-needed",
+                          "advancedDiagnosticConsent": "No",
+                          "isTemporaryTicket": "No",
+                          "supportPlanId": "U291cmNlOlNDTjctZTAxNC00YjEyLWFmZDAtODVlNWMwZGRmN2M0LA==",
+                          "fileWorkspaceName": "2504290040007496",
+                          "supportTicketId": "2504290040007496",
+                          "title": "Requesting quota increase in eastus2 for '0d114067-dddd-4b12-afd0-85e5c0ddf7c4' subscription",
+                          "serviceId": "/providers/Microsoft.Support/services/06bfd9d3-eeee-d5c6-5802-169c800dec89",
+                          "serviceDisplayName": "Service and subscription limits (quotas)",
+                          "status": "Closed",
+                          "createdDate": "2025-04-29T14:52:08Z",
+                          "modifiedDate": "2025-06-15T17:34:29Z"
+                      }
+                  }
+
+docs: |-
+  Oid 84 - OAP_SOLV_002_AM_SupportTickets_getSupportTicket
+
+  [Support Tickets - Get - REST API (Azure Support) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/support/support-tickets/get?view=rest-support-2024-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

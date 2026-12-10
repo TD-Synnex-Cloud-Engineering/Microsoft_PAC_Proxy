@@ -1,0 +1,176 @@
+info:
+  name: Get Company Profile (22)
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/customers/:customerId/profiles//company"
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.tenantId, \"Missing tenantId\").to.exist;\r
+
+        \    expect(responseData.domain, \"Missing domain\").to.exist;\r
+
+        \    expect(responseData.companyName, \"Missing company name\").to.exist;\r
+
+        \    expect(responseData.address).to.be.an('object')\r
+
+        \    expect(responseData.email, \"Missing email\").to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Company Profile (22)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/customers/{{azureManagementCustomerId}}/profiles//company"
+      method: GET
+      params:
+        - name: version
+          value: v1
+          type: path
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 05 Dec 2025 20:52:23 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_PC_getCustomerCompanyProfile
+        - name: x-request-id
+          value: 881defcf5a78d4be223adc4b5656413d
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: mise-correlation-id
+          value: fc97062a-88d5-454b-8b4c-b52752bf458d
+        - name: ms-correlationid
+          value: dc978e02-6fe8-41e5-ac75-0250cf9d588a
+        - name: ms-requestid
+          value: 7fb73c4d-a4d4-49ac-9143-f00bd904fd43
+        - name: request-context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: trace-id
+          value: efb4981b7a1c5a5da3e72daf05a91b4d
+        - name: x-azure-ref
+          value: 20251205T205221Z-r159bd89668hbqj4hC1CHIxuew0000003qzg000000005b06
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-locale
+          value: en-US
+        - name: x-gw-log-id
+          value: 01kbr4k0nnpnsnz1nraw7hz4ae
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 17-119468421-119468422 NNNN CT(72 149 0) RT(1764967940501 10) q(0 0 2 -1) r(29 29) U16
+      body:
+        type: json
+        data: |-
+          {
+              "tenantId": "e09fe7ba-2840-aaaa-b83e-6f8622172287",
+              "domain": "snx.onmicrosoft.com",
+              "companyName": "TD SYNNEX Cloud Engineering",
+              "address": {
+                  "country": "US",
+                  "region": "SC",
+                  "city": "Greenville",
+                  "state": "SC",
+                  "addressLine1": "39 Pelham Ridge Drive",
+                  "postalCode": "29615-5939",
+                  "phoneNumber": "864-555-1212"
+              },
+              "email": "noreply@tdsynnex.com",
+              "links": {
+                  "self": {
+                      "uri": "/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287/profiles/company",
+                      "method": "GET",
+                      "headers": []
+                  }
+              },
+              "attributes": {
+                  "objectType": "CustomerCompanyProfile"
+              }
+          }
+
+docs: |-
+  Oid 22 - OAP_SOLV_002_PC_getCustomerCompanyProfile
+
+  [Get a customer's company profile - Partner app developer | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/developer/get-a-customer-s-company-profile)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

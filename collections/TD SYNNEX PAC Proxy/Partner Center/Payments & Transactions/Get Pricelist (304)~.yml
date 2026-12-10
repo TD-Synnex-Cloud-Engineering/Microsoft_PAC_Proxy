@@ -1,0 +1,50 @@
+info:
+  name: Get Pricelist (304)~
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/sales/pricesheets(Market='US',PricesheetView='azure_reservations')/$value"
+  params:
+    - name: timeline
+      value: ""
+      type: query
+      disabled: true
+    - name: Month
+      value: ""
+      type: query
+      description: Must be in YYYMM format; only required if timeline is history
+      disabled: true
+    - name: version
+      value: v1.0
+      type: path
+      description: The API version to use for this operation.
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  **OAP_SOLV_002_PT_Get_pricelist**  
+  https://learn.microsoft.com/en-us/partner-center/developer/get-a-price-sheet
+
+  ---
+
+  **Supported for**
+
+  ---
+
+  **Restricted Parameters**
+
+  Market is two letter country/region code for the market being requested
+
+  PriceSheetView is the type of price sheet being requested, which can be **azure_consumption**, **azure_reservations**, **updatedlicensebased**, **licensebasedest**, **licensebasedeos**, **marketplace**, **software**, or **softwareeos**.
+
+  ---
+
+  **CURENTLY NOT WORKING**

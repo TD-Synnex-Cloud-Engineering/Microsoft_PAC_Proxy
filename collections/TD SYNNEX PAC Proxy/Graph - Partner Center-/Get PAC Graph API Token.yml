@@ -1,0 +1,81 @@
+info:
+  name: Get PAC Graph API Token
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{loginBaseURI}}/:pacTenantId/oauth2/token"
+  params:
+    - name: pacTenantId
+      value: "{{partnerCenterTenantId}}"
+      type: path
+      description: |
+        The ID of the TD SYNNEX Parnter Center tenant
+  body:
+    type: form-urlencoded
+    data:
+      - name: client_id
+        value: "{{pacProxyClientId}}"
+        description: The application (client) id provided by TD SYNNEX
+      - name: client_secret
+        value: "{{pacProxyClientSecret}}"
+        description: The client secret provided by TD SYNNEX
+      - name: grant_type
+        value: client_credentials
+        description: What type of grant is being requested
+      - name: resource
+        value: https://graph.microsoft.com
+        description: The API to be accessed
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Ok, access token written to environment variable\", function () {\r
+
+        \    var jsonData = res.getBody();\r
+
+        \    bru.deleteCollectionVar(\"pac_graph_access__token\");\r
+
+        \    bru.setCollectionVar(\"pac_graph_access_token\", jsonData.access_token);\r
+
+        });\r
+
+        test(\"Status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        test(\"Token type is Bearer\", function () {\r
+
+        \    var jsonData = res.getBody();\r
+
+        \    expect(jsonData.token_type).to.eql(\"Bearer\")\r
+
+        });\r
+
+        test(\"Access token property exists\", function () {\r
+
+        \    var jsonData = res.getBody();\r
+
+        \    expect(jsonData).to.have.property(\"access_token\")\r
+
+        });\r
+
+        test(\"Access token is not null\", function () {\r
+
+        \    var jsonData = res.getBody();\r
+
+        \    expect(jsonData.access_token).not.eq(undefined)\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: When sending the request to TD SYNNEX ensure the body content type is z-www-form-urlencoded.

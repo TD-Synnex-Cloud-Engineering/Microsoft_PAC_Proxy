@@ -1,0 +1,125 @@
+info:
+  name: Get Recommendation Status (320)
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/providers/Microsoft.Advisor/generateRecommendations/:operationId?api-version=2025-01-01"
+  params:
+    - name: api-version
+      value: 2025-01-01
+      type: query
+      description: The AP version for this operation
+    - name: subscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The subscription ID
+    - name: operationId
+      value: 28ec5b3a-1211-4d5e-89f1-7568bd0a4337
+      type: path
+      description: The operation ID, found in the Location field int he generate recommendation response header
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Recommendation Status (320)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId/providers/Microsoft.Advisor/generateRecommendations/:operationId?api-version=2025-01-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2025-01-01
+          type: query
+          description: The AP version for this operation
+        - name: subscriptionId
+          value: "{{resourceSubscriptionId}}"
+          type: path
+          description: The subscription ID
+        - name: operationId
+          value: 28ec5b3a-1211-4d5e-89f1-7568bd0a4337
+          type: path
+          description: The operation ID, found in the Location field int he generate recommendation response header
+    response:
+      status: 204
+      statusText: No Content
+      headers:
+        - name: Date
+          value: Thu, 10 Sep 2026 19:34:01 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Origin,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_Get_Recommendation_Status
+        - name: x-request-id
+          value: b53fbef8db02e0f53273c7fa04396d21
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_Get_Recommendation_Status
+        - name: x-proxy-tenant-id
+          value: b81f2fc7-eed4-46e9-a319-b0688174ac27
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: ccafe6f7-df7b-472d-878e-1e75bfd1d6ad
+        - name: x-ms-operation-identifier
+          value: tenantId=b81f2fc7-eed4-46e9-a319-b0688174ac27,objectId=/eastus2/d8fa21e9-1166-447f-b4c5-cc6df43e6aad
+        - name: x-ms-ratelimit-remaining-subscription-resource-requests
+          value: "1099"
+        - name: x-ms-request-id
+          value: 0408b92e-e036-4f1a-8f65-0876e76d1f3e
+        - name: x-ms-routing-request-id
+          value: EASTUS2:20260910T193401Z:ccafe6f7-df7b-472d-878e-1e75bfd1d6ad
+        - name: x-msedge-ref
+          value: "Ref A: 93425097EA7348EF8D33254B0E655C82 Ref B: BL2AA2010205033 Ref C: 2026-09-10T19:34:01Z"
+        - name: x-gw-log-id
+          value: 01m26d042gaw0ttyxz97mx9d52
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=69
+        - name: Connection
+          value: Keep-Alive
+        - name: Set-Cookie
+          value: NSC_ESNS=04c4dd31-0628-1aa3-9678-00505689720f_1641438957_3994056167_00000000000079162968; Path=/; Expires=Thu, 10-Sep-2026 19:34:16 GMT
+        - name: X-CDN
+          value: Imperva
+        - name: Content-Encoding
+          value: gzip
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Iinfo
+          value: 11-22059655-22067416 pNYy RT(1789068724750 116264) q(0 0 0 -1) r(4 4) U16
+      body:
+        type: json
+        data: ""
+
+docs: |-
+  **OAP_SOLV_002_AM_Get_Recommendation_Status**  
+  [https://learn.microsoft.com/en-us/rest/api/advisor/recommendations/get-generate-status?view=rest-advisor-2025-01-01&amp;tabs=HTTP](https://learn.microsoft.com/en-us/rest/api/advisor/recommendations/get-generate-status?view=rest-advisor-2025-01-01&tabs=HTTP)

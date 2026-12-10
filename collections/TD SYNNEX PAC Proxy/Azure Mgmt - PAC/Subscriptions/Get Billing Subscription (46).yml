@@ -1,0 +1,165 @@
+info:
+  name: Get Billing Subscription (46)
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:partnerCenterBillAcctId/billingSubscriptions/:resourceSubscriptionId?api-version=2020-05-01"
+  params:
+    - name: api-version
+      value: 2020-05-01
+      type: query
+      description: The version of the API to be used with the client request.
+    - name: expand
+      value: Reseller
+      type: query
+      description: Expand the returned data
+      disabled: true
+    - name: partnerCenterBillAcctId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+      description: The TD SYNNEX billing account ID for the PAC
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The  ID of the resource subbscription
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Billing Subscription (46)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/{{partnerCenterBillAcctId}}/billingSubscriptions/{{resourceSubscriptionId}}?api-version=2020-05-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2020-05-01
+          type: query
+          description: The version of the API to be used with the client request.
+        - name: expand
+          value: Reseller
+          type: query
+          description: Expand the returned data
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 05 Dec 2025 17:57:30 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_getBillingSubscriptionById
+        - name: x-request-id
+          value: 897183c970d8ade4285f3cd556ef93da
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: DENY
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: api-supported-versions
+          value: 2018-11-01-preview, 2019-10-01-preview, 2020-05-01, 2020-12-15-privatepreview, 2021-10-01, 2022-10-01-privatepreview, 2024-04-01, 2024-08-01-preview
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 06e8c24c-5cc3-4bcc-9846-bfc55d1ebdc7
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-resource-requests
+          value: "2199"
+        - name: x-ms-request-id
+          value: 06e8c24c-5cc3-4bcc-9846-bfc55d1ebdc7
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251205T175730Z:06e8c24c-5cc3-4bcc-9846-bfc55d1ebdc7
+        - name: x-ms-service-version
+          value: 10.6.3242.1322
+        - name: x-msedge-ref
+          value: "Ref A: 45D8796490134923A09810A7A3AEBCF2 Ref B: SJC211051201027 Ref C: 2025-12-05T17:57:28Z"
+        - name: x-gw-log-id
+          value: 01kbqtjt7easanyjjfpkgx0mxy
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 17-117665401-117665403 NNNN CT(95 183 0) RT(1764957448076 11) q(0 0 3 -1) r(23 23) U16
+      body:
+        type: json
+        data: |-
+          {
+              "id": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-4f13-aaaa-2cafed7ff63d_2018-09-30/billingSubscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68",
+              "name": "a19ec555-1836-aaaa-83bc-82f505d54f68",
+              "properties": {
+                  "billingProfileId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-4f13-aaaa-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-433e-afd7-3b8628313cf2",
+                  "billingProfileDisplayName": "TD SYNNEX (Stellr US)",
+                  "customerId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-4f13-aaaa-2cafed7ff63d_2018-09-30/customers/e09fe7ba-2840-4126-b83e-6f8622172287",
+                  "customerDisplayName": "TD SYNNEX Cloud Engineering",
+                  "displayName": "Production",
+                  "skuId": "0001",
+                  "skuDescription": "Microsoft Azure Plan",
+                  "subscriptionBillingStatus": "Active",
+                  "subscriptionId": "a19ec555-1836-aaaa-83bc-82f505d54f68"
+              },
+              "type": "Microsoft.Billing/billingAccounts/billingSubscriptions"
+          }
+
+docs: |-
+  OID 46 - _OAP_SOLV_002_AM_listBillingSubscriptionsById_
+
+  [Billing Subscriptions - Get - REST API (Azure Billing) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/billing/billing-subscriptions/get?view=rest-billing-2024-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

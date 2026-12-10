@@ -1,0 +1,110 @@
+info:
+  name: Update Cart by ID (117)
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{partnerCenterBaseURI}}/:version/customers/:customerId/carts/:cartId"
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+    - name: cartId
+      value: "{{cartId}}"
+      type: path
+      description: The ID of the cart to update
+  body:
+    type: json
+    data: "\"LineItems\":[\r
+
+      \            {\r
+
+      \                \"Id\":0,\r
+
+      \                \"CatalogItemId\":\"{{catalogItemId}}\",\r
+
+      \                \"FriendlyName\":\"PAC_Proxy_Test_RI\",\r
+
+      \                \"Quantity\":1,\r
+
+      \                \"BillingCycle\":\"monthly\",\r
+
+      \                \"ProvisioningContext\": {\r
+
+      \                    \"SubscriptionId\": \"{{resourceSubscriptionId}}\",\r
+
+      \                    \"Scope\": \"shared\",\r
+
+      \                    \"Duration\": \"1Year\"\r
+
+      \                }\r
+
+      \            }\r
+
+      \        ]"
+  auth:
+    type: bearer
+    token: "{{pc_access_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.id).to.exist;\r
+
+        \    expect(responseData.companyName, \"Missing companyName\").to.exist;\r
+
+        \    expect(responseData.defaultAddress, \"Missing address\").to.be.an('object');\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Oid 117 - OAP_SOLV_002_PC_updateCart
+
+  [Manage orders - Update an existing cart - REST API (Partner Center Rest) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/partner-center/manage-orders/update-an-existing-cart)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

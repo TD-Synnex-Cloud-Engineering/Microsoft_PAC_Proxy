@@ -1,0 +1,158 @@
+info:
+  name: List Reservations Orders by Order Id (210)
+  type: http
+  seq: 11
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:billingAccountId/reservationOrders/:reservationOrderId/reservations?api-version=2024-04-01"
+  params:
+    - name: api-version
+      value: 2024-04-01
+      type: query
+      description: The API version to use for this operation.
+    - name: billingAccountId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+    - name: reservationOrderId
+      value: "{{reservationOrderId}}"
+      type: path
+  auth:
+    type: bearer
+    token: "{{am_access_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Reservations Orders by Order Id (210)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:billingAccountId/reservationOrders/:reservationOrderId/reservations?api-version=2024-04-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-04-01
+          type: query
+          description: The API version to use for this operation.
+        - name: billingAccountId
+          value: "{{partnerCenterBillAcctId}}"
+          type: path
+        - name: reservationOrderId
+          value: "{{reservationOrderId}}"
+          type: path
+    response:
+      status: 500
+      statusText: Internal Server Error
+      headers:
+        - name: Date
+          value: Fri, 02 Oct 2026 15:38:53 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_Reservations_listByReservationOrder
+        - name: x-request-id
+          value: f2553ac76a4a457adb64efbaf7696022
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_Reservations_listByReservationOrder
+        - name: x-proxy-tenant-id
+          value: b81f2fc7-eed4-46e9-a319-b0688174ac27
+        - name: x-proxy-client-id
+          value: bad3955a-511c-4fcf-81b0-ab5689e531b7
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: b6652f0c-3c42-466a-8b16-ec084c78550f
+        - name: x-ms-failure-cause
+          value: service
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 6188fe13-00bd-4b05-b1ad-be53bd998d8d
+        - name: x-ms-routing-request-id
+          value: EASTUS:20261002T153853Z:b6652f0c-3c42-466a-8b16-ec084c78550f
+        - name: x-ms-version
+          value: 1.0.3545.2541
+        - name: x-msedge-ref
+          value: "Ref A: B10CEA6117C24C60BE1E7B0C50E404C8 Ref B: BL2AA2030101045 Ref C: 2026-10-02T15:38:53Z"
+        - name: x-gw-log-id
+          value: 01m3ym9d666kh8yf3egxaj8qqv
+        - name: x-snx-h2c
+          value: "0"
+        - name: Connection
+          value: close
+        - name: Set-Cookie
+          value: NSC_ESNS=0330a5bd-d00d-1abf-9678-00505689683f_3755185861_1343598421_00000000000052715910; Path=/; Expires=Fri, 02-Oct-2026 15:39:08 GMT
+        - name: X-CDN
+          value: Imperva
+        - name: Content-Encoding
+          value: gzip
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Iinfo
+          value: 43-114166401-114105115 pNYy RT(1790955533404 48) q(0 0 0 -1) r(4 4) U16
+      body:
+        type: json
+        data: |-
+          {
+             //Currerntly not functiong in Microsoft's servers
+          }
+
+docs: |-
+  OID 210 - _OAP_SOLV_002_AM_Reservations_listByReservationOrder_
+
+  ---
+
+  [Reservation - List - REST API (Azure Reserved VM Instances) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/reserved-vm-instances/reservation/list?view=rest-reserved-vm-instances-2022-11-01&tabs=Python)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  **Currently not functioning on Microsoft's servers**
+
+  ---

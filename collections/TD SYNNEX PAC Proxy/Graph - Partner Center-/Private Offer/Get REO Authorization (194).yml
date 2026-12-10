@@ -1,0 +1,74 @@
+info:
+  name: Get REO Authorization (194)
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{graphBaseURI}}/rp/product-ingestion/resale-enabled-offer-authorization/:reoId?$version=2025-09-10-preview1"
+  headers:
+    - name: ConsistencyLevel
+      value: eventual
+      disabled: true
+  params:
+    - name: $version
+      value: 2025-09-10-preview1
+      type: query
+      description: The API version to use for this operation.
+    - name: reoId
+      value: ""
+      type: path
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.value).to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 194 - _OAP_SOLV_002_Graph__rp_getReoAuthorization
+
+  [](https://learn.microsoft.com/en-us/partner-center/marketplace-offers/create-multiparty-private-offer-for-a-customer-api)[Create a resale enabled offer authorization in Microsoft Partner Center - Marketplace publisher | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/marketplace-offers/create-resale-enabled-offer-authorization-api)
+
+  ---
+
+  **NOT Supported for resellers and end users**
+
+  ---

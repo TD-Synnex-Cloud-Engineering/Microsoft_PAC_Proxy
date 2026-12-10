@@ -1,0 +1,262 @@
+info:
+  name: List entities (183)
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Management/getEntities?api-version=2020-05-01"
+  params:
+    - name: api-version
+      value: 2020-05-01
+      type: query
+      description: Version of the API to be used with the client request
+    - name: $filter
+      value: "'properties.tenantId' eq {{azurePlanSubscriptionId}}"
+      type: query
+      description: "The filter parameter allows you to filter on the the name or display name fields. "
+      disabled: true
+    - name: $search
+      value: ParentAndFirstLevelChildren
+      type: query
+      description: The $search parameter is used in conjunction with the $filter parameter to return three different outputs depending on the parameter passed in.
+      disabled: true
+    - name: $select
+      value: DisplayName,ParentDisplayNameChain
+      type: query
+      description: This parameter specifies the fields to include in the response.
+      disabled: true
+    - name: $skip
+      value: ""
+      type: query
+      description: "Number of entities to skip over when retrieving results. "
+      disabled: true
+    - name: $skiptoken
+      value: ""
+      type: query
+      description: Page continuation token is only used if a previous operation returned a partial result
+      disabled: true
+    - name: $top
+      value: "5"
+      type: query
+      description: Number of elements to return when retrieving results.
+      disabled: true
+    - name: $view
+      value: ""
+      type: query
+      description: The view parameter allows clients to filter the type of data that is returned by the getEntities call.
+      disabled: true
+    - name: groupdName
+      value: mg-Production
+      type: query
+      description: A filter which allows the get entities call to focus on a particular group
+      disabled: true
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List entities (183)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Management/getEntities?api-version=2020-05-01&$top=2"
+      method: POST
+      params:
+        - name: api-version
+          value: 2020-05-01
+          type: query
+          description: Version of the API to be used with the client request
+        - name: $filter
+          value: "'properties.tenantId' eq {{azurePlanSubscriptionId}}"
+          type: query
+          description: "The filter parameter allows you to filter on the the name or display name fields. "
+          disabled: true
+        - name: $search
+          value: ParentAndFirstLevelChildren
+          type: query
+          description: The $search parameter is used in conjunction with the $filter parameter to return three different outputs depending on the parameter passed in.
+          disabled: true
+        - name: $select
+          value: DisplayName,ParentDisplayNameChain
+          type: query
+          description: This parameter specifies the fields to include in the response.
+          disabled: true
+        - name: $skip
+          value: ""
+          type: query
+          description: "Number of entities to skip over when retrieving results. "
+          disabled: true
+        - name: $skiptoken
+          value: ""
+          type: query
+          description: Page continuation token is only used if a previous operation returned a partial result
+          disabled: true
+        - name: $top
+          value: "2"
+          type: query
+          description: Number of elements to return when retrieving results.
+        - name: $view
+          value: ""
+          type: query
+          description: The view parameter allows clients to filter the type of data that is returned by the getEntities call.
+          disabled: true
+        - name: groupdName
+          value: mg-Production
+          type: query
+          description: A filter which allows the get entities call to focus on a particular group
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 20:06:06 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_POST_AM_ManagementGroups_listEntities
+        - name: x-request-id
+          value: 3e9fa8a4b626f5160b780bb8dff23049
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: client-request-id
+          value: 1543410b-8b0e-4dc8-9d65-eb6d9bfe99d5
+        - name: Expires
+          value: "-1"
+        - name: mise-correlation-id
+          value: 6fd6e9ee-be5a-454d-8498-51989f2f8549
+        - name: Pragma
+          value: no-cache
+        - name: request-id
+          value: 1543410b-8b0e-4dc8-9d65-eb6d9bfe99d5
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-ba-restapi
+          value: 3.2025.1029.4
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 1543410b-8b0e-4dc8-9d65-eb6d9bfe99d5
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-managementgroups-requests
+          value: "49"
+        - name: x-ms-ratelimit-remaining-tenant-writes
+          value: "199"
+        - name: x-ms-request-id
+          value: westus2:1543410b-8b0e-4dc8-9d65-eb6d9bfe99d5
+        - name: x-ms-routing-request-id
+          value: WESTUS2:20251204T200606Z:1543410b-8b0e-4dc8-9d65-eb6d9bfe99d5
+        - name: x-msedge-ref
+          value: "Ref A: 196F3DCB78FF420BB206F7A0667AA0C2 Ref B: BY1AA1072316031 Ref C: 2025-12-04T20:06:05Z"
+        - name: x-gw-log-id
+          value: 01kbnfhkabbvqv0mpjq7yns695
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 5-29866046-29866696 NNNN CT(78 160 0) RT(1764878744732 20329) q(0 0 2 -1) r(17 17) U6
+      body:
+        type: json
+        data: |-
+          {
+              "count": 29,
+              "nextLink": "https://management.azure.com/providers/Microsoft.Management/getEntities?api-version=2020-05-01&$skipToken=eyJ0b3AiOjIsInNraXAiOjIsImhpZJ4hcmNoeVZpZXciOiJGdWxsSGllcmFyY2h5In0=",
+              "value": [
+                  {
+                      "name": "e09fe7ba-2840-aaaa-b83e-6f8622172287",
+                      "id": "/providers/Microsoft.Management/managementGroups/e09fe7ba-2840-aaaa-b83e-6f8622172287",
+                      "type": "Microsoft.Management/managementGroups",
+                      "properties": {
+                          "tenantId": "e09fe7ba-2840-aaaa-b83e-6f8622172287",
+                          "numberOfChildren": 0,
+                          "numberOfChildGroups": 0,
+                          "numberOfDescendants": 0,
+                          "displayName": "STELLR DSE Team",
+                          "parentDisplayNameChain": [],
+                          "parent": {},
+                          "parentNameChain": [],
+                          "inheritedPermissions": "noaccess",
+                          "permissions": "noaccess"
+                      }
+                  },
+                  {
+                      "name": "mg-ReadHat",
+                      "id": "/providers/Microsoft.Management/managementGroups/mg-ReadHat",
+                      "type": "Microsoft.Management/managementGroups",
+                      "properties": {
+                          "tenantId": "e09fe7ba-2840-aaaa-b83e-6f8622172287",
+                          "numberOfChildren": 0,
+                          "numberOfChildGroups": 0,
+                          "numberOfDescendants": 0,
+                          "displayName": "Red Hat ",
+                          "parentDisplayNameChain": [
+                              "STELLR DSE Team"
+                          ],
+                          "parent": {
+                              "id": "/providers/Microsoft.Management/managementGroups/e09fe7ba-2840-aaaa-b83e-6f8622172287"
+                          },
+                          "parentNameChain": [
+                              "e09fe7ba-2840-aaaa-b83e-6f8622172287"
+                          ],
+                          "inheritedPermissions": "noaccess",
+                          "permissions": "noaccess"
+                      }
+                  }
+              ]
+          }
+
+docs: |-
+  OID 183 - _OAP_SOLV_002_AM_ManagementGroups_listEntities_
+
+  [Entities - List - REST API (Azure Management Groups) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/managementgroups/entities/list?view=rest-managementgroups-2020-05-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

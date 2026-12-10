@@ -1,0 +1,234 @@
+info:
+  name: Get Container Group (148)
+  type: http
+  seq: 23
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/resourceGroups/:resourceGroupName/providers/Microsoft.ContainerInstance/containerGroups/:containerGroupName?api-version=2023-05-01"
+  params:
+    - name: api-version
+      value: 2023-05-01
+      type: query
+      description: The API version to use for this operation.
+    - name: resourceSubscriptionId
+      value: "{{vmSubscriptionId}}"
+      type: path
+      description: The ID off the resource subscription
+    - name: resourceGroupName
+      value: "{{resourceGroupName}}"
+      type: path
+      description: The name of the resource group
+    - name: containerGroupName
+      value: "{{containerGroupName}}"
+      type: path
+      description: The name of the containner group
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Container Group (148)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/{{vmSubscriptionId}}/resourceGroups/{{resourceGroupName}}/providers/Microsoft.ContainerInstance/containerGroups/{{containerGroupName}}?api-version=2023-05-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2023-05-01
+          type: query
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 20:49:14 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_Containers_getContainerGroup
+        - name: x-request-id
+          value: 5c1602f029e9f6a9e2fc37d2e371d972
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 470378cf-64e8-4be2-a998-60c4fee33ca9
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: eastus2:23100d08-e98a-4286-ae5c-6a3a9abc99aa
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251204T204914Z:470378cf-64e8-4be2-a998-60c4fee33ca9
+        - name: x-msedge-ref
+          value: "Ref A: 896000888C2B4F5A9F4E38C19576D831 Ref B: BY1AA1072320031 Ref C: 2025-12-04T20:49:13Z"
+        - name: x-gw-log-id
+          value: 01kbnj0jqkmaqytzasw4tyynhp
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 3-15168828-15168829 NNNN CT(78 147 0) RT(1764881353152 9) q(0 0 2 -1) r(12 12) U16
+      body:
+        type: json
+        data: |-
+          {
+              "properties": {
+                  "sku": "Standard",
+                  "isCreatedFromStandbyPool": false,
+                  "provisioningState": "Succeeded",
+                  "provisioningTimeoutInSeconds": 1800,
+                  "isCustomProvisioningTimeout": false,
+                  "containers": [
+                      {
+                          "name": "testcontainer",
+                          "properties": {
+                              "image": "mcr.microsoft.com/azuredocs/aci-helloworld:latest",
+                              "ports": [
+                                  {
+                                      "protocol": "TCP",
+                                      "port": 80
+                                  }
+                              ],
+                              "environmentVariables": [],
+                              "configMap": {
+                                  "keyValuePairs": {}
+                              },
+                              "instanceView": {
+                                  "restartCount": 0,
+                                  "currentState": {
+                                      "state": "Running",
+                                      "startTime": "2025-12-04T20:47:02.533Z",
+                                      "detailStatus": ""
+                                  },
+                                  "events": [
+                                      {
+                                          "count": 1,
+                                          "firstTimestamp": "2025-12-04T20:46:49Z",
+                                          "lastTimestamp": "2025-12-04T20:46:49Z",
+                                          "name": "Pulling",
+                                          "message": "pulling image \"mcr.microsoft.com/azuredocs/aci-helloworld@sha256:b9cec4d6b50c6bf25e3f7f93bdc1628e5dca972cf132d38ed8f5bc955bb179c3\"",
+                                          "type": "Normal"
+                                      },
+                                      {
+                                          "count": 1,
+                                          "firstTimestamp": "2025-12-04T20:46:53Z",
+                                          "lastTimestamp": "2025-12-04T20:46:53Z",
+                                          "name": "Pulled",
+                                          "message": "Successfully pulled image \"mcr.microsoft.com/azuredocs/aci-helloworld@sha256:b9cec4d6b50c6bf25e3f7f93bdc1628e5dca972cf132d38ed8f5bc955bb179c3\"",
+                                          "type": "Normal"
+                                      },
+                                      {
+                                          "count": 1,
+                                          "firstTimestamp": "2025-12-04T20:47:02Z",
+                                          "lastTimestamp": "2025-12-04T20:47:02Z",
+                                          "name": "Started",
+                                          "message": "Started container",
+                                          "type": "Normal"
+                                      }
+                                  ]
+                              },
+                              "resources": {
+                                  "requests": {
+                                      "memoryInGB": 1.5,
+                                      "cpu": 1
+                                  }
+                              }
+                          }
+                      }
+                  ],
+                  "initContainers": [],
+                  "restartPolicy": "OnFailure",
+                  "ipAddress": {
+                      "ports": [
+                          {
+                              "protocol": "TCP",
+                              "port": 80
+                          }
+                      ],
+                      "ip": "4.152.142.12",
+                      "type": "Public"
+                  },
+                  "osType": "Linux",
+                  "instanceView": {
+                      "events": [],
+                      "state": "Running"
+                  },
+                  "diagnostics": {
+                      "logAnalytics": {
+                          "workspaceId": "8ee53210-78cb-aaaa-b011-f28e26120880",
+                          "logType": "ContainerInstanceLogs"
+                      }
+                  }
+              },
+              "id": "/subscriptions/afd37ab3-b021-aaaa-92c8-36a537a4e8f8/resourceGroups/TJ-Test-RG/providers/Microsoft.ContainerInstance/containerGroups/testcontainer",
+              "name": "testcontainer",
+              "type": "Microsoft.ContainerInstance/containerGroups",
+              "location": "eastus2",
+              "tags": {}
+          }
+
+docs: |-
+  OID 148 - _OAP_SOLV_002_AM_Containers_getContainerGroup_
+
+  [Container Groups - Get - REST API (Azure Container Instances) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/container-instances/container-groups/get?view=rest-container-instances-2023-05-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

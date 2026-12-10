@@ -1,0 +1,305 @@
+info:
+  name: List customers (2)*
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/customers"
+  params:
+    - name: size
+      value: "10"
+      type: query
+      description: The number of customers to return per page.
+      disabled: true
+    - name: filter
+      value: '%7B"Field":"CompanyName","Value":"TD SYNNEX","Operator":"starts_with"%7D'
+      type: query
+      description: Filter the data based on a field
+      disabled: true
+    - name: seek
+      value: ""
+      type: query
+      description: Seek operation
+      disabled: true
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        test(\"Id, companyProfile, relationshipToPartner, links, and attributes must exist and have the correct data types\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \r
+
+        \    responseData.items.forEach(function(item) {\r
+
+        \        expect(item.id).to.be.a('string');\r
+
+        \        expect(item.companyProfile).to.be.an('object');\r
+
+        \        expect(item.relationshipToPartner).to.exist;\r
+
+        \        expect(item.links).to.be.an('object');\r
+
+        \        expect(item.attributes).to.be.an('object');\r
+
+        \    });\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Total count is a non-negative integer\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.totalCount).to.be.a('number').and.to.satisfy((totalCount) => totalCount >= 0, \"Total count must be a non-negative integer\");\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Items array is present and contains at least one element\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.items).to.exist.and.to.be.an('array').that.is.not.empty;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List customers (2)*
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/customers"
+      method: GET
+      params:
+        - name: size
+          value: "10"
+          type: query
+          description: The number of customers to return per page.
+          disabled: true
+        - name: filter
+          value: '%7B"Field":"CompanyName","Value":"TD SYNNEX","Operator":"starts_with"%7D'
+          type: query
+          description: Filter the data based on a field
+          disabled: true
+        - name: seek
+          value: ""
+          type: query
+          description: Seek operation
+          disabled: true
+        - name: version
+          value: v1
+          type: path
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Thu, 01 Oct 2026 15:16:37 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_PC_getCustomers
+        - name: x-request-id
+          value: a6e63b360058b56c12b1ddeccc9f3e9b
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_PC_getCustomers
+        - name: x-proxy-tenant-id
+          value: common
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: mise-correlation-id
+          value: 0c4e145c-a86c-4097-95f3-0546b61ce7f4
+        - name: ms-correlationid
+          value: b0045f65-5cb5-46ab-90de-329b43a6b3cb
+        - name: ms-requestid
+          value: 89dee285-0a3f-47ae-8d4e-1924242eaa2a
+        - name: request-context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: trace-id
+          value: f32fecba8d02504fef7bb5af3cd6d7b1
+        - name: x-azure-ref
+          value: 20261001T151634Z-16d5c7f4dff76x5rhC1IADmepn0000001m30000000005hrf
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-locale
+          value: en-US
+        - name: x-mfa-notice
+          value: Enforcement_date=2026-04-01; Message="App+User Partner Center API calls must include an MFA claim. Requests without MFA are at risk of being blocked after April 1,2026"; Info_url=https://aka.ms/MFA-for-PC-APIs
+        - name: x-gw-log-id
+          value: 01m3w0kssb4njt6whbqeqnz6je
+        - name: x-snx-h2c
+          value: "0"
+        - name: set-cookie
+          value: NSC_ESNS=02309592-7954-1abe-9678-00505689683f_2267474390_0148944607_00000000000036276563; Path=/; Expires=Thu, 01-Oct-2026 15:16:52 GMT
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 10-3020731-3020734 NNYN CT(1 3 0) RT(1790867793678 16) q(0 0 0 -1) r(35 35) U16
+      body:
+        type: json
+        data: |-
+          {
+              "continuationToken": "1%7c%5b% .... %7cGlobal",
+              "totalCount": 1000,
+              "items": [
+                  {
+                      "id": "a631a637-aaaa-bbbb-8e81-f68bbe4284ed",
+                      "companyProfile": {
+                          "tenantId": "a631a637-aaaa-bbbb-8e81-f68bbe4284ed",
+                          "domain": "CustCo.onmicrosoft.com",
+                          "companyName": "Customer Co",
+                          "links": {
+                              "self": {
+                                  "uri": "/customers/a631a637-aaaa-bbbb-8e81-f68bbe4284ed/profiles/company",
+                                  "method": "GET",
+                                  "headers": []
+                              }
+                          },
+                          "attributes": {
+                              "objectType": "CustomerCompanyProfile"
+                          }
+                      },
+                      "relationshipToPartner": "reseller",
+                      "links": {
+                          "self": {
+                              "uri": "/customers/a631a637-aaaa-bbbb-8e81-f68bbe4284ed",
+                              "method": "GET",
+                              "headers": []
+                          }
+                      },
+                      "attributes": {
+                          "objectType": "Customer"
+                      }
+                  },
+                  {
+                      "id": "2cb8df22-aaaa-bbbb-82ec-792865d5ae53",
+                      "companyProfile": {
+                          "tenantId": "2cb8df22-aaaa-bbbb-82ec-792865d5ae53",
+                          "domain": "Someco.onmicrosoft.com",
+                          "companyName": "Some Co",
+                          "links": {
+                              "self": {
+                                  "uri": "/customers/2cb8df22-aaaa-bbbb-82ec-792865d5ae53/profiles/company",
+                                  "method": "GET",
+                                  "headers": []
+                              }
+                          },
+                          "attributes": {
+                              "objectType": "CustomerCompanyProfile"
+                          }
+                      },
+                      "relationshipToPartner": "reseller",
+                      "links": {
+                          "self": {
+                              "uri": "/customers/2cb8df22-aaaa-bbbb-82ec-792865d5ae53",
+                              "method": "GET",
+                              "headers": []
+                          }
+                      },
+                      "attributes": {
+                          "objectType": "Customer"
+                      }
+                  },
+                  {
+                     MORE RECORDS LISTED
+                  },
+                  "next": {
+                      "uri": "/customers?size=500&seekOperation=Next",
+                      "method": "GET",
+                      "headers": [
+                          {
+                              "key": "MS-ContinuationToken",
+                              "value": "1%7c%5b%7b% .... 2%7d%7d%5d%7cGlobal"
+                          }
+                      ]
+                  }
+              },
+              "attributes": {
+                  "objectType": "Collection"
+              }
+          }
+
+docs: |-
+  OID 2 - _OAP_SOLV_002_PC_getCustomers_
+
+  [Manage customer accounts - Get customers - REST API (Partner Center Rest) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/partner-center/manage-customer-accounts/get-customers)
+
+  ---
+
+  **TD SYNNEX Only - Not supported for use by customers or resellers**
+
+  ---
+
+  Retrieves a segment of a partner's customers.
+
+  ---
+
+  **Note:** Postman does not URL encode { or } when using filter.

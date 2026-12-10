@@ -1,0 +1,163 @@
+info:
+  name: Get Billing Role Assignment by Customer (175)
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/:partnerCenterBillAcctId/billingProfiles/:partnerCenterBillProfileId/customers/:customerId/billingRoleAssignments/:billingRoleAssignmentId?api-version=2024-04-01"
+  params:
+    - name: api-version
+      value: 2024-04-01
+      type: query
+      description: The version of the API to be used with the client request.
+    - name: partnerCenterBillAcctId
+      value: "{{partnerCenterBillAcctId}}"
+      type: path
+      description: The TD SYNNEX billing account ID for the PAC
+    - name: partnerCenterBillProfileId
+      value: "{{partnerCenterBillProfileId}}"
+      type: path
+      description: The TD SYNNEX billing profile ID for the PAC
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+    - name: billingRoleAssignmentId
+      value: "{{billingRoleAssignmentId}}"
+      type: path
+      description: The ID of the billing role assignment to retrieve
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Billing Role Assignment by Customer (175)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Billing/billingAccounts/{{partnerCenterBillAcctId}}/billingProfiles/{{partnerCenterBillProfileId}}/customers/{{azureManagementCustomerId}}/billingRoleAssignments/{{billingRoleAssignmentId}}?api-version=2024-04-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-04-01
+          type: query
+          description: The version of the API to be used with the client request.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 08 Dec 2025 18:12:21 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_Billing_getBillingRoleAssignmentByCustomer
+        - name: x-request-id
+          value: 3a76720cdff912bdfc2e9af94d3252c4
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: DENY
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: api-supported-versions
+          value: 2019-10-01-preview, 2020-05-01, 2020-12-15-privatepreview, 2022-10-01-privatepreview, 2024-04-01, 2024-08-01-preview
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 97e154b8-2dee-4de2-bd4a-9fa7e9d20f5f
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 97e154b8-2dee-4de2-bd4a-9fa7e9d20f5f
+        - name: x-ms-routing-request-id
+          value: WESTUS3:20251208T181221Z:97e154b8-2dee-4de2-bd4a-9fa7e9d20f5f
+        - name: x-ms-service-version
+          value: 10.6.3259.1333
+        - name: x-msedge-ref
+          value: "Ref A: 5AD2F5C47E384473B952F2A57BEFB0AF Ref B: BY1AA1072316040 Ref C: 2025-12-08T18:12:20Z"
+        - name: x-gw-log-id
+          value: 01kbzjm6f75rfw252cxsry2k3q
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 2-19050574-19050575 NNNN CT(73 151 0) RT(1765217540228 13) q(0 0 2 -1) r(9 9) U16
+      body:
+        type: json
+        data: |-
+          {
+              "id": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-aaaa-afd7-3b8628313cf2/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287/billingRoleAssignments/30000000-aaaa-bbbb-cccc-100000000000_b13ae2dd-2d47-aaaa-89de-5142f8368588",
+              "name": "30000000-aaaa-bbbb-cccc-100000000000_b13ae2dd-2d47-aaaa-89de-5142f8368588",
+              "properties": {
+                  "createdOn": "2019-10-30T18:51:45.0000000Z",
+                  "createdByPrincipalTenantId": "",
+                  "createdByPrincipalId": "",
+                  "modifiedOn": "0001-01-01T00:00:00.0000000Z",
+                  "principalId": "b13ae2dd-2d47-aaaa-89de-5142f8368588",
+                  "principalTenantId": "ff1b2576-d461-aaaa-97dc-7ada1cd798dc",
+                  "roleDefinitionId": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-aaaa-afd7-3b8628313cf2/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287/billingRoleDefinitions/30000000-aaaa-bbbb-cccc-100000000000",
+                  "scope": "/providers/Microsoft.Billing/billingAccounts/f1ededed-c840-aaaa-9dcc-e91f75551bb0:4fb93974-a809-aaaa-b0ff-2cafed7ff63d_2018-09-30/billingProfiles/4dc7e73e-8af4-aaaa-afd7-3b8628313cf2/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287",
+                  "principalType": "Group"
+              },
+              "type": "Microsoft.Billing/billingAccounts/billingProfiles/customers/billingRoleAssignments"
+          }
+
+docs: |-
+  Oid 175 - OAP_SOLV_002_AM_Billing_getBillingRoleAssignmentByCustomer
+
+  [Billing Role Assignments - Get By Customer - REST API (Azure Billing) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/billing/billing-role-assignments/get-by-customer?view=rest-billing-2024-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

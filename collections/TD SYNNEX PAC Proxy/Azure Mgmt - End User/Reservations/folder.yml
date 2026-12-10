@@ -1,0 +1,15 @@
+info:
+  name: Reservations
+  type: folder
+  seq: 8
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    **IMPORTANT:** If a Reservation has never been purchased for this end user customer, an error similar to below will be displayed. After a Reservation has been fully provisioned, data will be provided.
+
+    The client 'TD SYNNEX US (Stellr) Technician' with object id '' does not have authorization to perform action  
+    'Microsoft.Capacity/reservationOrders/reservations/read' over scope '/providers/Microsoft.Capacity' or the scope is invalid."
+  type: text/markdown

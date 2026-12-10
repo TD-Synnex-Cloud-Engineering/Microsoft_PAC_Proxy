@@ -1,0 +1,201 @@
+info:
+  name: Get Consumption for Subscription (185)
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/Microsoft.Commerce/UsageAggregates?api-version=2015-03-31&reportedStartTime=2025-01-01&reportedEndTime=2025-01-31"
+  params:
+    - name: api-version
+      value: 2015-03-31
+      type: query
+      description: The API version to use for this operation.
+    - name: reportedStartTime
+      value: 2025-01-01
+      type: query
+      description: The timestamp at which the resource usage was recorded starting.
+    - name: reportedEndTime
+      value: 2025-01-31
+      type: query
+      description: The timestamp at which the resource usage was recorded ending
+    - name: aggregationGranularity
+      value: Daily
+      type: query
+      description: Granularity of returned data.
+      disabled: true
+    - name: showDetails
+      value: "true"
+      type: query
+      description: Specifies whether the caller wants instance-level details with the usage data
+      disabled: true
+    - name: continuationToken
+      value: ""
+      type: query
+      description: The continuation token string as retrieved from the response body in the previous call.
+      disabled: true
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The ID off the resource subscription
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Consumption for Subscription (185)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/{{resourceSubscriptionId}}/providers/Microsoft.Commerce/UsageAggregates?api-version=2015-03-31&reportedStartTime=2025-01-01&reportedEndTime=2025-01-31"
+      method: GET
+      params:
+        - name: api-version
+          value: 2015-03-31
+          type: query
+          description: The API version to use for this operation.
+        - name: reportedStartTime
+          value: 2025-01-01
+          type: query
+          description: The timestamp at which the resource usage was recorded starting.
+        - name: reportedEndTime
+          value: 2025-01-31
+          type: query
+          description: The timestamp at which the resource usage was recorded ending
+        - name: aggregationGranularity
+          value: Daily
+          type: query
+          description: Granularity of returned data.
+          disabled: true
+        - name: showDetails
+          value: "true"
+          type: query
+          description: Specifies whether the caller wants instance-level details with the usage data
+          disabled: true
+        - name: continuationToken
+          value: ""
+          type: query
+          description: The continuation token string as retrieved from the response body in the previous call.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 05 Dec 2025 17:49:07 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_getConsumptionForSubscription
+        - name: x-request-id
+          value: 6ccdb8e1e7c64a79f2a13ac38ffdb425
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: fc3ec2a0-1ba9-46d6-b6dc-ec2178b05ffa
+        - name: x-ms-operation-identifier
+          value: tenantId=e09fe7ba-2840-4126-b83e-6f8622172287,objectId=/westus/86ce0993-3130-4030-8cda-e52cef2a9f9a
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: c08c9a0c-f0ea-43d7-9565-86a7327a4cd1
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251205T174907Z:fc3ec2a0-1ba9-46d6-b6dc-ec2178b05ffa
+        - name: x-msedge-ref
+          value: "Ref A: 4794849013E041AA92244365BBB0D35F Ref B: SJC211051203045 Ref C: 2025-12-05T17:49:06Z"
+        - name: x-gw-log-id
+          value: 01kbqt3gah5ar3n79rqcshf8yz
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 12-73702031-73707505 NNNN CT(75 155 0) RT(1764956888839 57636) q(0 0 3 -1) r(14 14) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "id": "/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/providers/Microsoft.Commerce/UsageAggregates/Daily_BRSDT_20250101_0000",
+                      "name": "Daily_BRSDT_20250101_0000",
+                      "type": "Microsoft.Commerce/UsageAggregate",
+                      "properties": {
+                          "subscriptionId": "a19ec555-1836-aaaa-83bc-82f505d54f68",
+                          "usageStartTime": "2025-01-22T00:00:00+00:00",
+                          "usageEndTime": "2025-01-23T00:00:00+00:00",
+                          "meterName": "P1 Monthly Active Users",
+                          "meterCategory": "Azure Active Directory for External Identities",
+                          "meterSubCategory": "B2X",
+                          "unit": "1/Month",
+                          "instanceData": "{\"Microsoft.Resources\":{\"resourceUri\":\"/subscriptions/a19ec555-1836-aaaa-83bc-82f505d54f68/resourceGroups/B2C/providers/Microsoft.AzureActiveDirectory/b2cDirectories/snx.onmicrosoft.com\",\"location\":\"unitedstates\"}}",
+                          "meterId": "f65d5c04-ce6b-bbbb-baa7-e5878803980d",
+                          "infoFields": {},
+                          "quantity": 1
+                      }
+                  }
+              ]
+          }
+
+docs: |-
+  OID 185 - _OAP_SOLV_002_AM_getConsumptionForSubscription_
+
+  [Get consumption data for an Azure subscription | Microsoft Learn](https://learn.microsoft.com/en-us/previous-versions/azure/reference/mt219001(v=azure.100))
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

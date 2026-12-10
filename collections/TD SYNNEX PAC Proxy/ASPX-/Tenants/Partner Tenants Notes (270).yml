@@ -1,0 +1,49 @@
+info:
+  name: Partner Tenants Notes (270)
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/partnerTenants/notes?tenantIds={{graphCustomerId}}"
+  params:
+    - name: tenantIds
+      value: "{{graphCustomerId}}"
+      type: query
+    - name: orderByCreated
+      value: ""
+      type: query
+      description: Sort direction for results
+      disabled: true
+    - name: page
+      value: ""
+      type: query
+      disabled: true
+    - name: pageSize
+      value: ""
+      type: query
+      disabled: true
+    - name: version
+      value: v1.3
+      type: path
+      description: Current API version number
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 270 - OAP_SOLV_002_M365_listPartnerTenantNotes  
+  [https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#tenants](https://learn.microsoft.com/en-us/partner-center/insights/contact-types-api#tenants)
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---
+
+  Notes per tenant (batched)

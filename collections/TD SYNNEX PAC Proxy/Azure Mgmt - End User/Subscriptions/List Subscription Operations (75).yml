@@ -1,0 +1,240 @@
+info:
+  name: List Subscription Operations (75)
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Subscription/operations?api-version=2021-10-01"
+  params:
+    - name: api-version
+      value: 2021-10-01
+      type: query
+      description: The API version to use for this operation.
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Subscription Operations (75)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Subscription/operations?api-version=2021-10-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2021-10-01
+          type: query
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Fri, 05 Dec 2025 17:35:11 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_Subscriptions_listOperations
+        - name: x-request-id
+          value: e945bb3367fb71704be00e0f8c82a6e6
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: ms-cv
+          value: Ufe9acjlPUGrHY0gb4eySw.0
+        - name: Pragma
+          value: no-cache
+        - name: request-id
+          value: 40e11273-4990-46c7-abc5-22090eed739d
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-aspnet-version
+          value: 4.0.30319
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-gsm
+          value: 1.0.0.0
+        - name: x-ms-correlation-request-id
+          value: 40e11273-4990-46c7-abc5-22090eed739d
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 40e11273-4990-46c7-abc5-22090eed739d
+        - name: x-ms-routing-request-id
+          value: WESTUS:20251205T173511Z:40e11273-4990-46c7-abc5-22090eed739d
+        - name: x-msedge-ref
+          value: "Ref A: 5DC1B2AD6FE142EB8670AA3E03F8D621 Ref B: BY1AA1072319040 Ref C: 2025-12-05T17:35:11Z"
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-gw-log-id
+          value: 01kbqsa06cw3cc5kx4vc4qshqq
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 15-88242422-88242423 NNNN CT(73 106 0) RT(1764956110558 12) q(0 0 1 -1) r(11 11) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "name": "Microsoft.Subscription/cancel/action",
+                      "display": {
+                          "provider": "Microsoft Subscription",
+                          "resource": "cancel",
+                          "operation": "Cancel subscription",
+                          "description": "Cancels the Subscription"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Subscription/rename/action",
+                      "display": {
+                          "provider": "Microsoft Subscription",
+                          "resource": "rename",
+                          "operation": "Rename Subscription",
+                          "description": "Renames the Subscription"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Subscription/enable/action",
+                      "display": {
+                          "provider": "Microsoft Subscription",
+                          "resource": "enable",
+                          "operation": "Reactivate subscription",
+                          "description": "Reactivates the Subscription"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Subscription/aliases/write",
+                      "display": {
+                          "provider": "Microsoft.Subscription",
+                          "resource": "Aliases",
+                          "operation": "Create subscription alias",
+                          "description": "Create subscription alias"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Subscription/aliases/read",
+                      "display": {
+                          "provider": "Microsoft.Subscription",
+                          "resource": "Aliases",
+                          "operation": "Get subscription alias",
+                          "description": "Get subscription alias"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Subscription/aliases/delete",
+                      "display": {
+                          "provider": "Microsoft.Subscription",
+                          "resource": "Aliases",
+                          "operation": "Delete subscription alias",
+                          "description": "Delete subscription alias"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Subscription/subscriptions/acceptOwnership/action",
+                      "display": {
+                          "provider": "Microsoft Subscription",
+                          "resource": "AcceptOwnership",
+                          "operation": "Accept ownership of Subscription",
+                          "description": "Accept ownership of Subscription"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Subscription/subscriptions/acceptOwnershipStatus/read",
+                      "display": {
+                          "provider": "Microsoft Subscription",
+                          "resource": "AcceptOwnershipStatus",
+                          "operation": "Get the status of accepting ownership of Subscription",
+                          "description": "Get the status of accepting ownership of Subscription"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Subscription/Policies/write",
+                      "display": {
+                          "provider": "Microsoft Subscription",
+                          "resource": "Policies",
+                          "operation": "Create tenant policy",
+                          "description": "Create tenant policy"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Subscription/Policies/default/read",
+                      "display": {
+                          "provider": "Microsoft Subscription",
+                          "resource": "Policies",
+                          "operation": "Get tenant policy",
+                          "description": "Get tenant policy"
+                      }
+                  },
+                  {
+                      "name": "Microsoft.Billing/billingAccounts/providers/Microsoft.Subscription/Policies/default/read",
+                      "display": {
+                          "provider": "Microsoft Subscription",
+                          "resource": "Policies",
+                          "operation": "Get billing account policies",
+                          "description": "Get billing account policies"
+                      }
+                  }
+              ]
+          }
+
+docs: |-
+  OID 75 - _OAP_SOLV_002_AM_Subscriptions_listOperations_
+
+  [Operations - List - REST API (Azure Subscription) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/subscription/operations/list?view=rest-subscription-2021-10-01&tabs=HTTP#code-try-0)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

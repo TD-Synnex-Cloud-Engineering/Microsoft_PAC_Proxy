@@ -1,0 +1,11 @@
+info:
+  name: Support *
+  type: folder
+  seq: 14
+
+request:
+  auth: inherit
+
+docs:
+  content: Access to the Support APIs is not supported for customers and ISVs
+  type: text/markdown

@@ -1,0 +1,92 @@
+info:
+  name: Create Service Principal (361) *
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{graphBaseURI}}/:version/servicePrincipals"
+  params:
+    - name: version
+      value: v1.0
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \  \"accountEnabled\": true,\r
+
+      \  \"addIns\": [{\"@odata.type\": \"microsoft.graph.addIn\"}],\r
+
+      \  \"alternativeNames\": [\"String\"] ,\r
+
+      \  \"appDisplayName\": \"String\",\r
+
+      \  \"appId\": \"String\",\r
+
+      \  \"appOwnerOrganizationId\": \"Guid\",\r
+
+      \  \"appRoleAssignmentRequired\": true,\r
+
+      \  \"appRoles\": [{\"@odata.type\": \"microsoft.graph.appRole\"}],\r
+
+      \  \"createdByAppId\": \"String\",\r
+
+      \  \"customSecurityAttributes\": {\r
+
+      \    \"@odata.type\": \"microsoft.graph.customSecurityAttributeValue\"\r
+
+      \  },\r
+
+      \  \"disabledByMicrosoftStatus\": \"String\",\r
+
+      \  \"displayName\": \"String\",\r
+
+      \  \"homepage\": \"String\",\r
+
+      \  \"id\": \"String (identifier)\",\r
+
+      \  \"info\": {\"@odata.type\": \"microsoft.graph.informationalUrl\"},\r
+
+      \  \"keyCredentials\": [{\"@odata.type\": \"microsoft.graph.keyCredential\"}],\r
+
+      \  \"logoutUrl\": \"String\",\r
+
+      \  \"notes\": \"String\",\r
+
+      \  \"oauth2PermissionScopes\": [{\"@odata.type\": \"microsoft.graph.permissionScope\"}],\r
+
+      \  \"passwordCredentials\": [{\"@odata.type\": \"microsoft.graph.passwordCredential\"}],\r
+
+      \  \"preferredTokenSigningKeyThumbprint\": \"String\",\r
+
+      \  \"replyUrls\": [\"String\"],\r
+
+      \  \"resourceSpecificApplicationPermissions\": [{\"@odata.type\": \"microsoft.graph.resourceSpecificPermission\"}],\r
+
+      \  \"servicePrincipalNames\": [\"String\"],\r
+
+      \  \"servicePrincipalType\": \"String\",\r
+
+      \  \"tags\": [\"String\"],\r
+
+      \  \"tokenEncryptionKeyId\": \"String\",\r
+
+      \  \"verifiedPublisher\": {\"@odata.type\": \"microsoft.graph.verifiedPublisher\"}\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 361 - OAP_SOLV_002_Graph_createServicePrincipal
+
+  [Create serviceprincipal - Microsoft Graph v1.0 | Microsoft Learn](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-post-serviceprincipals?view=graph-rest-1.0&tabs=http)  
+    
+  **Only allowed for TD SYNNEX internal.**

@@ -1,0 +1,169 @@
+info:
+  name: Get Invoice Line Items (311)^
+  type: http
+  seq: 3
+
+http:
+  method: DEPRECATED
+  url: "{{partnerCenterBaseURI}}/:version/invoices/:invoice_id/lineitems"
+  params:
+    - name: currencyCode
+      value: ""
+      type: query
+      description: The currency code
+      disabled: true
+    - name: hasPartnerEarnedCredit
+      value: ""
+      type: query
+      description: The value indicating if to return the line items with PEC applied
+      disabled: true
+    - name: invoiceLineItemType
+      value: ""
+      type: query
+      description: The invoice line item
+      disabled: true
+    - name: offset
+      value: ""
+      type: query
+      description: The page offset
+      disabled: true
+    - name: period
+      value: ""
+      type: query
+      description: The period for unbilled recon
+      disabled: true
+    - name: provider
+      value: ""
+      type: query
+      description: The provider type
+      disabled: true
+    - name: seekOperation
+      value: ""
+      type: query
+      description: The seek operation to perform
+      disabled: true
+    - name: size
+      value: ""
+      type: query
+      description: The page size
+      disabled: true
+    - name: version
+      value: v1
+      type: path
+      description: The version for this request
+    - name: invoice_id
+      value: G181933745
+      type: path
+      description: The invoice ID
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Invoice Line Items (311)^
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/invoices/:invoice_id/lineitems?invoiceLineItemType=BillingLineItems&provider=oneTime"
+      method: GET
+      params:
+        - name: currencyCode
+          value: ""
+          type: query
+          description: The currency code
+          disabled: true
+        - name: hasPartnerEarnedCredit
+          value: ""
+          type: query
+          description: The value indicating if to return the line items with PEC applied
+          disabled: true
+        - name: invoiceLineItemType
+          value: BillingLineItems
+          type: query
+          description: The invoice line item
+        - name: offset
+          value: ""
+          type: query
+          description: The page offset
+          disabled: true
+        - name: period
+          value: ""
+          type: query
+          description: The period for unbilled recon
+          disabled: true
+        - name: provider
+          value: oneTime
+          type: query
+          description: The provider type
+        - name: seekOperation
+          value: ""
+          type: query
+          description: The seek operation to perform
+          disabled: true
+        - name: size
+          value: ""
+          type: query
+          description: The page size
+          disabled: true
+        - name: version
+          value: v1
+          type: path
+          description: The version for this request
+        - name: invoice_id
+          value: G181930659
+          type: path
+          description: The invoice ID
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Content-Type
+          value: application/json
+        - name: Set-Cookie
+          value: ARRAffinity=03fcbdedc9864b192e62df6d2a34c9bbec883f2fcd985381e6cb5e09a5a17402;Path=/;HttpOnly;Secure;Domain=app-billingapi-prod-wus-001.azurewebsites.net
+        - name: Set-Cookie
+          value: ARRAffinitySameSite=03fcbdedc9864b192e62df6d2a34c9bbec883f2fcd985381e6cb5e09a5a17402;Path=/;HttpOnly;SameSite=None;Secure;Domain=app-billingapi-prod-wus-001.azurewebsites.net
+        - name: Strict-Transport-Security
+          value: max-age=2592000
+        - name: MS-CorrelationId
+          value: 6aaebbe5-fa1c-4d5f-b1b1-da5768038ee8
+        - name: MS-RequestId
+          value: 89a77fea-83d6-417c-b02f-d2d09acf4e8a
+        - name: X-Locale
+          value: en-US
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-azure-ref
+          value: 20260911T132157Z-er18b5f6f9b97fm9hC1MSP37fn00000007gg0000000085vx
+        - name: X-Cache
+          value: CONFIG_NOCACHE
+        - name: X-MFA-Notice
+          value: Enforcement_date=2026-04-01; Message="App+User Partner Center API calls must include an MFA claim. Requests without MFA are at risk of being blocked after April 1,2026"; Info_url=https://aka.ms/MFA-for-PC-APIs
+        - name: Request-Context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: Date
+          value: Fri, 11 Sep 2026 13:21:57 GMT
+      body:
+        type: json
+        data: |-
+          {
+              "code": 3000,
+              "description": "Invoice not found. NCE Azure invoice recon report exports are now moved to API v2 and are no longer supported by API v1. More info available at https://learn.microsoft.com/en-us/graph/api/partners-billing-billedreconciliation-export?view=graph-rest-1.0&tabs=http",
+              "data": [],
+              "source": "Partner Billing Micro Service"
+          }
+
+docs: |-
+  **OAP_SOLV_002_PT_Get_Invoice_Lineitems**  
+  [https://learn.microsoft.com/en-us/rest/api/partner-center/manage-billing/get-invoice-line-items](https://learn.microsoft.com/en-us/rest/api/partner-center/manage-billing/get-invoice-line-items)
+
+  ---
+
+  **NOTE:** This endpoint is deprecated in favor of the export recon endpoint. See OIDs 214 and 322

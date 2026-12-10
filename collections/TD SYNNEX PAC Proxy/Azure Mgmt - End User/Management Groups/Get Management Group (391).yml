@@ -1,0 +1,143 @@
+info:
+  name: Get Management Group (391)
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/providers/Microsoft.Management/managementGroups/:managementGroupId?api-version=2020-05-01"
+  params:
+    - name: api-version
+      value: 2020-05-01
+      type: query
+    - name: managementGroupId
+      value: mg-allSubscriptionsforPOPolicy
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Management Group (391)
+    request:
+      url: "{{azureManagementBaseURI}}/providers/Microsoft.Management/managementGroups/:managementGroupId?api-version=2020-05-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2020-05-01
+          type: query
+        - name: managementGroupId
+          value: mg-allSubscriptionsforPOPolicy
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Tue, 17 Nov 2026 17:54:48 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_getManagementGroup
+        - name: x-request-id
+          value: 6bd525eacf2c8d1234ba3e80c23e5f5a
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_getManagementGroup
+        - name: x-proxy-tenant-id
+          value: b81f2fc7-eed4-46e9-a319-b0688174ac27
+        - name: x-proxy-client-id
+          value: bad3955a-511c-4fcf-81b0-ab5689e531b7
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: request-id
+          value: c5e29129-4791-4d39-9c03-f6b0a46f3ba8
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-ba-restapi
+          value: 3.2026.1104.2
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: c43715cf-6ee3-4a6e-b39a-03ace3fb5b19
+        - name: x-ms-operation-identifier
+          value: ""
+        - name: x-ms-ratelimit-remaining-managementgroups-requests
+          value: "59"
+        - name: x-ms-ratelimit-remaining-tenant-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: eastus:c5e29129-4791-4d39-9c03-f6b0a46f3ba8
+        - name: x-ms-routing-request-id
+          value: EASTUS:20261117T175448Z:c43715cf-6ee3-4a6e-b39a-03ace3fb5b19
+        - name: x-msedge-ref
+          value: "Ref A: EBDC51EAC10346599E5D2D78F1AF74DF Ref B: BL2AA2010205019 Ref C: 2026-11-17T17:54:47Z"
+        - name: x-gw-log-id
+          value: 01m7nab8q628mbvrv4cdfj3jxs
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=60
+        - name: Connection
+          value: Keep-Alive
+        - name: Set-Cookie
+          value: NSC_ESNS=06449f36-94e8-1afc-9678-00505689683f_1077899649_2081572324_00000000000104410675; Path=/; Expires=Tue, 17-Nov-2026 17:55:03 GMT
+        - name: X-CDN
+          value: Imperva
+        - name: Content-Encoding
+          value: gzip
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Iinfo
+          value: 49-25019254-25019274 NNYN CT(49 104 0) RT(1794938085870 56) q(0 0 2 -1) r(30 30) U16
+      body:
+        type: json
+        data: |-
+          {
+            "id": "/providers/Microsoft.Management/managementGroups/mg-allSubscriptionsforPOPolicy",
+            "type": "Microsoft.Management/managementGroups",
+            "name": "mg-allSubscriptionsforPOPolicy",
+            "properties": {
+              "tenantId": "b81f2fc7-aaaa-bbbb-a319-b0688174ac27",
+              "displayName": "All Subscriptions for PO Policy",
+              "details": {
+                "version": 1,
+                "updatedTime": "2026-08-18T14:22:04.693875Z",
+                "updatedBy": "33c593e2-aaaa-bbbb-879b-e1f031619156",
+                "parent": {
+                  "id": "/providers/Microsoft.Management/managementGroups/b81f2fc7-aaaa-bbbb-a319-b0688174ac27",
+                  "name": "b81f2fc7-aaaa-bbbb-a319-b0688174ac27",
+                  "displayName": "Tenant Root Group"
+                }
+              }
+            }
+          }
+
+docs: |-
+  OID 391 - OAP_SOLV_002_AM_getManagementGroup
+
+  [Management Groups - Get - REST API (Azure Management Groups) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/managementgroups/management-groups/get?view=rest-managementgroups-2020-05-01&tabs=HTTP)
+
+  ---
+
+  **Supported for XXXX**

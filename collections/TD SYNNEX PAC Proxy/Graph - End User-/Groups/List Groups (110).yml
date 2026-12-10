@@ -1,0 +1,288 @@
+info:
+  name: List Groups (110)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{graphBaseURI}}/:version/groups"
+  headers:
+    - name: ConsistencyLevel
+      value: eventual
+      disabled: true
+  params:
+    - name: count
+      value: "true"
+      type: query
+      description: Returns the total count of matching resources.
+      disabled: true
+    - name: expand
+      value: ""
+      type: query
+      description: "Returns related resources.\t"
+      disabled: true
+    - name: filter
+      value: displayName eq 'Dnsadmins'
+      type: query
+      description: Filters results (rows).
+      disabled: true
+    - name: orderby
+      value: displayName
+      type: query
+      description: Orders results.
+      disabled: true
+    - name: search
+      value: ""
+      type: query
+      description: Returns results based on search criteria.
+      disabled: true
+    - name: select
+      value: id,displayName
+      type: query
+      description: Filters properties (columns).
+      disabled: true
+    - name: top
+      value: "5"
+      type: query
+      description: "Sets the page size of results.\t"
+      disabled: true
+    - name: version
+      value: v1.0
+      type: path
+      description: The API version to use for this operation.
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.value).to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Groups (110)
+    request:
+      url: "{{graphBaseURI}}/:version/groups?top=2"
+      method: GET
+      headers:
+        - name: ConsistencyLevel
+          value: eventual
+          disabled: true
+      params:
+        - name: count
+          value: "true"
+          type: query
+          description: Returns the total count of matching resources.
+          disabled: true
+        - name: expand
+          value: ""
+          type: query
+          description: "Returns related resources.\t"
+          disabled: true
+        - name: filter
+          value: displayName eq 'Dnsadmins'
+          type: query
+          description: Filters results (rows).
+          disabled: true
+        - name: orderby
+          value: displayName
+          type: query
+          description: Orders results.
+          disabled: true
+        - name: search
+          value: ""
+          type: query
+          description: Returns results based on search criteria.
+          disabled: true
+        - name: select
+          value: id,displayName
+          type: query
+          description: Filters properties (columns).
+          disabled: true
+        - name: top
+          value: "2"
+          type: query
+          description: "Sets the page size of results.\t"
+        - name: version
+          value: v1.0
+          type: path
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 16:03:18 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_Graph_listGroups
+        - name: x-request-id
+          value: 90eb71197763f890bb221d130bba833b
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: client-request-id
+          value: 5d64322a-468c-4860-af1d-2d3e69eec202
+        - name: odata-version
+          value: "4.0"
+        - name: request-id
+          value: 5d64322a-468c-4860-af1d-2d3e69eec202
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-ms-ags-diagnostic
+          value: '{"ServerInfo":{"DataCenter":"West US","Slice":"E","Ring":"4","ScaleUnit":"000","RoleInstance":"BY1PEPF0002213D"}}'
+        - name: x-ms-resource-unit
+          value: "1"
+        - name: x-gw-log-id
+          value: 01kbn1n1exahwghar1egfxjane
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 1011-45469327-45469329 NNNN CT(71 155 0) RT(1764864197733 70) q(0 1 3 -1) r(8 8) U16
+      body:
+        type: json
+        data: |-
+          {
+              "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#groups",
+              "@odata.nextLink": "https://graph.microsoft.com/v1.0/groups?$top=2&$skiptoken=RFNwdAIAAQAAACpHcm91cF8w6ac0YjIyMS0wNTAwLTQ4ODEtYTEyMC1lOWI0ZTc4OWQzZmYqR3JvdXBfMDE3NGIyMjEtMDUwMC00ODgxLWExMjAtZTliNGU3ODlkM2ZmAAAAAAAAAAAAAAA",
+              "value": [
+                  {
+                      "id": "002f44c4-9e33-aaaa-b081-8c5051ce4ab1",
+                      "deletedDateTime": null,
+                      "classification": null,
+                      "createdDateTime": "2017-05-10T22:27:52Z",
+                      "creationOptions": [],
+                      "description": "DNS Administrators Group",
+                      "displayName": "DnsAdmins",
+                      "expirationDateTime": null,
+                      "groupTypes": [],
+                      "isAssignableToRole": null,
+                      "mail": null,
+                      "mailEnabled": false,
+                      "mailNickname": "DnsAdmins",
+                      "membershipRule": null,
+                      "membershipRuleProcessingState": null,
+                      "onPremisesDomainName": null,
+                      "onPremisesLastSyncDateTime": "2017-05-10T22:27:52Z",
+                      "onPremisesNetBiosName": null,
+                      "onPremisesSamAccountName": null,
+                      "onPremisesSecurityIdentifier": "S-1-5-21-956465192-1619803709-1950908446-1102",
+                      "onPremisesSyncEnabled": true,
+                      "preferredDataLocation": null,
+                      "preferredLanguage": null,
+                      "proxyAddresses": [],
+                      "renewedDateTime": "2017-05-10T22:27:52Z",
+                      "resourceBehaviorOptions": [],
+                      "resourceProvisioningOptions": [],
+                      "securityEnabled": true,
+                      "securityIdentifier": "S-1-12-1-3097796-1013352883-1351385520-2974469713",
+                      "theme": null,
+                      "uniqueName": null,
+                      "visibility": null,
+                      "onPremisesProvisioningErrors": [],
+                      "serviceProvisioningErrors": []
+                  },
+                  {
+                      "id": "0174b221-0500-bbbb-a120-e9b4e789d3ff",
+                      "deletedDateTime": null,
+                      "classification": null,
+                      "createdDateTime": "2017-04-21T18:33:54Z",
+                      "creationOptions": [],
+                      "description": "ADSyncBrowse",
+                      "displayName": "ADSyncBrowse",
+                      "expirationDateTime": null,
+                      "groupTypes": [],
+                      "isAssignableToRole": null,
+                      "mail": null,
+                      "mailEnabled": false,
+                      "mailNickname": "ADSyncBrowse",
+                      "membershipRule": null,
+                      "membershipRuleProcessingState": null,
+                      "onPremisesDomainName": null,
+                      "onPremisesLastSyncDateTime": "2017-04-21T18:33:54Z",
+                      "onPremisesNetBiosName": null,
+                      "onPremisesSamAccountName": null,
+                      "onPremisesSecurityIdentifier": "S-1-5-21-3956937453-57420836-3356132321-1606",
+                      "onPremisesSyncEnabled": true,
+                      "preferredDataLocation": null,
+                      "preferredLanguage": null,
+                      "proxyAddresses": [],
+                      "renewedDateTime": "2017-04-21T18:33:54Z",
+                      "resourceBehaviorOptions": [],
+                      "resourceProvisioningOptions": [],
+                      "securityEnabled": true,
+                      "securityIdentifier": "S-1-12-1-24424993-1282414976-3035177121-4292053479",
+                      "theme": null,
+                      "uniqueName": null,
+                      "visibility": null,
+                      "onPremisesProvisioningErrors": [],
+                      "serviceProvisioningErrors": []
+                  }
+              ]
+          }
+
+docs: |-
+  Oid 110 - OAP_SOLV_002_Graph_listGroups
+
+  [List groups - Microsoft Graph v1.0 | Microsoft Learn](https://learn.microsoft.com/en-us/graph/api/group-list?view=graph-rest-1.0&tabs=http)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

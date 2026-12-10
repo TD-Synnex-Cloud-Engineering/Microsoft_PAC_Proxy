@@ -1,0 +1,32 @@
+info:
+  name: Delete Service Principal by App ID (363)~
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{graphBaseURI}}/:version/servicePrincipals/:servicePrincipalId"
+  params:
+    - name: version
+      value: v1.0
+      type: path
+    - name: servicePrincipalId
+      value: "{{servicePrincipalId}}"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 363 - OAP_SOLV_002_Graph_deleteServicePrincipalByAppId
+
+  [Delete service Principal - Microsoft Graph v1.0 | Microsoft Learn](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-delete?view=graph-rest-1.0&tabs=http)
+
+  ---
+
+  **Supported for XXXX**

@@ -1,0 +1,658 @@
+info:
+  name: Incentives Year Periods (265)
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{aspxBaseURL}}/abss/:version/api/incentives/YearPeriods"
+  params:
+    - name: version
+      value: v1.3
+      type: path
+      description: Current API version number
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Incentives Year Periods (265)
+    request:
+      url: "{{aspxBaseURL}}/abss/:version/api/incentives/YearPeriods"
+      method: GET
+      params:
+        - name: version
+          value: v1.3
+          type: path
+          description: Current API version number
+    response:
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Thu, 12 Nov 2026 14:59:28 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_M365_listIncentiveYearPeriods
+        - name: x-request-id
+          value: 63cb47e23fd8648cb135efe7064d2cfa
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_M365_listIncentiveYearPeriods
+        - name: x-proxy-tenant-id
+          value: ff1b2576-d461-4916-97dc-7ada1cd798dc
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: api-supported-versions
+          value: 1.0,1.1,1.2,1.3,1.5
+        - name: request-context
+          value: appId=cid-v1:36c66925-d330-4de0-b00d-492ef89028e3
+        - name: x-azure-ref
+          value: 20261112T145927Z-15b4dd9f446k22pshC1TEBsmgs0000001ua000000000cztf
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-gw-log-id
+          value: 01m784anrygztzngjchcbeeaqc
+        - name: x-snx-h2c
+          value: "0"
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: set-cookie
+          value: ARRAffinitySameSite=c43f2c042d854441e93fefb9a1b07f93c548e737ca3b8d5ecd38317b2c6e192c;Path=/;HttpOnly;SameSite=None;Secure;Domain=fat-prod-app-eastus2-01.azurewebsites.net,NSC_ESNS=01df270a-d44f-1af5-9678-00505689683f_1839435804_3798318940_00000000000030937390; Path=/; Expires=Thu, 12-Nov-2026 14:59:43 GMT
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 29-49690349-49719218 NNYY CT(1 6 0) RT(1794495370742 196887) q(0 0 0 -1) r(6 6) U16
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "id": 1,
+              "yearPeriod": 201707,
+              "yearPeriodRange": "June 16, 2017 through July 15, 2017"
+            },
+            {
+              "id": 2,
+              "yearPeriod": 201708,
+              "yearPeriodRange": "July 16, 2017 through August 15, 2017"
+            },
+            {
+              "id": 3,
+              "yearPeriod": 201709,
+              "yearPeriodRange": "August 16, 2017 through September 15, 2017"
+            },
+            {
+              "id": 4,
+              "yearPeriod": 201710,
+              "yearPeriodRange": "September 16, 2017 through October 15, 2017"
+            },
+            {
+              "id": 5,
+              "yearPeriod": 201711,
+              "yearPeriodRange": "October 16, 2017 through November 15, 2017"
+            },
+            {
+              "id": 6,
+              "yearPeriod": 201712,
+              "yearPeriodRange": "November 16, 2017 through November 30, 2017"
+            },
+            {
+              "id": 7,
+              "yearPeriod": 201801,
+              "yearPeriodRange": "December 1, 2017 through December 31, 2017"
+            },
+            {
+              "id": 8,
+              "yearPeriod": 201802,
+              "yearPeriodRange": "January 1, 2018 through January 31, 2018"
+            },
+            {
+              "id": 9,
+              "yearPeriod": 201803,
+              "yearPeriodRange": "February 1, 2018 through February 28, 2018"
+            },
+            {
+              "id": 10,
+              "yearPeriod": 201804,
+              "yearPeriodRange": "March 1, 2018 through March 31, 2018"
+            },
+            {
+              "id": 11,
+              "yearPeriod": 201805,
+              "yearPeriodRange": "April 1, 2018 through April 30, 2018"
+            },
+            {
+              "id": 12,
+              "yearPeriod": 201806,
+              "yearPeriodRange": "May 1, 2018 through May 31, 2018"
+            },
+            {
+              "id": 13,
+              "yearPeriod": 201807,
+              "yearPeriodRange": "June 1, 2018 through June 30, 2018"
+            },
+            {
+              "id": 14,
+              "yearPeriod": 201808,
+              "yearPeriodRange": "July 1, 2018 through July 31, 2018"
+            },
+            {
+              "id": 15,
+              "yearPeriod": 201809,
+              "yearPeriodRange": "August 1, 2018 through August 31, 2018"
+            },
+            {
+              "id": 16,
+              "yearPeriod": 201810,
+              "yearPeriodRange": "September 1, 2018 through September 30, 2018"
+            },
+            {
+              "id": 17,
+              "yearPeriod": 201811,
+              "yearPeriodRange": "October 1, 2018 through October 31, 2018"
+            },
+            {
+              "id": 18,
+              "yearPeriod": 201812,
+              "yearPeriodRange": "November 1, 2018 through November 30, 2018"
+            },
+            {
+              "id": 19,
+              "yearPeriod": 201901,
+              "yearPeriodRange": "December 1, 2018 through December 31, 2018"
+            },
+            {
+              "id": 20,
+              "yearPeriod": 201902,
+              "yearPeriodRange": "January 1, 2019 through January 31, 2019"
+            },
+            {
+              "id": 21,
+              "yearPeriod": 201903,
+              "yearPeriodRange": "February 1, 2019 through February 28, 2019"
+            },
+            {
+              "id": 22,
+              "yearPeriod": 201904,
+              "yearPeriodRange": "March 1, 2019 through March 31, 2019"
+            },
+            {
+              "id": 23,
+              "yearPeriod": 201905,
+              "yearPeriodRange": "April 1, 2019 through April 30, 2019"
+            },
+            {
+              "id": 24,
+              "yearPeriod": 201906,
+              "yearPeriodRange": "May 1, 2019 through May 31, 2019"
+            },
+            {
+              "id": 25,
+              "yearPeriod": 201907,
+              "yearPeriodRange": "June 1, 2019 through June 30, 2019"
+            },
+            {
+              "id": 26,
+              "yearPeriod": 201908,
+              "yearPeriodRange": "July 1, 2019 through July 31, 2019"
+            },
+            {
+              "id": 27,
+              "yearPeriod": 201909,
+              "yearPeriodRange": "August 1, 2019 through August 31, 2019"
+            },
+            {
+              "id": 28,
+              "yearPeriod": 201910,
+              "yearPeriodRange": "September 1, 2019 through September 30, 2019"
+            },
+            {
+              "id": 29,
+              "yearPeriod": 201911,
+              "yearPeriodRange": "October 1, 2019 through October 31, 2019"
+            },
+            {
+              "id": 30,
+              "yearPeriod": 201912,
+              "yearPeriodRange": "November 1, 2019 through November 30, 2019"
+            },
+            {
+              "id": 31,
+              "yearPeriod": 202001,
+              "yearPeriodRange": "December 1, 2019 through December 31, 2019"
+            },
+            {
+              "id": 32,
+              "yearPeriod": 202002,
+              "yearPeriodRange": "January 1, 2020 through January 31, 2020"
+            },
+            {
+              "id": 33,
+              "yearPeriod": 202003,
+              "yearPeriodRange": "February 1, 2020 through February 29, 2020"
+            },
+            {
+              "id": 34,
+              "yearPeriod": 202004,
+              "yearPeriodRange": "March 1, 2020 through March 31, 2020"
+            },
+            {
+              "id": 35,
+              "yearPeriod": 202005,
+              "yearPeriodRange": "April 1, 2020 through April 30, 2020"
+            },
+            {
+              "id": 36,
+              "yearPeriod": 202006,
+              "yearPeriodRange": "May 1, 2020 through May 31, 2020"
+            },
+            {
+              "id": 37,
+              "yearPeriod": 202007,
+              "yearPeriodRange": "June 1, 2020 through June 30, 2020"
+            },
+            {
+              "id": 38,
+              "yearPeriod": 202008,
+              "yearPeriodRange": "July 1, 2020 through July 31, 2020"
+            },
+            {
+              "id": 39,
+              "yearPeriod": 202009,
+              "yearPeriodRange": "August 1, 2020 through August 31, 2020"
+            },
+            {
+              "id": 40,
+              "yearPeriod": 202010,
+              "yearPeriodRange": "September 1, 2020 through September 30, 2020"
+            },
+            {
+              "id": 41,
+              "yearPeriod": 202011,
+              "yearPeriodRange": "October 1, 2020 through October 31, 2020"
+            },
+            {
+              "id": 42,
+              "yearPeriod": 202012,
+              "yearPeriodRange": "November 1, 2020 through November 30, 2020"
+            },
+            {
+              "id": 43,
+              "yearPeriod": 202101,
+              "yearPeriodRange": "December 1, 2020 through December 31, 2020"
+            },
+            {
+              "id": 44,
+              "yearPeriod": 202102,
+              "yearPeriodRange": "January 1, 2021 through January 31, 2021"
+            },
+            {
+              "id": 45,
+              "yearPeriod": 202103,
+              "yearPeriodRange": "February 1, 2021 through February 28, 2021"
+            },
+            {
+              "id": 46,
+              "yearPeriod": 202104,
+              "yearPeriodRange": "March 1, 2021 through March 31, 2021"
+            },
+            {
+              "id": 47,
+              "yearPeriod": 202105,
+              "yearPeriodRange": "April 1, 2021 through April 30, 2021"
+            },
+            {
+              "id": 48,
+              "yearPeriod": 202106,
+              "yearPeriodRange": "May 1, 2021 through May 31, 2021"
+            },
+            {
+              "id": 49,
+              "yearPeriod": 202107,
+              "yearPeriodRange": "June 1, 2021 through June 30, 2021"
+            },
+            {
+              "id": 50,
+              "yearPeriod": 202108,
+              "yearPeriodRange": "July 1, 2021 through July 31, 2021"
+            },
+            {
+              "id": 51,
+              "yearPeriod": 202109,
+              "yearPeriodRange": "August 1, 2021 through August 31, 2021"
+            },
+            {
+              "id": 52,
+              "yearPeriod": 202110,
+              "yearPeriodRange": "September 1, 2021 through September 30, 2021"
+            },
+            {
+              "id": 53,
+              "yearPeriod": 202111,
+              "yearPeriodRange": "October 1, 2021 through October 31, 2021"
+            },
+            {
+              "id": 54,
+              "yearPeriod": 202112,
+              "yearPeriodRange": "November 1, 2021 through November 30, 2021"
+            },
+            {
+              "id": 55,
+              "yearPeriod": 202201,
+              "yearPeriodRange": "December 1, 2021 through December 31, 2021"
+            },
+            {
+              "id": 56,
+              "yearPeriod": 202202,
+              "yearPeriodRange": "January 1, 2022 through January 31, 2022"
+            },
+            {
+              "id": 57,
+              "yearPeriod": 202203,
+              "yearPeriodRange": "February 1, 2022 through February 28, 2022"
+            },
+            {
+              "id": 58,
+              "yearPeriod": 202204,
+              "yearPeriodRange": "March 1, 2022 through March 31, 2022"
+            },
+            {
+              "id": 59,
+              "yearPeriod": 202205,
+              "yearPeriodRange": "April 1, 2022 through April 30, 2022"
+            },
+            {
+              "id": 60,
+              "yearPeriod": 202206,
+              "yearPeriodRange": "May 1, 2022 through May 31, 2022"
+            },
+            {
+              "id": 61,
+              "yearPeriod": 202207,
+              "yearPeriodRange": "June 1, 2022 through June 30, 2022"
+            },
+            {
+              "id": 62,
+              "yearPeriod": 202208,
+              "yearPeriodRange": "July 1, 2022 through July 31, 2022"
+            },
+            {
+              "id": 63,
+              "yearPeriod": 202209,
+              "yearPeriodRange": "August 1, 2022 through August 31, 2022"
+            },
+            {
+              "id": 64,
+              "yearPeriod": 202210,
+              "yearPeriodRange": "September 1, 2022 through September 30, 2022"
+            },
+            {
+              "id": 65,
+              "yearPeriod": 202211,
+              "yearPeriodRange": "October 1, 2022 through October 31, 2022"
+            },
+            {
+              "id": 66,
+              "yearPeriod": 202212,
+              "yearPeriodRange": "November 1, 2022 through November 30, 2022"
+            },
+            {
+              "id": 67,
+              "yearPeriod": 202301,
+              "yearPeriodRange": "December 1, 2022 through December 31, 2022"
+            },
+            {
+              "id": 68,
+              "yearPeriod": 202302,
+              "yearPeriodRange": "January 1, 2023 through January 31, 2023"
+            },
+            {
+              "id": 69,
+              "yearPeriod": 202303,
+              "yearPeriodRange": "February 1, 2023 through February 28, 2023"
+            },
+            {
+              "id": 70,
+              "yearPeriod": 202304,
+              "yearPeriodRange": "March 1, 2023 through March 31, 2023"
+            },
+            {
+              "id": 71,
+              "yearPeriod": 202305,
+              "yearPeriodRange": "April 1, 2023 through April 30, 2023"
+            },
+            {
+              "id": 72,
+              "yearPeriod": 202306,
+              "yearPeriodRange": "May 1, 2023 through May 31, 2023"
+            },
+            {
+              "id": 73,
+              "yearPeriod": 202307,
+              "yearPeriodRange": "June 1, 2023 through June 30, 2023"
+            },
+            {
+              "id": 74,
+              "yearPeriod": 202308,
+              "yearPeriodRange": "July 1, 2023 through July 31, 2023"
+            },
+            {
+              "id": 75,
+              "yearPeriod": 202309,
+              "yearPeriodRange": "August 1, 2023 through August 31, 2023"
+            },
+            {
+              "id": 76,
+              "yearPeriod": 202310,
+              "yearPeriodRange": "September 1, 2023 through September 30, 2023"
+            },
+            {
+              "id": 77,
+              "yearPeriod": 202311,
+              "yearPeriodRange": "October 1, 2023 through October 31, 2023"
+            },
+            {
+              "id": 78,
+              "yearPeriod": 202312,
+              "yearPeriodRange": "November 1, 2023 through November 30, 2023"
+            },
+            {
+              "id": 79,
+              "yearPeriod": 202401,
+              "yearPeriodRange": "December 1, 2023 through December 31, 2023"
+            },
+            {
+              "id": 80,
+              "yearPeriod": 202402,
+              "yearPeriodRange": "January 1, 2024 through January 31, 2024"
+            },
+            {
+              "id": 81,
+              "yearPeriod": 202403,
+              "yearPeriodRange": "February 1, 2024 through February 29, 2024"
+            },
+            {
+              "id": 82,
+              "yearPeriod": 202404,
+              "yearPeriodRange": "March 1, 2024 through March 31, 2024"
+            },
+            {
+              "id": 83,
+              "yearPeriod": 202405,
+              "yearPeriodRange": "April 1, 2024 through April 30, 2024"
+            },
+            {
+              "id": 84,
+              "yearPeriod": 202406,
+              "yearPeriodRange": "May 1, 2024 through May 31, 2024"
+            },
+            {
+              "id": 85,
+              "yearPeriod": 202407,
+              "yearPeriodRange": "June 1, 2024 through June 30, 2024"
+            },
+            {
+              "id": 86,
+              "yearPeriod": 202408,
+              "yearPeriodRange": "July 1, 2024 through July 31, 2024"
+            },
+            {
+              "id": 87,
+              "yearPeriod": 202409,
+              "yearPeriodRange": "August 1, 2024 through August 31, 2024"
+            },
+            {
+              "id": 88,
+              "yearPeriod": 202410,
+              "yearPeriodRange": "September 1, 2024 through September 30, 2024"
+            },
+            {
+              "id": 89,
+              "yearPeriod": 202411,
+              "yearPeriodRange": "October 1, 2024 through October 31, 2024"
+            },
+            {
+              "id": 90,
+              "yearPeriod": 202412,
+              "yearPeriodRange": "November 1, 2024 through November 30, 2024"
+            },
+            {
+              "id": 91,
+              "yearPeriod": 202501,
+              "yearPeriodRange": "December 1, 2024 through December 31, 2024"
+            },
+            {
+              "id": 92,
+              "yearPeriod": 202502,
+              "yearPeriodRange": "January 1, 2025 through January 31, 2025"
+            },
+            {
+              "id": 93,
+              "yearPeriod": 202503,
+              "yearPeriodRange": "February 1, 2025 through February 28, 2025"
+            },
+            {
+              "id": 94,
+              "yearPeriod": 202504,
+              "yearPeriodRange": "March 1, 2025 through March 31, 2025"
+            },
+            {
+              "id": 95,
+              "yearPeriod": 202505,
+              "yearPeriodRange": "April 1, 2025 through April 30, 2025"
+            },
+            {
+              "id": 96,
+              "yearPeriod": 202506,
+              "yearPeriodRange": "May 1, 2025 through May 31, 2025"
+            },
+            {
+              "id": 97,
+              "yearPeriod": 202507,
+              "yearPeriodRange": "June 1, 2025 through June 30, 2025"
+            },
+            {
+              "id": 98,
+              "yearPeriod": 202508,
+              "yearPeriodRange": "July 1, 2025 through July 31, 2025"
+            },
+            {
+              "id": 99,
+              "yearPeriod": 202509,
+              "yearPeriodRange": "August 1, 2025 through August 31, 2025"
+            },
+            {
+              "id": 100,
+              "yearPeriod": 202510,
+              "yearPeriodRange": "September 1, 2025 through September 30, 2025"
+            },
+            {
+              "id": 101,
+              "yearPeriod": 202511,
+              "yearPeriodRange": "October 1, 2025 through October 31, 2025"
+            },
+            {
+              "id": 102,
+              "yearPeriod": 202512,
+              "yearPeriodRange": "November 1, 2025 through November 30, 2025"
+            },
+            {
+              "id": 103,
+              "yearPeriod": 202601,
+              "yearPeriodRange": "December 1, 2025 through December 31, 2025"
+            },
+            {
+              "id": 104,
+              "yearPeriod": 202602,
+              "yearPeriodRange": "January 1, 2026 through January 31, 2026"
+            },
+            {
+              "id": 105,
+              "yearPeriod": 202603,
+              "yearPeriodRange": "February 1, 2026 through February 28, 2026"
+            },
+            {
+              "id": 106,
+              "yearPeriod": 202604,
+              "yearPeriodRange": "March 1, 2026 through March 31, 2026"
+            },
+            {
+              "id": 107,
+              "yearPeriod": 202605,
+              "yearPeriodRange": "April 1, 2026 through April 30, 2026"
+            },
+            {
+              "id": 108,
+              "yearPeriod": 202606,
+              "yearPeriodRange": "May 1, 2026 through May 31, 2026"
+            },
+            {
+              "id": 109,
+              "yearPeriod": 202607,
+              "yearPeriodRange": "June 1, 2026 through June 30, 2026"
+            },
+            {
+              "id": 110,
+              "yearPeriod": 202608,
+              "yearPeriodRange": "July 1, 2026 through July 31, 2026"
+            },
+            {
+              "id": 111,
+              "yearPeriod": 202609,
+              "yearPeriodRange": "August 1, 2026 through August 31, 2026"
+            },
+            {
+              "id": 112,
+              "yearPeriod": 202610,
+              "yearPeriodRange": "September 1, 2026 through September 30, 2026"
+            }
+          ]
+
+docs: |-
+  OID 265 - OAP_SOLV_002_M365_listIncentiveYearPeriods
+
+  ---
+
+  **Only supported for TD SYNNEX applications or ISVs developing applications for TD SYNNEX**
+
+  ---

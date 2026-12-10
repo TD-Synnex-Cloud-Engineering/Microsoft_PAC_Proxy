@@ -1,0 +1,238 @@
+info:
+  name: Get customer (1)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/customers/:customerId"
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+    - name: customerId
+      value: "{{azureManagementCustomerId}}"
+      type: path
+      description: The end user tenant ID
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: "test(\"Got access token from collection variable\", function () {\r
+
+        bru.getCollectionVar(\"pc_access_token\");\r
+
+        });"
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.id).to.exist;\r
+
+        \    expect(responseData.commerceId, \"Missing commerceId\").to.exist;\r
+
+        \    expect(responseData.companyProfile, \"Missing companyProfile\").to.exist;\r
+
+        \    expect(responseData.billingProfile, \"Missing billingProfile\").to.exist;\r
+
+        \    console.log (\"Tenant ID:\" + responseData.companyProfile.tenantId + \" (\" + responseData.companyProfile.companyName + \")\")\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get customer (1)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/customers/{{azureManagementCustomerId}}"
+      method: GET
+      params:
+        - name: ""
+          value: ""
+          type: query
+          disabled: true
+        - name: version
+          value: v1
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Wed, 03 Dec 2025 03:49:52 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_PC_getCustomer
+        - name: x-request-id
+          value: ec71754ef7d7c0dd5f9a7a7a928c44c1
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: mise-correlation-id
+          value: 051e7b70-b9ed-4a01-aca4-0ee9a2c793f2
+        - name: ms-correlationid
+          value: 91b0ddc5-76d9-4bf9-a7d2-81392176bd42
+        - name: ms-requestid
+          value: e01eb95a-9189-46ea-8c91-f393c2292bd6
+        - name: request-context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: trace-id
+          value: 7338ce42d6a688fb22e53150bc6e9df1
+        - name: x-azure-ref
+          value: 20251203T034950Z-164596d5467k5gf6hC1LAXwau00000000pfg00000000qpb7
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-locale
+          value: en-US
+        - name: x-gw-log-id
+          value: 01kbh5996fjj64bv0mtcknba8a
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 8-24788362-24788363 NNNN CT(63 136 0) RT(1764733789136 6) q(0 0 2 -1) r(37 37) U16
+      body:
+        type: json
+        data: |-
+          {
+              "id": "e09fe7ba-2840-aaaa-b83e-6f8622172287",
+              "commerceId": "a7970c62-4e77-bbbb-a609-2262b5edf729",
+              "companyProfile": {
+                  "tenantId": "e09fe7ba-2840-aaaa-b83e-6f8622172287",
+                  "domain": "tds.onmicrosoft.com",
+                  "companyName": "TD SYNNEX Cloud Engineering",
+                  "address": {
+                      "country": "US",
+                      "region": "SC",
+                      "city": "Greenville",
+                      "state": "SC",
+                      "addressLine1": "39 Pelham Ridge Drive",
+                      "postalCode": "29615-5939",
+                      "phoneNumber": "864-555-1212"
+                  },
+                  "email": "noreply@tdsynnex.com",
+                  "links": {
+                      "self": {
+                          "uri": "/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287/profiles/company",
+                          "method": "GET",
+                          "headers": []
+                      }
+                  },
+                  "attributes": {
+                      "objectType": "CustomerCompanyProfile"
+                  }
+              },
+              "billingProfile": {
+                  "id": "UIAR-UEME-BG7-PGB",
+                  "email": "noreply@tdsynnex.com",
+                  "culture": "en-US",
+                  "language": "en",
+                  "companyName": "TD SYNNEX Cloud Engineering",
+                  "defaultAddress": {
+                      "country": "US",
+                      "region": "SC",
+                      "city": "Greenville",
+                      "state": "SC",
+                      "addressLine1": "39 Pelham Ridge Drive",
+                      "postalCode": "29615",
+                      "firstName": "John",
+                      "lastName": "Doe",
+                      "phoneNumber": "864-555-1212"
+                  },
+                  "links": {
+                      "self": {
+                          "uri": "/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287/profiles/billing",
+                          "method": "GET",
+                          "headers": []
+                      }
+                  },
+                  "attributes": {
+                      "etag": "UIAR-UEME-BG7-PGB__1__26",
+                      "objectType": "CustomerBillingProfile"
+                  }
+              },
+              "relationshipToPartner": "reseller",
+              "customDomains": [
+                  "tds.onmicrosoft.com",
+                  "tds.mail.onmicrosoft.com",
+                  "tds.com",
+                  "tdscsp.onmicrosoft.com"
+              ],
+              "tags": [
+                  "TDS Cloud Engineering"
+              ],
+              "links": {
+                  "self": {
+                      "uri": "/customers/e09fe7ba-2840-aaaa-b83e-6f8622172287",
+                      "method": "GET",
+                      "headers": []
+                  }
+              },
+              "attributes": {
+                  "objectType": "Customer"
+              }
+          }
+
+docs: |-
+  OID 1 - OAP_SOLV_002_PC_getCustomer
+
+  [Manage customer accounts - Get customer by customer ID - REST API (Partner Center Rest) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/partner-center/manage-customer-accounts/get-customer-by-customer-id)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---
+
+  Retrieves a single customer of a partner by their Entra ID tenant identifier.

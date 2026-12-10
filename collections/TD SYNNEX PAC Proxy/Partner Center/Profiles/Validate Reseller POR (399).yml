@@ -1,0 +1,291 @@
+info:
+  name: Validate Reseller POR (399)
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{partnerCenterBaseURI}}/:version/partners/validateresellers"
+  params:
+    - name: version
+      value: v1
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \  \"partnerIds\": [\r
+
+      \    \"1540400\",\r
+
+      \    \"1540401\",\r
+
+      \    \"6851353\" \r
+
+      \  ]\r
+
+      }"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.partnerName).to.exist;\r
+
+        \    expect(responseData.mpnId, \"Missing mpnId\").to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Valid MPN
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/partners/validateresellers"
+      method: POST
+      params:
+        - name: version
+          value: v1
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \  \"partnerIds\": [\r
+
+          \    \"1540400\",\r
+
+          \    \"1540401\",\r
+
+          \    \"6851353\" \r
+
+          \  ]\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Thu, 29 Oct 2026 15:49:49 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_POST_PC_validatereseller
+        - name: x-request-id
+          value: e70e37a806466f6ed738774f11bbab05
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_PC_validatereseller
+        - name: x-proxy-tenant-id
+          value: common
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: ms-correlationid
+          value: b96509ac-dda2-4703-9e7c-9dc22c397cf5
+        - name: ms-requestid
+          value: 46cb1116-9e50-4ab1-851f-80c86017275b
+        - name: request-context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: x-azure-ref
+          value: 20261029T154948Z-17d8f865645xb7lwhC1BL10qbg00000002ng00000000mrhq
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-locale
+          value: en-US
+        - name: x-mfa-notice
+          value: Enforcement_date=2026-04-01; Message="App+User Partner Center API calls must include an MFA claim. Requests without MFA are at risk of being blocked after April 1,2026"; Info_url=https://aka.ms/MFA-for-PC-APIs
+        - name: x-servicefabricrequestid
+          value: 99ce6fef-3dd9-48c2-ae6a-ab2518bbcb47
+        - name: x-gw-log-id
+          value: 01m645mt4b1yyrnyq515qddwhj
+        - name: x-snx-h2c
+          value: "0"
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 9-14428004-13888509 pNYN RT(1793288972463 16207) q(0 0 0 -1) r(4 4) U6
+      body:
+        type: json
+        data: "{\r
+
+          \    \"validationResults\": [\r
+
+          \        {\r
+
+          \            \"partnerId\":\"6851353\",\r
+
+          \            \"isValidPartnerIdOnRecord\":true\r
+
+          \        }\r
+
+          \    ]\r
+
+          }"
+  - name: Invalid MPN
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/partners/validateresellers"
+      method: POST
+      params:
+        - name: version
+          value: v1
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \  \"partnerIds\": [\r
+
+          \    \"1540400\",\r
+
+          \    \"1540401\",\r
+
+          \    \"6851353\" \r
+
+          \  ]\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Thu, 29 Oct 2026 16:50:45 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_POST_PC_validatereseller
+        - name: x-request-id
+          value: cb64f43a31fe1d1768df52ac4de5606b
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_PC_validatereseller
+        - name: x-proxy-tenant-id
+          value: common
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: ms-correlationid
+          value: 06705246-4ee1-4d48-8021-4095f2202962
+        - name: ms-requestid
+          value: ee20dd42-5213-48fc-93e7-c13177e41ffa
+        - name: request-context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: x-azure-ref
+          value: 20261029T165044Z-17487cd5746q29flhC1IADrk2s00000003zg000000011fm9
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-locale
+          value: en-US
+        - name: x-mfa-notice
+          value: Enforcement_date=2026-04-01; Message="App+User Partner Center API calls must include an MFA claim. Requests without MFA are at risk of being blocked after April 1,2026"; Info_url=https://aka.ms/MFA-for-PC-APIs
+        - name: x-servicefabricrequestid
+          value: 0c3beab3-aafb-4d8b-9e17-b0aef1b6e14b
+        - name: x-gw-log-id
+          value: 01m6494bhv7pvm0sk3n348redg
+        - name: x-snx-h2c
+          value: "0"
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: set-cookie
+          value: incap_ses_232_3143981=flsKGoEsE2zoWtzvjzs4A2V542oAAAAAxUiUW1VMy5uzpHsWswmYLw==; path=/; Domain=.msapi.tdsynnex.com; Secure; SameSite=None
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 10-8574533-7995089 pNYN RT(1793292643874 14) q(0 0 0 0) r(21 21) U6
+      body:
+        type: json
+        data: "{\r
+
+          \    \"validationResults\":[\r
+
+          \        {\r
+
+          \            \"partnerId\":\"1540401\",\r
+
+          \            \"isValidPartnerIdOnRecord\":false,\r
+
+          \            \"errorCode\":900400,\r
+
+          \            \"errorDescription\":\"The PLA ID (formerly MPN ID) is not linked to any active reseller tenant.\"\r
+
+          \        }\r
+
+          \    ]\r
+
+          }"
+
+docs: |-
+  Oid 399 - OAP_SOLV_002_PC_validatereseller
+
+  [https://learn.microsoft.com/en-us/partner-center/developer/validate-reseller-partner-of-record](https://learn.microsoft.com/en-us/partner-center/developer/validate-reseller-partner-of-record)
+
+  ---
+
+  **Provides no value to resellers and end users, not supported.**
+
+  ---

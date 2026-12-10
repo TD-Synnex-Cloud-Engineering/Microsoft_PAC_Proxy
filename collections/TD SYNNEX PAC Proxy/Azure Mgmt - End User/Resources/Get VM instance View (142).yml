@@ -1,0 +1,175 @@
+info:
+  name: Get VM instance View (142)
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/resourceGroups/:resourceGroupName/providers/Microsoft.Compute/virtualMachines/:vmName/instanceView?api-version=2024-11-01"
+  params:
+    - name: api-version
+      value: 2024-11-01
+      type: query
+      description: The API version to use for this operation.
+    - name: resourceSubscriptionId
+      value: "{{vmSubscriptionId}}"
+      type: path
+      description: The ID of the resource subscription
+    - name: resourceGroupName
+      value: "{{resourceGroupName}}"
+      type: path
+      description: The name of the resource group
+    - name: vmName
+      value: "{{vmName}}"
+      type: path
+      description: The name of the virtual machine
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get VM instance View (142)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/{{vmSubscriptionId}}/resourceGroups/{{resourceGroupName}}/providers/Microsoft.Compute/virtualMachines/{{vmName}}/instanceView?api-version=2024-11-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-11-01
+          type: query
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 20:12:04 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_VM_getInstanceView
+        - name: x-request-id
+          value: 7b03938ecd58eac122a8f97eb76c50c6
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: 0030bd7c-711e-4f3d-8a3d-a236ff151b11
+        - name: x-ms-need-to-refresh-epl-cache
+          value: "False"
+        - name: x-ms-operation-identifier
+          value: tenantId=e09fe7ba-2840-4126-b83e-6f8622172287,objectId=/westus2/9aab5f6e-ef3a-46c2-af24-78d0cf647c0b
+        - name: x-ms-ratelimit-remaining-resource
+          value: Microsoft.Compute/LowCostGetSubscriptionMaximum;23998,Microsoft.Compute/LowCostGetResource;34
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 8bcf4fbc-13e1-4609-98a2-5358a451bd87
+        - name: x-ms-routing-request-id
+          value: WESTUS2:20251204T201204Z:0030bd7c-711e-4f3d-8a3d-a236ff151b11
+        - name: x-msedge-ref
+          value: "Ref A: 7C9EFD82C6C5438BA0A22D6767642CCA Ref B: SJC211051203011 Ref C: 2025-12-04T20:12:03Z"
+        - name: x-gw-log-id
+          value: 01kbnfwgy67sbc92trek3q62y9
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 9-22819919-22819920 NNNN CT(83 75 0) RT(1764879123161 14) q(0 0 2 -1) r(9 9) U16
+      body:
+        type: json
+        data: |-
+          {
+              "disks": [
+                  {
+                      "name": "TJ-DemoVM_OsDisk_1_baf020dc5de3451eb97a292b1a2726f9",
+                      "statuses": [
+                          {
+                              "code": "ProvisioningState/succeeded",
+                              "level": "Info",
+                              "displayStatus": "Provisioning succeeded",
+                              "time": "2025-12-04T19:57:24.7520439+00:00"
+                          }
+                      ]
+                  }
+              ],
+              "bootDiagnostics": {},
+              "hyperVGeneration": "V2",
+              "statuses": [
+                  {
+                      "code": "ProvisioningState/succeeded",
+                      "level": "Info",
+                      "displayStatus": "Provisioning succeeded",
+                      "time": "2025-12-04T19:57:24.7676685+00:00"
+                  },
+                  {
+                      "code": "PowerState/deallocated",
+                      "level": "Info",
+                      "displayStatus": "VM deallocated"
+                  }
+              ]
+          }
+
+docs: |-
+  OID 142 - _OAP_SOLV_002_AM_VM_getInstanceView_
+
+  [Virtual Machines - Instance View - REST API (Azure Compute) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/compute/virtual-machines/instance-view?view=rest-compute-2025-02-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

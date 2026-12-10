@@ -1,0 +1,268 @@
+info:
+  name: Get Role Definition for Sub by ID (351)
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId:/providers/Microsoft.Authorization/roleDefinitions/:roleDefinitionId?api-version=2022-04-01"
+  params:
+    - name: api-version
+      value: 2022-04-01
+      type: query
+    - name: "resourceSubscriptionId:"
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The subscription ID
+    - name: roleDefinitionId
+      value: b77c81f7-c946-4c21-80f3-4f8f1c322daf
+      type: path
+      description: The role definition ID
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Role Definition (351)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId:/providers/Microsoft.Authorization/roleDefinitions/:roleDefinitionId?api-version=2022-04-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2022-04-01
+          type: query
+        - name: "resourceSubscriptionId:"
+          value: "{{resourceSubscriptionId}}"
+          type: path
+          description: The subscription ID
+        - name: roleDefinitionId
+          value: b77c81f7-c946-4c21-80f3-4f8f1c322daf
+          type: path
+          description: The role definition ID
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Tue, 10 Nov 2026 21:23:39 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_getRoleDefinition
+        - name: x-request-id
+          value: 7416549c0cf02169280eaa27177561f6
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_getRoleDefinition
+        - name: x-proxy-tenant-id
+          value: e09fe7ba-2840-4126-b83e-6f8622172287
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: de853627-3fee-4d53-9699-ff547247f259
+        - name: x-ms-operation-identifier
+          value: tenantId=e09fe7ba-2840-4126-b83e-6f8622172287,objectId=/eastus/d536a08b-ba7b-4e2b-a9e0-c6a2db849eb7
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 1d56c62a-4581-4b40-b96a-29f9481caad4
+        - name: x-ms-routing-request-id
+          value: EASTUS:20261110T212339Z:de853627-3fee-4d53-9699-ff547247f259
+        - name: x-msedge-ref
+          value: "Ref A: C0BBD4001061440AA61A02A72DB5D563 Ref B: BL2AA2010204021 Ref C: 2026-11-10T21:23:39Z"
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-gw-log-id
+          value: 01m73ngq8nr2ayzezv924yjvhf
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=73
+        - name: Connection
+          value: Keep-Alive
+        - name: Set-Cookie
+          value: NSC_ESNS=002847dc-8b5a-1af3-9678-00505689683f_1956476801_4217069194_00000000000001768006; Path=/; Expires=Tue, 10-Nov-2026 21:23:54 GMT
+        - name: X-CDN
+          value: Imperva
+        - name: Content-Encoding
+          value: gzip
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Iinfo
+          value: 43-132795560-132795561 NNYY CT(1 8 0) RT(1794345819393 7) q(0 0 0 -1) r(2 2) U16
+      body:
+        type: json
+        data: |-
+          {
+            "properties": {
+              "roleName": "Veeam Service Account (015c2a1c-f09e-4179-bbf8-307e823fc5a3)",
+              "type": "CustomRole",
+              "description": "Allows all functionality for Veeam Backup for Azure",
+              "assignableScopes": [
+                "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3"
+              ],
+              "permissions": [
+                {
+                  "actions": [
+                    "Microsoft.Authorization/roleAssignments/read",
+                    "Microsoft.Commerce/RateCard/read",
+                    "Microsoft.Compute/virtualMachines/deallocate/action",
+                    "Microsoft.Compute/virtualMachines/extensions/read",
+                    "Microsoft.Compute/virtualMachines/extensions/write",
+                    "Microsoft.Compute/virtualMachines/start/action",
+                    "Microsoft.Compute/disks/read",
+                    "Microsoft.Network/networkInterfaces/delete",
+                    "Microsoft.Network/publicIPAddresses/delete",
+                    "Microsoft.Network/publicIPAddresses/read",
+                    "Microsoft.ServiceBus/namespaces/queues/authorizationRules/ListKeys/action",
+                    "Microsoft.ServiceBus/namespaces/queues/authorizationRules/read",
+                    "Microsoft.ServiceBus/namespaces/queues/authorizationRules/write",
+                    "Microsoft.ServiceBus/namespaces/queues/delete",
+                    "Microsoft.ServiceBus/namespaces/queues/read",
+                    "Microsoft.ServiceBus/namespaces/queues/write",
+                    "Microsoft.ServiceBus/namespaces/read",
+                    "Microsoft.ServiceBus/namespaces/write",
+                    "Microsoft.ServiceBus/namespaces/delete",
+                    "Microsoft.ServiceBus/namespaces/operationresults/read",
+                    "Microsoft.ServiceBus/register/action",
+                    "Microsoft.ServiceBus/namespaces/networkrulesets/read",
+                    "Microsoft.ServiceBus/namespaces/networkrulesets/write",
+                    "Microsoft.ServiceBus/namespaces/networkrulesets/delete",
+                    "Microsoft.Storage/storageAccounts/managementPolicies/write",
+                    "Microsoft.Storage/storageAccounts/read",
+                    "Microsoft.Storage/storageAccounts/write",
+                    "Microsoft.Compute/disks/write",
+                    "Microsoft.Compute/disks/delete",
+                    "Microsoft.Compute/virtualMachines/read",
+                    "Microsoft.Compute/virtualMachines/write",
+                    "Microsoft.Compute/virtualMachines/delete",
+                    "Microsoft.Network/networkSecurityGroups/read",
+                    "Microsoft.Network/networkInterfaces/read",
+                    "Microsoft.Network/networkInterfaces/write",
+                    "Microsoft.Network/networkInterfaces/join/action",
+                    "Microsoft.Network/virtualNetworks/read",
+                    "Microsoft.Network/virtualNetworks/write",
+                    "Microsoft.Network/virtualNetworks/delete",
+                    "Microsoft.Network/virtualNetworks/subnets/join/action",
+                    "Microsoft.Resources/subscriptions/resourceGroups/read",
+                    "Microsoft.Insights/eventtypes/values/Read",
+                    "Microsoft.Storage/storageAccounts/listKeys/action",
+                    "Microsoft.Storage/storageAccounts/blobServices/read",
+                    "Microsoft.Storage/storageAccounts/blobServices/containers/read",
+                    "Microsoft.Storage/storageAccounts/blobServices/containers/write",
+                    "Microsoft.Compute/snapshots/write",
+                    "Microsoft.Compute/snapshots/read",
+                    "Microsoft.Compute/disks/beginGetAccess/action",
+                    "Microsoft.Compute/disks/endGetAccess/action",
+                    "Microsoft.Compute/snapshots/beginGetAccess/action",
+                    "Microsoft.Compute/snapshots/delete",
+                    "Microsoft.Compute/snapshots/endGetAccess/action",
+                    "Microsoft.Compute/virtualMachines/runCommand/action",
+                    "Microsoft.Network/loadBalancers/read",
+                    "Microsoft.DevTestLab/schedules/read",
+                    "Microsoft.Network/routeTables/join/action",
+                    "Microsoft.Compute/availabilitySets/read",
+                    "Microsoft.Compute/availabilitySets/vmSizes/read",
+                    "Microsoft.Network/virtualNetworks/checkIpAddressAvailability/read",
+                    "Microsoft.Network/loadBalancers/backendAddressPools/join/action",
+                    "Microsoft.Network/networkSecurityGroups/join/action",
+                    "Microsoft.Network/publicIPAddresses/write",
+                    "Microsoft.Network/publicIPAddresses/join/action",
+                    "Microsoft.DevTestLab/schedules/write",
+                    "Microsoft.Compute/diskEncryptionSets/read",
+                    "Microsoft.Resources/subscriptions/resourceGroups/write",
+                    "Microsoft.Resources/subscriptions/resourceGroups/delete",
+                    "Microsoft.Resources/subscriptions/resourceGroups/moveResources/action",
+                    "Microsoft.Resources/subscriptions/resourceGroups/validateMoveResources/action",
+                    "Microsoft.Network/privateEndpoints/read",
+                    "Microsoft.Network/privateEndpoints/write",
+                    "Microsoft.Network/privateEndpoints/delete",
+                    "Microsoft.Network/privateLinkServices/privateEndpointConnections/read",
+                    "Microsoft.Network/privateLinkServices/privateEndpointConnections/write",
+                    "Microsoft.Network/privateLinkServices/privateEndpointConnections/delete",
+                    "Microsoft.Storage/storageAccounts/PrivateEndpointConnectionsApproval/action",
+                    "Microsoft.Storage/storageAccounts/privateEndpointConnections/write",
+                    "Microsoft.Compute/diskAccesses/PrivateEndpointConnectionsApproval/action",
+                    "Microsoft.Compute/diskAccesses/privateEndpointConnections/read",
+                    "Microsoft.Compute/diskAccesses/privateEndpointConnections/write",
+                    "Microsoft.Compute/diskAccesses/read",
+                    "Microsoft.Compute/diskAccesses/write",
+                    "Microsoft.Compute/diskAccesses/delete",
+                    "Microsoft.Authorization/locks/Read",
+                    "Microsoft.Sql/managedInstances/read",
+                    "Microsoft.Sql/managedInstances/encryptionProtector/read",
+                    "Microsoft.Sql/servers/read",
+                    "Microsoft.Sql/servers/encryptionProtector/read",
+                    "Microsoft.Sql/servers/databases/read",
+                    "Microsoft.Sql/servers/databases/write",
+                    "Microsoft.Sql/servers/databases/delete",
+                    "Microsoft.Sql/servers/databases/usages/read",
+                    "Microsoft.Sql/servers/databases/transparentDataEncryption/read",
+                    "Microsoft.Sql/managedInstances/databases/read",
+                    "Microsoft.Sql/servers/elasticPools/read",
+                    "Microsoft.Sql/servers/databases/syncGroups/read",
+                    "Microsoft.Sql/servers/databases/azureAsyncOperation/read",
+                    "Microsoft.Sql/managedInstances/databases/write",
+                    "Microsoft.Sql/managedInstances/databases/delete",
+                    "Microsoft.Sql/locations/*",
+                    "Microsoft.KeyVault/vaults/read",
+                    "Microsoft.KeyVault/vaults/keys/versions/read",
+                    "Microsoft.KeyVault/vaults/deploy/action",
+                    "Microsoft.Insights/MetricDefinitions/Read",
+                    "Microsoft.Insights/Metrics/Read"
+                  ],
+                  "notActions": [],
+                  "dataActions": [
+                    "Microsoft.KeyVault/vaults/keys/read",
+                    "Microsoft.KeyVault/vaults/keys/encrypt/action",
+                    "Microsoft.KeyVault/vaults/keys/decrypt/action"
+                  ],
+                  "notDataActions": []
+                }
+              ],
+              "createdOn": "2023-01-17T19:15:20.3523263Z",
+              "updatedOn": "2023-03-30T16:59:12.0823826Z",
+              "createdBy": "b2f4790c-1495-43db-bc2e-c46a42f1421b",
+              "updatedBy": "b2f4790c-1495-43db-bc2e-c46a42f1421b"
+            },
+            "id": "/subscriptions/015c2a1c-f09e-4179-bbf8-307e823fc5a3/providers/Microsoft.Authorization/roleDefinitions/b77c81f7-c946-4c21-80f3-4f8f1c322daf",
+            "type": "Microsoft.Authorization/roleDefinitions",
+            "name": "b77c81f7-c946-4c21-80f3-4f8f1c322daf"
+          }
+
+docs: |-
+  **OID 351 - OAP_SOLV_002_AM_getRoleDefinition**
+
+  [Role Definitions - Get](https://learn.microsoft.com/en-us/rest/api/authorization/role-definitions/get?view=rest-authorization-2022-04-01&tabs=HTTP)
+
+  ---
+
+  **Supported for XXXX**

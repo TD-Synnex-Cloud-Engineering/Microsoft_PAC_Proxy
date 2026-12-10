@@ -1,0 +1,27 @@
+info:
+  name: Get Service Principals (360) *
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{graphBaseURI}}/:version/servicePrincipals(appId='{{clientID}}')"
+  params:
+    - name: version
+      value: v1.0
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  OID 360 - OAP_SOLV_002_Graph_getServicePrincipalByAppId
+
+  [](https://learn.microsoft.com/en-us/graph/api/tenantrelationship-list-delegatedadminrelationships?view=graph-rest-1.0&tabs=http)[Get servicePrincipal - Microsoft Graph v1.0 | Microsoft Learn](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-get?view=graph-rest-1.0&tabs=http)  
+
+  **Only allowed for TD SYNNEX internal.**

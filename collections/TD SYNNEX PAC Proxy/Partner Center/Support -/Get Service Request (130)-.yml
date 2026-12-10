@@ -1,0 +1,182 @@
+info:
+  name: Get Service Request (130)*
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/servicerequests/:serviceRequestId"
+  headers:
+    - name: IncludeOrganizationRequests
+      value: ""
+      description: "When present, will authorize the caller for the Support Request Admin role before attempting to retrieve a service request. "
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+    - name: serviceRequestId
+      value: "{{serviceRequestId}}"
+      type: path
+      description: The ticket number of the service request
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Service Request (130)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/servicerequests/{{serviceRequestId}}"
+      method: GET
+      headers:
+        - name: IncludeOrganizationRequests
+          value: ""
+          description: "When present, will authorize the caller for the Support Request Admin role before attempting to retrieve a service request. "
+      params:
+        - name: version
+          value: v1
+          type: path
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 08 Dec 2025 19:09:25 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_PC_getServiceRequest
+        - name: x-request-id
+          value: 017af95fe43d25f1284c88149ae5e4fe
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: ms-correlationid
+          value: 52153737-c37b-40f0-9c2b-2a9c4f7f3358
+        - name: ms-requestid
+          value: 8a17eeec-76a1-4ce1-b99f-20fd83697f09
+        - name: request-context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: x-azure-ref
+          value: 20251208T190920Z-154f7c9466547s46hC1PHX7v380000000hu000000000e5xr
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-locale
+          value: en-US
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-gw-log-id
+          value: 01kbznwhdrpd09jmx4yh6ew6dp
+        - name: x-snx-h2c
+          value: "0"
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 4-10248107-10248108 NNNN CT(72 75 0) RT(1765220959446 11) q(0 0 2 -1) r(62 62) U16
+      body:
+        type: json
+        data: |-
+          {
+              "title": "GDAP API – Batch request fails entirely when one step errors",
+              "description": "We are using the GDAP API to ......... partial success handling in GDAP batch requests?" 
+              "supportTopicId": "d57b3a1d-0072-aaaa-4248-ede14d1d76df",
+              "supportTopicName": "Granular delegated admin privileges (GDAP)",
+              "id": "2509050010001605",
+              "status": "closed",
+              "organization": {
+                  "id": "ff1b2576-d461-aaaa-97dc-7ada1cd798dc",
+                  "name": "SYNNEX Corporation",
+                  "phoneNumber": "(902)-5551212"
+              },
+              "primaryContact": {
+                  "organization": {
+                      "id": "ff1b2576-d461-aaaa-97dc-7ada1cd798dc",
+                      "name": "SYNNEX Corporation",
+                      "phoneNumber": "(902)-5551212"
+                  },
+                  "contactId": "a87b96dc-05da-4ce1-afa7-52f0e2975cf3",
+                  "lastName": "John",
+                  "firstName": "Doe",
+                  "email": "noreply@tdsynnex.com",
+                  "phoneNumber": "(902)-5551212"
+              },
+              "lastUpdatedBy": {
+                  "firstName": "Upn:v-mohammeali@microsoft.com"
+              },
+              "createdDate": "2025-09-05T18:49:00Z",
+              "lastModifiedDate": "2025-09-16T23:33:56Z",
+              "lastClosedDate": "2025-09-16T23:33:56Z",
+              "fileLinks": [],
+              "notes": [
+                  {
+                      "createdByName": "support@mail.support.microsoft.com",
+                      "createdDate": "2025-09-05T18:49:10Z",
+                      "text": "...",
+                      "updatedByName": "support@mail.support.microsoft.com"
+                  },
+                  {
+                      "createdByName": "support@mail.support.microsoft.com",
+                      "createdDate": "2025-09-05T23:34:53Z",
+                      "text": "...",
+                      "updatedByName": "support@mail.support.microsoft.com"
+                  },
+                  {
+                  "start Time (Answer[1])": "\"2025-08-28\"",
+                  "browser Info - User Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
+                  "browser Info - Version": "5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
+                  "sourceId": "c063bfe4-699f-aaaa-aac4-b54196f621b7",
+                  "originatedFrom": "SupportPanelCopilotChat",
+                  "supportIssueContext": "True",
+                  "ticket-sourceId": "c063bfe4-699f-aaaa-aac4-b54196f621b7",
+                  "ticket-createdBy": "SupportAPI",
+                  "ticket-originatedFrom": "SupportPanelCopilotChat"
+              },
+              "attributes": {
+                  "objectType": "ServiceRequest"
+              }
+          }
+
+docs: |-
+  Oid 130 - OAP_SOLV_002_PC_getServiceRequest
+
+  [Provide support - Get service request details by ID - REST API (Partner Center Rest) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/partner-center/provide-support/get-service-request-details-by-id)
+
+  ---
+
+  **TD SYNNEX Only - Not supported for resellers or end users**
+
+  ---

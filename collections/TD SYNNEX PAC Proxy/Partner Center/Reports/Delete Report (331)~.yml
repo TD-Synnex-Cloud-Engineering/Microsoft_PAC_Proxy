@@ -1,0 +1,33 @@
+info:
+  name: Delete Report (331)~
+  type: http
+  seq: 8
+
+http:
+  method: DELETE
+  url: "{{partnerCenterBaseURI}}/insights/:version/mpn/ScheduledReport/:report Id"
+  params:
+    - name: version
+      value: v1
+      type: path
+      description: The version for this request
+    - name: report Id
+      value: ""
+      type: path
+      description: ID of the report being deleted
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  **OAP_SOLV_002_PT_Delete_report**  
+  [https://learn.microsoft.com/en-us/partner-center/insights/insights-programmatic-analytics-api-delete-report](https://learn.microsoft.com/en-us/partner-center/insights/insights-programmatic-analytics-api-delete-report)
+
+  ---
+
+  **CURENTLY NOT WORKING**

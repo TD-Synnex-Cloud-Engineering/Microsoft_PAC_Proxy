@@ -1,0 +1,191 @@
+info:
+  name: Get Budget by Sub Id (58)
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{azureManagementBaseURI}}/subscriptions/:resourceSubscriptionId/providers/Microsoft.CostManagement/budgets/:budgetName?api-version=2024-08-01"
+  params:
+    - name: api-version
+      value: 2024-08-01
+      type: query
+      description: The API version to use for this operation.
+    - name: resourceSubscriptionId
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The ID of the resource subcription
+    - name: budgetName
+      value: "{{budgetName}}"
+      type: path
+      description: The name of the budget to retrieve
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Budget by Sub Id (58)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/{{resourceSubscriptionId}}/providers/Microsoft.CostManagement/budgets/{{budgetName}}?api-version=2024-08-01"
+      method: GET
+      params:
+        - name: api-version
+          value: 2024-08-01
+          type: query
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 04 Dec 2025 16:36:38 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_AM_getBudgetBySubId
+        - name: x-request-id
+          value: 57eefc160f08bb1100004d289d83ab47
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: session-id
+          value: f0423b4b-94f4-4ae8-bdb8-05bc2d1e7ab8
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-client-request-id
+          value: 920134fe-b927-468b-a9dd-d73f995b52f3
+        - name: x-ms-correlation-request-id
+          value: be8f72f3-0728-4ede-afb4-0a6cc745798f
+        - name: x-ms-operation-identifier
+          value: tenantId=e09fe7ba-2840-4126-b83e-6f8622172287,objectId=/westus2/3c1b3ade-b0fd-4ae0-b861-f53c3cfdc169
+        - name: x-ms-ratelimit-remaining-subscription-global-reads
+          value: "3749"
+        - name: x-ms-ratelimit-remaining-subscription-reads
+          value: "249"
+        - name: x-ms-request-id
+          value: 8eb4dc5b-0dd6-41ae-8083-4398facff371
+        - name: x-ms-routing-request-id
+          value: WESTUS2:20251204T163638Z:be8f72f3-0728-4ede-afb4-0a6cc745798f
+        - name: x-msedge-ref
+          value: "Ref A: F325CA1E7B774080B7FC985F9C90830C Ref B: SJC211051201021 Ref C: 2025-12-04T16:36:37Z"
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-gw-log-id
+          value: 01kbn3j25dmtx1cp4h3x89p9as
+        - name: x-snx-h2c
+          value: "0"
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 0-4286953-4287250 NNNN CT(73 72 0) RT(1764866168298 29055) q(0 0 2 -1) r(16 16) U16
+      body:
+        type: json
+        data: |-
+          {
+              "id": "/subscriptions/a19ec555-aaaa-470f-83bc-82f505d54f68/providers/Microsoft.CostManagement/budgets/David_Subscription",
+              "name": "David_Subscription",
+              "type": "Microsoft.CostManagement/budgets",
+              "eTag": "\"1d884be54609bc6\"",
+              "properties": {
+                  "timePeriod": {
+                      "startDate": "2022-06-01T00:00:00Z",
+                      "endDate": "2032-01-01T00:00:00Z"
+                  },
+                  "timeGrain": "Monthly",
+                  "amount": 200,
+                  "currentSpend": {
+                      "amount": 0,
+                      "unit": "USD"
+                  },
+                  "forecastSpend": {
+                      "amount": 0,
+                      "unit": null
+                  },
+                  "category": "Cost",
+                  "notifications": {
+                      "actual_GreaterThan_100_Percent": {
+                          "enabled": true,
+                          "operator": "GreaterThan",
+                          "threshold": 100,
+                          "contactEmails": [
+                              "noreply@td@synnex.com"
+                          ],
+                          "contactRoles": [],
+                          "contactGroups": [],
+                          "thresholdType": "Actual"
+                      },
+                      "forecasted_GreaterThan_100_Percent": {
+                          "enabled": true,
+                          "operator": "GreaterThan",
+                          "threshold": 100,
+                          "contactEmails": [
+                              "noreply@tdsynnex.com"
+                          ],
+                          "contactRoles": [],
+                          "contactGroups": [],
+                          "thresholdType": "Forecasted"
+                      }
+                  },
+                  "filter": {}
+              }
+          }
+
+docs: |-
+  OID 58 - _OAP_SOLV_002_AM_getBudgetBySubId_
+
+  [Budgets - Get - REST API (Azure Cost Management) | Microsoft Lean](https://learn.microsoft.com/en-us/rest/api/cost-management/budgets/get?view=rest-cost-management-2024-08-01&tabs=HTTP)
+
+  ---
+
+  **Supported for resellers and end users**
+
+  ---

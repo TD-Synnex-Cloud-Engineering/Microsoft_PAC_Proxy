@@ -1,0 +1,135 @@
+info:
+  name: Get Trans History Export (301)
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/payouts/transactionhistory/:transactionHistoryRequestId"
+  params:
+    - name: version
+      value: v1.0
+      type: path
+      description: The version for this request
+    - name: transactionHistoryRequestId
+      value: b64e87c8-ea92-4dc4-a193-fa636010a314
+      type: path
+      description: Transaction history export request Id
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Trans History Export (301)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/payouts/transactionhistory/:transactionHistoryRequestId"
+      method: GET
+      params:
+        - name: version
+          value: v1.0
+          type: path
+          description: The version for this request
+        - name: transactionHistoryRequestId
+          value: b64e87c8-ea92-4dc4-a193-fa636010a314
+          type: path
+          description: Transaction history export request Id
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Wed, 30 Sep 2026 15:43:02 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_PT_Get_Trans_History_Export
+        - name: x-request-id
+          value: 5930a064c66dfd7016d8288d35dac9ec
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_PT_Get_Trans_History_Export
+        - name: x-proxy-tenant-id
+          value: common
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: ms-cv
+          value: fGt3V6sPCEKwDifh.0
+        - name: request-context
+          value: appId=cid-v1:74eb61e5-e926-46f2-a45e-0d219c205abb
+        - name: request-id
+          value: d7f8b0a4-13e8-4af8-b5d3-c2ec50e24534
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-assemblyversion
+          value: 1.0.0.0
+        - name: x-azure-ref
+          value: 20260930T154259Z-16d5c7f4dffxlcjnhC1IADgcan0000001bbg0000000091ka
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-server
+          value: PROD-wn1mdwk0007V8
+        - name: x-gw-log-id
+          value: 01m3sfqewqt0cqdke1cdr9f6p1
+        - name: x-snx-h2c
+          value: "0"
+        - name: Set-Cookie
+          value: x-ms-routing-name=self; path=/; HttpOnly; Domain=appservice-exreportsvc-prod-eastus.azurewebsites.net; Max-Age=3600; Secure; SameSite=None
+        - name: Set-Cookie
+          value: NSC_ESNS=01410e74-2e06-1abd-9678-00505689683f_0947427245_3082736111_00000000000020154136; Path=/; Expires=Wed, 30-Sep-2026 15:43:17 GMT
+        - name: Keep-Alive
+          value: timeout=5, max=99
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-CDN
+          value: Imperva
+        - name: Content-Encoding
+          value: gzip
+        - name: X-Iinfo
+          value: 48-116604540-116547739 pNYN RT(1790782892633 86310) q(0 0 0 -1) r(41 41) U16
+      body:
+        type: json
+        data: |-
+          {
+              "value": [
+                  {
+                      "requestId": "b64e87c8-ea92-4dc4-a193-fa636010a314",
+                      "requestDateTime": "2026-09-30T15:41:39.5326555Z",
+                      "processingStartDateTime": "2026-09-30T15:41:53.615839Z",
+                      "lastRefreshedDateTime": "2026-09-30T15:42:21.6289109Z",
+                      "requestPath": "/api/v1.0/export/earnings/saverequest",
+                      "requestQueryString": "",
+                      "blobLocation": "https://saexportprodwus2.blob.core.windows.net/exportdata/b64e87c8-ea92-4dc4-a193-fa636010a314/Earnings-Default_b64e87c8-ea92-4dc4-a193-fa636010a314.zip?skoid=23cba4bf-84e4-4c46-ac0b-d4c2d2f0227e&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-09-30T15%3A43%3A02Z&ske=2026-09-30T16%3A43%3A02Z&sks=b&skv=2025-11-05&sv=2025-11-05&st=2026-09-30T15%3A43%3A02Z&se=2026-09-30T16%3A43%3A02Z&sr=b&sp=r&sig=9XkoWaN%2FB%2Fp2pHIQQB157W%2FpocjL5X9%2B2fhJy0nXZ6Q%3D",
+                      "status": "Completed",
+                      "fileFormat": "csv",
+                      "templateName": "Earnings-Default"
+                  }
+              ],
+              "nextLink": null,
+              "totalCount": 1
+          }
+
+docs: |-
+  **OAP_SOLV_002_PT_Get_Trans_History_Export**  
+  [https://learn.microsoft.com/en-us/rest/api/partner-center/partner-payouts/get-transaction-history-export-request-by-id](https://learn.microsoft.com/en-us/rest/api/partner-center/partner-payouts/get-transaction-history-export-request-by-id)
+
+  ---

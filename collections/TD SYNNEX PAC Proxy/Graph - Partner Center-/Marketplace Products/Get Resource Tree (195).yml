@@ -1,0 +1,474 @@
+info:
+  name: Get Resource Tree (195)
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{graphBaseURI}}/rp/product-ingestion/resource-tree/product/:mpProductId?$version=2022-03-01-preview5"
+  headers:
+    - name: ConsistencyLevel
+      value: eventual
+      disabled: true
+  params:
+    - name: targetType
+      value: preview
+      type: query
+      description: The desired tartget to retrieve
+      disabled: true
+    - name: $version
+      value: 2022-03-01-preview5
+      type: query
+      description: The API version to use for this operation.
+    - name: mpProductId
+      value: redhat-tdsynnex-ansible-1-offer
+      type: path
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Response has the required fields\", function () {\r
+
+        \    const responseData = res.getBody();\r
+
+        \    \r
+
+        \    expect(responseData).to.be.an('object');\r
+
+        \    expect(responseData.value).to.exist;\r
+
+        });\r
+
+        \r
+
+        \r
+
+        test(\"Content-Type header is application/json\", () => {\r
+
+        \  expect(res.getHeader('Content-Type')).to.include('application/json');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Get Resource Tree (195)
+    request:
+      url: "{{graphBaseURI}}/rp/product-ingestion/resource-tree/product/:mpProductId?$version=2022-03-01-preview5"
+      method: GET
+      headers:
+        - name: ConsistencyLevel
+          value: eventual
+          disabled: true
+      params:
+        - name: targetType
+          value: preview
+          type: query
+          description: The desired tartget to retrieve
+          disabled: true
+        - name: $version
+          value: 2022-03-01-preview5
+          type: query
+          description: The API version to use for this operation.
+        - name: mpProductId
+          value: redhat-tdsynnex-ansible-1-offer
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Thu, 27 Aug 2026 19:38:53 GMT
+        - name: server
+          value: Apache
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_Graph_rp_getResourceTree
+        - name: x-request-id
+          value: c2901eeb75703ac1109873f4979c6091
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_Graph_rp_getResourceTree
+        - name: x-proxy-tenant-id
+          value: ff1b2576-d461-4916-97dc-7ada1cd798dc
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: accept-ranges
+          value: bytes
+        - name: client-request-id
+          value: 9014cc8a-eeca-4dd5-92b8-5b6125dc82f6
+        - name: request-context
+          value: appId=cid-v1:fd1de0eb-f097-42ed-87a9-b16242b18e59
+        - name: request-id
+          value: 9014cc8a-eeca-4dd5-92b8-5b6125dc82f6
+        - name: strict-transport-security
+          value: max-age=31536000; includeSubDomains
+        - name: x-azure-ref
+          value: 20260827T193851Z-164c5c96d8bsvcpzhC1IAD9trg0000000yh0000000002sf2
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-ms-ags-diagnostic
+          value: '{"ServerInfo":{"DataCenter":"East US","Slice":"E","Ring":"5","ScaleUnit":"004","RoleInstance":"BL02EPF000028B6"}}'
+        - name: x-gw-log-id
+          value: 01m12bpxzegwhbqgyj4q4tez4r
+        - name: x-snx-h2c
+          value: "0"
+        - name: set-cookie
+          value: NSC_ESNS=0186391b-9243-1a90-9678-00505689683f_4166320824_2006135447_00000000000025324861; Path=/; Expires=Thu, 27-Aug-2026 19:39:08 GMT
+        - name: x-cdn
+          value: Imperva
+        - name: content-encoding
+          value: gzip
+        - name: x-iinfo
+          value: 18-34823440-34831420 pNYN RT(1787859417586 114145) q(0 1 1 -1) r(16 16) U16
+      body:
+        type: json
+        data: |-
+          {
+              "$schema": "https://schema.mp.microsoft.com/schema/resource-tree/2022-03-01-preview2",
+              "root": "product/67451481-3e1e-470b-9d02-058216564855",
+              "target": {
+                  "targetType": "draft"
+              },
+              "resources": [
+                  {
+                      "$schema": "https://schema.mp.microsoft.com/schema/product/2022-03-01-preview3",
+                      "id": "product/67451481-3e1e-470b-9d02-058216564855",
+                      "identity": {
+                          "externalId": "redhat-tdsynnex-ansible-1-offer"
+                      },
+                      "type": "softwareAsAService",
+                      "alias": "Red Hat Ansible Automation Platform Public Sector"
+                  },
+                  {
+                      "$schema": "https://schema.mp.microsoft.com/schema/customer-leads/2022-03-01-preview3",
+                      "id": "customer-leads/67451481-3e1e-470b-9d02-058216564855",
+                      "product": "product/67451481-3e1e-470b-9d02-058216564855",
+                      "leadDestination": "none"
+                  },
+                  {
+                      "$schema": "https://schema.mp.microsoft.com/schema/microsoft365-integration/2022-03-01-preview2",
+                      "id": "microsoft365-integration/67451481-3e1e-470b-9d02-058216564855",
+                      "product": "product/67451481-3e1e-470b-9d02-058216564855",
+                      "integratesWithMicrosoftGraph": false
+                  },
+                  {
+                      "$schema": "https://schema.mp.microsoft.com/schema/commercial-marketplace-setup/2022-03-01-preview2",
+                      "id": "commercial-marketplace-setup/67451481-3e1e-470b-9d02-058216564855",
+                      "product": "product/67451481-3e1e-470b-9d02-058216564855",
+                      "sellThroughMicrosoft": true,
+                      "useMicrosoftLicenseManagementService": false
+                  },
+                  {
+                      "$schema": "https://schema.mp.microsoft.com/schema/plan/2022-03-01-preview3",
+                      "id": "plan/67451481-3e1e-470b-9d02-058216564855/8a1c3fa7-0a79-428e-8ccd-582c6c8ddaf5",
+                      "identity": {
+                          "externalId": "redhat-tdsynnex-ansible-1-plan"
+                      },
+                      "alias": "redhat-tdsynnex-ansible-1-plan",
+                      "azureRegions": [
+                          "azureGlobal"
+                      ],
+                      "product": "product/67451481-3e1e-470b-9d02-058216564855"
+                  },
+                  {
+                      "$schema": "https://schema.mp.microsoft.com/schema/property/2022-03-01-preview3",
+                      "id": "property/67451481-3e1e-470b-9d02-058216564855/public/main",
+                      "product": "product/67451481-3e1e-470b-9d02-058216564855",
+                      "kind": "azureSaaS",
+                      "termsConditions": "standardMicrosoft",
+                      "appVersion": "1.0",
+                      "standardContractAmendment": "",
+                      "categories": {
+                          "ITandAdministration": [
+                              "businessApplication",
+                              "management-solutions"
+                          ]
+                      },
+                      "industries": {
+                          "Distribution": []
+                      },
+                      "cloudIndustries": {},
+                      "customAmendments": []
+                  },
+                  {
+                      "$schema": "https://schema.mp.microsoft.com/schema/listing/2022-03-01-preview3",
+                      "id": "listing/67451481-3e1e-470b-9d02-058216564855/public/main/default/en-us",
+                      "product": "product/67451481-3e1e-470b-9d02-058216564855",
+                      "kind": "azureSaaS",
+                      "title": "Red Hat Ansible Automation Platform Public Sector",
+                      "description": "<p>Red Hat Ansible Automation Platform is an enterprise automation solution that enables teams to automate provisioning, configuration management, application deployment, and operational workflows using agentless automation. It supports consistent automation across on-premises infrastructure, cloud environments, and hybrid deployments.</p>\n<p>Through TD SYNNEX, customers can align procurement with established purchasing processes while receiving support for licensing, fulfillment, and deployment coordination. This offer is designed for government agencies, education institutions, healthcare organizations, and regulated enterprises that require reliable, repeatable automation and operational efficiency.</p>\n<p>Common use cases include:</p>\n<ul>\n<li>\nInfrastructure provisioning and configuration management\n</li>\n<li>\nPatch management and compliance automation\n</li>\n<li>\nApplication deployment automation\n</li>\n<li>\nCloud and hybrid infrastructure automation\n</li>\n<li>\nSecurity and policy enforcement\n</li>\n<li>\nNetwork and system automation\n</li>\n<li>\nDevOps and platform automation\n</li>\n<li>\nIT service orchestration </li>\n</ul>\n<p></p>",
+                      "searchResultSummary": "Red Hat Supplied by TD SYNNEX",
+                      "gettingStartedInstructions": "Select Get It Now or Contact Me on this offer page.\nA TD SYNNEX representative will confirm licensing requirements and eligibility.\nSubscription fulfillment and access instructions will be provided.\nDeployment guidance and support options will be coordinated as needed.\n\nFor enterprise or public sector purchasing workflows, TD SYNNEX will assist with contract alignment, subscription provisioning, and ongoing lifecycle management.",
+                      "searchKeywords": [
+                          "Ansible Automation",
+                          "Ansible",
+                          "Public Sector Ansible"
+                      ],
+                      "privacyPolicyLink": "https://www.tdsynnex.com/us/en/privacy.html",
+                      "generalLinks": [
+                          {
+                              "displayText": "Ansible Product Data Sheet",
+                              "link": "https://www.redhat.com/en/resources/ansible-automation-platform-datasheet"
+                          },
+                          {
+                              "displayText": "Ansible Getting Started",
+                              "link": "https://docs.redhat.com/en/documentation/red_hat_ansible_automation_platform/2.6/pdf/getting_started_with_ansible_automation_platform/Red_Hat_Ansible_Automation_Platform-2.6-Getting_started_with_Ansible_Automation_Platform-en-US.pdf"
+                          }
+                      ],
+                      "cloudSolutionProviderMarketingMaterials": "https://www.tdsynnex.com/na/us/microsoftcloud",
+                      "supportContact": {
+                          "name": "Red Hat Gov",
+                          "email": "redhatgov@tdsynnex.com",
+                          "phone": "(864) 447 5713",
+                          "url": "https://www.tdsynnex.com/na/us/td-synnex-customer-care"
+                      },
+                      "engineeringContact": {
+                          "name": "Red Hat SE ",
+                          "email": "RedHatSE@tdsynnex.com",
+                          "phone": "(864) 447 5713"
+                      },
+                      "cloudSolutionProviderContact": {
+                          "name": "Red Hat Gov",
+                          "email": "redhatgov@tdsynnex.com",
+                          "phone": "(864) 447 5713"
+                      },
+                      "languageId": "en-us"
+                  },
+                  {
+                      "$schema": "https://schema.mp.microsoft.com/schema/listing-asset/2022-03-01-preview3",
+                      "id": "listing-asset/67451481-3e1e-470b-9d02-058216564855/public/main/default/en-us/azurelogolarge/1",
+                      "product": "product/67451481-3e1e-470b-9d02-058216564855",
+                      "kind": "azure",
+                      "listing": "listing/67451481-3e1e-470b-9d02-058216564855/public/main/default/en-us",
+                      "type": "azureLogoLarge",
+                      "languageId": "en-us",
+                      "description": "",
+                      "displayOrder": 0,
+                      "fileName": "TDSRH.png",
+                      "url": "https://ingestionpackagesprod1.blob.core.windows.net/file/3053090879311305204?04%2f08%2f2026+17%3a55%3a27&skoid=6a05eb41-c97a-4f14-a5ce-d392056c0e00&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-08-27T19%3a37%3a09Z&ske=2026-09-03T19%3a37%3a09Z&sks=b&skv=2024-05-04&sv=2024-05-04&se=2026-08-28T03%3a53%3a52Z&sr=b&sp=rl&sig=Z0fLiMpuH2k8YQYiW%2b2O9kafOewQ9Nc0KXQ0b6VNMVU%3d",
+                      "friendlyName": "TDSRH.png"
+                  },
+                  {
+                      "$schema": "https://schema.mp.microsoft.com/schema/listing-asset/2022-03-01-preview3",
+                      "id": "listing-asset/67451481-3e1e-470b-9d02-058216564855/public/main/default/en-us/azurelogomedium/1",
+                      "product": "product/67451481-3e1e-470b-9d02-058216564855",
+                      "kind": "azure",
+                      "listing": "listing/67451481-3e1e-470b-9d02-058216564855/public/main/default/en-us",
+                      "type": "azureLogoMedium",
+                      "languageId": "en-us",
+                      "description": "",
+                      "displayOrder": 0,
+                      "fileName": "TDSRH.png",
+                      "url": "https://ingestionpackagesprod1.blob.core.windows.net/file/3056200571023689914?04%2f08%2f2026+17%3a55%3a29&skoid=6a05eb41-c97a-4f14-a5ce-d392056c0e00&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-08-27T19%3a30%3a43Z&ske=2026-09-03T19%3a30%3a43Z&sks=b&skv=2024-05-04&sv=2024-05-04&se=2026-08-28T03%3a53%3a52Z&sr=b&sp=rl&sig=RxWr%2bx9dG2TKsin3k8cRMKffbyScho%2fnKK4Y2M4Q1AU%3d",
+                      "friendlyName": "TDSRH.png"
+                  },
+                  {
+                      "$schema": "https://schema.mp.microsoft.com/schema/listing-asset/2022-03-01-preview3",
+                      "id": "listing-asset/67451481-3e1e-470b-9d02-058216564855/public/main/default/en-us/azurelogosmall/1",
+                      "product": "product/67451481-3e1e-470b-9d02-058216564855",
+                      "kind": "azure",
+                      "listing": "listing/67451481-3e1e-470b-9d02-058216564855/public/main/default/en-us",
+                      "type": "azureLogoSmall",
+                      "languageId": "en-us",
+                      "description": "",
+                      "displayOrder": 0,
+                      "fileName": "TDSRH.png",
+                      "url": "https://ingestionpackagesprod1.blob.core.windows.net/file/3010384155403540026?04%2f08%2f2026+17%3a55%3a31&skoid=6a05eb41-c97a-4f14-a5ce-d392056c0e00&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-08-27T19%3a32%3a03Z&ske=2026-09-03T19%3a32%3a03Z&sks=b&skv=2024-05-04&sv=2024-05-04&se=2026-08-28T03%3a53%3a52Z&sr=b&sp=rl&sig=Je%2fOIaLtEHCixYowUz3gRj1FNCV1LM6OmfRS5pCMrEc%3d",
+                      "friendlyName": "TDSRH.png"
+                  },
+                  {
+                      "$schema": "https://schema.mp.microsoft.com/schema/listing-asset/2022-03-01-preview3",
+                      "id": "listing-asset/67451481-3e1e-470b-9d02-058216564855/public/main/default/en-us/azurelogoscreenshot/1",
+                      "product": "product/67451481-3e1e-470b-9d02-058216564855",
+                      "kind": "azure",
+                      "listing": "listing/67451481-3e1e-470b-9d02-058216564855/public/main/default/en-us",
+                      "type": "azureLogoScreenshot",
+                      "languageId": "en-us",
+                      "description": "Ansible",
+                      "displayOrder": 0,
+                      "fileName": "Ansible.png",
+                      "url": "https://gamesingestion11.blob.core.windows.net/8db0604e-d7c6-4098-9d40-cb20a08f6390/Ansible.png?skoid=6a05eb41-c97a-4f14-a5ce-d392056c0e00&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-08-27T19%3A35%3A28Z&ske=2026-09-03T19%3A35%3A28Z&sks=b&skv=2024-05-04&sv=2024-05-04&se=2026-09-03T19%3A38%3A52Z&sr=b&sp=rl&sig=hyJOTaVXFzfj0KjsHkRL8fZZpEG8x13uYPKeRjqE%2BNU%3D",
+                      "friendlyName": "Ansible.png"
+                  },
+                  {
+                      "$schema": "https://schema.mp.microsoft.com/schema/plan-listing/2022-03-01-preview3",
+                      "id": "plan-listing/67451481-3e1e-470b-9d02-058216564855/public/main/8a1c3fa7-0a79-428e-8ccd-582c6c8ddaf5/en-us",
+                      "product": "product/67451481-3e1e-470b-9d02-058216564855",
+                      "kind": "azureSaaS-plan",
+                      "name": "redhat-tdsynnex-ansible-1-plan",
+                      "description": "<div><strong>Red Hat® Ansible® Automation Platform</strong> is an enterprise automation solution for automating IT processes across infrastructure, cloud, networks, and applications. This Private Offer provides customer-specific access to the platform through Microsoft Azure Marketplace, including Red Hat subscription entitlements, updates, and support. Billing is transacted via Azure Marketplace.</div>",
+                      "plan": "plan/67451481-3e1e-470b-9d02-058216564855/8a1c3fa7-0a79-428e-8ccd-582c6c8ddaf5",
+                      "languageId": "en-us"
+                  },
+                  {
+                      "$schema": "https://schema.mp.microsoft.com/schema/price-and-availability-offer/2022-03-01-preview3",
+                      "id": "price-and-availability-offer/67451481-3e1e-470b-9d02-058216564855",
+                      "product": "product/67451481-3e1e-470b-9d02-058216564855",
+                      "previewAudiences": [
+                          {
+                              "type": "email",
+                              "id": "chris.reed@tdsynnex.com",
+                              "label": "chris.reed@tdsynnex.com"
+                          },
+                          {
+                              "type": "email",
+                              "id": "redhatgov@tdsynnex.com",
+                              "label": "redhatgov@tdsynnex.com"
+                          },
+                          {
+                              "type": "email",
+                              "id": "T970634Z@synnex365.com",
+                              "label": "T970634Z@synnex365.com"
+                          }
+                      ]
+                  },
+                  {
+                      "$schema": "https://schema.mp.microsoft.com/schema/price-and-availability-custom-meter/2022-03-01-preview3",
+                      "id": "price-and-availability-custom-meter/67451481-3e1e-470b-9d02-058216564855",
+                      "product": "product/67451481-3e1e-470b-9d02-058216564855",
+                      "customMeters": {}
+                  },
+                  {
+                      "$schema": "https://schema.mp.microsoft.com/schema/price-and-availability-plan/2022-03-01-preview4",
+                      "id": "price-and-availability-plan/67451481-3e1e-470b-9d02-058216564855/8a1c3fa7-0a79-428e-8ccd-582c6c8ddaf5",
+                      "product": "product/67451481-3e1e-470b-9d02-058216564855",
+                      "plan": "plan/67451481-3e1e-470b-9d02-058216564855/8a1c3fa7-0a79-428e-8ccd-582c6c8ddaf5",
+                      "visibility": "visible",
+                      "markets": [
+                          "us"
+                      ],
+                      "pricing": {
+                          "recurrentPrice": {
+                              "recurrentPriceMode": "flatRate",
+                              "priceInputOption": "usd",
+                              "prices": [
+                                  {
+                                      "billingTerm": {
+                                          "type": "year",
+                                          "value": 1
+                                      },
+                                      "paymentOption": {
+                                          "type": "year",
+                                          "value": 1
+                                      },
+                                      "pricePerPaymentInUsd": 37672.25
+                                  },
+                                  {
+                                      "billingTerm": {
+                                          "type": "year",
+                                          "value": 2
+                                      },
+                                      "paymentOption": {
+                                          "type": "year",
+                                          "value": 1
+                                      },
+                                      "pricePerPaymentInUsd": 1
+                                  },
+                                  {
+                                      "billingTerm": {
+                                          "type": "year",
+                                          "value": 3
+                                      },
+                                      "paymentOption": {
+                                          "type": "year",
+                                          "value": 1
+                                      },
+                                      "pricePerPaymentInUsd": 1
+                                  },
+                                  {
+                                      "billingTerm": {
+                                          "type": "year",
+                                          "value": 4
+                                      },
+                                      "paymentOption": {
+                                          "type": "year",
+                                          "value": 1
+                                      },
+                                      "pricePerPaymentInUsd": 1
+                                  },
+                                  {
+                                      "billingTerm": {
+                                          "type": "year",
+                                          "value": 5
+                                      },
+                                      "paymentOption": {
+                                          "type": "year",
+                                          "value": 1
+                                      },
+                                      "pricePerPaymentInUsd": 1
+                                  }
+                              ]
+                          }
+                      },
+                      "trial": null,
+                      "audience": "public",
+                      "privateAudiences": [],
+                      "meterDefine": "price-and-availability-custom-meter/67451481-3e1e-470b-9d02-058216564855"
+                  },
+                  {
+                      "$schema": "https://schema.mp.microsoft.com/schema/software-as-a-service-technical-configuration/2022-03-01-preview3",
+                      "id": "software-as-a-service-technical-configuration/67451481-3e1e-470b-9d02-058216564855",
+                      "product": "product/67451481-3e1e-470b-9d02-058216564855",
+                      "landingPageUrl": "https://www.tdsmarketplace.com/",
+                      "connectionWebhook": "https://tdsmarketplace-portal.azurewebsites.net/api/AzureWebhook",
+                      "azureAdTenantId": "5bd1fbef-4fb4-40b2-ac60-8a76c9e02d2c",
+                      "azureAdAppId": "878a892b-cd16-4809-925e-45f56f53e6ad"
+                  },
+                  {
+                      "$schema": "https://schema.mp.microsoft.com/schema/reseller/2022-03-01-preview2",
+                      "id": "reseller/67451481-3e1e-470b-9d02-058216564855",
+                      "product": "product/67451481-3e1e-470b-9d02-058216564855",
+                      "resellerChannelState": "all",
+                      "audiences": []
+                  },
+                  {
+                      "$schema": "https://schema.mp.microsoft.com/schema/submission/2022-03-01-preview2",
+                      "id": "submission/67451481-3e1e-470b-9d02-058216564855/0",
+                      "product": "product/67451481-3e1e-470b-9d02-058216564855",
+                      "target": {
+                          "targetType": "draft"
+                      },
+                      "lifecycleState": "generallyAvailable"
+                  }
+              ]
+          }
+
+docs: |-
+  OID 195 - _OAP_SOLV_002_Graph__rp_getResourceTree
+
+  [Product Ingestion API for Microsoft Marketplace - Marketplace publisher | Microsoft Learn](https://learn.microsoft.com/en-us/partner-center/marketplace-offers/product-ingestion-api)
+
+  ---
+
+  **NOT Supported for resellers and end users**
+
+  ---

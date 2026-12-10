@@ -1,0 +1,209 @@
+info:
+  name: List Service Requests (128)*
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{partnerCenterBaseURI}}/:version/servicerequests"
+  headers:
+    - name: IncludeOrganizationRequests
+      value: ""
+      description: When present, will authorize the caller for the Support Request Admin role before attempting to retrieve organization requests.
+      disabled: true
+  params:
+    - name: Field
+      value: ""
+      type: query
+      disabled: true
+    - name: offset
+      value: ""
+      type: query
+      disabled: true
+    - name: optionalFilters
+      value: ""
+      type: query
+      disabled: true
+    - name: size
+      value: "100"
+      type: query
+      disabled: true
+    - name: Value
+      value: ""
+      type: query
+      disabled: true
+    - name: version
+      value: v1
+      type: path
+      description: The API version to use for this operation.
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Response status code is 200\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: List Service Requests (128)
+    request:
+      url: "{{partnerCenterBaseURI}}/:version/servicerequests"
+      method: GET
+      headers:
+        - name: IncludeOrganizationRequests
+          value: ""
+          description: When present, will authorize the caller for the Support Request Admin role before attempting to retrieve organization requests.
+          disabled: true
+      params:
+        - name: Field
+          value: ""
+          type: query
+          disabled: true
+        - name: offset
+          value: ""
+          type: query
+          disabled: true
+        - name: optionalFilters
+          value: ""
+          type: query
+          disabled: true
+        - name: size
+          value: "100"
+          type: query
+          disabled: true
+        - name: Value
+          value: ""
+          type: query
+          disabled: true
+        - name: version
+          value: v1
+          type: path
+          description: The API version to use for this operation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 08 Dec 2025 19:05:30 GMT
+        - name: Server
+          value: nginx/1.17.10
+        - name: Content-Type
+          value: application/json
+        - name: Vary
+          value: Accept-Encoding,User-Agent,Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_GET_PC_listServiceRequests
+        - name: x-request-id
+          value: 2c5c2afdc8b27ec98872cce31d9d4081
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: Cache-Control
+          value: no-store
+        - name: ms-correlationid
+          value: f1995340-449f-49c2-bd72-8a1c05a97a8e
+        - name: ms-requestid
+          value: d291e026-aae0-4acf-ba9d-13872977a93a
+        - name: request-context
+          value: appId=cid-v1:0b20aab7-e715-431f-b514-8373f72f338f
+        - name: x-azure-ref
+          value: 20251208T190530Z-185cfcbdf86hvb6lhC1DM1un8w000000015g00000000se4q
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-locale
+          value: en-US
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: x-gw-log-id
+          value: 01kbznnh39de043am5kwyytrqv
+        - name: x-snx-h2c
+          value: "0"
+        - name: Strict-Transport-Security
+          value: max-age=15724800; includeSubDomains
+        - name: Content-Encoding
+          value: gzip
+        - name: Keep-Alive
+          value: timeout=5, max=100
+        - name: Connection
+          value: Keep-Alive
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Set-Cookie
+          value: incap_ses_274_3143981=xSwQbdwGRXkvuv8w/HHNA3ohN2kAAAAA9OvcM95NuBUiKe/KKRsl7A==; path=/; Domain=.msapi.tdsynnex.com; Secure; SameSite=None
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 9-47475533-47475535 NNNN CT(68 145 0) RT(1765220729665 14) q(0 0 2 0) r(13 13) U16
+      body:
+        type: json
+        data: |-
+          {
+              "totalCount": 1,
+              "items": [
+                  {
+                      "title": "GDAP API – Batch request fails entirely when one step errors",
+                      "supportTopicId": "d57b3a1d-0072-aaaa-4248-ede14d1d76df",
+                      "id": "2509050610001605",
+                      "status": "closed",
+                      "organization": {
+                          "id": "ff1b2576-d461-aaaa-97dc-7ada1cd798dc",
+                          "name": "SYNNEX Corporation",
+                          "phoneNumber": "(902)-5551212"
+                      },
+                      "primaryContact": {
+                          "organization": {
+                              "id": "ff1b2576-d461-aaaa-97dc-7ada1cd798dc",
+                              "name": "SYNNEX Corporation",
+                              "phoneNumber": "(902)-5551212"
+                          },
+                          "contactId": "a87b96dc-05da-4ce1-afa7-52f0e2975cf3",
+                          "lastName": "John",
+                          "firstName": "Doe",
+                          "email": "noreplyi@tdsynnex.com",
+                          "phoneNumber": "(902)-5551212"
+                      },
+                      "createdDate": "2025-09-05T18:49:00Z",
+                      "lastModifiedDate": "2025-09-16T23:33:56Z",
+                      "fileLinks": [],
+                      "notes": [],
+                      "severity": "moderate",
+                      "attributes": {
+                          "objectType": "ServiceRequest"
+                      }
+                  }
+              ],
+              "links": {
+                  "self": {
+                      "uri": "/servicerequests?size=1000&offset=0&filter=null",
+                      "method": "GET",
+                      "headers": []
+                  }
+              },
+              "attributes": {
+                  "objectType": "Collection"
+              }
+          }
+
+docs: |-
+  Oid 128 - OAP_SOLV_002_PC_listServiceRequests
+
+  [Provide support - Get all service request details - REST API (Partner Center Rest) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/partner-center/provide-support/get-all-service-request-details)
+
+  ---
+
+  **TD SYNNEX Only - Not supported for resellers or end users**
+
+  ---

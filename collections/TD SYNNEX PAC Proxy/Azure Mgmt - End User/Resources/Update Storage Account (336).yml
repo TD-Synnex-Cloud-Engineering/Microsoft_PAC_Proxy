@@ -1,0 +1,212 @@
+info:
+  name: Update Storage Account (336)
+  type: http
+  seq: 16
+
+http:
+  method: PATCH
+  url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId:/resourceGroups/:resourceGroupName:/providers/Microsoft.Storage/storageAccounts/:accountName:?api-version=2026-04-01"
+  params:
+    - name: api-version
+      value: 2026-04-01
+      type: query
+      description: The API version for this operation
+    - name: "subscriptionId:"
+      value: "{{resourceSubscriptionId}}"
+      type: path
+      description: The ID of the target subscription
+    - name: "resourceGroupName:"
+      value: "{{resourceGroupName}}"
+      type: path
+      description: The name of the resource group
+    - name: "accountName:"
+      value: stpacproxy09102026
+      type: path
+      description: The name of the storage account
+  body:
+    type: json
+    data: "{\r
+
+      \  \"tags\": {\r
+
+      \      \"Purpose\": \"PAC Proxy Test\"\r
+
+      \        }\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: Update Storage Account (336)
+    request:
+      url: "{{azureManagementBaseURI}}/subscriptions/:subscriptionId:/resourceGroups/:resourceGroupName:/providers/Microsoft.Storage/storageAccounts/:accountName:?api-version=2026-04-01"
+      method: PATCH
+      params:
+        - name: api-version
+          value: 2026-04-01
+          type: query
+          description: The API version for this operation
+        - name: "subscriptionId:"
+          value: "{{resourceSubscriptionId}}"
+          type: path
+          description: The ID of the target subscription
+        - name: "resourceGroupName:"
+          value: "{{resourceGroupName}}"
+          type: path
+          description: The name of the resource group
+        - name: "accountName:"
+          value: stpacproxy09102026
+          type: path
+          description: The name of the storage account
+      body:
+        type: json
+        data: "{\r
+
+          \  \"tags\": {\r
+
+          \      \"Purpose\": \"PAC Proxy Test\"\r
+
+          \        }\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 10 Sep 2026 19:49:04 GMT
+        - name: Server
+          value: Apache
+        - name: Content-Type
+          value: application/json
+        - name: Content-Length
+          value: "1425"
+        - name: Vary
+          value: Origin,Accept-Encoding,User-Agent,Access-Control-Request-Method,Access-Control-Request-Headers
+        - name: x-gw-api-name
+          value: MSFTPROXY_PATCH_AM_Update_storage_account
+        - name: x-request-id
+          value: e0378416640a282ff00975f185541daf
+        - name: x-xss-protection
+          value: 1; mode=block
+        - name: x-frame-options
+          value: sameorigin
+        - name: content-security-policy
+          value: frame-ancestors 'self'
+        - name: x-proxy-pac-name
+          value: Proxy_StellrUS
+        - name: x-proxy-oap-name
+          value: OAP_SOLV_002_AM_Update_storage_account
+        - name: x-proxy-tenant-id
+          value: b81f2fc7-eed4-46e9-a319-b0688174ac27
+        - name: x-proxy-client-id
+          value: 2c567c9a866e4f61a04ac96b66d12706
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Strict-Transport-Security
+          value: max-age=31536000; includeSubDomains
+        - name: x-cache
+          value: CONFIG_NOCACHE
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-ms-correlation-request-id
+          value: ce2b9de2-df6b-4fa1-a6f3-c3f2c2935b4f
+        - name: x-ms-operation-identifier
+          value: tenantId=b81f2fc7-eed4-46e9-a319-b0688174ac27,objectId=/eastus2/6cc87737-2990-4ae6-ba9b-9d34c0746c4c
+        - name: x-ms-ratelimit-remaining-subscription-global-writes
+          value: "2999"
+        - name: x-ms-ratelimit-remaining-subscription-writes
+          value: "199"
+        - name: x-ms-request-id
+          value: d9288dbc-24e6-48a3-afdf-157cf13367da
+        - name: x-ms-routing-request-id
+          value: EASTUS2:20260910T194904Z:ce2b9de2-df6b-4fa1-a6f3-c3f2c2935b4f
+        - name: x-msedge-ref
+          value: "Ref A: 41A9B775AE04495DB71FC1835BDD3FAE Ref B: IAD011092216052 Ref C: 2026-09-10T19:49:03Z"
+        - name: x-gw-log-id
+          value: 01m26dvnja5bbjxazwjwrhjd5a
+        - name: x-snx-h2c
+          value: "0"
+        - name: Keep-Alive
+          value: timeout=5, max=77
+        - name: Connection
+          value: Keep-Alive
+        - name: X-CDN
+          value: Imperva
+        - name: X-Iinfo
+          value: 7-14400364-14395800 pNNy RT(1789069743587 70) q(0 0 0 -1) r(8 8) U6
+      body:
+        type: json
+        data: |-
+          {
+              "sku": {
+                  "name": "Standard_LRS",
+                  "tier": "Standard"
+              },
+              "kind": "Storage",
+              "id": "/subscriptions/1eb11d16-aaaa-4522-96d4-99bfee854f92/resourceGroups/rg-PacProxyTest/providers/Microsoft.Storage/storageAccounts/stpacproxy09102026",
+              "name": "stpacproxy09102026",
+              "type": "Microsoft.Storage/storageAccounts",
+              "location": "eastus2",
+              "tags": {
+                  "Purpose": "PAC Proxy Test",
+                  "PO": "MattIsMatt"
+              },
+              "properties": {
+                  "allowCrossTenantDelegationSas": false,
+                  "keyCreationTime": {
+                      "key1": "2026-09-10T19:42:59.9697674Z",
+                      "key2": "2026-09-10T19:42:59.9697674Z"
+                  },
+                  "allowCrossTenantReplication": false,
+                  "privateEndpointConnections": [],
+                  "minimumTlsVersion": "TLS1_0",
+                  "allowBlobPublicAccess": false,
+                  "networkAcls": {
+                      "ipv6Rules": [],
+                      "bypass": "None",
+                      "virtualNetworkRules": [],
+                      "ipRules": [],
+                      "defaultAction": "Allow"
+                  },
+                  "supportsHttpsTrafficOnly": true,
+                  "encryption": {
+                      "services": {
+                          "file": {
+                              "keyType": "Account",
+                              "enabled": true,
+                              "lastEnabledTime": "2026-09-10T19:42:59.9799376Z"
+                          },
+                          "blob": {
+                              "keyType": "Account",
+                              "enabled": true,
+                              "lastEnabledTime": "2026-09-10T19:42:59.9799376Z"
+                          }
+                      },
+                      "keySource": "Microsoft.Storage"
+                  },
+                  "provisioningState": "Succeeded",
+                  "creationTime": "2026-09-10T19:42:59.5883847Z",
+                  "primaryEndpoints": {
+                      "blob": "https://stpacproxy09102026.blob.core.windows.net/",
+                      "queue": "https://stpacproxy09102026.queue.core.windows.net/",
+                      "table": "https://stpacproxy09102026.table.core.windows.net/",
+                      "file": "https://stpacproxy09102026.file.core.windows.net/"
+                  },
+                  "primaryLocation": "eastus2",
+                  "statusOfPrimary": "available"
+              }
+          }
+
+docs: |-
+  **OAP_SOLV_002_AM_Update_storage_account**  
+  [https://learn.microsoft.com/en-us/rest/api/storagerp/storage-accounts/update?view=rest-storagerp-2026-04-01&amp;tabs=HTTP](https://learn.microsoft.com/en-us/rest/api/storagerp/storage-accounts/update?view=rest-storagerp-2026-04-01&tabs=HTTP)

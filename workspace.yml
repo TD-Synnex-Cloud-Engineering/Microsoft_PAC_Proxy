@@ -4,6 +4,8 @@ info:
   type: workspace
 
 collections:
+  - name: "TD SYNNEX PAC Proxy"
+    path: "collections/TD SYNNEX PAC Proxy"
 
 specs:
 
