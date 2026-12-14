@@ -225,14 +225,18 @@ examples:
           }
 
 docs: |-
-  OID 1 - OAP_SOLV_002_PC_getCustomer
+  **OID:** 1
 
-  [Manage customer accounts - Get customer by customer ID - REST API (Partner Center Rest) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/partner-center/manage-customer-accounts/get-customer-by-customer-id)
+  **Internal Name:**  OAP_SOLV_002_PC_getCustomer
 
-  ---
+  **Group:** Partner Center\\Customers
 
-  **Supported for resellers and end users**
+  **Overview:** Retrieves a single customer of a partner by their Entra ID tenant identifier.
 
-  ---
+  **Microsoft Doc:** [Manage customer accounts - Get customer by customer ID - REST API (Partner Center Rest) | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/partner-center/manage-customer-accounts/get-customer-by-customer-id)
 
-  Retrieves a single customer of a partner by their Entra ID tenant identifier.
+  **Upload Package:** Common
+
+  **Supported:** Supported for resellers and end users
+
+  **Notes:** 
