@@ -6,7 +6,7 @@ info:
 request:
   auth:
     type: bearer
-    token: "{{am_access_token}}"
+    token: "{{AMEUAccessToken}}"
 
 docs:
   content: |-

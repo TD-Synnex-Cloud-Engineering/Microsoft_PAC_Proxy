@@ -6,7 +6,7 @@ info:
 request:
   auth:
     type: bearer
-    token: "{{pac_graph_access_token}}"
+    token: "{{graphPCAccessToken}}"
 
 docs:
   content: |-
