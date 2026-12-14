@@ -26,51 +26,31 @@ http:
 runtime:
   scripts:
     - type: before-request
-      code: "test(\"Cleared access token from environment variable\", function () {\r
-
-        \    bru.deleteCollectionVar(\"pc_access_token\");\r
-
-        });"
+      code: |-
+        test("Cleared access token from runtime variable", function () {
+                bru.deleteVar("pcAccessToken");
+        });
     - type: after-response
-      code: "test(\"OK, access token written to environment variable\", function () {\r
-
-        \    var jsonData = res.getBody();\r
-
-        \    bru.deleteCollectionVar(\"pc_access_token\");\r
-
-        \    bru.setCollectionVar(\"pc_access_token\", jsonData.access_token);\r
-
-        });\r
-
-        test(\"Status code is 200\", function () {\r
-
-        \    expect(res.getStatus()).to.equal(200);\r
-
-        });\r
-
-        test(\"Token type is Bearer\", function () {\r
-
-        \    var jsonData = res.getBody();\r
-
-        \    expect(jsonData.token_type).to.eql(\"Bearer\")\r
-
-        });\r
-
-        test(\"Access token property exists\", function () {\r
-
-        \    var jsonData = res.getBody();\r
-
-        \    expect(jsonData).to.have.property(\"access_token\")\r
-
-        });\r
-
-        test(\"Access token is not null\", function () {\r
-
-        \    var jsonData = res.getBody();\r
-
-        \    expect(jsonData.access_token).not.eq(undefined)\r
-
-        });"
+      code: |-
+        test("OK, access token written to runtime variable", function () {
+            bru.deleteVar("pcAccessToken");
+            bru.setVar("pcAccessToken", res.body.access_token);
+        });
+        test("Status code is 200", function () {
+            expect(res.getStatus()).to.equal(200);
+        });
+        test("Token type is Bearer", function () {
+            var jsonData = res.getBody();
+            expect(jsonData.token_type).to.eql("Bearer")
+        });
+        test("Access token property exists", function () {
+            var jsonData = res.getBody();
+            expect(jsonData).to.have.property("access_token")
+        });
+        test("Access token is not null", function () {
+            var jsonData = res.getBody();
+            expect(jsonData.access_token).not.eq(undefined)
+        });
 
 settings:
   encodeUrl: true

@@ -6,7 +6,7 @@ info:
 request:
   auth:
     type: bearer
-    token: "{{pc_access_token}}"
+    token: "{{pcAccessToken}}"
 
 docs:
   content: |-
