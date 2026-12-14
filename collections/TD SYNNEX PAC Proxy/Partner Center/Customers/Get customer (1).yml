@@ -227,9 +227,9 @@ examples:
 docs: |-
   **OID:** 1
 
-  **Internal Name:**  OAP_SOLV_002_PC_getCustomer
+  **Internal Name:** OAP_SOLV_002_PC_getCustomer
 
-  **Group:** Partner Center\\Customers
+  **Group:** Partner Center | Customers
 
   **Overview:** Retrieves a single customer of a partner by their Entra ID tenant identifier.
 
@@ -239,4 +239,4 @@ docs: |-
 
   **Supported:** Supported for resellers and end users
 
-  **Notes:** 
+  **Notes:**
