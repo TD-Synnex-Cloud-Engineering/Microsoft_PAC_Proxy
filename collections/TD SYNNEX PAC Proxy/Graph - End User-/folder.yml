@@ -6,7 +6,7 @@ info:
 request:
   auth:
     type: bearer
-    token: "{{graph_access_token}}"
+    token: "{{graphEUAccessToken}}"
 
 docs:
   content: |-

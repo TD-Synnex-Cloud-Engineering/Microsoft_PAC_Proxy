@@ -6,7 +6,7 @@ info:
 request:
   auth:
     type: bearer
-    token: "{{aspx_access_token}}"
+    token: "{{ASPXAccessToken}}"
 
 docs:
   content: |-
