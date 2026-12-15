@@ -27,16 +27,18 @@ request:
       value: https://managementazure.msapi.tdsynnex.com
     - name: aspxBaseURL
       value: https://m365partner.msapi.tdsynnex.com
-    - name: partnerCenterBillProfileId
-      value: ""
-    - name: partnerCenterBillAcctId
+    - name: pacProxyClientId
       value: ""
     - name: partnerCenterTenantId
       value: ""
     - name: pacProxyClientSecret
       value: ""
+    - name: partnerCenterBillAcctId
+      value: ""
+    - name: partnerCenterBillProfileId
+      value: ""
     - name: graphCustomerId
-      value: 8e535b6d-58d3-47a0-a64a-dd9ccd33c9f0
+      value: ""
     - name: azureManagementCustomerId
       value: ""
     - name: azurePlanSubscriptionId
@@ -44,46 +46,62 @@ request:
     - name: resourceSubscriptionId
       value: ""
     - name: serviceCostBillingPeriod
-      value: mostrecent
+      value: ""
     - name: productId
-      value: DZH318Z09B5Z
+      value: ""
     - name: skuId
-      value: "0002"
+      value: ""
     - name: availabilityId
-      value: DZH318Z0BQR3
+      value: ""
     - name: providerId
-      value: Microsoft.Compute
+      value: ""
     - name: locationId
-      value: eastus
+      value: ""
     - name: quotaResourceName
-      value: standardNDSFamily
+      value: ""
     - name: serviceName
-      value: 517f2da6-78fd-0498-4e22-ad26996b1dfc
+      value: ""
     - name: problemClassificationId
-      value: 0d4803c5-724f-3049-9f74-09f07d81cb1b
+      value: ""
     - name: resourceGroupName
       value: ""
     - name: vmName
       value: ""
     - name: entitlementId
-      value: 09ce43b5-8bd8-47ae-8f06-59d4876bbe2d
+      value: ""
     - name: cartId
-      value: 459c957f-365f-4616-90b0-2421c847f731
+      value: ""
     - name: orderId
-      value: 679d6cce88cc
+      value: ""
     - name: lineItemId
       value: ""
     - name: serviceRequestId
-      value: "2504290040007496"
+      value: ""
     - name: domainPrefix
-      value: snxcsp
+      value: ""
     - name: userId
-      value: 191d8ce1-d491-4ca1-ba92-0609b25d4e24
+      value: ""
     - name: groupId
-      value: 002f44c4-9e33-4055-b081-8c5051ce4ab1
+      value: ""
     - name: secureScoreId
-      value: e09fe7ba-2840-4126-b83e-6f8622172287_2025-12-03
+      value: ""
     - name: asyncOperationId
+      value: ""
+    - name: budgetName
+      value: ""
+    - name: vmSubscriptionId
+      value: ""
+    - name: savingsPlanOrderId
+      value: ""
+    - name: savingsPlanId
+      value: ""
+    - name: reservationOrderId
+      value: ""
+    - name: reservationId
+      value: ""
+    - name: billingRoleAssignmentId
+      value: ""
+    - name: roleDefintionId
       value: ""
 
 docs:
