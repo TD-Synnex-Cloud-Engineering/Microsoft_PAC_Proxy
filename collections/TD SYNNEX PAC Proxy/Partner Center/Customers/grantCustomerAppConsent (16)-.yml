@@ -154,16 +154,20 @@ settings:
   forwardAuthorizationHeader: false
 
 docs: |-
-  OID 16 - _OAP_SOLV_002_PC_grantCustomerAppConsent_
 
-  [](https://learn.microsoft.com/en-us/rest/api/partner-center/manage-customer-accounts/get-customers)[Microsoft identity platform admin consent protocols - Microsoft identity platform | Microsoft Learn](https://learn.microsoft.com/en-us/entra/identity-platform/v2-admin-consent)
+  **OID:** 16
 
-  ---
+  **Internal Name:** OAP_SOLV_002_PC_grantCustomerAppConsent
 
-  **TD SYNNEX Only - Not supported for use by customers or resellers**
+  **Group:** Partner Center | Customers
 
-  ---
+  **Overview:** Consents to an enterprise application.
 
-  Consents to an enterprise application.
+  **Microsoft Doc:** [Microsoft identity platform admin consent protocols - Microsoft identity platform | Microsoft Learn](https://learn.microsoft.com/en-us/rest/api/partner-center/manage-customer-accounts/get-customers)
 
-  The application (client) Id and the redirect URL are from the ISV's applicaiton registration.
+  **Upload Package:** None
+
+  **Supported:** TD SYNNEX Only - Not supported for use by customers or resellers
+
+  **Notes:** The application (client) Id and the redirect URL are from the ISV's application registration.
+
